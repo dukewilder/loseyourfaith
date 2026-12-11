@@ -37,7 +37,7 @@ function makeCore(tree, meta){
     if (o.empty && here.chips && !((S.chips[here.chips.key] || []).length)) to = o.empty;
     if (to === 'HUB') to = 'H0';
     if (to === 'AGAIN'){ to = (S.pending && N[S.pending]) ? S.pending : 'H0'; S.pending = null; }
-    else if (S.cur !== 'H0' && doneBefore && N.LDONE){ S.pending = to; to = 'LDONE'; }
+    else if (S.cur !== 'H0' && doneBefore && N.LDONE){ S.pending = to; const h = N.H0.opts.find(x => x.to === to); S.vars.donewhat = h ? h.t.split(/[.!?] /)[0].replace(/[.!?]+$/, '') : 'that reason'; to = 'LDONE'; }
     if (to === 'BACK'){ enter(S, S.stack.length ? S.stack.pop() : 'H0'); return true; }
     const from = N[S.cur], dest = N[to];
     if (dest.sec === 'objection' && from.sec !== 'objection') S.stack.push(o.ret ? (o.ret === 'HUB' ? 'H0' : o.ret) : S.cur);

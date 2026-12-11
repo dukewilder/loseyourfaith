@@ -25,7 +25,7 @@ function boot(){
   function drawTally(){
     const t = $('tally'), n = S.said.length, NS = 'http://www.w3.org/2000/svg';
     t.textContent = ''; t.hidden = !n;
-    t.setAttribute('aria-label', 'You have said ' + n + (n === 1 ? ' thing' : ' things') + '. Open the list.');
+    t.setAttribute('aria-label', 'You have said ' + n + (n === 1 ? ' thing' : ' things') + '. Open the list.'); t.title = 'What you have said';
     for (let g = 0; g * 5 < n; g++){
       const k = Math.min(5, n - g * 5), svg = document.createElementNS(NS, 'svg');
       svg.setAttribute('viewBox', '0 0 24 15'); svg.setAttribute('aria-hidden', 'true');
