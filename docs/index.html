@@ -2500,6 +2500,14 @@ function boot(){
 
   $('tally').onclick = sheetSaid;
   $('b-back').onclick = () => { S = core.undo(S); after(); };
+  if (!framed && window.history && history.pushState){
+    try { history.replaceState({lyf: 'base'}, ''); history.pushState({lyf: 'q'}, ''); } catch(e){}
+    window.addEventListener('popstate', () => {
+      const sh = $('sheet');
+      if (sh && !sh.hidden){ closeSheet(); try { history.pushState({lyf: 'q'}, ''); } catch(e){} return; }
+      if (S.hist.length){ S = core.undo(S); after(); try { history.pushState({lyf: 'q'}, ''); } catch(e){} }
+    });
+  }
   $('b-object').onclick = sheetObject;
   $('b-sources').onclick = sheetSources;
   $('b-clear').onclick = askClear;
