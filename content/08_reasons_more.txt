@@ -236,13 +236,13 @@ On slavery, on women, on science, do they teach today what was taught on the fir
 ++ BG3
 > A whole nation saw it happen. => BG8 ;; set g5=1 ;; hide=g5 ;; show=jew
 > It has been kept word for word. => QP1 ;; set g6=1 ;; hide=g6
-> It is older than the others. => BG10 ;; set g7=1 ;; hide=g7
+> It is older than the others. => BG10 ;; set g7=1 ;; hide=g7 ;; also=oldest, older, ancient, the oldest
 > The man who brought it could not read or write. => QR1 ;; set g8=1 ;; hide=g8 ;; show=isl
 > Witnesses saw it given. => F2 ;; set g9=1 ;; hide=g9 ;; show=lds
-> It teaches what is good. => BGM1 ;; set g10=1 ;; hide=g10
+> It teaches what is good. => BGM1 ;; set g10=1 ;; hide=g10 ;; also=morals, good morals, teaches good, moral teaching, teaches love, good teachings
 > Anyone who prays about it from the heart gets a yes. => BGP1 ;; set g11=1 ;; hide=g11 ;; show=lds
-> My teachers, who are guided, say so. => U0 ;; wall=trust ;; set g12=1 ;; hide=g12
-> People wrote it. God speaks through it. => BLG1 ;; set g13=1 ;; hide=g13
+> My teachers, who are guided, say so. => U0 ;; wall=trust ;; set g12=1 ;; hide=g12 ;; also=pastor, priest, imam, rabbi, my church, my teachers, scholars say, the church says
+> People wrote it. God speaks through it. => BLG1 ;; set g13=1 ;; hide=g13 ;; also=people wrote it, men wrote it, written by men, god speaks through it, inspired
 
 == BG8 | book | A whole nation
 How do you know a whole nation saw it?

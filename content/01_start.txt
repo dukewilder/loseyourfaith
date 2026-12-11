@@ -64,7 +64,7 @@ How sure are you that {certq}?
 == TW1 | start | The rule about doubt
 Were you ever taught that doubt is a fault, or that hard questions are a test of your faith?
 > Yes. => TW2
-> Something like that. => TW2
+> Something like that. => TW2 ;; also=sort of, kind of, kinda, sorta, something like that, more or less, in a way, somewhat
 > No. => H0
 > No. I teach that doubt is part of faith. => Q6C12
 > Doubting on purpose is a sin. Hard questions are not. => Q8B38
@@ -116,12 +116,12 @@ What are you still afraid of?
 {whyq}?
 ~ What other reason is there? || What else makes you believe? || Is there any other reason you believe? || What other reason do you have?
 > That reason still holds for me. => LHD1 ;; show=laneback
-> I have felt God. => A0 ;; wall=felt ;; also=felt, feel, holy spirit, presence, experience, experienced, touched me, heard god, heard his voice, spoke to me, sensed, chills, born again, speaks to me, speak to me, talks to me, god speaks, testifies, holy ghost, presence of god, burning in the bosom, burning in my chest
+> I have felt God. => A0 ;; wall=felt ;; also=felt, feel, holy spirit, presence, experience, experienced, touched me, heard god, heard his voice, spoke to me, sensed, chills, born again, speaks to me, speak to me, talks to me, god speaks, testifies, holy ghost, presence of god, burning in the bosom, burning in my chest, moroni's promise, moroni 10, prayed about it, pray about it, i felt it
 > My holy book says so. => B0 ;; wall=read ;; also=bible, quran, koran, torah, scripture, word of god, gospel, it is written, the book says
 > I was raised to believe. => C0 ;; wall=taught ;; also=grew up, raised, parents, family, childhood, born into, my mom, my dad, my mother, my father, sunday school, brought up
 > People I trust say so. My teachers, my leaders, a prophet. => U00 ;; wall=trust ;; also=pastor, priest, imam, rabbi, elders, mentor, my church, people i trust, my teachers
 > The world needs a maker. => D00 ;; wall=figured ;; also=creation, created, creator, design, designed, designer, fine tuning, fine tuned, first cause, big bang, something from nothing, complexity, complex, dna, laws of physics, accident, by chance, random chance, had a beginning, someone made, come from nothing, out of nothing, from nothing, uncaused, everything has a cause, needs a cause, had a cause, kalam, cosmological, contingency, contingent, necessary being, fine-tuning, teleological, irreducible complexity, intelligent design, code needs a coder
-> Prayers get answered. Miracles happen. => E0 ;; wall=happened ;; also=prayer, prayed, answered, miracle, healed, healing, cancer, cured, recovered, a sign, fatima, lourdes, apparition, apparitions, sun danced, miracle of the sun
+> Prayers get answered. Miracles happen. => E0 ;; wall=happened ;; also=prayer, prayed, answered, miracle, healed, healing, cancer, cured, recovered, a sign, fatima, lourdes, apparition, apparitions, sun danced, miracle of the sun, eucharistic miracle, eucharistic miracles, incorrupt, incorruptible, stigmata, healed my
 > Jesus rose from the dead. => F0 ;; wall=history ;; show=xn ;; also=resurrection, rose, risen, empty tomb, 500, appeared, apostles, disciples, died for, martyrs, tomb was empty, the tomb, tomb, he is risen, he rose
 > History proves it. => HS0 ;; wall=past ;; also=history, historical, historians, evidence, the jews survived
 > It is good for me. Comfort, meaning, right and wrong. => N0 ;; wall=need ;; also=meaning, purpose, comfort, hope, peace, happy, morality, moral, right and wrong, good and evil, values, without god, nihilism, makes me better, changed my life
@@ -133,7 +133,7 @@ What are you still afraid of?
 > Signs, energy, the universe. => K00 ;; set sg=1 ;; hide=sg ;; also=energy, signs, vibes, manifest, manifestation, synchronicity
 > Karma and rebirth, under God. => K0 ;; show=hin ;; set kh=1 ;; hide=kh
 > I came to it as an adult. Looking into it convinced me. => VC1 ;; set cv=1 ;; hide=cv ;; also=convert, converted, as an adult, was an atheist, looked into it, studied, researched, investigated
-> God is beyond words. No answer here can hold Him. => GBW1 ;; ret=HUB ;; set bw=1 ;; hide=bw ;; also=beyond words, ineffable, indescribable, can't describe, mystery
+> God is beyond words. No answer here can hold Him. => GBW1 ;; ret=HUB ;; set bw=1 ;; hide=bw ;; also=beyond words, ineffable, indescribable, can't describe, mystery, ground of being, being itself, the absolute, pure act, beyond being
 >? Something else. => S0 ;; set s0=1 ;; hide=s0
 # hub, hints
 % Eleven kinds of reason. Each one, once answered, drops off the list.

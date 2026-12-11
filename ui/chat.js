@@ -10,7 +10,8 @@ function makeChat(core, match, HIDECAT){
     if (n.chips) e.chips = n.chips.items.slice();
     if (n.pick) e.pick = core.opts(S).filter(o => o.raw).map(o => o.t);
     if ((n.src || []).length) e.src = n.src.map(s => s.t);
-    if (n.flags.indexOf('hints') >= 0) e.hints = core.opts(S).filter(o => !o.e && !o.raw && !/still holds/.test(o.t)).map(o => bare(label(S, o)));
+    const vis = core.opts(S).filter(o => !o.e && !o.raw && !/still holds/.test(o.t));
+    if (n.flags.indexOf('hints') >= 0 || (vis.length >= 7 && !n.input)) { e.hints = vis.map(o => bare(label(S, o))); e.hl = n.id === 'H0' ? 'reasons' : 'answers'; }
     S.log.push(e);
   }
   function lastQ(S){ for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'q') return S.log[i]; return null; }
@@ -117,7 +118,7 @@ function makeChat(core, match, HIDECAT){
   function inChips(S, n, text){
     const done = n.opts.find(o => o.empty) || n.opts[0];
     const none = n.opts.find(o => o !== done && o.to === done.empty);
-    if (none && /^(none|nothing|no(ne)? of (them|these|those)|none fit|none of these fit|neither)\b/i.test(text.trim())) return take(S, none, text);
+    if (none && /^(none|nothing|no(ne)? of (them|these|those)|none fit|none of these fit|neither|i don'?t know|idk|not sure|no idea|dunno)\b/i.test(text.trim())) return take(S, none, text);
     let got = n.chips.items.filter(it => chipHit(it, text));
     if (!got.length) got = text.split(/,|;|\band\b|\//i).map(x => x.trim().replace(/[.!?]+$/, '')).filter(x => x && x.length <= 40).slice(0, 8);
     S.chips[n.chips.key] = got;

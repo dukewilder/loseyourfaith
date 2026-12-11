@@ -246,13 +246,13 @@ Are all the other holy books that say the same about themselves true?
 == BG3 | book | What shows it
 Then what shows that your book is true?
 ~ What else shows that it is true? || What else shows your book is true? || Is there anything else that shows it is true?
-> Nobody could write a book like it. => BG4 ;; set g1=1 ;; hide=g1
-> It has no mistakes. => BG5 ;; set g2=1 ;; hide=g2
-> It knew things before science did. => BG6 ;; set g3=1 ;; hide=g3
-> I feel it when I read. => AM1 ;; wall=felt ;; set g4=1 ;; hide=g4
+> Nobody could write a book like it. => BG4 ;; set g1=1 ;; hide=g1 ;; also=nobody could write, no one could write, couldn't be written, could not write
+> It has no mistakes. => BG5 ;; set g2=1 ;; hide=g2 ;; also=no errors, no mistakes, no contradictions, perfect, inerrant
+> It knew things before science did. => BG6 ;; set g3=1 ;; hide=g3 ;; also=science, predicted, scientific, modern science, ahead of its time
+> I feel it when I read. => AM1 ;; wall=felt ;; set g4=1 ;; hide=g4 ;; also=feel it when i read, when i read it, i feel it
 > It was kept word for word, with no changes. => PRS1 ;; set g17=1 ;; hide=g17
 > The Prophet could not read, and still brought it. => ILT1 ;; show=isl ;; set g18=1 ;; hide=g18
-> Nothing I can name. => BEND ;; say=I can't name what shows my holy book is from God.
+> Nothing I can name. => BEND ;; say=I can't name what shows my holy book is from God. ;; also=nothing really, nothing i can name, can't name, cannot name
 > No person wrote it. It was heard. => BGV1 ;; set g14=1 ;; hide=g14 ;; show=hin
 > It is the living Guru. => GG1 ;; show=sik
 > Its inner meaning opens to a clean heart, and the Imams carry it. => Q8C5 ;; set g15=1 ;; hide=g15 ;; show=isl

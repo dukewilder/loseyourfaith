@@ -15,7 +15,7 @@ function makeMatch(tree, meta){
     believed:'believ', believes:'believ', believing:'believ', belief:'believ', beliefs:'believ', believer:'believ', believers:'believ',
     faithful:'faith', religious:'religion', religions:'religion', christianity:'christian', christians:'christian', jews:'jew',
     jewish:'jew', muslims:'muslim', islamic:'muslim', islam:'muslim', proof:'prove', proven:'prove', proved:'prove', evidences:'evidence',
-    gods:'god', godly:'god', lord:'god', creator:'god', divine:'god', deity:'god', eyewitness:'witness', eyewitnesses:'witness',
+    gods:'god', godly:'god', lord:'god', creator:'maker', divine:'god', deity:'god', eyewitness:'witness', eyewitnesses:'witness',
     witnesses:'witness', martyrs:'martyr', martyred:'martyr', heavenly:'heaven', afterlife:'heaven', paradise:'heaven', damnation:'hell',
     biased:'bias', unfair:'bias', loaded:'leading', rigged:'rig', mysterious:'mystery', mysteries:'mystery', ineffable:'beyond',
     transcendent:'beyond', scientists:'science', scientific:'science', scientist:'science'};
@@ -43,10 +43,10 @@ function makeMatch(tree, meta){
   function overlap(a, b){ let s = 0, hits = 0; a.forEach(w => { if (b.has(w)){ s += idf(w); hits++; } }); return {s, hits}; }
   const HEDGE = /^ (ugh|duh|bruh|dude|lol|lmao|oh|ah|eh|meh|look|listen|seriously|wow|omg|man|well well|i would say|i d say|i guess|i suppose|i think|i believe|i feel like|probably|maybe|perhaps|honestly|well|um+|uh+|hmm+|ok|okay|so|actually|personally|to be honest|i mean|in my opinion|imo|tbh|definitely|absolutely|surely|certainly|of course|obviously|clearly|yeah|yes|no|nope|nah)\b ?/;
   function unhedge(s){ let t = ' ' + toks(s).join(' ') + ' ', prev; const used = []; do { prev = t; const m = t.match(HEDGE); if (m && t.length > m[0].length + 1){ used.push(m[1]); t = ' ' + t.slice(m[0].length).trim() + ' '; } } while (t !== prev && used.length < 4); return {rest: t, used}; }
-  const DK = /^ (i do not know|do not know|dont know|i am not sure|not sure|unsure|no idea|no clue|idk|dunno|i can not say|can not say|hard to say|never heard|i have never heard|i know nothing|know nothing|not familiar|i am not familiar|who knows|beats me|i can not tell|can not tell|unclear|undecided|i have no idea|agnostic|i am agnostic|i really do not know|honestly i do not know) /;
+  const DK = /^ (no se|no lo se|i do not know|do not know|dont know|i am not sure|not sure|unsure|no idea|no clue|idk|dunno|i can not say|can not say|hard to say|never heard|i have never heard|i know nothing|know nothing|not familiar|i am not familiar|who knows|beats me|i can not tell|can not tell|unclear|undecided|i have no idea|agnostic|i am agnostic|i really do not know|honestly i do not know) /;
   const MIX = /^ (maybe|perhaps|possibly|it depends|depends|both|neither|sort of|kind of|somewhat|partly|sometimes|in a way|in some ways|yes and no|yes or no|50 50|fifty fifty|it is complicated|complicated|not exactly|more or less|a little|a bit) /;
-  const NOS = /^ (no|nope|nah|not really|not at all|not a chance|no chance|no way|not likely|hardly|not one bit|i doubt it|i do not think so|i do not think|i do not believe so|of course not|course not|absolutely not|certainly not|definitely not|obviously not|surely not|never|never ever) /;
-  const YESS = /^ (yes|yeah|yep|yup|ya|yea|sure|for sure|sure thing|surely|of course|absolutely|definitely|certainly|correct|true|right|indeed|affirmative|obviously|clearly|totally|agreed|i agree|uh huh|true enough|always|probably|usually|mostly|often|generally|i think so|i guess so|i suppose so|i believe so|guess so|very much|i would say so) /;
+  const NOS = /^ (hell no|fuck no|heck no|god no|lord no|no fucking way|absolutely fucking not|not a chance in hell|no|nope|nah|not really|not at all|not a chance|no chance|no way|not likely|hardly|not one bit|i doubt it|i do not think so|i do not think|i do not believe so|of course not|course not|absolutely not|certainly not|definitely not|obviously not|surely not|never|never ever) /;
+  const YESS = /^ (hell yes|hell yeah|fuck yes|fuck yeah|heck yes|heck yeah|damn right|damn straight|you bet|si|yes|yeah|yep|yup|ya|yea|sure|for sure|sure thing|surely|of course|absolutely|definitely|certainly|correct|true|right|indeed|affirmative|obviously|clearly|totally|agreed|i agree|uh huh|true enough|always|probably|usually|mostly|often|generally|i think so|i guess so|i suppose so|i believe so|guess so|very much|i would say so) /;
   const YAUX = /^ (i do|i did|i would|i will|i can|i have|i am|it does|it did|it is|it was|it would|it can|it could|they do|they did|they are|they can|they would|they could|that is|there is|there are|he does|he did|he is|he can|he would|she does|she is|we do|we can|we are|you can|you do|you are)( so| too| indeed| yes| always| of course)? $/;
   const NAUX = /^ (i do not|i did not|i would not|i will not|i can not|i have not|i am not|it does not|it did not|it is not|it was not|it would not|it can not|it could not|they do not|they did not|they are not|they can not|they would not|that is not|there is not|there are not|he does not|he did not|he is not|he can not|she is not|we do not|we can not|you can not|you do not)( really| at all| anymore| either| no)? $/;
   const NONE3 = /^ (nothing|nobody|none|no one|not one|nothing at all|none at all|nobody at all) $/;
@@ -85,6 +85,7 @@ function makeMatch(tree, meta){
     if (/^(never|always|both|everything|everyone|nowhere|sometimes|once)$/.test(u[0]) && u[0] === l[0]) return true;
     let k = Math.min(2, l.length);
     if (k === 2 && AUX.has(l[0]) && AUX.has(l[1])) k = Math.min(4, l.length);
+    else if (k === 2 && AUX.has(l[0])) k = Math.min(3, l.length);
     if (k < 4 && k === l.length && AUX.has(l[0]) && l.length > 1) k = l.length;
     if (k === 1 && AUX.has(l[0])) return false;
     if (u.length < k) return false;
@@ -155,6 +156,7 @@ function makeMatch(tree, meta){
       const pre = prefixHit(text, lt); if (pre) s += 3.5;
       const bare = /^(yes|no|i don't know|i do not know|i can't say|i'm not sure|not sure)\.?$/i.test(String(lt).trim());
       if (bare && pol && op === pol && pure) s += 1.2;
+      if (bare && pol && op === pol && !pure && /^(yes|yeah|no|nope|nah)$/.test((unhedge(text).used.find(w => /^(yes|yeah|no|nope|nah)$/.test(w))) || '')) s += 1.0;
       const alHits = o.also ? String(o.also).split(',').filter(a => a.trim() && ts.indexOf(seq(a)) >= 0) : [];
       const al = alHits.length > 0, alLen = alHits.reduce((m, a) => Math.max(m, seq(a).trim().split(' ').length), 0);
       const lab0 = bag(String(lt).split(/[.!?](\s|$)/)[0]); let inl = lab0.size > 0 && !op; lab0.forEach(w => { if (!tb.has(w)) inl = false; });

@@ -322,3 +322,28 @@ Do some sick people who never went to Lourdes also get well suddenly and complet
 > I don't know. => BACK ;; say=I count the Lourdes cures as miracles, and I don't know whether people who never went there get well the same way.
 # closed
 $ Wikipedia, Spontaneous remission | checked
+
+== WHY1 | objection | Why it is asked
+Would the true answer to the question change depending on why it was asked?
+> No. => BACK ;; say=The true answer to a question doesn't depend on why it was asked.
+> Yes. => BACK ;; say=I say the true answer to a question changes with the reason it was asked.
+
+== QCH1 | objection | Who judges
+Who decides whether an attempt at a surah is as good as the Quran?
+> Muslim scholars. => QCH2
+> Anyone who knows Arabic. => QCH3
+> I don't know. => BACK ;; say=I lean on the challenge to write a surah like the Quran, and I don't know who decides whether an attempt meets it.
+# closed
+$ Quran 2:23 | verse
+
+== QCH2 | objection | The judges
+Would a judge who already holds that nothing can match the Quran ever rule that something did?
+> No. => BACK ;; say=The judges of whether anything matches the Quran already hold that nothing can.
+> Yes. => BACK ;; say=I say a judge who holds that nothing can match the Quran would rule that something did.
+
+== QCH3 | objection | Any Arabic speaker
+Have Arabic speakers who do not believe ever said an attempt was as good, or better?
+> Yes. => BACK ;; say=Arabic speakers who don't believe have rated attempts as good as the Quran, and I still say none match it.
+> No. => BACK ;; say=I say no Arabic speaker who doesn't believe has ever rated any writing as good as the Quran.
+> I don't know. => BACK ;; say=I lean on the challenge to match the Quran, and I don't know what Arabic speakers who don't believe have said.
+# closed

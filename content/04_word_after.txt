@@ -966,11 +966,11 @@ What stops them from giving it?
 
 == Z0 | after | How sure now
 How sure are you now, {certline}?
-> Just as sure. => Z1
-> Less sure. => Z2
-> I don't believe it anymore. => Z3
+> Just as sure. => Z1 ;; also=same as before, no change, unchanged, still the same, the same
+> Less sure. => Z2 ;; also=less sure, not as sure, a bit less, shaken, doubting
+> I don't believe it anymore. => Z3 ;; also=don't believe anymore, do not believe anymore, not anymore, i stopped believing, lost it
 > I never did. => END ;; set never=1
-> More sure. => Z1 ;; say=After these questions I am more sure than when I started.
+> More sure. => Z1 ;; say=After these questions I am more sure than when I started. ;; also=more sure, surer, stronger, more certain
 > Just as sure, and I could be wrong. => ZW1
 > I was never sure, and I am not now. => END ;; say=I was never sure, and I am not sure now.
 # closed
@@ -1034,9 +1034,9 @@ Does strong faith tell anyone which religion is true?
 
 == ZS1 | after | How sure
 Which are you more sure of, that the sun comes up tomorrow, or that what you believe is true?
-> The sun. => M5ZS1S ;; say=I am more sure the sun comes up tomorrow than I am of what I believe.
-> What I believe. => ZS1B
-> Equally sure. => ZS1B
+> The sun. => M5ZS1S ;; say=I am more sure the sun comes up tomorrow than I am of what I believe. ;; also=sun, the sun, sunrise
+> What I believe. => ZS1B ;; also=my faith, my belief, god, what i believe, my religion, god is real
+> Equally sure. => ZS1B ;; also=both, the same, equal, equally, same, both the same
 > I don't hold that it is true or false. => Q8B63 ;; say=I don't hold what I believe as true or false.
 % A plain ranking of two things the reader says they are sure of.
 # closed
