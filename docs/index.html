@@ -2417,7 +2417,7 @@ function boot(){
       q.oninput = draw; draw();
     });
   }
-  function answersText(){ return NAME + '. My own answers.\n\n' + S.said.map(x => typo(x)).join('\n'); }
+  function answersText(){ const u = framed ? 'loseyourfaith.com' : location.host || 'loseyourfaith.com'; return NAME + '. My own answers.\n\n' + S.said.map(x => typo(x)).join('\n') + '\n\nCan you answer honestly and keep your faith? ' + u; }
   function sheetSaid(){
     openSheet('You said', b => {
       if (!S.said.length){ b.appendChild(el('p', null, 'Nothing yet. A line lands here each time one of your answers says something.')); return; }
