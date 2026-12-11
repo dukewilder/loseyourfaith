@@ -13,13 +13,13 @@ Which book?
 == B1 | book | How you know
 How do you know the Bible is from God?
 ~ What else shows that the Bible is from God?
-> It says it is. => BC1 ;; set b1=1 ;; hide=b1
+> It says it is. => BC1 ;; set b1=1 ;; hide=b1 ;; also=says it is, claims to be, says it's god's word, says so itself, it claims, the bible says, scripture says, it says so, god's word, word of god, god breathed, god-breathed, 2 timothy 3:16
 > Its prophecies came true. => BP1 ;; set b2=1 ;; hide=b2
-> It has no mistakes. => BE1 ;; set b3=1 ;; hide=b3
+> It has no mistakes. => BE1 ;; set b3=1 ;; hide=b3 ;; also=inerrant, inerrancy, no errors, no mistakes, no contradictions, perfect, infallible, error free
 > It teaches what is good. => BM1 ;; set b4=1 ;; hide=b4
-> My church says so. => BH1 ;; set b5=1 ;; hide=b5
+> My church says so. => BH1 ;; set b5=1 ;; hide=b5 ;; also=church teaches, church says, the church, my pastor, my priest, my church
 > I feel it when I read. => BB1 ;; set b6=1 ;; hide=b6
-> It was copied with care, and the old copies agree. => PRS1 ;; set b7=1 ;; hide=b7
+> It was copied with care, and the old copies agree. => PRS1 ;; set b7=1 ;; hide=b7 ;; also=manuscripts, copies, preserved, textual, reliable manuscripts, dead sea scrolls, copied, transmission
 > I don't. => BEND ;; say=I don't know that the Bible is from God.
 >? Another reason. => BG3 ;; set bk=the Bible
 
@@ -352,9 +352,9 @@ When you have weighed them and they still disagree, who has the last word?
 
 == C0 | raised | Born somewhere else
 If you had been born {rplace}, what would you most likely believe today?
-> Their religion. => C1
-> I would still have found mine. => C2
-> Their religion. My prophet said parents turn a child from the true way. => P6FT1 ;; show=isl
+> Their religion. => C1 ;; also=islam, muslim, christian, christianity, hindu, hinduism, judaism, jewish, buddhism, buddhist, theirs, their faith, whatever they believe, my parents religion, the local religion
+> I would still have found mine. => C2 ;; also=still find, still have found, found the truth, find the truth, find my way, god would find me, the truth would find me
+> Their religion. My prophet said parents turn a child from the true way. => P6FT1 ;; show=isl ;; also=islam, muslim, christian, christianity, hindu, hinduism, judaism, jewish, buddhism, buddhist, theirs, their faith, whatever they believe, my parents religion, the local religion
 > My religion would call me a righteous gentile, and that is fine. => P8RG1 ;; show=jew
 > I was raised in another faith and left it. => V0 ;; show=pag
 > My deeds in earlier lives put me here, and theirs put them there. => Q9A10 ;; show=hin ;; say=I say my deeds in earlier lives put me in my family, and theirs put them in theirs.
@@ -477,7 +477,7 @@ When you pray for something and get it, what does that show?
 > Someone was healed. => EH1
 > I saw a miracle. => EM0
 > I get signs. => AR2
-> My biggest prayer was not answered. => E1
+> My biggest prayer was not answered. => E1 ;; also=never came, wasn't answered, not answered, never answered, unanswered, didn't get it, never got it
 > I pray most when I'm scared. => PS1
 > Miracles ended long ago. I rely on the Bible. => Q4D7 ;; say=I say miracles ended long ago.
 > Tens of thousands saw the sun move at Fatima. => Q8A27 ;; show=cath
@@ -487,9 +487,9 @@ When you pray for something and get it, what does that show?
 
 == E1 | prayer | A no
 When you pray and don't get it, what does that show?
-> He said no, or wait. => E2
-> That nobody answered. => HUB ;; say=When I don't get what I pray for, nobody answered.
-> Too little faith, or sin in the way. => E1F
+> He said no, or wait. => E2 ;; also=not yet, said no, wait, his timing, god's timing, not now, he said wait, no or not yet, he has a better plan
+> That nobody answered. => HUB ;; say=When I don't get what I pray for, nobody answered. ;; also=nobody answered, no one answered, nobody listening, no one listening, nobody is there
+> Too little faith, or sin in the way. => E1F ;; also=not enough faith, little faith, lack of faith, sin, my sin, unconfessed
 > I don't know. => HUB ;; say=When I pray and don't get what I ask for, I don't know what that shows.
 > The offering was wrong, or I asked the wrong god. => Q8D29
 > My own karma stood in the way. Krishna does not cancel karma. => Q9A13 ;; show=hin

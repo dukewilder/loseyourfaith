@@ -1,8 +1,8 @@
 ++ B1
-> It changed my life. => AC1 ;; set b7=1 ;; hide=b7
-> History and digging have proved it right. => BA1 ;; set b8=1 ;; hide=b8
+> It changed my life. => AC1 ;; set b7=1 ;; hide=b7 ;; also=transformed my life, changed my life, changed me, transformed me, turned my life around
+> History and digging have proved it right. => BA1 ;; set b8=1 ;; hide=b8 ;; also=archaeology, archeology, archaeological, history, historical, confirmed by history, digging, excavations
 > Jesus trusted it, and Jesus rose. => F0 ;; wall=history ;; set b9=1 ;; hide=b9
-> The Holy Spirit shows me what it means. => BS1 ;; set b10=1 ;; hide=b10
+> The Holy Spirit shows me what it means. => BS1 ;; set b10=1 ;; hide=b10 ;; also=holy spirit, the spirit, spirit opens, illuminates, spirit shows
 > People wrote it. God speaks through it. => BL1 ;; set b11=1 ;; hide=b11
 
 == BB1 | book | Covers off
@@ -567,15 +567,15 @@ Then does it show that yours was?
 
 == D00 | maker | What about the world
 What about the world tells you there is a God?
-> It had to come from somewhere. => D0
-> It is too ordered, or too complex, to be chance. => D6
-> It is set up just right for life. => D7
-> Right and wrong need a God. => DM1
-> Minds and reason need a God. => DL1
+> It had to come from somewhere. => D0 ;; also=come from somewhere, came from somewhere, first cause, cause, big bang, had a beginning, everything has a cause, from nothing, kalam, something from nothing
+> It is too ordered, or too complex, to be chance. => D6 ;; also=complex, complexity, ordered, order, design, designed, random, chance, dna, the eye, irreducible, too perfect
+> It is set up just right for life. => D7 ;; also=fine tuned, fine-tuned, fine tuning, constants, just right, goldilocks, perfect for life, set up for life
+> Right and wrong need a God. => DM1 ;; also=morality, moral, objective morality, right and wrong, moral law, ethics, good and evil, morals
+> Minds and reason need a God. => DL1 ;; also=logic, laws of logic, reason, rationality, minds, our minds, intelligence
 > It just makes sense to me. => DJ1
-> A maker started it and stepped back. => DD1
-> Everything I know shows up in awareness. Awareness comes first. => P6AW7
-> Nothing in the world has to be here. Something must. => D8D
+> A maker started it and stepped back. => DD1 ;; also=deism, deist, started it, let it run, stepped back, watchmaker, wound it up
+> Everything I know shows up in awareness. Awareness comes first. => P6AW7 ;; also=consciousness, awareness, mind first, idealism, conscious, fundamental, mind is fundamental
+> Nothing in the world has to be here. Something must. => D8D ;; also=contingent, contingency, necessary being, necessary, has to exist, must exist, something rather than nothing, leibniz
 >? Something else. => S0
 
 ++ D1

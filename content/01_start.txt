@@ -321,7 +321,7 @@ Does piling reasons up the same way make {rfaith} likely for the {rpeople}?
 
 == L0 | live | How you live
 Do you hold that it is true, or do you keep it for other reasons?
-> I hold that it's true. => L7
+> I hold that it's true. => L7 ;; also=believe it is true, believe it's true, i believe it, really true, i hold it true
 > I keep it for family, for my people, or from habit. => L1
 > It doesn't have to be true. It is a way to live. => L2 ;; say=I keep my faith as a way to live, and it does not have to be true.
 > God is a name for what is highest in us. => GA1

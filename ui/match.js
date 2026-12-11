@@ -41,7 +41,7 @@ function makeMatch(tree, meta){
   meta.objections.forEach(o => count(o.t + ' ' + (o.also || '')));
   const idf = w => Math.log((D + 1) / ((DF[w] || 0) + 1));
   function overlap(a, b){ let s = 0, hits = 0; a.forEach(w => { if (b.has(w)){ s += idf(w); hits++; } }); return {s, hits}; }
-  const HEDGE = /^ (ugh|duh|bruh|dude|lol|lmao|oh|ah|eh|meh|look|listen|seriously|wow|omg|man|well well|i would say|i d say|i guess|i suppose|i think|i believe|i feel like|probably|maybe|perhaps|honestly|well|um+|uh+|hmm+|ok|okay|so|actually|personally|to be honest|i mean|in my opinion|imo|tbh|definitely|absolutely|surely|certainly|of course|obviously|clearly|yeah|yes|no|nope|nah)\b ?/;
+  const HEDGE = /^ (ugh|duh|bruh|dude|lol|lmao|oh|ah|eh|meh|look|listen|seriously|wow|omg|man|well well|i would say|i d say|i guess|i suppose|i think|i believe|i feel like|probably|maybe|perhaps|honestly|well|um+|uh+|hmm+|ok|okay|so|actually|personally|to be honest|i mean|in my opinion|imo|tbh|definitely|absolutely|surely|certainly|of course|obviously|clearly|sure|yeah|yes|no|nope|nah)\b ?/;
   function unhedge(s){ let t = ' ' + toks(s).join(' ') + ' ', prev; const used = []; do { prev = t; const m = t.match(HEDGE); if (m && t.length > m[0].length + 1){ used.push(m[1]); t = ' ' + t.slice(m[0].length).trim() + ' '; } } while (t !== prev && used.length < 4); return {rest: t, used}; }
   const DK = /^ (no se|no lo se|i do not know|do not know|dont know|i am not sure|not sure|unsure|no idea|no clue|idk|dunno|i can not say|can not say|hard to say|never heard|i have never heard|i know nothing|know nothing|not familiar|i am not familiar|who knows|beats me|i can not tell|can not tell|unclear|undecided|i have no idea|agnostic|i am agnostic|i really do not know|honestly i do not know) /;
   const MIX = /^ (maybe|perhaps|possibly|it depends|depends|both|neither|sort of|kind of|somewhat|partly|sometimes|in a way|in some ways|yes and no|yes or no|50 50|fifty fifty|it is complicated|complicated|not exactly|more or less|a little|a bit) /;
@@ -58,8 +58,8 @@ function makeMatch(tree, meta){
     if (DK.test(raw)) return 'unk';
     if (MIX.test(raw)) return 'mix';
     const u = unhedge(s), t = u.rest, m = t.trim() ? t.trim().split(' ').length : 0;
-    const pw = u.used.find(w => /^(yes|yeah|no|nope|nah)$/.test(w));
-    if (pw && !DK.test(t) && !MIX.test(t)) return /^(yes|yeah)$/.test(pw) ? 'yes' : 'no';
+    const pw = u.used.find(w => /^(yes|yeah|sure|no|nope|nah)$/.test(w));
+    if (pw && !DK.test(t) && !MIX.test(t)) return /^(yes|yeah|sure)$/.test(pw) ? 'yes' : 'no';
     if (!m){ const last = u.used[u.used.length - 1] || ''; if (/^(maybe|perhaps)$/.test(last)) return 'mix'; return last ? 'yes' : ''; }
     if (t.trim() === 'so') return 'yes';
     if (t.trim() === 'not') return 'no';
@@ -156,7 +156,7 @@ function makeMatch(tree, meta){
       const pre = prefixHit(text, lt); if (pre) s += 3.5;
       const bare = /^(yes|no|i don't know|i do not know|i can't say|i'm not sure|not sure)\.?$/i.test(String(lt).trim());
       if (bare && pol && op === pol && pure) s += 1.2;
-      if (bare && pol && op === pol && !pure && /^(yes|yeah|no|nope|nah)$/.test((unhedge(text).used.find(w => /^(yes|yeah|no|nope|nah)$/.test(w))) || '')) s += 1.0;
+      if (bare && pol && op === pol && !pure && /^(yes|yeah|sure|no|nope|nah)$/.test((unhedge(text).used.find(w => /^(yes|yeah|sure|no|nope|nah)$/.test(w))) || '')) s += 1.0;
       const alHits = o.also ? String(o.also).split(',').filter(a => a.trim() && ts.indexOf(seq(a)) >= 0) : [];
       const al = alHits.length > 0, alLen = alHits.reduce((m, a) => Math.max(m, seq(a).trim().split(' ').length), 0);
       const lab0 = bag(String(lt).split(/[.!?](\s|$)/)[0]); let inl = lab0.size > 0 && !op; lab0.forEach(w => { if (!tb.has(w)) inl = false; });
