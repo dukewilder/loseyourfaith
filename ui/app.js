@@ -91,7 +91,7 @@ function boot(){
       if (n.flags.indexOf('terminal') >= 0) st.appendChild(btn('door free', 'Clear my answers and start over', askClear));
       scr.appendChild(st);
     }
-    if (!n.input && !n.chips && !n.pick && n.flags.indexOf('terminal') < 0 && n.sec !== 'start' && !/^OWN/.test(S.cur) && core.N.OWN1)
+    if (!n.input && !n.chips && !n.pick && n.flags.indexOf('terminal') < 0 && n.sec !== 'start' && !/^OWN/.test(S.cur) && core.N.OWN1 && !core.opts(S).some(o => o.e))
       scr.appendChild(btn('link own', 'My answer isn\u2019t here', () => { delete S.inputs.ownans; core.object(S, 'OWN1'); after(); }));
     if (S.stack.length) scr.appendChild(btn('link ret', 'Back to the screen I left', () => { core.ret(S); after(); }));
     $('b-back').disabled = !S.hist.length;
