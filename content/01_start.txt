@@ -210,7 +210,7 @@ If one of you is wrong, how do you know it isn't you?
 ~ Here too, if one of you is wrong, how do you know it isn't you?
 > I don't. => HUB ;; say=Where my religion and another disagree, I don't know that I'm the one who is right.
 > I have another reason. => Q6C1 ;; hide=gr
-> The same reason I gave before. => HUB ;; show=gr ;; say=I answer this disagreement with the same reason too, "{reason}".
+> The same reason I gave before. => HUB ;; show=gr ;; say=I answer this disagreement with the same reason too, "{oreason}".
 > A different reason from the one I gave. => Q6C1 ;; show=gr
 > My religion's leaders teach it, and they can't be wrong. => BHC1
 > God opened my eyes, and not theirs. => XB2G ;; set xb2g=1 ;; hide=xb2g

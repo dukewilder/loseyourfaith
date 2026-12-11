@@ -248,7 +248,7 @@ Is that feeling still a good reason to believe?
 # closed
 
 == AE2 | felt | What makes it good
-After those answers, what makes it a good reason?
+After those answers, what makes your feeling a good reason?
 > I can't say. I still believe. => X0 ;; wall=nothing ;; say=I can't say why my feeling is a good reason, and I still count it as one.
 > It shows there is a God, if not which religion. => ASL1
 > Let me answer again. => AM1

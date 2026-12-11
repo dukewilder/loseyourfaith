@@ -314,7 +314,7 @@ Is that still a good reason to hold what you hold?
 # closed
 
 == KE2 | other | What makes it good
-After those answers, what makes it a good reason?
+After those answers, what makes it a good reason to hold what you hold?
 > I can't say. I still hold to it. => KW00 ;; say=I can't say why my reason is good, and I still count it.
 > Let me answer again. => K00
 > It works in my life. => Q4D10 ;; say=I say it is a good reason because it works in my life.

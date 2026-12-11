@@ -323,7 +323,7 @@ Is your holy book still a good reason to believe?
 # closed
 
 == BE9 | book | What makes it good
-After those answers, what makes it a good reason?
+After those answers, what makes your holy book a good reason?
 > I can't say. I still believe it. => X0 ;; wall=nothing ;; say=I can't say why my holy book is a good reason, and I still count it as one.
 > It is one voice, with tradition and reason. => BE10
 > Let me try another answer. => B0

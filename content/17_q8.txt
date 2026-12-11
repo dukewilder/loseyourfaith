@@ -477,7 +477,7 @@ Did the careful people on the other side check every step too?
 > No. => WG ;; say=I say only the people who agree with me checked every step.
 
 == Q8B43 | why | Who says so
-Who outside your faith says "{reason}" shows your religion is right, when it is something that happened?
+Who outside your faith says "{oreason}" shows your religion is right, when it is something that happened?
 > Nobody. => HUB ;; say=My reason against the other religion is something that happened, and nobody outside my faith says it shows my religion is right.
 > Historians of every kind. => P6FA1 ;; show=xn
 > I can't say. => HUB ;; say=I can't say who outside my faith says my reason shows my religion is right.

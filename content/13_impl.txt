@@ -964,14 +964,14 @@ How would you tell the change that God makes from the change a pictured God make
 
 == Q6C1 | why | Your other reason
 Which reason is it?
-@input reason | My reason is
+@input oreason | My reason is
 > Done. => Q6C1B
 > I can't say it. => HUB ;; say=I say the other religion is the wrong one, and I can't say the reason.
 
 == Q6C1B | why | Your other reason
-Would "{reason}" work just as well for a believer in {rfaith}, about {rfaith}?
+Could a believer in {rfaith} use "{oreason}" just as well, to show that he is the one who is right?
 > Yes. => HUB ;; set gr=1 ;; say=My other reason works just as well for a believer in another religion, about his.
-> No. => Q8B43 ;; set gr=1 ;; say=I say "{reason}" shows I am not the one who is wrong, and I say it would not work the same for a believer in {rfaith}.
+> No. => Q8B43 ;; set gr=1 ;; say=I say "{oreason}" shows I am not the one who is wrong, and I say it would not work the same for a believer in {rfaith}.
 
 == Q6C2 | word | Numbers
 Do numbers or the laws of logic know you, hear you, or make anything?

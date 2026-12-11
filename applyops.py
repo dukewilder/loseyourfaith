@@ -1,6 +1,9 @@
 import json,sys,re,shutil,subprocess
 from plib import Tree
-BAN=['maybe','perhaps','probably','simply','honestly','truly','really','notice','consider',' wall','room','author','arithmetic','—','–',';']
+import os
+BAN=['maybe','perhaps','probably','simply','honestly','truly','really','notice','consider','arithmetic','—','–',';']
+_pw=os.path.join(os.path.dirname(os.path.abspath(__file__)),'private','banned.txt')
+if os.path.exists(_pw): BAN+=[l.rstrip('\n') for l in open(_pw,encoding='utf-8') if l.strip()]
 def lintline(s):
     low=' '+s.lower()+' '
     bad=[b for b in BAN if b in low]

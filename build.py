@@ -3,6 +3,8 @@
 Usage: python3 build.py   (run from anywhere)
 """
 import json, re, sys, hashlib, glob, os, collections
+_pw = os.path.join(os.path.dirname(os.path.abspath(__file__)), "private", "banned.txt")
+PRIVATE_WORDS = [l.rstrip("\n") for l in open(_pw, encoding="utf-8") if l.strip()] if os.path.exists(_pw) else []
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, "content")
@@ -390,9 +392,9 @@ def lint(nodes, meta):
             out.append(f"LONG   {n['id']}: {wc} words")
         for p in body + [o["t"] for o in n["opts"]]:
             low2 = p.lower()
-            for w in ("window", " wall", "furniture", "the book behind", "this site argues", "render"):
+            for w in PRIVATE_WORDS:
                 if w in low2:
-                    out.append(f"METAPH {n['id']}: '{w.strip()}' in: {p[:70]}")
+                    out.append(f"WORDLIST {n['id']}: '{w.strip()}' in: {p[:70]}")
             for s in re.split(r"(?<=[.?!])\s+", p):
                 if len(s.split()) > 26:
                     out.append(f"SENT   {n['id']}: {len(s.split())} words: {s[:70]}")

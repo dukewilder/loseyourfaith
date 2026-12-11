@@ -6,3 +6,5 @@ pub/
 site/
 shots/
 content_*/
+STATUS.md
+private/
