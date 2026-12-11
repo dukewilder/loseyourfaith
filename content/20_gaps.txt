@@ -1,0 +1,246 @@
+== OWN1 | objection | In your own words
+What is your answer, in your own words?
+@input ownans | My answer is
+> Done. => OWN2
+> I can't put it in words. => OWN1N
+
+== OWN1N | objection | No words for it
+If you can't put an answer in words, how can you tell it is true?
+> I can't. => BACK ;; say=I have an answer I can't put in words, and I can't tell if it is true.
+> I just can. => GJK1 ;; say=I have an answer I can't put in words, and I can tell it is true.
+
+== OWN2 | objection | Could it be wrong
+Is "{ownans}" something a person could be wrong about?
+> Yes. => OWN3
+> No. => OWN5
+> It isn't a claim. It is how I feel. => OWN6
+# closed
+
+== OWN3 | objection | What would show it
+What would show you that you are wrong about it?
+> Something could, and I would want to know. => BACK ;; say=I answered "{ownans}", and I would want to know if it is wrong.
+> Nothing could. => OWN4
+
+== OWN4 | objection | Held the same way
+Could a believer in {rfaith} hold his own answer the same way, so that nothing could show it wrong?
+> Yes. => BACK ;; say=I answered "{ownans}", nothing could show it wrong, and a believer in {rfaith} can hold his answer the same way.
+> No. => OWN4B
+
+== OWN4B | objection | What stops him
+What would stop him?
+> I don't know. => BACK ;; say=Nothing could show my answer wrong, and I don't know what stops a believer in {rfaith} from holding his the same way.
+> He would be wrong, and I am right. => BACK ;; say=Nothing could show my answer wrong, and a believer in {rfaith} who holds his that way is wrong.
+
+== OWN5 | objection | Tells what is real
+If no one could be wrong about it, does it tell anyone what is real?
+> Yes. => BACK ;; say=No one could be wrong about "{ownans}", and it tells what is real.
+> No. => BACK ;; say=My answer, "{ownans}", tells no one what is real.
+
+== OWN6 | objection | A feeling
+Do believers in {rfaith} have that same feeling about {rfaith}?
+> Yes. => OWN6B
+> No. => BACK ;; say=I answered with a feeling, and I say believers in {rfaith} don't feel it about {rfaith}.
+> I don't know. => BACK ;; say=I answered with a feeling, and I don't know if believers in {rfaith} feel it too.
+# closed
+
+== OWN6B | objection | Which one it shows
+Does the feeling show which of you is right?
+> No. => BACK ;; say=Believers in {rfaith} have the feeling I answered with, and it doesn't show which of us is right.
+> Yes. It shows I am. => BACK ;; say=Believers in {rfaith} have the same feeling I do, and mine shows I am right.
+
+== TDEF | start | What you mean by God
+Is there any meaning of the word God that you would say yes to?
+> Yes. => T_REL ;; say=There is a meaning of the word God that I say yes to.
+> No. => T_NON ;; set certline=after starting out saying no to every meaning of God ;; set whyq=What reason for believing do you hear most
+> I'd have to pick one first. => T_REL ;; set defn=1
+# closed
+
+== OTN1 | objection | Who asks
+If a believer had asked you the same question, would the true answer be different?
+> No. => BACK ;; say=The true answer to a question is the same whoever asks it.
+> Yes. => OTN2
+
+== OTN2 | objection | Which part
+What part of the true answer would the one asking change?
+> I can't say. => BACK ;; say=I said the one asking changes the true answer, and I can't say what part.
+> None. The answer is the same. => BACK ;; say=The true answer to a question is the same whoever asks it.
+
+== OWM1 | objection | Your words
+Was there an answer you would have given that wasn't there?
+> Yes. => OWN1
+> No. The wording was off. => OWM2
+
+== OWM2 | objection | Better words
+Would your own words be the same answer said better, or a different answer?
+> The same answer, said better. => BACK ;; say=My answers were right, and only the wording wasn't mine.
+> A different answer. => OWN1
+
+== OAS1 | objection | Asking how you know
+Does asking how you know something assume it is false?
+> No. => BACK ;; say=Asking how I know something does not assume it is false.
+> Yes. => OAS2
+
+== OAS2 | objection | The doctor
+When a doctor asks how you know you are sick, does she assume you are well?
+> No. => BACK ;; say=A doctor who asks how I know I'm sick doesn't assume I'm well, and I said asking how I know assumes I'm wrong.
+> Yes. => BACK ;; say=A doctor who asks how I know I'm sick assumes I'm well.
+
+== OQZ1 | objection | Here or in person
+Which line you saved here would be false if you said it in person?
+> None. => BACK ;; say=Every line I saved here would be the same if I said it in person.
+> I can't say. => BACK ;; say=I can't name a line I saved that this page made false.
+> I haven't saved any yet. => BACK
+# closed
+
+== OHB1 | objection | Heard it before
+When you heard this question before, what was the answer?
+> I remember it. => OHB2
+> I don't remember it. => BACK ;; say=I have heard these questions before, and I don't remember the answers.
+
+== OHB2 | objection | The answer you heard
+What was it?
+@input heard | The answer was
+> Done. => OHB3
+> I can't put it in words. => BACK ;; say=I remember the answer to this question, and I can't put it in words.
+
+== OHB3 | objection | Does it fit
+Is "{heard}" one of the answers on the screen you left?
+> Yes. => BACK ;; say=The answer I heard before is "{heard}", and I can pick it here.
+> No. => BACK ;; say=The answer I heard before is "{heard}", and it isn't one of the answers to the question I left.
+
+== OSV1 | objection | How it survived
+Did your faith survive harder questions because you answered them, or because you kept believing anyway?
+> I answered them. => BACK ;; say=My faith survived hard questions because I answered them.
+> I kept believing anyway. => BACK ;; say=My faith survived hard questions because I kept believing, not because I answered them.
+> Some of each. => BACK ;; say=My faith survived some hard questions only because I kept believing whatever the answer was.
+# closed
+
+== OSRC1 | objection | Which fact
+Which fact in a question was wrong?
+> I can point to one. => OSRC2
+> None that I know of. => BACK ;; say=I called the sources biased, and I can't name a fact in them that is wrong.
+
+== OSRC2 | objection | The wrong fact
+What is the wrong fact, and what is the right one?
+@input badfact | The wrong fact is
+> Done. => OSRC3
+> I can't put it in words. => BACK ;; say=I say a fact in these questions is wrong, and I can't say which.
+
+== OSRC3 | objection | Checked
+Did you check "{badfact}" against a source you would trust if it said the opposite?
+> Yes. => BACK ;; say=I checked a source I'd trust either way, and it says "{badfact}" is wrong.
+> No. => BACK ;; say=I say this fact is wrong, "{badfact}", and I haven't checked it against a source I'd trust either way.
+
+== OMK1 | objection | Mocked or asked
+Which question mocked you, and didn't just ask you?
+> I can point to one. => OMK2
+> None of them. It's the name. => OTN1
+> None of them. => BACK ;; say=No question here mocked me. They only asked.
+# closed
+
+== OMK2 | objection | The question
+Which one was it?
+@input mock | The question was
+> Done. => OMK3
+> I can't put it in words. => BACK ;; say=A question here mocked me, and I can't say which.
+
+== OMK3 | objection | Asked kindly
+If someone asked "{mock}" kindly, in person, would the true answer be different?
+> No. => BACK ;; say=The question "{mock}" felt like mockery, and its true answer would be the same if it were asked kindly.
+> Yes. => BACK ;; say=The true answer to "{mock}" depends on how kindly it is asked.
+
+== OTM1 | objection | Time for it
+Would you make time for these questions if they might show your faith is true?
+> Yes. => BACK ;; say=I'd make time for these questions if I expected them to prove my faith.
+> No. => BACK ;; say=I have no time for questions about what I believe, whichever way they point.
+
+== OPV1 | objection | Proved
+Did any line you saved come from someone other than you?
+> No. => BACK ;; say=Every line I saved came from my own answers.
+> Yes. One put words in my mouth. => OWM1
+> I haven't saved any yet. => BACK
+# closed
+
+== OGF1 | objection | A gift
+Do believers in {rfaith} also say their faith is a gift from God?
+> Yes. => OGF2
+> No. => BACK ;; say=I say believers in {rfaith} don't call their faith a gift from God.
+> I don't know. => BACK ;; say=I call my faith a gift from God, and I don't know if believers in {rfaith} say the same of theirs.
+# closed
+
+== OGF2 | objection | Which giver
+Does a gift of faith show which God gave it?
+> No. => BACK ;; say=Believers in {rfaith} also call their faith a gift, and a gift of faith doesn't show which God gave it.
+> Yes. Mine shows it. => BACK ;; say=Believers in {rfaith} call their faith a gift too, and mine shows which God gave it while theirs doesn't.
+
+== PRS1 | objection | Kept word for word
+If a book were copied without a single change for a thousand years, would that make what it says true?
+> No. => BACK ;; say=A book copied without change for a thousand years isn't true because of that.
+> Yes. => PRS2
+
+== PRS2 | objection | Their book too
+If {rpeople} kept {rbook} word for word for centuries, would that make {rbook} true?
+> No. => BACK ;; say=Being kept word for word would make my book true and would not make {rbook} true.
+> Yes. => BACK ;; say=Any book kept word for word for centuries is true, {rbook} included.
+# closed
+
+== ILT1 | objection | Could not read
+If Arab poets before Islam made famous poems and passed them on by mouth, did those poems need God to be made?
+> No. => BACK ;; say=Arab poets before Islam made great poems by mouth without God, and I say the Prophet could not have made the Quran without Him.
+> Yes. => BACK ;; say=The poems of the Arab poets before Islam came from God.
+$ Encyclopaedia Britannica, Arabic literature, pre-Islamic poetry and its oral transmission | checked
+
+== IS1 | objection | Made to happen
+If people read a prophecy and worked for fifty years to make it happen, and it happened, did the prophecy see the future?
+> No. => BACK ;; say=A prophecy people worked for fifty years to fulfil didn't see the future.
+> Yes. => IS2
+$ Encyclopaedia Britannica, Zionism, from the First Zionist Congress of 1897 to the founding of Israel in 1948 | checked
+
+== IS2 | objection | Any group
+If a group today built what an old book foretold, would that show the book is from God?
+> No. => BACK ;; say=A group building what an old book foretold doesn't show the book is from God, and I took Israel in 1948 as proof.
+> Yes. => BACK ;; say=Any group that builds what an old book foretold proves that book is from God.
+
+== SHR1 | objection | The cloth
+If three labs dated a cloth to between 1260 and 1390, would it show what happened to Jesus?
+> No. => BACK ;; say=A cloth three labs dated to between 1260 and 1390 doesn't show what happened to Jesus.
+> The dating was wrong. => SHR2
+$ Damon and others, "Radiocarbon dating of the Shroud of Turin," Nature, 1989 | checked
+
+== SHR2 | objection | What it shows
+If the dating were wrong, what on the cloth would tell a man who rose from a man who died?
+> I can't say. => BACK ;; say=I say the Shroud shows Jesus rose, and I can't say what on it tells rising from dying.
+> The image. No one can explain how it was made. => OG1 ;; say=I say the Shroud shows Jesus rose because no one can explain how its image was made.
+> Nothing. It shows a man was wrapped in it. => BACK ;; say=The Shroud shows a man was wrapped in a cloth, and nothing more.
+# closed
+
+== SLM1 | objection | Your strongest
+Which stronger reason for faith did these questions leave out?
+@input strong | The stronger reason is
+> Done. => SLM2
+> I can't put it in words. => BACK ;; say=These questions left out a stronger reason, and I can't put it in words.
+
+== SLM2 | objection | Theirs too
+Could a believer in {rfaith} give that same reason for {rfaith}?
+> Yes. => SLM3
+> No. => BACK ;; say=My strongest reason, "{strong}", is one no believer in {rfaith} could give.
+
+== SLM3 | objection | Does it make it true
+Does it make {rfaith} true?
+> No. => BACK ;; say=A believer in {rfaith} could give my strongest reason, "{strong}", and it doesn't make {rfaith} true.
+> Yes. => BACK ;; say=My strongest reason, "{strong}", makes {rfaith} true too.
+
+== FTQ1 | objection | Out of reach
+If no question can touch your faith, can any answer you give here hurt it?
+> No. => BACK ;; say=Nothing I answer here can touch my faith.
+> Yes. => BACK ;; say=I said no question can test faith, and my answers here can hurt mine.
+
+== SIM1 | objection | Too simple
+Which question had a true answer too deep for any of its choices?
+> I can point to one. => OWN1
+> None. => BACK ;; say=I called these questions too simple, and none of them had an answer too deep for its choices.
+
+== SKP1 | objection | This one
+Is there an answer here you don't want to give, or no answer you could give?
+> An answer I don't want to give. => BACK ;; say=There is an answer here I don't want to give.
+> No answer I could give. => OWN1

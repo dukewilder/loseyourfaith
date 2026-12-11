@@ -10,6 +10,7 @@ Do you believe in God?
 > Yes. A maker who started it all and does not act. => H0 ;; set certline=after starting out believing in a maker who does not act ;; set whyq=What is your biggest reason for believing ;; say=I believe in a maker who started the world and does not act.
 > No God. A source or energy runs everything. => K00 ;; set certline=after starting out with no God and holding to a source of energy ;; say=I say there is no God, and I say a source runs everything. ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong ;; set taughtby=the people closest to you
 > I keep the commandments and believe, whatever my doubts. => T_REL ;; say=I keep the commandments and believe, whatever my doubts.
+> It depends what you mean by God. => TDEF
 # closed
 % Every reader has a way in. A reader with no God gets a path of their own.
 
@@ -403,6 +404,7 @@ What in history?
 > It was handed down, unbroken, from the start. => HS3
 > My people stood up against rulers who oppressed them. => Q4D8
 > Tens of thousands saw the sun move at Fatima. => Q8A27 ;; show=cath
+> Israel came back in 1948, as the prophets said. => IS1 ;; show=xn ;; set is48=1 ;; hide=is48
 >? Something else. => S0
 
 == HS1 | past | Spreading fast

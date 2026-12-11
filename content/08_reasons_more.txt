@@ -609,6 +609,7 @@ If complex things can form with nobody making them, how do you know life is not 
 > I don't. => D3 ;; say=Complex things form with no maker, and I don't know that life is not one of them.
 > Life is far more complex. => Q2B7
 > A snowflake does nothing. Life has parts that work together for a goal. => Q6B2
+> The laws that form them need a maker. => D0 ;; say=Snowflakes form with no one carving them, and I say the laws that form them need a maker.
 # closed
 
 == D6C | maker | More or less
