@@ -11,18 +11,23 @@ def icon_html(size, scale):
             '<rect width="64" height="64" fill="#000"/><g transform="translate(%s %s) scale(%s)">%s</g></svg></body></html>') % (size, size, off, off, scale, MARK)
 OG = """<html><head><style>%s
 *{box-sizing:border-box}
-body{margin:0;width:1200px;height:630px;background:#000;color:#fff;font-family:'EBG',Georgia,serif;position:relative;overflow:hidden}
-.t{position:absolute;left:70px;top:62px;margin:0;font-size:181px;line-height:.84;letter-spacing:.01em;text-transform:uppercase}
+html,body{margin:0;width:1200px;height:630px;background:#000;color:#fff;font-family:'EBG',Georgia,serif;overflow:hidden}
+#w{position:absolute;left:0;top:0;display:flex;align-items:center;gap:46px;transform-origin:0 0}
+.t{margin:0;font-size:200px;line-height:.84;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}
 .t span{display:block}
-.d{position:absolute;left:76px;top:548px;margin:0;font-style:italic;font-size:33px;line-height:1}
-.r{position:absolute;left:728px;top:100px;width:402px}
-.q{margin:0 0 30px;font-size:42px;line-height:1.08}
-.o{border:2px solid rgba(255,255,255,.92);padding:17px 22px 15px;font-size:29px;line-height:1.1;margin:0 0 15px}
+.r{width:max-content}
+.q{margin:0 0 30px;font-size:52px;line-height:1.08;white-space:nowrap}
+.o{border:2px solid rgba(255,255,255,.92);padding:24px 26px 22px;font-size:36px;line-height:1.1;margin:0 0 20px;white-space:nowrap}
+.o:last-child{margin-bottom:0}
 .o.on{background:#fff;color:#000}
 </style></head><body>
-<p class="t"><span>Lose</span><span>Your</span><span>Faith</span></p>
-<p class="d">Can you answer honestly and keep your faith intact?</p>
-<div class="r"><p class="q">Do you believe in God?</p><p class="o on">Yes.</p><p class="o">I believe in something.</p><p class="o">I don’t know.</p><p class="o">No.</p></div>
+<div id="w"><p class="t"><span>Lose</span><span>Your</span><span>Faith</span></p>
+<div class="r"><p class="q">Do you believe in God?</p><p class="o on">Yes.</p><p class="o">I believe in something.</p><p class="o">I don’t know.</p><p class="o">No.</p></div></div>
+<script>
+const w=document.getElementById("w"),M=40;
+const r=w.getBoundingClientRect(),k=Math.min((1200-2*M)/r.width,(630-2*M)/r.height);
+w.style.transform='translate('+((1200-r.width*k)/2)+'px,'+((630-r.height*k)/2)+'px) scale('+k+')';
+</script>
 </body></html>""" % FONTS
 def main():
     os.makedirs(SITE, exist_ok=True)

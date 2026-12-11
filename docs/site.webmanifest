@@ -1,9 +1,19 @@
 {
+  "id": "/",
   "name": "Lose Your Faith",
   "short_name": "Lose Your Faith",
-  "description": "Believers who answer these questions honestly come out the other side with their faith weakened. Can you finish with yours intact?",
-  "start_url": ".",
+  "description": "A Socratic tool guaranteed to weaken a believer's faith. 1,853 questions and not one argument. Answer every one honestly and keep your faith intact.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "any",
+  "categories": [
+    "education",
+    "books",
+    "lifestyle"
+  ],
   "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [

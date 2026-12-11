@@ -11,7 +11,9 @@ Files
   apple-touch-icon.png    the icon when saved to a phone's home screen
   icon-192.png, icon-512.png, icon-maskable-512.png, site.webmanifest
   og.png                  the picture shown when the link is shared
-  robots.txt              lets search engines in
+  robots.txt, sitemap.xml lets search engines in and lists the page
+  llms.txt                a plain description for AI search tools
+  b7e4...c78.txt          the key that lets the site ping Bing and others when it changes
 
 Put it online with GitHub Pages (the same way as the book site)
   1. On github.com, press the + at the top right, then "New repository".
