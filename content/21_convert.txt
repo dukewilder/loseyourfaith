@@ -39,7 +39,7 @@ Have you ever been sure of a memory, then found out it happened differently?
 > No. => VC5S
 
 == VC5S | why | Sure and wrong
-If students later got most of how they heard the Challenger news wrong, and still felt sure, could your memory do the same?
+If students who were sure how they heard the Challenger news later told it mostly wrong, could your memory do the same?
 > Yes. => VC6
 > No. => VC7 ;; say=I say my memory does not change the way other people's memories do.
 $ Neisser and Harsch, "Phantom flashbulbs," in Affect and Accuracy in Recall, Cambridge University Press, 1992 | checked
