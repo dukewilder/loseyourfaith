@@ -2,6 +2,7 @@ function makeCore(tree, meta){
   const N = {}; tree.forEach(n => { N[n.id] = n; });
   const WALLS = ['felt','read','taught','trust','figured','happened','history','past','need','live','nothing'];
   const LIMIT = {};
+  const ENTRY = {}; (N.H0 ? N.H0.opts : []).forEach(o => { if (o.wall) ENTRY[o.to] = o.wall; });
   function fresh(){ return {cur:'T0', vars:{fam:'other', rfaith:'another religion', rpeople:'people of other religions', rplace:'somewhere else, to parents of another religion', rbook:"another religion's holy book", certline:'after starting without giving a number', house:'a place of worship', leader:'teacher', leaders:'teachers', clash:'Christians say Jesus is God and Muslims say he is not', abr:'the Bible says God told Abraham to kill his son (Genesis 22)', whyq:'What is your biggest reason for believing', certq:'God is real', rbel:'a believer in another religion', feeldet:'your holy book, your prophet, or heaven', feeldet2:'my holy book, my prophet, or heaven', taughtby:'the people who taught you to believe'}, inputs:{}, chips:{}, said:[], walls:{}, stack:[], seen:{}, gate:false, hist:[]}; }
   function snap(S){ const h = S.hist; S.hist = undefined; const s = JSON.stringify(S); S.hist = h; return s; }
   function push(S){ S.hist.push(snap(S)); if (S.hist.length > 120) S.hist.shift(); }
@@ -26,6 +27,7 @@ function makeCore(tree, meta){
   function choose(S, o){
     if (o.need && !String(S.inputs[o.need] || '').trim()) return false;
     push(S);
+    const doneBefore = !!(ENTRY[o.to] && S.walls[ENTRY[o.to]]);
     if (o.to === 'CLEAR'){ const f = fresh(); Object.keys(S).forEach(k => { delete S[k]; }); Object.assign(S, f); return true; }
     if (o.set) Object.keys(o.set).forEach(k => { S.vars[k] = o.set[k]; });
     if (o.say){ let line = fill(S, o.say); line = line.charAt(0).toUpperCase() + line.slice(1); if (S.said.indexOf(line) < 0) S.said.push(line); }
@@ -34,6 +36,8 @@ function makeCore(tree, meta){
     const here = N[S.cur];
     if (o.empty && here.chips && !((S.chips[here.chips.key] || []).length)) to = o.empty;
     if (to === 'HUB') to = 'H0';
+    if (to === 'AGAIN'){ to = (S.pending && N[S.pending]) ? S.pending : 'H0'; S.pending = null; }
+    else if (S.cur !== 'H0' && doneBefore && N.LDONE){ S.pending = to; to = 'LDONE'; }
     if (to === 'BACK'){ enter(S, S.stack.length ? S.stack.pop() : 'H0'); return true; }
     const from = N[S.cur], dest = N[to];
     if (dest.sec === 'objection' && from.sec !== 'objection') S.stack.push(o.ret ? (o.ret === 'HUB' ? 'H0' : o.ret) : S.cur);

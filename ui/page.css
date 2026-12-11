@@ -96,6 +96,7 @@ textarea.field.need{border-style:dashed}
 .link,.wl{font-size:.72rem;letter-spacing:.15em;line-height:1.2;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line);padding:0 0 3px}
 .link{display:inline-block;margin:.85rem 0 0}
 .own{display:table;margin-top:1.1rem}
+.skipnote{margin:0 0 .9rem;font-size:.7rem;letter-spacing:.14em;line-height:1.3;text-transform:uppercase;color:var(--dim)}
 .ret{display:table;margin-top:1.3rem}
 @media (hover:hover){.link:hover,.wl:hover{color:var(--bone);border-color:var(--bone)}}
 .link:focus-visible,.wl:focus-visible{color:var(--bone)}

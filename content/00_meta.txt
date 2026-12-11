@@ -89,6 +89,7 @@ I don't want to answer this one. => SKP1
 I don't have time for this. => OTM1
 My objection isn't on this list. => OR1
 # About how I know
+I was an atheist, and I came to it on my own. => VC1
 Faith is a gift. You can't argue it away. => OGF1
 Logic itself comes from God. => DL1
 Faith can't be tested by questions. => FTQ1
@@ -125,6 +126,7 @@ God hides so that faith stays free. => OH1
 Science can't explain everything. => OG1
 God has a plan. Everything happens for a reason. => OER1
 Suffering comes from free will. => OE1
+Love has to be free. That is why there is hell. => FRE1
 God is beyond logic. => OLG1
 You can't see wind or love either. => OV1
 # About belief

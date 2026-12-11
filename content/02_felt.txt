@@ -117,7 +117,8 @@ Is the feeling of a believer in {rfaith} right when it tells that believer his h
 == AX | felt | What makes yours real
 What makes your feeling the one to trust, and not the feeling of a believer in another religion?
 ~ What else makes yours the one to trust?
-> Mine was stronger. => AX1 ;; set ax1=1 ;; hide=ax1
+> Mine was stronger. => AX1
+> It was too real to be my own mind. => DRM1 ;; set drm=1 ;; hide=drm ;; set ax1=1 ;; hide=ax1
 > Mine matches my holy book. => AX2 ;; set ax2=1 ;; hide=ax2
 > Mine changed my life. => AX3 ;; set ax3=1 ;; hide=ax3
 > God would not let me be fooled. => AX4 ;; set ax4=1 ;; hide=ax4
@@ -230,6 +231,7 @@ Have you ever asked a believer in another religion whether he has what you wrote
 If you can't tell whether his feeling is from God, how can you tell about yours?
 > I don't. => AEND ;; say=I can't tell whether my own feeling is from God.
 > Mine is different. => AX
+> It was too real to be my own mind. => DRM1 ;; set drm=1 ;; hide=drm
 > I check it with my elder and my Church. => Q3C2 ;; show=xn
 > I check it the way I check my eyes. => P6SE1 ;; ret=AEND
 > I check it with my guru and my teachers. => Q9A16 ;; show=hin

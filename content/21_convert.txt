@@ -1,0 +1,50 @@
+== LDONE | why | Done already
+Do you want to go through that reason again, or back to your other reasons?
+> Back to my other reasons. => HUB
+> Through it again. => AGAIN
+# closed
+
+== VC1 | why | Coming from no God
+Do some people go from no religion to {rfaith} after years of looking into it?
+> Yes. => VC2
+> I don't know. => VC2
+> No. => VC2 ;; say=I say nobody comes to {rfaith} from no religion after looking into it.
+# closed
+
+== VC2 | why | Just as sure
+Are they as sure of the way they came to believe as you are of yours?
+> Yes. => VC3
+> I don't know. => VC3
+> No. I am surer. => VC2B
+# closed
+
+== VC2B | why | How sure they are
+How do you know how sure they are?
+> I don't. => VC3 ;; say=I say I am surer of how I came to believe than people who came to {rfaith}, and I don't know how sure they are.
+> They would leave if they looked harder. => VC3 ;; say=I say people who came to {rfaith} would leave it if they looked harder.
+
+== VC3 | why | What being sure shows
+Then does being sure of the way you came to believe show which of you is right?
+> No. => VC4 ;; say=People come to {rfaith} from no religion as sure of the way as I am, and being sure of the way doesn't show which of us is right.
+> Yes. => VC4 ;; say=Being sure of how I came to believe shows I am right, and people who came to {rfaith} that way are sure of theirs.
+
+== VC4 | why | Told many times
+Have you told the story of how you came to believe many times since?
+> Yes. => VC5
+> No. => V0
+
+== VC5 | why | A memory that changed
+Have you ever been sure of a memory, then found out it happened differently?
+> Yes. => VC6
+> No. => VC5S
+
+== VC5S | why | Sure and wrong
+If students later got most of how they heard the Challenger news wrong, and still felt sure, could your memory do the same?
+> Yes. => VC6
+> No. => V0 ;; say=I say my memory does not change the way other people's memories do.
+$ Neisser and Harsch, "Phantom flashbulbs," in Affect and Accuracy in Recall, Cambridge University Press, 1992 | checked
+
+== VC6 | why | Told and retold
+Could your story of coming to believe have changed the same way, each time you told it?
+> Yes. => V0 ;; say=I have told the story of how I came to believe many times, and it could have changed with the telling.
+> No. Mine is different. => V0 ;; say=Memories change as they are retold, and I say mine of coming to believe did not.

@@ -10,7 +10,7 @@ OUT = os.path.join(ROOT, "out")
 FC = os.path.join(ROOT, "factcheck")
 os.makedirs(OUT, exist_ok=True)
 
-PSEUDO = {"HUB": "H0", "BACK": "H0", "CLEAR": "T0"}  # BACK modeled as hub for graph checks
+PSEUDO = {"HUB": "H0", "BACK": "H0", "CLEAR": "T0", "AGAIN": "H0"}  # BACK modeled as hub for graph checks
 GATE = None  # set from the node flagged gate
 START = "T0"
 END = "END"
@@ -227,7 +227,7 @@ def shortest(nodes, start, goal, extra=()):
 
 def validate(nodes, meta):
     ids = set(nodes)
-    roots = [START] + [o["to"] for o in meta["objections"]]
+    roots = [START] + [o["to"] for o in meta["objections"]] + [x for x in ("LDONE",) if x in nodes]
     seen_obj = set()
     for o in meta["objections"]:
         if o["to"] not in ids:

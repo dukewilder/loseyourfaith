@@ -1069,7 +1069,7 @@ What was your answer to it?
 > I can't put it in words. => M5ZH1 ;; say=I answered the hardest question, and I can't put my answer in words.
 
 == ZS5 | after | Their answer too
-Could a believer in {rfaith} give the same kind of answer for {rfaith}, with his own names in it?
+Could a believer in {rfaith} answer the hardest question his own way, with his own names in it?
 > Yes. => M5ZH1 ;; say=My answer to the hardest question works just as well for {rfaith}.
 > No. => M5ZH1 ;; say=I say nobody in {rfaith} could answer the hardest question my way.
 

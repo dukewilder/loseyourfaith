@@ -53,6 +53,7 @@ function boot(){
     $('hero').hidden = !first;
     drawTally();
     scr.textContent = '';
+    if (S.skipped) scr.appendChild(el('p', 'skipnote', S.skipped === 1 ? 'Skipped a question you already answered.' : 'Skipped ' + S.skipped + ' questions you already answered.'));
     const blocks = core.expand(S, n);
     let last = -1; blocks.forEach((b, i) => { if (b.k === 'p') last = i; });
     blocks.forEach((b, i) => {

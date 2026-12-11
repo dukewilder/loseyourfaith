@@ -970,8 +970,8 @@ Which reason is it?
 
 == Q6C1B | why | Your other reason
 Would "{reason}" work just as well for a believer in {rfaith}, about {rfaith}?
-> Yes. => HUB ;; say=My other reason works just as well for a believer in another religion, about his.
-> No. => Q8B43 ;; say=I say "{reason}" shows I am not the one who is wrong, and I say it would not work the same for a believer in {rfaith}.
+> Yes. => HUB ;; set gr=1 ;; say=My other reason works just as well for a believer in another religion, about his.
+> No. => Q8B43 ;; set gr=1 ;; say=I say "{reason}" shows I am not the one who is wrong, and I say it would not work the same for a believer in {rfaith}.
 
 == Q6C2 | word | Numbers
 Do numbers or the laws of logic know you, hear you, or make anything?

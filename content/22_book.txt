@@ -1,0 +1,83 @@
+== DRM1 | felt | In a dream
+While you are in a dream, do the people in it seem real to you?
+> Yes. => DRM2
+> No. My dreams never seem real. => AEND ;; say=Nothing in my dreams has ever seemed real to me while I dreamed.
+# closed
+
+== DRM2 | felt | Who makes them
+While you are dreaming, can you tell that your own mind is making them?
+> No. => DRM3 ;; say=While I dream, my own mind makes people who seem real, and I can't tell.
+> Yes. => DRM3 ;; say=I can always tell, while I dream, that my own mind is making it.
+
+== DRM3 | felt | What seeming real shows
+Then can a presence seeming real show that it came from outside your mind?
+> No. => AEND ;; say=A presence seeming real doesn't show that it came from outside my mind.
+> Yes. Mine was no dream. I was awake. => DRM4
+> Yes. => AEND ;; say=A presence seeming real shows it came from outside my mind, though the people in my dreams seem real too.
+# closed
+
+== DRM4 | felt | Wide awake
+Has your phone ever buzzed in your pocket when it hadn't?
+> Yes. => DRM5 ;; say=Wide awake, I have felt my phone buzz when it hadn't.
+> No. => DRM4B
+
+== DRM4B | felt | Most people have
+If nearly nine in ten students in one study felt a phone buzz that never came, can a wide awake mind feel what isn't there?
+> Yes. => DRM5 ;; say=A wide awake mind can feel something that isn't there.
+> No. => AEND ;; say=I say a wide awake mind can't feel something that isn't there, though most people have felt a phone buzz that never came.
+$ Drouin, Kaiser and Miller, "Phantom vibrations among undergraduates," Computers in Human Behavior, 2012 | checked
+
+== DRM5 | felt | What being awake shows
+Then does being awake show that your feeling of God came from outside your mind?
+> No. => AEND ;; say=Being awake doesn't show that my feeling of God came from outside my mind.
+> Yes. => AEND ;; say=Being awake shows that my feeling of God came from outside me, and awake I have felt things that were never there.
+
+== FRE1 | objection | Free under hell
+If turning God down meant hell forever, would choosing Him be free?
+> Yes. A choice is a choice. => FRE2
+> No. => BACK ;; say=Choosing God isn't free when turning Him down means hell forever.
+> Hell isn't a punishment. People choose it. => FRE3
+> Turning Him down doesn't mean hell forever. => BACK ;; say=I say turning God down does not mean hell forever.
+# closed
+
+== FRE2 | objection | Love or burn
+If a man told you to love him or he would burn you forever, and you said yes, would your love be free?
+> No. => BACK ;; say=Love given to escape burning forever isn't free, and I say choosing God under hell is free.
+> Yes. => BACK ;; say=Love given to a man who will burn me forever if I refuse is free.
+> God is not a man. => FRE2G
+# closed
+
+== FRE2G | objection | A threat from God
+Does a threat stop being a threat when God is the one making it?
+> No. => BACK ;; say=A threat of hell is still a threat when God makes it, and I say choosing Him under it is free.
+> Yes. => BACK ;; say=A threat stops being a threat when God makes it.
+
+== FRE3 | objection | Who chooses it
+Would anyone who knew what hell is choose to burn forever?
+> No. => BACK ;; say=Nobody who knew what hell is would choose it, and I say the people in hell chose it.
+> Yes. People who hate God. => FRE4
+# closed
+
+== FRE4 | objection | Doubting
+Is a person who doubts that God is real choosing hell, or only doubting?
+> Only doubting. => BACK ;; say=A person who doubts God is real is only doubting, and I say the people in hell chose it.
+> Choosing hell. => BACK ;; say=Doubting that God is real is choosing hell.
+
+== MEM0 | rose | A memory that changed
+Have you ever been sure of a memory, then found out it happened differently?
+> Yes. => MEM1
+> No. => MEMS
+
+== MEMS | rose | Sure and wrong
+If students later got most of how they heard the Challenger news wrong, and still felt sure, could your memory do the same?
+> Yes. => MEM1
+> No. => HUB ;; say=I say my memory does not change the way other people's memories do.
+$ Neisser and Harsch, "Phantom flashbulbs," in Affect and Accuracy in Recall, Cambridge University Press, 1992 | checked
+
+== MEM1 | rose | Told for decades
+Could stories told for thirty years before the first gospel was written have changed the same way?
+> Yes. => HUB ;; say=The stories about Jesus were told for thirty years before the first gospel, and they could have changed in the telling.
+> No. God kept them. => HUB ;; say=Memories change as they are retold, and I say God kept the stories about Jesus from changing for thirty years.
+> I don't know. => HUB ;; say=I don't know how much the stories about Jesus changed in the thirty years before the first gospel.
+# closed
+$ Encyclopaedia Britannica, Gospel According to Mark, written about the year 70 | checked

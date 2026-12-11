@@ -347,6 +347,7 @@ Did the people in your holy book who saw miracles lose their freedom to choose?
 If proof would not take away your freedom to choose, why does He hide from you?
 > I don't know. => BACK ;; say=God could show Himself without taking my freedom, and He doesn't, and I don't know why.
 > To test me. => OH3
+> So that I can choose Him freely. => FRE1
 > He isn't hiding. People push Him away. => OH4
 >? Signs would not change hard hearts. => OH5
 

@@ -379,6 +379,8 @@ What convinced you?
 > A feeling, or something that happened to me. => A0 ;; wall=felt
 > The holy book. => B0 ;; wall=read
 > The arguments. => D00 ;; wall=figured
+> The evidence that Jesus rose. => F0 ;; wall=history ;; show=xn
+> A prayer that was answered, or a miracle. => E0 ;; wall=happened
 > The people. They were kind, and their lives were good. => V1
 > My life was falling apart, and it held me. => V2
 >? Something else. => S0
@@ -1074,6 +1076,8 @@ Who wrote down what he said, and how long after?
 Could followers, writing years later, have added words he never said?
 > Yes. => HUB ;; say=I can't be sure which words Jesus said and which his followers added.
 > No. => FT3
+> No. They remembered what they saw. => MEM0
+# closed
 
 == FT3 | rose | Their prophet's words
 Do the {rpeople} have it right when they say no follower added words to their prophet's teaching?

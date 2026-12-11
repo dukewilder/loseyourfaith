@@ -129,6 +129,7 @@ What are you still afraid of?
 > Those are all my reasons. I stand by them. => HR1 ;; show=walked
 > Signs, energy, the universe. => K00 ;; set sg=1 ;; hide=sg
 > Karma and rebirth, under God. => K0 ;; show=hin ;; set kh=1 ;; hide=kh
+> I was an atheist. Looking into it convinced me. => VC1 ;; set cv=1 ;; hide=cv
 > God is beyond words. No answer here can hold Him. => GBW1 ;; ret=HUB ;; set bw=1 ;; hide=bw
 >? Something else. => S0 ;; set s0=1 ;; hide=s0
 # hub
@@ -191,7 +192,7 @@ What makes it work for you and not for him?
 
 == XB1 | why | Can both be right
 When {clash}, can both be right?
-~ When {clash}, can both be right?
+~ And when {clash}, can both be right?
 > No. One is wrong. => XB2
 > Yes. Both are right. => XB4 ;; set xb4=1 ;; hide=xb4
 > They are two views of the same God. => M5XBU1
@@ -206,8 +207,11 @@ When {clash}, can both be right?
 
 == XB2 | why | Which one is wrong
 If one of you is wrong, how do you know it isn't you?
+~ Here too, if one of you is wrong, how do you know it isn't you?
 > I don't. => HUB ;; say=Where my religion and another disagree, I don't know that I'm the one who is right.
-> I have another reason. => Q6C1
+> I have another reason. => Q6C1 ;; hide=gr
+> The same reason I gave before. => HUB ;; show=gr ;; say=I answer this disagreement with the same reason too, "{reason}".
+> A different reason from the one I gave. => Q6C1 ;; show=gr
 > My religion's leaders teach it, and they can't be wrong. => BHC1
 > God opened my eyes, and not theirs. => XB2G ;; set xb2g=1 ;; hide=xb2g
 > The whole Church keeps the faith as the Fathers received it. => HS3 ;; show=apos ;; say=I say I know I am not the wrong one because the whole Church keeps the faith as the Fathers received it.
