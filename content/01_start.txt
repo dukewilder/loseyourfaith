@@ -128,6 +128,7 @@ What are you still afraid of?
 > Those are all my reasons. I stand by them. => HR1 ;; show=walked
 > Signs, energy, the universe. => K00 ;; set sg=1 ;; hide=sg
 > Karma and rebirth, under God. => K0 ;; show=hin ;; set kh=1 ;; hide=kh
+> God is beyond words. No answer here can hold Him. => GBW1 ;; ret=HUB ;; set bw=1 ;; hide=bw
 >? Something else. => S0 ;; set s0=1 ;; hide=s0
 # hub
 % Eleven kinds of reason. Each one, once answered, drops off the list.
