@@ -61,9 +61,11 @@ christian | If Christianity went from a few followers to the state religion of R
 
 [objections]
 # About these questions
+None of the answers fit me. => OWN1
+I'm scared. I want to stop. => OS1
+I don't want to answer this one. => SKP1
 Your test fails its own test. => P6CK1
 This is the devil talking. => OD1
-I'm scared. I want to stop. => OS1
 You take verses out of context. => OC1
 Smarter people than me have answered this. => OA1
 Who are you to question God? => OW1
@@ -71,7 +73,6 @@ You just want to sin. You're angry at God. => ON1
 These questions are one-sided. => OBI1
 What would you put in its place? => ONP1
 Leaving is against the law where I live. => OLAW1
-None of the answers fit me. => OWN1
 The answers put words in my mouth. => OWM1
 The name tells me this is rigged. => OTN1
 Whoever made this wants me to lose my faith. => OTN1
@@ -87,7 +88,6 @@ These are leading questions. => OWM1
 Where a belief came from doesn't make it false. => GEN1
 These questions are too simple. => SIM1
 You left out the strongest reasons. => SLM1
-I don't want to answer this one. => SKP1
 I don't have time for this. => OTM1
 My objection isn't on this list. => OR1
 # About how I know

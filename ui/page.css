@@ -1,6 +1,6 @@
 :root{
   --ink:#000000; --bone:#FFFFFF; --dim:#8F8F8F;
-  --edge:rgba(255,255,255,.92); --hair:rgba(255,255,255,.24); --off:#5E5E5E; --line:var(--line);
+  --edge:rgba(255,255,255,.92); --hair:rgba(255,255,255,.24); --off:#5E5E5E; --line:rgba(143,143,143,.45);
   --col:35rem; --pad:1.25rem;
 }
 html[data-theme="light"]{
