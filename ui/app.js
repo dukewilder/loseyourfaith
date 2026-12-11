@@ -41,6 +41,33 @@ function boot(){
   if (!S.log.length) chat.logQ(S);
   let shownLog = S.log.length, shownSaid = S.said.length;
 
+  /* ---------- the local model reader (optional; the page works without it) ---------- */
+  const READER = ((document.querySelector('meta[name="lyf-reader"]') || {}).content || '').replace(/\/$/, '');
+  const reader = {ok: false};
+  const timed = (url, opt, ms) => { const c = typeof AbortController !== 'undefined' ? new AbortController() : null; const t = setTimeout(() => c && c.abort(), ms); return fetch(url, Object.assign({}, opt, c ? {signal: c.signal} : {})).finally(() => clearTimeout(t)); };
+  function checkReader(){
+    if (!READER || framed) return;
+    timed(READER + '/health', {mode: 'cors'}, 5000).then(r => r.ok ? r.json() : null).then(j => { if (j && j.ok){ reader.ok = true; $('priv').textContent = 'Answers are read on our own server and never stored'; } }).catch(() => {});
+  }
+  function readModel(body){
+    return timed(READER + '/read', {method: 'POST', mode: 'cors', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}, 15000)
+      .then(r => { if (!r.ok) throw 0; return r.json(); });
+  }
+  function unsure(T, r){
+    if (r === 'clarify' || r === 'object' || r === 'own') return true;
+    if (r !== 'take') return false;
+    const n = core.N[S.cur], a = [...T.log].reverse().find(e => e.k === 'a');
+    return !!(a && n.opts.some(o => o.e && core.fill(S, o.t).replace(/[.!?]+$/, '') === a.read));
+  }
+  /* while the model reads: the reply shows at once, with the typing dots under it */
+  function thinking(text){
+    const old = $('log').querySelectorAll('.m.pend'); old.forEach(x => x.remove());
+    if (text == null) return;
+    const a = el('div', 'm a new pend'); a.appendChild(el('p', 't', text)); $('log').appendChild(a);
+    const d = el('div', 'm typing pend'); d.setAttribute('aria-hidden', 'true'); d.appendChild(el('i')); d.appendChild(el('i')); d.appendChild(el('i')); $('log').appendChild(d);
+    toLatest(true);
+  }
+
   /* ---------- sending ---------- */
   let pending = null;
   function flush(){ if (!pending) return; clearTimeout(pending.t); pending.go(); }
@@ -48,13 +75,24 @@ function boot(){
     if (!String(text).trim()) return;
     flush(); closeMenu();
     say.value = ''; fitSay();
-    const go = () => {
-      const r = chat.answer(S, text);
+    const finish = (next, r, waited) => {
+      thinking(null); S = next;
       if (r === 'undo'){ S = chat.undo(S); save(); render(false); return; }
       if (r === 'help'){ sheetHow(); return; }
       if (r === 'restart'){ askClear(); return; }
       if (r === 'empty') return;
-      save(); render(true);
+      save(); render(true, waited);
+    };
+    const go = () => {
+      if (!reader.ok || !chat.readable(S)) return finish(S, chat.answer(S, text));
+      /* the matcher answers first, on a copy; the model is asked only when the matcher is unsure */
+      const trial = JSON.parse(JSON.stringify(S)), r0 = chat.answer(trial, text);
+      if (!unsure(trial, r0)) return finish(trial, r0);
+      const ctx = chat.context(S, text);
+      thinking(text);
+      readModel({q: ctx.q, answers: ctx.answers.map(x => x.t), objections: ctx.objs.map(x => x.t), reply: text, prev: ctx.prev})
+        .then(res => { const r = chat.applyRead(S, text, ctx, res); if (r == null) finish(trial, r0, true); else finish(S, r, true); })
+        .catch(() => finish(trial, r0, true));
     };
     if (embState === 2 || embState === -1) go(); else { loadEmb(); $('dock').classList.add('busy'); whenRead(() => { $('dock').classList.remove('busy'); go(); }); }
   }
@@ -128,7 +166,7 @@ function boot(){
     }
     return el('div');
   }
-  function render(moved){
+  function render(moved, waited){
     const log = $('log'), n = core.N[S.cur];
     const first = S.log.length <= 1 && !S.said.length;
     document.body.classList.toggle('first', first);
@@ -137,7 +175,7 @@ function boot(){
     let lastQi = -1; S.log.forEach((e, i) => { if (e.k === 'q' || e.k === 'c') lastQi = i; });
     const from = moved ? shownLog : S.log.length;
     let firstA = -1; for (let i = from; i < S.log.length; i++) if (S.log[i].k === 'a'){ firstA = i; break; }
-    const slow = moved && !reduce() && firstA >= 0;
+    const slow = moved && !reduce() && firstA >= 0 && !waited;
     const held = [];
     S.log.forEach((e, i) => {
       const fresh = moved && i >= from;
@@ -297,7 +335,7 @@ function boot(){
       b.appendChild(el('p', null, 'Every question here was written and checked by hand. Nothing is made up as you go.'));
       b.appendChild(el('p', null, 'A small language model reads what you type, on this device, and picks the question that follows from your answer. When an answer could go two ways, it asks which you meant, and you can tap one. If it ever takes you wrong, tap Undo and put it another way.'));
       b.appendChild(el('p', null, 'Type “back” to undo an answer. Type “what do you mean” to see the answers people usually give. Type an objection at any point and it will be asked about.'));
-      b.appendChild(el('p', null, 'Nothing you type leaves this device. Your answers stay in this browser until you clear them.'));
+      b.appendChild(el('p', null, reader.ok ? 'When an answer is hard to read, a language model on our own server reads it. Nothing is stored there, and your answers stay in this browser until you clear them.' : 'Nothing you type leaves this device. Your answers stay in this browser until you clear them.'));
       const st = el('div', 'stack'); st.appendChild(btn('door', 'See the objections', () => { closeSheet(); sheetObject(); })); b.appendChild(st);
     });
   }
@@ -378,6 +416,7 @@ function boot(){
   else { render(false); toLatest(false); window.addEventListener('load', () => toLatest(false)); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => toLatest(false)); }
   if (window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) say.focus({preventScroll: true});
   if (S.log.length > 1) loadEmb(); else setTimeout(loadEmb, 1200);
+  checkReader();
 }
 if (TREE) boot();
 else fetch('tree.json').then(r => r.json()).then(t => { TREE = t; boot(); }).catch(() => {

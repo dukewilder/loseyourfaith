@@ -8,7 +8,10 @@ IMG_ALT = "Lose Your Faith. Do you believe in God? Yes. I believe in something. 
 INDEXNOW_KEY = "b7e4c1a95f2d4e8a9c3b6d0f1a2e5c78"
 MARK = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#000"/>'
         '<path d="M17 13v38M27 13v38M37 13v38M47 13v38M7 45L57 19" stroke="#fff" stroke-width="4" fill="none"/></svg>')
-CSP = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; connect-src 'self'; "
+import os as _os
+_RF = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "reader_url.txt")
+READER = open(_RF).read().strip().rstrip("/") if _os.path.exists(_RF) else ""
+CSP = ("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; connect-src 'self'" + (" " + READER if READER else "") + "; "
        "img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'")
 
 
@@ -40,6 +43,7 @@ def head_site(url, n, ver, today):
     h = [
         '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">',
         '<meta http-equiv="Content-Security-Policy" content="' + CSP + '">',
+        '<meta name="lyf-reader" content="' + READER + '">',
         '<meta name="referrer" content="strict-origin-when-cross-origin">',
         '<meta name="application-name" content="' + NAME + '">',
         '<meta name="apple-mobile-web-app-title" content="' + NAME + '">',

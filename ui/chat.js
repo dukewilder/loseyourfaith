@@ -272,6 +272,40 @@ function makeChat(core, match, HIDECAT){
     if (c.length) clarify(P, src, c);
     return P;
   }
-  return {answer, undo, fix, logQ, heal, object, lastQ, asked};
+  /* ---------- the local model reader ----------
+     The matcher answers first. When it is unsure (it would ask, detour to an objection, or file the answer as the
+     reader's own), the page asks the model, with the question, its answers and the likeliest objections. */
+  function readable(S){ const n = core.N[S.cur]; return !!n && !n.input && !n.chips && !n.pick && n.flags.indexOf('terminal') < 0; }
+  function context(S, text){
+    const opts = core.opts(S).filter(o => !o.raw);
+    let answers, objs = [];
+    if (S.clar) answers = S.clar.c.map(c => ({c, t: bare(c.t)}));
+    else {
+      answers = opts.map(o => ({o, t: bare(label(S, o))}));
+      const r = match.rank(text, opts, o => label(S, o), hideObj(S));
+      r.global.forEach(g => objs.push({to: g.o.to, t: bare(g.o.t)}));
+      const rh = reasonHit(S, text); if (rh && !objs.some(x => x.to === rh.to)) objs.push({to: rh.to, t: bare(label(S, rh))});
+    }
+    let prev = null; const qs = S.log.filter(e => e.k === 'q'), as = S.log.filter(e => e.k === 'a');
+    if (qs.length > 1 && as.length){ const pq = qs[qs.length - 2], pb = pq.b.filter(b => b.k === 'p'); prev = {q: pb.length ? pb[pb.length - 1].t : '', a: as[as.length - 1].t}; }
+    return {q: asked(S), answers, objs, prev};
+  }
+  function applyRead(S, text, ctx, res){
+    const n = core.N[S.cur], all = ctx.answers.concat(ctx.objs), pick = res.pick ? all[res.pick - 1] : null;
+    const relabel = r => { for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ S.log[i].t = text; break; } return r; };
+    if (S.clar){
+      if (pick && pick.c) return relabel(inClar(S, pick.c.t));
+      return null;
+    }
+    if (pick){
+      if (pick.o) return take(S, pick.o, text);
+      return object(S, pick.to, text, pick.t);
+    }
+    const mb = (res.maybe || []).map(m => all[m - 1]).filter(Boolean);
+    if (mb.length >= 2) return clarify(S, text, mb.map(x => x.o ? {i: n.opts.indexOf(x.o), t: label(S, x.o)} : {obj: x.to, t: x.t}));
+    if (res.gist && n.sec !== 'start' && core.N.OWN2) return object(S, 'OWN2', text, null, res.gist);
+    return null;
+  }
+  return {answer, undo, fix, logQ, heal, object, lastQ, asked, readable, context, applyRead};
 }
 if (typeof module !== 'undefined') module.exports = makeChat;
