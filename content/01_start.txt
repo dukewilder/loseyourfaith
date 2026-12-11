@@ -135,7 +135,7 @@ What are you still afraid of?
 > I came to it as an adult. Looking into it convinced me. => VC1 ;; set cv=1 ;; hide=cv ;; also=convert, converted, as an adult, was an atheist, looked into it, studied, researched, investigated
 > God is beyond words. No answer here can hold Him. => GBW1 ;; ret=HUB ;; set bw=1 ;; hide=bw ;; also=beyond words, ineffable, indescribable, can't describe, mystery
 >? Something else. => S0 ;; set s0=1 ;; hide=s0
-# hub
+# hub, hints
 % Eleven kinds of reason. Each one, once answered, drops off the list.
 
 == HR1 | why | Without them

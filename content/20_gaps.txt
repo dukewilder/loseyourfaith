@@ -321,3 +321,10 @@ What would you say in its place?
 > Done. => BACK ;; say=I would take back "{picked}" and say "{owmnew}" in its place.
 > Nothing. I would keep it. => BACK ;; say=I said every question pushed me, and I would keep the answer I chose.
 # closed
+
+== WIT1 | objection | Praying for you
+If a believer in {rfaith} told you he would pray for you, would his prayer show that {rfaith} is true?
+> No. => SKIP ;; say=A believer praying for someone doesn't show that his religion is true, mine included.
+> Yes. => SKIP ;; say=I say a believer praying for someone shows that his religion is true.
+> I don't know. => SKIP ;; say=I offered a prayer as an answer, and I don't know whether a prayer shows a religion is true.
+# closed

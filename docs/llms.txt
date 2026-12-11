@@ -1,6 +1,6 @@
 # Lose Your Faith
 
-> A Socratic tool guaranteed to weaken a believer's faith. 1,970 questions and not one argument. Answer every one honestly and keep your faith intact.
+> A Socratic tool guaranteed to weaken a believer's faith. 1,971 questions and not one argument. Answer every one honestly and keep your faith intact.
 
 Lose Your Faith is a free Socratic tool for believers of any religion. It asks questions and makes no arguments. The reader answers in their own words, and every path ends where the reader's own answers lead. It runs entirely in the browser and sends nothing anywhere.
 

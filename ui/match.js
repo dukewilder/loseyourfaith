@@ -66,8 +66,9 @@ function makeMatch(tree, meta){
     if (DK.test(t)) return 'unk';
     if (MIX.test(t)) return 'mix';
     const punct = /^[^a-z]*[a-z' ]{1,22}?\s*[,.!;:]/i.test(rs) && rs.split(/[,.!;:]/)[0].trim().split(/\s+/).length <= 3;
-    if (NOS.test(t) && (m <= 4 || punct)) return 'no';
-    if (YESS.test(t) && (m <= 3 || punct)) return 'yes';
+    const after = re => { const k = t.match(re); return k ? t.slice(k[0].length).trim().split(' ').filter(Boolean).length : 99; };
+    if (NOS.test(t) && (after(NOS) <= 3 || punct)) return 'no';
+    if (YESS.test(t) && (after(YESS) <= 2 || punct)) return 'yes';
     if (NAUX.test(t) || NONE3.test(t)) return 'no';
     if (YAUX.test(t)) return 'yes';
     const w = toks(s); if (w.length <= 5){ if (w.indexOf('yes') >= 0 && w.indexOf('no') < 0) return 'yes'; if ((w.indexOf('no') >= 0 || w.indexOf('nope') >= 0) && w.indexOf('yes') < 0) return 'no'; }
@@ -151,10 +152,11 @@ function makeMatch(tree, meta){
       const lt = label(o), lb = bag(lt), ov = overlap(tb, lb), op = optPol(lt);
       let s = (ov.s + fuzzy(tb, lb)) / Math.sqrt(lb.size + 2);
       if (pol && op === pol) s += 3;
-      if (prefixHit(text, lt)) s += 3.5;
+      const pre = prefixHit(text, lt); if (pre) s += 3.5;
       const bare = /^(yes|no|i don't know|i do not know|i can't say|i'm not sure|not sure)\.?$/i.test(String(lt).trim());
       if (bare && pol && op === pol && pure) s += 1.2;
-      const al = !!(o.also && String(o.also).split(',').some(a => a.trim() && ts.indexOf(seq(a)) >= 0));
+      const alHits = o.also ? String(o.also).split(',').filter(a => a.trim() && ts.indexOf(seq(a)) >= 0) : [];
+      const al = alHits.length > 0, alLen = alHits.reduce((m, a) => Math.max(m, seq(a).trim().split(' ').length), 0);
       const lab0 = bag(String(lt).split(/[.!?](\s|$)/)[0]); let inl = lab0.size > 0 && !op; lab0.forEach(w => { if (!tb.has(w)) inl = false; });
       if (!bare && !al && neg(lt) !== tneg && !(op && op === pol)) s -= 0.8;
       if (tv && !bare) s += 3 * Math.max(0, EMB.cos(tv, EMB.embed(lt)) - 0.2);
@@ -164,7 +166,8 @@ function makeMatch(tree, meta){
       }
       if (al) s += 2.5;
       const aex = !!(o.also && String(o.also).split(',').some(a => a.trim() && seq(a) === ts));
-      return {o, s, i, exact: same(text, lt) || aex, pol: op, al, inl};
+      let uni = new Set(tb); lb.forEach(w => uni.add(w)); const jac = uni.size ? ov.hits / uni.size : 0;
+      return {o, s, i, exact: same(text, lt) || aex, pol: op, al, alLen, inl, jac, pre};
     });
     const exact = local.find(x => x.exact);
     const rest = unhedge(text).rest.trim();
@@ -173,13 +176,13 @@ function makeMatch(tree, meta){
     const global = G.map(g => {
       const o = g.o;
       if (o.to === 'OWN1' || o.to === 'OR1' || (hidden && hidden(o))) return null;
-      const alias = g.A.some(a => ts.indexOf(a) >= 0);
+      const hitA = g.A.filter(a => ts.indexOf(a) >= 0), alias = hitA.length > 0, aliasLen = hitA.reduce((m, a) => Math.max(m, a.trim().split(' ').length), 0);
       const ov = overlap(tb, g.L), cov = ov.hits >= 2 && ov.s / (wsum(g.L) || 1) >= 0.55;
       if (tv){
         const c = EMB.cos(tv, EMB.embed(o.t));
         let s = c + (cov ? 0.2 : 0);
         if (alias) s = Math.max(s + 0.35, 0.85 + Math.max(0, c) / 2);
-        return s >= 0.72 ? {o, s, strong: alias || cov || c >= 0.86, alias} : null;
+        return s >= 0.72 ? {o, s, strong: alias || cov || c >= 0.86, alias, aliasLen} : null;
       }
       return alias || cov ? {o, s: (alias ? 1 : 0) + (cov ? 0.5 : 0)} : null;
     }).filter(Boolean).sort((a, b) => b.s - a.s);
@@ -190,7 +193,9 @@ function makeMatch(tree, meta){
     return {local, global: keep, exact: exact ? exact.o : null, hit: local.some(x => x.s >= 0.75) || keep.length > 0, unk, mix, twins: twins.length >= 2 ? twins : null};
   }
   function close(a, b){ if (!EMB) return 0; return EMB.cos(EMB.embed(a), EMB.embed(b)); }
-  return {rank, polarity, bag, use, close, clean: t => clean(correct(t))};
+  const CHATW = new Set('idk dunno yea yep yup nah nope lol lmao tbh imo okay hmm smh wtf omg ngl fr bc cuz cause gonna wanna kinda sorta yeah ya'.split(' '));
+  function known(t){ if (polarity(t)) return true; if (!EMB || !EMB.has) return true; const w = String(t).toLowerCase().match(/[a-z]{2,}/g) || []; return w.length === 0 || w.some(x => EMB.has(x) || STOP.has(x) || CHATW.has(x)); }
+  return {rank, polarity, bag, use, close, known, clean: t => clean(correct(t))};
 }
 if (typeof module !== 'undefined') module.exports = makeMatch;
 

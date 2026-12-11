@@ -9,7 +9,8 @@ function makeChat(core, match, HIDECAT){
     const e = {k: 'q', id: S.cur, b: core.expand(S, n)};
     if (n.chips) e.chips = n.chips.items.slice();
     if (n.pick) e.pick = core.opts(S).filter(o => o.raw).map(o => o.t);
-    if ((n.src || []).length) e.src = n.src.map(s => s.s);
+    if ((n.src || []).length) e.src = n.src.map(s => s.t);
+    if (n.flags.indexOf('hints') >= 0) e.hints = core.opts(S).filter(o => !o.e && !o.raw && !/still holds/.test(o.t)).map(o => bare(label(S, o)));
     S.log.push(e);
   }
   function lastQ(S){ for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'q') return S.log[i]; return null; }
@@ -60,6 +61,7 @@ function makeChat(core, match, HIDECAT){
   }
   function skip(S, text, read, say){ take(S, {t: read, to: 'SKIP', say: say}, text, read); return 'skip'; }
   function clarify(S, text, cands){
+    if (cands.length > 6) cands = cands.slice(0, 6);
     mark(S); core.push(S);
     S.log.push({k: 'a', t: text, read: null, how: 'clar'});
     S.clar = {text: text, c: cands};
@@ -166,6 +168,7 @@ function makeChat(core, match, HIDECAT){
   const UNDO = /^(undo|go back|back|wait,? go back|take (that|it) back)[.!]?$/i;
   const HUH = /^(what\??|huh\??|what do you mean\??|i don'?t understand( the question)?[.?]?|i don'?t get it[.?]?|what\?+|\?+|explain[.?]?|meaning\??|options\??|what are (the|my) options\??|choices\??|give me (the )?(options|choices)[.?]?)$/i;
   const FILLER = /^(lol+|lmao+|haha+|hah|ha|ok+|okay|k+|cool|nice|wow|hmm+|um+|uh+|interesting|good question|great question|idc|meh|sure whatever|whatever|\.+|!+|[^a-z0-9]+)$/i;
+  const IDENT = /^(i am|i'm|im) (a |an )?(christian|catholic|protestant|baptist|methodist|lutheran|presbyterian|pentecostal|evangelical|orthodox|mormon|lds|jehovah'?s witness|muslim|sunni|shia|jew|jewish|hindu|sikh|buddhist|jain|wiccan|pagan|satanist|deist|pantheist|atheist|agnostic|believer|pastor|priest|minister|imam|rabbi|monk|nun|deacon|elder|missionary)[.!]?$/i;
   const PASS = /^(skip|pass|next|skip (it|this|this one|that)|i pass|next question|i won'?t answer( that| this)?|no comment|i'?d rather not say|rather not say)[.!]?$/i;
   function answer(S, text){
     text = String(text).replace(/\s+/g, ' ').trim(); if (!text) return 'empty';
@@ -180,7 +183,9 @@ function makeChat(core, match, HIDECAT){
     if (n.chips) return inChips(S, n, text);
     if (n.pick) return inPick(S, n, text);
     const opts = core.opts(S).filter(o => !o.raw);
-    if (HUH.test(ct) || FILLER.test(ct)) return clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)})));
+    const ident = IDENT.test(ct) && !/^T_(REL|XN|OTH)$|^TX_REL$/.test(S.cur);
+    const gib = !match.known(ct) || !/[a-z0-9]/i.test(ct);
+    if (HUH.test(ct) || FILLER.test(ct) || ident || gib) return clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)})));
     if (PASS.test(ct) && n.sec !== 'start') return skip(S, text, 'I won’t answer this one', 'Asked "{leftq}", I passed.');
     const r = match.rank(text, opts, o => label(S, o), hideObj(S));
     if (r.exact) return take(S, r.exact, text);
@@ -188,7 +193,8 @@ function makeChat(core, match, HIDECAT){
     const num = byNumber(S, text, opts); if (num) return take(S, num, text);
     const a = r.local[0], b = r.local[1] || {s: 0}, g = r.global[0];
     const sure = a && a.s >= SURE && a.s - b.s >= GAP;
-    if (g && g.strong && g.s >= 0.8 && (!sure || (g.alias && a.s < 2.5 && !a.pol && !a.al))) return object(S, g.o.to, text, bare(g.o.t));
+    if (g && g.strong && g.s >= 0.8 && (!sure || (g.alias && a.s < 2.5 && !a.pol && !a.al) || (g.aliasLen >= 2 && g.aliasLen > ((a && a.alLen) || 0) && !(a && (a.jac >= 0.6 || a.pre))))) return object(S, g.o.to, text, bare(g.o.t));
+    if (r.mix && !opts.some(o => /^(yes|no)\b/i.test(label(S, o)))) return clarify(S, text, r.local.slice(0, 4).map(x => ({i: n.opts.indexOf(x.o), t: label(S, x.o)})));
     if (sure) return take(S, a.o, text);
     if (r.unk && n.sec !== 'start') return skip(S, text, 'I don’t know enough to answer it', 'Asked "{leftq}", I didn’t know enough to answer.');
     const other = opts.find(o => o.e && /^(another|something else|some other|somewhere else)/i.test(o.t));

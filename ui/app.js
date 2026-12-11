@@ -67,6 +67,7 @@ function boot(){
         else box.appendChild(el('p', 'lead', typo(b.t)));
       });
       if (e.chips){ const w = el('p', 'words'); w.appendChild(el('span', 'h', 'Words people use ')); w.appendChild(document.createTextNode(e.chips.join(', '))); box.appendChild(w); }
+      if (e.hints && e.hints.length){ const d = el('div', 'hints'); const ul = el('ul'); e.hints.forEach(t => ul.appendChild(el('li', null, typo(t)))); ul.hidden = !last || S.said.length > 0; const t = btn('link', ul.hidden ? 'Reasons people give' : 'Hide the reasons people give', function(){ ul.hidden = !ul.hidden; this.textContent = ul.hidden ? 'Reasons people give' : 'Hide the reasons people give'; }); d.appendChild(t); d.appendChild(ul); box.appendChild(d); }
       if (e.pick){ const ol = el('ol', 'picks'); e.pick.forEach(t => ol.appendChild(el('li', null, typo(t)))); box.appendChild(ol); }
       if (e.src){ const s = btn('link src', 'Source'); const d = el('div', 'srcs'); d.hidden = true; e.src.forEach(x => d.appendChild(el('p', null, typo(x)))); s.onclick = () => { d.hidden = !d.hidden; s.setAttribute('aria-expanded', d.hidden ? 'false' : 'true'); }; s.setAttribute('aria-expanded', 'false'); box.appendChild(s); box.appendChild(d); }
       return box;
@@ -96,7 +97,7 @@ function boot(){
       log.appendChild(m);
     });
     shownLog = S.log.length;
-    const tail = el('div', 'tail');
+    const tail = $('tail'); tail.textContent = '';
     if (S.stack.length && !S.clar) tail.appendChild(btn('link', 'Back to the question I left', () => { chat.answer(S, 'back'); save(); render(true); }));
     const term = n.flags.indexOf('terminal') >= 0, share = n.flags.indexOf('share') >= 0;
     if (term || share){
@@ -106,16 +107,18 @@ function boot(){
       if (term) st.appendChild(btn('door free', 'Clear my answers and start over', askClear));
       tail.appendChild(st);
     }
-    if (tail.childNodes.length) log.appendChild(tail);
     $('b-undo').disabled = !S.hist.length;
     $('say').placeholder = term ? 'Answer in your own words' : (S.clar ? 'Type the one you mean' : 'Type your answer');
     if (moved){
-      const q = $('q'), top = $('top').offsetHeight + 12;
       requestAnimationFrame(() => {
-        const r = q ? q.closest('.m') : null;
-        const want = r ? r.getBoundingClientRect().top + window.scrollY - top : document.body.scrollHeight;
+        const q = $('q'), r = q ? q.closest('.m') : null, d = $('dock');
+        const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        const head = $('top').offsetHeight + 14;
+        let want = r ? r.getBoundingClientRect().top + window.scrollY - head - 70 : 0;
+        const dockBottom = d.getBoundingClientRect().bottom + window.scrollY;
+        if (dockBottom - want > vh - 12) want = dockBottom - vh + 12;
         const bottom = document.documentElement.scrollHeight - window.innerHeight;
-        window.scrollTo({top: Math.max(0, Math.min(want - 90, bottom)), behavior: reduce() ? 'auto' : 'smooth'});
+        window.scrollTo({top: Math.max(0, Math.min(want, bottom)), behavior: reduce() ? 'auto' : 'smooth'});
       });
     }
   }
