@@ -24,9 +24,9 @@ html,body{margin:0;width:1200px;height:630px;background:#000;color:#fff;font-fam
 <div id="w"><p class="t"><span>Lose</span><span>Your</span><span>Faith</span></p>
 <div class="r"><p class="q">Do you believe in God?</p><p class="o on">Yes.</p><p class="o">I believe in something.</p><p class="o">I don’t know.</p><p class="o">No.</p></div></div>
 <script>
-const w=document.getElementById("w"),M=40;
-const r=w.getBoundingClientRect(),k=Math.min((1200-2*M)/r.width,(630-2*M)/r.height);
-w.style.transform='translate('+((1200-r.width*k)/2)+'px,'+((630-r.height*k)/2)+'px) scale('+k+')';
+const w=document.getElementById("w"),L=44,R=44,T=34,B=92;
+const r=w.getBoundingClientRect(),k=Math.min((1200-L-R)/r.width,(630-T-B)/r.height);
+w.style.transform='translate('+(L+((1200-L-R)-r.width*k)/2)+'px,'+(T+((630-T-B)-r.height*k)/2)+'px) scale('+k+')';
 </script>
 </body></html>""" % FONTS
 def main():
