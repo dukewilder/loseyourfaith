@@ -112,7 +112,7 @@ What are you still afraid of?
 
 == H0 | why | Why do you believe
 {whyq}?
-~ What other reason is there?
+~ What other reason is there? || What else makes you believe? || Is there any other reason you believe? || What other reason do you have?
 > I have felt God. => A0 ;; wall=felt
 > My holy book says so. => B0 ;; wall=read
 > I was raised to believe. => C0 ;; wall=taught

@@ -65,7 +65,8 @@ function makeCore(tree, meta){
     });
   }
   function expand(S, n){
-    const src = (S.seen[n.id] && n.alt && n.alt.length) ? n.alt : n.text;
+    let src = (S.seen[n.id] && n.alt && n.alt.length) ? n.alt : n.text;
+    if (src === n.alt) src = src.map(p => { const v = p.split(' || '); return v.length > 1 ? v[(S.seen[n.id] - 1) % v.length] : p; });
     const out = [];
     src.forEach(p => {
       let m = p.match(/^\[\[m:(\w+)\]\]$/);

@@ -242,7 +242,7 @@ Are all the other holy books that say the same about themselves true?
 
 == BG3 | book | What shows it
 Then what shows that your book is true?
-~ What else shows that it is true?
+~ What else shows that it is true? || What else shows your book is true? || Is there anything else that shows it is true?
 > Nobody could write a book like it. => BG4 ;; set g1=1 ;; hide=g1
 > It has no mistakes. => BG5 ;; set g2=1 ;; hide=g2
 > It knew things before science did. => BG6 ;; set g3=1 ;; hide=g3
