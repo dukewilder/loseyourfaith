@@ -20,19 +20,19 @@ function makeChat(core, match, HIDECAT){
   function mark(S){ S.logn = S.log.length; }
   function kept(S, from){ for (let i = from; i < S.said.length; i++) S.log.push({k: 'kept', t: S.said[i]}); }
   function heal(S){ const q = lastQ(S); if (!q || q.id !== S.cur || S.log[S.log.length - 1].k === 'a') logQ(S); }
-  function take(S, o, text, read){
+  function take(S, o, text, read, fill){
     const n0 = S.said.length, rd = read === undefined ? bare(label(S, o)) : read;
     if (o.to === 'SKIP') leftQ(S);
     mark(S);
     if (core.choose(S, o) === false) return 'need';
     if (!S.log){ S.log = []; if (!S.hist) S.hist = []; logQ(S); return 'clear'; }
     S.clar = null;
-    S.log.push({k: 'a', t: text, read: rd, how: 'take'});
+    S.log.push({k: 'a', t: text, read: rd, how: 'take', src: fill || text});
     kept(S, n0);
     const n = core.N[S.cur];
-    if (o.e && n.input && text && !String(S.inputs[n.input.key] || '').trim()){
+    if (o.e && n.input && (fill || text) && !String(S.inputs[n.input.key] || '').trim()){
       const need = n.opts.find(x => x.need === n.input.key);
-      if (need){ S.inputs[n.input.key] = text.slice(0, 400); const k0 = S.said.length; core.choose(S, need); kept(S, k0); }
+      if (need){ S.inputs[n.input.key] = (fill || text).slice(0, 400); const k0 = S.said.length; core.choose(S, need); kept(S, k0); }
     }
     logQ(S);
     if (!sameBag(text, label(S, o))) chainStart(S, text, 0);
@@ -53,11 +53,11 @@ function makeChat(core, match, HIDECAT){
     const ans = [...S.log].reverse().find(x => x.k === 'a'); if (ans) ans.read = (ans.read ? ans.read + ', ' : '') + bare(label(S, o));
     kept(S, n0); logQ(S); if (!sameBag(text, label(S, o))) chainStart(S, text, depth + 1);
   }
-  function object(S, to, text, read){
+  function object(S, to, text, read, fill){
     const n0 = S.said.length;
-    if (to === 'OWN2') S.inputs.ownans = text.slice(0, 400);
+    if (to === 'OWN2') S.inputs.ownans = (fill || text).slice(0, 400);
     leftQ(S); mark(S); core.object(S, to); S.clar = null;
-    S.log.push({k: 'a', t: text, read: read, how: to === 'OWN2' ? 'own' : 'object'}); kept(S, n0); logQ(S);
+    S.log.push({k: 'a', t: text, read: read, how: to === 'OWN2' ? 'own' : 'object', src: fill || text}); kept(S, n0); logQ(S);
     return to === 'OWN2' ? 'own' : 'object';
   }
   function skip(S, text, read, say){ take(S, {t: read, to: 'SKIP', say: say}, text, read); return 'skip'; }
@@ -85,19 +85,19 @@ function makeChat(core, match, HIDECAT){
     }
     const orig = cl.text;
     if (pick){
-      if (pick.obj) return object(S, pick.obj, orig, bare(pick.t));
-      if (pick.raw){ const ro = core.opts(S).find(o => o.raw && o.t === pick.t); if (ro) return take(S, ro, orig, bare(ro.t)); }
+      if (pick.obj) return object(S, pick.obj, text, bare(pick.t), orig);
+      if (pick.raw){ const ro = core.opts(S).find(o => o.raw && o.t === pick.t); if (ro) return take(S, ro, text, bare(ro.t), orig); }
       const real = n.opts[pick.i];
-      if (real) return take(S, real, orig);
+      if (real) return take(S, real, text, undefined, orig);
     }
     S.clar = null;
     if (n.sec === 'start' || !core.N.OWN2){
       const opts = core.opts(S).filter(o => !o.raw), other = opts.find(o => o.e);
-      if (other) return take(S, other, orig);
-      if (cl.tries){ const top = match.rank(orig, opts, o => label(S, o), hideObj(S)).local[0]; if (top) return take(S, top.o, orig); }
+      if (other) return take(S, other, text, undefined, orig);
+      if (cl.tries){ const top = match.rank(orig, opts, o => label(S, o), hideObj(S)).local[0]; if (top) return take(S, top.o, text, undefined, orig); }
       const r = clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)}))); S.clar.tries = (cl.tries || 0) + 1; S.clar.text = orig; return r;
     }
-    return object(S, 'OWN2', orig, null);
+    return object(S, 'OWN2', text, null, orig);
   }
   function inInput(S, n, text){
     const need = n.opts.find(o => o.need === n.input.key);
@@ -167,13 +167,26 @@ function makeChat(core, match, HIDECAT){
     return a.o;
   }
   const UNDO = /^(undo|go back|back|wait,? go back|take (that|it) back)[.!]?$/i;
-  const HUH = /^(what\??|huh\??|what do you mean\??|i don'?t understand( the question)?[.?]?|i don'?t get it[.?]?|what\?+|\?+|explain[.?]?|meaning\??|options\??|what are (the|my) options\??|choices\??|give me (the )?(options|choices)[.?]?)$/i;
+  const HELP = /^(help|help me|how does this work\??|how do i (use|answer) this\??|instructions|what do i do\??|what am i supposed to (do|say|type)\??)[.!]?$/i;
+  const RESTART = /^(start over|restart|reset|begin again|start again|clear( my answers| everything)?|new game)[.!]?$/i;
+  const HUH = /^(i already answered (that|this)|you already asked (that|this)|(can you )?repeat( the question)?\??|say (that|it) again\??|again\??|what was the question\??|what\??|huh\??|what do you mean\??|i don'?t understand( the question)?[.?]?|i don'?t get it[.?]?|what\?+|\?+|explain[.?]?|meaning\??|options\??|what are (the|my) options\??|choices\??|give me (the )?(options|choices)[.?]?)$/i;
   const FILLER = /^(lol+|lmao+|haha+|hah|ha|ok+|okay|k+|cool|nice|wow|hmm+|um+|uh+|interesting|good question|great question|idc|meh|sure whatever|whatever|\.+|!+|[^a-z0-9]+)$/i;
   const IDENT = /^(i am|i'm|im) (a |an )?(christian|catholic|protestant|baptist|methodist|lutheran|presbyterian|pentecostal|evangelical|orthodox|mormon|lds|jehovah'?s witness|muslim|sunni|shia|jew|jewish|hindu|sikh|buddhist|jain|wiccan|pagan|satanist|deist|pantheist|atheist|agnostic|believer|pastor|priest|minister|imam|rabbi|monk|nun|deacon|elder|missionary)[.!]?$/i;
   const PASS = /^(skip|pass|next|skip (it|this|this one|that)|i pass|next question|i won'?t answer( that| this)?|no comment|i'?d rather not say|rather not say)[.!]?$/i;
-  function answer(S, text){
-    text = String(text).replace(/\s+/g, ' ').trim(); if (!text) return 'empty';
+  function answer(S, raw){
+    const shown = String(raw).replace(/\s+/g, ' ').trim(); if (!shown) return 'empty';
+    const text = shown.replace(/👍|✅|💯|✔️|☑️/g, ' yes ').replace(/👎|❌|🚫/g, ' no ').replace(/🤷(\u200d[\u2640\u2642]\ufe0f?)?/g, " I don't know ").replace(/\s+/g, ' ').trim() || shown;
+    const r = answer0(S, text);
+    if (text !== shown) for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ if (S.log[i].t === text) S.log[i].t = shown; break; }
+    return r;
+  }
+  function answer0(S, text){
     const n = core.N[S.cur], ct = match.clean(text);
+    const nrm = x => String(x).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const exactOpt = core.opts(S).find(o => !o.raw && nrm(label(S, o)) === nrm(text));
+    if (exactOpt && !n.input && !n.chips && !S.clar) return take(S, exactOpt, text);
+    if (HELP.test(ct)) return 'help';
+    if (RESTART.test(ct)) return 'restart';
     if (UNDO.test(ct)){
       if (S.stack.length && !S.clar){ mark(S); core.ret(S); S.log.push({k: 'a', t: text, read: 'Back to the question I left', how: 'ret'}); logQ(S); return 'ret'; }
       return 'undo';
@@ -216,9 +229,10 @@ function makeChat(core, match, HIDECAT){
     const P = undo(S), n = core.N[P.cur];
     if (P.clar || n.input || n.chips || n.pick || n.flags.indexOf('terminal') >= 0) return P;
     const opts = core.opts(P).filter(o => !o.raw);
-    const r = match.rank(a.t, opts, o => label(P, o), hideObj(P));
+    const src = a.src || a.t;
+    const r = match.rank(src, opts, o => label(P, o), hideObj(P));
     const c = r.local.filter(x => bare(label(P, x.o)) !== a.read).slice(0, 3).map(x => ({i: n.opts.indexOf(x.o), t: label(P, x.o)}));
-    if (c.length) clarify(P, a.t, c);
+    if (c.length) clarify(P, src, c);
     return P;
   }
   return {answer, undo, fix, logQ, heal, object, lastQ, asked};

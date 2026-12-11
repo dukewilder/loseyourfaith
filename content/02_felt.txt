@@ -87,8 +87,8 @@ Are people with no God lying when they say a night sky fills them with wonder?
 ~ Is what the other believer feels from God?
 @seen AEND
 > Yes. The same God reaches him. => AS1
-> No. It's emotion, or how he was raised. => AX ;; say=Another believer's feeling of God is emotion or how he was raised.
-> No. He is being fooled. => AX ;; say=I say a believer in another religion who feels God is being fooled.
+> No. It's emotion, or how he was raised. => AX ;; say=Another believer's feeling of God is emotion or how he was raised. ;; also=emotion, emotional, upbringing, raised that way, conditioning, psychological, his culture, just a feeling
+> No. He is being fooled. => AX ;; say=I say a believer in another religion who feels God is being fooled. ;; also=deceived, fooled, tricked, lied to, misled, the devil, satan, deluded
 > I don't know. => AU1
 > Yes. A god reaches him, even if it is one I don't know. => P8PG2 ;; show=pag
 # closed

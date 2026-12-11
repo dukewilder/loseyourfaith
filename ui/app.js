@@ -41,7 +41,7 @@ function boot(){
   function send(text){
     if (!text.trim()) return;
     $('say').value = ''; fitSay();
-    const go = () => { const r = chat.answer(S, text); if (r === 'undo') S = chat.undo(S); save(); render(true); };
+    const go = () => { const r = chat.answer(S, text); if (r === 'undo') S = chat.undo(S); if (r === 'help'){ sheetHow(); return; } if (r === 'restart'){ askClear(); return; } save(); render(true); };
     if (embState === 2 || embState === -1) go(); else { loadEmb(); $('dock').classList.add('busy'); whenRead(() => { $('dock').classList.remove('busy'); go(); }); }
   }
   function undo(){ if (!S.hist.length) return; S = chat.undo(S); save(); render(false); }
@@ -67,7 +67,7 @@ function boot(){
         else box.appendChild(el('p', 'lead', typo(b.t)));
       });
       if (e.chips){ const w = el('p', 'words'); w.appendChild(el('span', 'h', 'Words people use ')); w.appendChild(document.createTextNode(e.chips.join(', '))); box.appendChild(w); }
-      if (e.hints && e.hints.length){ const d = el('div', 'hints'); const ul = el('ul'); e.hints.forEach(t => ul.appendChild(el('li', null, typo(t)))); const w = e.hl === 'reasons' ? 'reasons' : 'answers'; ul.hidden = !last || S.said.length > 0 || w !== 'reasons'; const t = btn('link', (ul.hidden ? '' : 'Hide the ') + (ul.hidden ? (w === 'reasons' ? 'Reasons' : 'Answers') : w) + ' people give', function(){ ul.hidden = !ul.hidden; this.textContent = (ul.hidden ? (w === 'reasons' ? 'Reasons' : 'Answers') : 'Hide the ' + w) + ' people give'; }); d.appendChild(t); d.appendChild(ul); box.appendChild(d); }
+      if (e.hints && e.hints.length && last){ const d = el('div', 'hints'); const ul = el('ul'); e.hints.forEach(t => ul.appendChild(el('li', null, typo(t)))); const w = e.hl === 'reasons' ? 'reasons' : 'answers'; ul.hidden = !last || S.said.length > 0 || w !== 'reasons'; const t = btn('link', (ul.hidden ? '' : 'Hide the ') + (ul.hidden ? (w === 'reasons' ? 'Reasons' : 'Answers') : w) + ' people give', function(){ ul.hidden = !ul.hidden; this.textContent = (ul.hidden ? (w === 'reasons' ? 'Reasons' : 'Answers') : 'Hide the ' + w) + ' people give'; }); d.appendChild(t); d.appendChild(ul); box.appendChild(d); }
       if (e.pick){ const ol = el('ol', 'picks'); e.pick.forEach(t => ol.appendChild(el('li', null, typo(t)))); box.appendChild(ol); }
       if (e.src){ const s = btn('link src', 'Source'); const d = el('div', 'srcs'); d.hidden = true; e.src.forEach(x => d.appendChild(el('p', null, typo(x)))); s.onclick = () => { d.hidden = !d.hidden; s.setAttribute('aria-expanded', d.hidden ? 'false' : 'true'); }; s.setAttribute('aria-expanded', 'false'); box.appendChild(s); box.appendChild(d); }
       return box;

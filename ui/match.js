@@ -20,7 +20,7 @@ function makeMatch(tree, meta){
     biased:'bias', unfair:'bias', loaded:'leading', rigged:'rig', mysterious:'mystery', mysteries:'mystery', ineffable:'beyond',
     transcendent:'beyond', scientists:'science', scientific:'science', scientist:'science'};
   function toks(s){
-    return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[‘’`]/g, "'").replace(/can't|cannot/g, 'can not').replace(/won't/g, 'will not').replace(/\bain't\b/g, 'is not')
+    return String(s).replace(/👍|✅|💯|☑️|✔️/g, ' yes ').replace(/👎|❌|🚫/g, ' no ').replace(/🤷(‍[♂♀]️)?/g, ' i do not know ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[‘’`]/g, "'").replace(/can't|cannot/g, 'can not').replace(/won't/g, 'will not').replace(/\bain't\b/g, 'is not')
       .replace(/'nt\b/g, ' not').replace(/n't\b/g, ' not').replace(/\bi'm\b/g, 'i am').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'ll\b/g, ' will').replace(/'d\b/g, ' would')
       .replace(/\b(it|that|there|he|she|what|who|where|here|this)'s\b/g, '$1 is').replace(/'s\b/g, '').replace(/([a-z])'([a-z])/g, '$1$2').replace(/\bim\b/g, 'i am').replace(/\bdont\b/g, 'do not').replace(/\bdoesnt\b/g, 'does not').replace(/\bdidnt\b/g, 'did not').replace(/\bisnt\b/g, 'is not').replace(/\bwasnt\b/g, 'was not').replace(/\bcant\b/g, 'can not').replace(/\bwont\b/g, 'will not').replace(/\bwouldnt\b/g, 'would not').replace(/\bcouldnt\b/g, 'could not').replace(/\bu\b/g, 'you').replace(/\bur\b/g, 'your').replace(/\by\b/g, 'yes').replace(/\bn\b/g, 'no')
       .replace(/[^a-z0-9 ]+/g, ' ').replace(/\bholy (spirit|ghost)\b/g, 'holyspirit').split(/\s+/).filter(Boolean);

@@ -62,7 +62,7 @@ christian | If Christianity went from a few followers to the state religion of R
 [objections]
 # About these questions
 None of the answers fit me. => OWN1
-I'm scared. I want to stop. => OS1 ;; also=scared, afraid, frightened, anxious, anxiety, panic, want to stop, quit, upset, uncomfortable, disown, my family would, lose my family, my parents would, my wife would, my husband would, lose everything, lose my friends, would disown, disown me, family would disown
+I'm scared. I want to stop. => OS1 ;; also=scared, afraid, frightened, anxious, anxiety, panic, want to stop, quit, upset, uncomfortable, disown, my family would, lose my family, my parents would, my wife would, my husband would, lose everything, lose my friends, would disown, disown me, family would disown, i'm done, i am done, enough, i give up, bye, exit, leave me alone, stop this
 I don't want to answer this one. => SKP1 ;; also=skip, rather not answer, won't answer, refuse to answer, next question, don't want to answer, not answering
 I'm losing my faith. => LOS1 ;; also=losing my faith, lost my faith, my faith is shaken, starting to doubt, you got me, i'm doubting now, i am doubting, this is working, it worked, i don't believe anymore, i no longer believe
 I'll pray for you. => WIT1 ;; also=pray for you, praying for you, jesus loves you, god loves you, god bless you, repent, you need jesus, turn to god, turn to jesus, read the bible, may god forgive you, god have mercy, i will pray for you, you'll see, he is coming back
