@@ -56,7 +56,13 @@ Does a threat stop being a threat when God is the one making it?
 Would anyone who knew what hell is choose to burn forever?
 > No. => BACK ;; say=Nobody who knew what hell is would choose it, and I say the people in hell chose it.
 > Yes. People who hate God. => FRE4
+> Hell isn't burning. It is being apart from God. => FRE3B
 # closed
+
+== FRE3B | objection | Apart from God
+Would anyone who knew what being apart from God forever means choose it?
+> No. => BACK ;; say=Nobody who knew what being apart from God forever means would choose it, and I say the people there chose it.
+> Yes. People who hate God. => FRE4
 
 == FRE4 | objection | Doubting
 Is a person who doubts that God is real choosing hell, or only doubting?
