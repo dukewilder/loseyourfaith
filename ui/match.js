@@ -51,6 +51,7 @@ function makeMatch(tree, meta){
   const NAUX = /^ (i do not|i did not|i would not|i will not|i can not|i have not|i am not|it does not|it did not|it is not|it was not|it would not|it can not|it could not|they do not|they did not|they are not|they can not|they would not|that is not|there is not|there are not|he does not|he did not|he is not|he can not|she is not|we do not|we can not|you can not|you do not)( really| at all| anymore| either| no)? $/;
   const NONE3 = /^ (nothing|nobody|none|no one|not one|nothing at all|none at all|nobody at all) $/;
   function polarity(s){
+    s = stripTail(s);
     const raw = ' ' + toks(s).join(' ') + ' ', head = ' ' + toks(s).slice(0, 6).join(' ') + ' ';
     const rs = String(s).trim();
     if (/^ (yes and no|yes or no|no and yes|both yes and no) /.test(raw)) return 'mix';
@@ -92,6 +93,7 @@ function makeMatch(tree, meta){
     for (let i = 0; i < k; i++) if (u[i] !== l[i]) return false;
     return true;
   }
+  function strictPol(label){ const p = optPol(label), r = String(label).trim(); return (p === 'yes' || p === 'no') && !/^(yes|no)\s*([.,!;:]|$)/i.test(r) ? '' : p; }
   function optPol(label){
     const t = ' ' + toks(label).join(' ') + ' ';
     if (/^ (i do not know|i am not sure|not sure|i can not say|i can not tell|i would have to)/.test(t)) return 'unk';
@@ -136,8 +138,15 @@ function makeMatch(tree, meta){
     });
   }
   const FILL = /^(next|next question|moving on|stupid question|dumb question|silly question|ridiculous question|lol|lmao|haha+|ugh|duh|come on|seriously|obviously|whatever|ffs|smh|jeez|geez|bruh|dude|are you serious|are you kidding( me)?|wow|cmon|c mon|good grief|omg|yawn|boring|this is dumb|this is stupid|pfft|meh|that is my answer|end of story|period|done|easy|simple|duh obviously|next please)$/;
+  /* A trailing aside after a comma ("..., and I have thought about it a lot", "..., obviously") says nothing about the answer. */
+  const TAILF = /^(and |but )?(i have|i ve|i) (thought|prayed|read) (about|on|into) (it|this|that)( a lot| long and hard| for years| plenty| hard)?$|^(and )?(trust me|believe me|honestly|to be honest|if you ask me|for sure|obviously|of course|clearly|period|end of story|that s that|that is that|i guess|i think|i suppose|i would say|i d say|in my opinion|in my view)$/;
+  function stripTail(text){
+    let raw = String(text).trim();
+    for (let k = 0; k < 2; k++){ const ci = raw.lastIndexOf(','); if (ci <= 0) break; const tail = toks(raw.slice(ci + 1)).join(' '); if (tail && (TAILF.test(tail) || FILL.test(tail))) raw = raw.slice(0, ci).trim(); else break; }
+    return raw;
+  }
   function clean(text){
-    const raw = String(text).trim(), parts = raw.split(/[.!?;]+/).map(x => x.trim()).filter(Boolean);
+    const raw = stripTail(text), parts = raw.split(/[.!?;]+/).map(x => x.trim()).filter(Boolean);
     if (parts.length < 2) return raw;
     const keep = parts.filter(p => !FILL.test(toks(p).join(' ')));
     if (!keep.length || keep.length === parts.length) return raw;
@@ -169,7 +178,7 @@ function makeMatch(tree, meta){
       if (al) s += 2.5;
       const aex = !!(o.also && String(o.also).split(',').some(a => a.trim() && seq(a) === ts));
       let uni = new Set(tb); lb.forEach(w => uni.add(w)); const jac = uni.size ? ov.hits / uni.size : 0;
-      return {o, s, i, exact: same(text, lt) || aex, pol: op, al, alLen, inl, jac, pre};
+      return {o, s, i, exact: same(text, lt) || aex, pol: op, spol: strictPol(lt), al, alLen, inl, jac, pre};
     });
     const exact = local.find(x => x.exact);
     const rest = unhedge(text).rest.trim();
@@ -192,12 +201,12 @@ function makeMatch(tree, meta){
     const keep = global.filter((x, i) => i < 2 && x.s >= top - 0.15);
     const unk = pol === 'unk' && !local.some(x => x.pol === 'unk');
     const mix = pol === 'mix';
-    return {local, global: keep, exact: exact ? exact.o : null, hit: local.some(x => x.s >= 0.75) || keep.length > 0, unk, mix, twins: twins.length >= 2 ? twins : null};
+    return {local, global: keep, exact: exact ? exact.o : null, hit: local.some(x => x.s >= 0.75) || keep.length > 0, unk, mix, twins: twins.length >= 2 ? twins : null, pol, pure};
   }
   function close(a, b){ if (!EMB) return 0; return EMB.cos(EMB.embed(a), EMB.embed(b)); }
   const CHATW = new Set('idk dunno yea yep yup nah nope lol lmao tbh imo okay hmm smh wtf omg ngl fr bc cuz cause gonna wanna kinda sorta yeah ya'.split(' '));
   function known(t){ if (polarity(t)) return true; if (!EMB || !EMB.has) return true; const w = String(t).toLowerCase().match(/[a-z]{2,}/g) || []; return w.length === 0 || w.some(x => EMB.has(x) || STOP.has(x) || CHATW.has(x)); }
-  return {rank, polarity, bag, use, close, known, clean: t => clean(correct(t))};
+  return {rank, polarity, bag, use, close, known, neg, clean: t => clean(correct(t))};
 }
 if (typeof module !== 'undefined') module.exports = makeMatch;
 

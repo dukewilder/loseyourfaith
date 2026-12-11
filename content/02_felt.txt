@@ -152,7 +152,16 @@ If the feeling of a believer in {rfaith} matches his holy book, does that show h
 == AX2B | felt | What matching shows
 Then does your feeling matching your holy book show that yours is right?
 > No. => AX ;; say=A feeling matching a holy book doesn't show the book is right.
-> It does when the book is true. => Q8D1 ;; say=My feeling matching my book shows it is right only if my book is true.
+> Yes. => AX2C
+> It does when the book is true. => Q8D1 ;; say=My feeling matching my book shows it is right only if my book is true. ;; also=only if the book is true, if the book is true, when the book is true, only when it's true, if it's true
+# closed
+
+== AX2C | felt | Yours and his
+If his feeling matching his book shows nothing, what does yours have that his doesn't?
+> My book is true. => Q8D1 ;; also=mine is true, my book is right, the bible is true, the quran is true, mine is the true one, the truth, my religion is true, it's true
+> Nothing. => AX ;; say=My feeling matching my holy book shows no more than his feeling matching his.
+> I don't know. => AX ;; say=I can't say what my feeling matching my holy book has that his lacks.
+# closed
 
 == AX3 | felt | Changed life
 If the feeling of a believer in {rfaith} changed his life too, is it real?

@@ -164,6 +164,15 @@ If you die and there is nothing after, will you find out?
 @seen GDIR
 > No. => GDI2
 > There will be something. => GDI3
+> Yes. => GDI1Y
+# closed
+
+== GDI1Y | objection | Who finds out
+If nothing is after death, who is left to find out?
+> Nobody. => GDI2
+> My soul. => GDI3
+> I don't know. => BACK ;; say=I can't say who would be left to find out if nothing is after death.
+# closed
 
 == GDI2 | objection | Never finding out
 Then can you ever find out that you were wrong?

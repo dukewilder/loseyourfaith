@@ -18,6 +18,12 @@ function makeChat(core, match, HIDECAT){
   function asked(S){ const q = lastQ(S); if (!q) return ''; const ps = q.b.filter(b => b.k === 'p'); return ps.length ? ps[ps.length - 1].t : core.N[S.cur].title; }
   function leftQ(S){ const q = asked(S); S.vars.leftq = q.length > 140 ? q.slice(0, 130).replace(/\s+\S*$/, '') + '…' : q; }
   function mark(S){ S.logn = S.log.length; }
+  /* A what, which, who, how or why question: a bare yes or no answers none of it. */
+  function whQ(q){
+    const qs = String(q).split(/(?<=\?)\s+/).filter(x => /\?$/.test(x)); let t = (qs[qs.length - 1] || String(q)).trim();
+    for (let k = 0; k < 2; k++) t = t.replace(/^then,?\s+/i, '').replace(/^(if|when|since|after|before|once|while|though|although|as)\b[^?]*?,\s*/i, '');
+    return /^(what|which|who|whom|whose|how|why|where|when)\b/i.test(t);
+  }
   function kept(S, from){ for (let i = from; i < S.said.length; i++) S.log.push({k: 'kept', t: S.said[i]}); }
   function heal(S){ const q = lastQ(S); if (!q || q.id !== S.cur || S.log[S.log.length - 1].k === 'a') logQ(S); }
   function take(S, o, text, read, fill){
@@ -77,7 +83,13 @@ function makeChat(core, match, HIDECAT){
     const n = core.N[S.cur], cl = S.clar;
     const list = cl.c.map(x => x.obj ? {t: x.t, obj: x.obj, cat: x.cat} : (x.raw ? {t: x.t, raw: true, i: -1} : Object.assign({}, n.opts[x.i], {t: x.t, i: x.i})));
     let pick = null; const k = ordinal(text, list.length);
+    const yn = list.length === 1 ? match.polarity(text) : '';
     if (k >= 0) pick = list[k];
+    else if (yn === 'yes') pick = list[0];
+    else if (yn === 'no' && !cl.wide){
+      S.clar = null; const opts = core.opts(S).filter(o => !o.raw);
+      const r0 = clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)}))); S.clar.wide = 1; S.clar.text = cl.text; return r0;
+    }
     else if (!NEITHER.test(text.trim())){
       const r = match.rank(text, list, x => x.t);
       const a = r.local[0], b = r.local[1] || {s: 0};
@@ -211,10 +223,16 @@ function makeChat(core, match, HIDECAT){
     if (r.mix && !opts.some(o => /^(yes|no)\b/i.test(label(S, o)))) return clarify(S, text, r.local.slice(0, 4).map(x => ({i: n.opts.indexOf(x.o), t: label(S, x.o)})));
     if (sure) return take(S, a.o, text);
     if (r.unk && n.sec !== 'start') return skip(S, text, 'I don’t know enough to answer it', 'Asked "{leftq}", I didn’t know enough to answer.');
+    if (r.pure && (r.pol === 'yes' || r.pol === 'no') && !g && whQ(asked(S))) return clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)})));
     const other = opts.find(o => o.e && /^(another|something else|some other|somewhere else)/i.test(o.t));
     if (other && (!a || a.s < 0.6) && !g) return take(S, other, text, 'Something else');
+    /* A bare yes or no never gets the opposite answer offered back as a reading of it. */
+    const opp = r.pure && !g && !whQ(asked(S)) ? ({yes: 'no', no: 'yes'})[r.pol] : null;
+    const base = opp ? r.local.filter(x => x.spol !== opp && x.spol !== 'unk' && !x.o.e) : r.local;
+    const pool = opp === 'no' ? base.filter(x => !match.neg(label(S, x.o))) : base;
+    if (opp && opts.filter(o => !o.e).length <= 3 && pool.length === 1 && pool.length < r.local.length) return clarify(S, text, [{i: n.opts.indexOf(pool[0].o), t: label(S, pool[0].o)}]);
     const c = [];
-    r.local.forEach(x => { if (c.length < 3 && (x.s > 0.3 || c.length < 2)) c.push({i: n.opts.indexOf(x.o), t: label(S, x.o)}); });
+    (opp && base.length ? base : r.local).forEach(x => { if (c.length < 3 && (x.s > 0.3 || c.length < 2)) c.push({i: n.opts.indexOf(x.o), t: label(S, x.o)}); });
     if (g) c.push({obj: g.o.to, t: g.o.t, cat: g.o.cat});
     else { const rh = reasonHit(S, text); if (rh) c.push({obj: rh.to, t: label(S, rh)}); }
     return clarify(S, text, c);

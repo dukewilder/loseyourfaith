@@ -75,7 +75,6 @@ function boot(){
     if (e.k === 'c'){ const box = el('div', 'm q c' + (last ? ' now' : '')); const h = el(last ? 'h2' : 'p', 'ask', typo(e.t)); if (last){ h.id = 'q'; h.tabIndex = -1; } box.appendChild(h); return box; }
     if (e.k === 'a'){
       const box = el('div', 'm a'); box.appendChild(el('p', 't', e.t));
-      if (e.read){ const r = el('p', 'read'); r.appendChild(el('span', null, 'Read as ')); r.appendChild(document.createTextNode('“' + typo(e.read) + '”')); box.appendChild(r); }
       return box;
     }
     if (e.k === 'kept'){ const box = el('div', 'm kept'); box.appendChild(el('span', 'h', 'Saved ')); box.appendChild(el('span', 't', typo(e.t))); return box; }
@@ -201,7 +200,7 @@ function boot(){
   function sheetHow(){
     openSheet('How it reads you', b => {
       b.appendChild(el('p', null, 'Every question here was written and checked by hand. Nothing is made up as you go.'));
-      b.appendChild(el('p', null, 'A small language model reads what you type, on this device, and picks the question that follows from your answer. Under each answer it shows how it read you. If it read you wrong, tap “Not what I meant” and it asks which one you meant.'));
+      b.appendChild(el('p', null, 'A small language model reads what you type, on this device, and picks the question that follows from your answer. If the next question shows it took you wrong, tap “Not what I meant” under your answer and it asks which one you meant. When an answer could go two ways, it asks first.'));
       b.appendChild(el('p', null, 'Type “back” to undo an answer. Type “what do you mean” to see the answers people usually give. Type an objection at any point and it will be asked about.'));
       b.appendChild(el('p', null, 'Nothing you type leaves this device. Your answers stay in this browser until you clear them.'));
       const st = el('div', 'stack'); st.appendChild(btn('door', 'See the objections', () => { closeSheet(); sheetObject(); })); b.appendChild(st);

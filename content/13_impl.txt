@@ -1386,6 +1386,7 @@ Does God already know every one of those endless days ahead, each one by itself?
 == Q6D43 | maker | All at once
 Then is an endless count of things all there at once in what He knows?
 > Yes. => D3 ;; say=I say an endless count can't be, and I say one is all there at once in what God knows.
+> No. => D3 ;; say=I say God already knows every one of the endless days ahead, and I say they are not all there at once in what He knows.
 > It is beyond us. => GBW1 ;; ret=D3
 > Yes, but days God knows are not real days. => Q8A10
 # closed

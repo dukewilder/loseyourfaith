@@ -70,6 +70,8 @@ Then what did you meet with no body, apart from what that body did and said?
 If Exodus 21 on an ox that gores is close to a Babylonian king's law carved centuries earlier, does that make his law from God?
 > No. => Q8A16 ;; say=My book's law on a goring ox is close to an older king's law, and that does not make his law God's.
 > My book did not take from it. => Q8A16
+> Yes. God gave it to him too. => BG3 ;; say=I say God gave a Babylonian king his law on a goring ox centuries before my book.
+# closed
 
 == Q8A16 | book | What it shows
 Then what does it show about your book, that newer books are built on it?
@@ -771,6 +773,20 @@ When a lamp hangs from a chain, did you learn that the chain must hang from some
 Has any chain you have seen hung from something that hangs from nothing at all?
 > No. => WG ;; say=Every chain I have seen hangs from something that is held up itself, and I say the world's chain hangs from something held by nothing.
 > I have not seen it. I know it must. => P6PN5 ;; say=I have never seen a chain that hangs from nothing, and I say the world's chain does.
+> Yes. => Q8C29Y
+# closed
+
+== Q8C29Y | maker | Which chain
+Which chain was it?
+> The earth. It hangs on nothing. => Q8C29E
+> I can't name one. => WG ;; say=I can't name a chain I have seen that hangs from something held up by nothing.
+
+== Q8C29E | maker | The earth
+Does the sun's pull keep the earth on its path?
+> Yes. => WG ;; say=The sun's pull keeps the earth on its path, so the earth does not hang on nothing.
+> No. => WG ;; say=I say the sun's pull does not keep the earth on its path.
+> I don't know. => WG ;; say=I can't say what keeps the earth on its path.
+# closed
 
 == Q8C30 | trust | Grew or turned
 If free choice of religion was an error in 1864 and a right in 1965, did your Church's teaching grow or turn around?
