@@ -244,3 +244,19 @@ Which question had a true answer too deep for any of its choices?
 Is there an answer here you don't want to give, or no answer you could give?
 > An answer I don't want to give. => BACK ;; say=There is an answer here I don't want to give.
 > No answer I could give. => OWN1
+
+== GEN1 | objection | Where it came from
+Does where a belief came from show that it is true?
+> No. => GEN2
+> Yes. => BACK ;; say=Where a belief came from shows that it is true.
+
+== GEN2 | objection | What shows it
+Then what shows that yours is true, that a believer in {rfaith} could not say of his?
+> Something only mine has. => GEN3
+> I can't name it. => BACK ;; say=I can't name anything that shows my belief is true that a believer in {rfaith} could not say of his.
+
+== GEN3 | objection | Only yours
+What does yours have that his doesn't?
+@input strong | Only mine has
+> Done. => SLM2
+> I can't put it in words. => BACK ;; say=I say my belief has something his doesn't, and I can't put it in words.

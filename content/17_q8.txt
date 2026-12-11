@@ -549,7 +549,7 @@ If your doubt has never changed what you hold, is that humble, or is humble only
 == Q8B55 | start | One thing
 Can you name one thing you hold that your humility has loosened?
 @input loosened | One thing is
-> Done. => Q9B8 ;; say=One thing my humility has loosened is {loosened}.
+> Done. => Q9B8 ;; say=One thing my humility has loosened is "{loosened}".
 > I can't name one. => H0 ;; say=I can't name one thing my humility has loosened.
 
 == Q8B56 | after | Years of rites

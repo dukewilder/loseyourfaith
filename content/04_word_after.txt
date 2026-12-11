@@ -948,7 +948,7 @@ Then do your answers give you a reason to believe what you believe, and not what
 == WR3 | after | Which answer
 Which answer?
 @input whichans | The one that
-> Done. => WR4 ;; say=The answer that gives me a reason to believe is the one that {whichans}.
+> Done. => WR4 ;; say=The answer that gives me a reason to believe is "{whichans}".
 > I can't pick one. => WQ1 ;; say=I say my answers favor what I believe, and I can't pick the one that does.
 
 == WR4 | after | Could they give it
