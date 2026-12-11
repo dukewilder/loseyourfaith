@@ -102,7 +102,7 @@ function makeEmbedder(vocabText, buf){
   const UNK = ix.get('[UNK]');
   const punct = ch => { const c = ch.codePointAt(0); return (c >= 33 && c <= 47) || (c >= 58 && c <= 64) || (c >= 91 && c <= 96) || (c >= 123 && c <= 126) || /\p{P}/u.test(ch); };
   function words(text){
-    const s = String(text).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[\u0000-\u001f\u007f�]/g, ' ');
+    const s = String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[\u0000-\u001f\u007f\ufffd]/g, ' ');
     const out = [];
     s.split(/\s+/).forEach(w => { let cur = ''; for (const ch of w){ if (punct(ch)){ if (cur) out.push(cur); out.push(ch); cur = ''; } else cur += ch; } if (cur) out.push(cur); });
     return out;
