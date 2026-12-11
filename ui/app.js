@@ -239,7 +239,7 @@ function boot(){
   (function themeSwitch(){
     const b = document.getElementById('theme'), root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
     if (!b) return;
-    function paint(){ const light = root.getAttribute('data-theme') === 'light'; b.textContent = light ? 'Dark' : 'Light'; if (meta) meta.setAttribute('content', light ? '#FFFFFF' : '#000000'); }
+    function paint(){ const light = root.getAttribute('data-theme') === 'light'; b.setAttribute('aria-checked', light ? 'true' : 'false'); if (meta) meta.setAttribute('content', light ? '#FFFFFF' : '#000000'); }
     b.addEventListener('click', function(){ const light = root.getAttribute('data-theme') !== 'light'; if (light) root.setAttribute('data-theme','light'); else root.removeAttribute('data-theme'); try { localStorage.setItem('theme-lyf', light ? 'light' : 'dark'); } catch(e){} paint(); });
     paint();
   })();

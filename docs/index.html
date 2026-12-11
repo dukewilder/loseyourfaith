@@ -41,7 +41,13 @@ html[data-theme="light"]{
   color-scheme:light;
 }
 /* the light and dark switch, top right */
-#theme{position:fixed;z-index:50;top:calc(1.15rem + env(safe-area-inset-top,0px));right:var(--pad);padding:.1rem 0 0;font-size:.68rem;letter-spacing:.2em;line-height:1.2;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line);white-space:nowrap}
+#theme{order:3;position:relative;z-index:6;flex:none;margin-left:auto;margin-top:.05rem;width:2rem;height:1.05rem;padding:0;border:1px solid var(--dim);border-radius:1rem;background:transparent;cursor:pointer}
+#theme::after{content:"";position:absolute;top:2px;left:2px;width:calc(1.05rem - 6px);height:calc(1.05rem - 6px);border-radius:50%;background:var(--bone);transition:transform .18s ease}
+#theme[aria-checked="true"]::after{transform:translateX(.95rem)}
+#theme:focus-visible{outline:1px solid var(--bone);outline-offset:3px}
+#tally:not([hidden]) + #theme{margin-left:0}
+@media (hover:hover){#theme:hover{border-color:var(--bone)}}
+@media (prefers-reduced-motion:reduce){#theme::after{transition:none}}
 @media (hover:hover){#theme:hover{color:var(--bone)}}
 
 *,*::before,*::after{box-sizing:border-box}
@@ -68,7 +74,7 @@ button{background:none;border:0;padding:0;border-radius:0;cursor:pointer;text-al
   display:flex; flex-wrap:wrap; align-items:flex-start; gap:.5rem 1.2rem; min-height:2.7rem;
 }
 #mark{margin:0;padding-top:.1rem;font-weight:400;font-size:.76rem;letter-spacing:.26em;line-height:1.2;text-transform:uppercase;white-space:nowrap}
-#tally{order:2;margin-left:auto;margin-right:3.6rem;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 9px;max-width:100%;padding:2px 0 4px}
+#tally{order:2;margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 9px;max-width:100%;padding:2px 0 4px}
 #tally svg{display:block;flex:none;width:24px;height:15px;overflow:visible}
 #tally line{stroke:var(--bone);stroke-width:1.5}
 #tally line.new{stroke-dasharray:26;stroke-dashoffset:26;animation:scratch .32s .06s ease-out forwards}
@@ -199,7 +205,7 @@ textarea.field.need{border-style:dashed}
 <header id="top">
   <h1 id="mark">Lose Your Faith</h1>
   <button id="tally" type="button" hidden></button>
-  <button id="theme" type="button" aria-label="Switch between light and dark">Light</button>
+  <button id="theme" type="button" role="switch" aria-checked="false" aria-label="Light mode" title="Light mode"></button>
 </header>
 <main id="main">
   <div id="hero">
@@ -2404,7 +2410,7 @@ function boot(){
   (function themeSwitch(){
     const b = document.getElementById('theme'), root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
     if (!b) return;
-    function paint(){ const light = root.getAttribute('data-theme') === 'light'; b.textContent = light ? 'Dark' : 'Light'; if (meta) meta.setAttribute('content', light ? '#FFFFFF' : '#000000'); }
+    function paint(){ const light = root.getAttribute('data-theme') === 'light'; b.setAttribute('aria-checked', light ? 'true' : 'false'); if (meta) meta.setAttribute('content', light ? '#FFFFFF' : '#000000'); }
     b.addEventListener('click', function(){ const light = root.getAttribute('data-theme') !== 'light'; if (light) root.setAttribute('data-theme','light'); else root.removeAttribute('data-theme'); try { localStorage.setItem('theme-lyf', light ? 'light' : 'dark'); } catch(e){} paint(); });
     paint();
   })();
