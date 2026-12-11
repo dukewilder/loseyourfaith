@@ -47,3 +47,11 @@ Also: typed answers echoed back can be abused for screenshots; pacing and patter
 - content/20_gaps.txt: OWN, TDEF, OTN (rigged/author/computer), OWM, OAS, OQZ, OHB, OSV, OSRC, OMK, OTM, OPV, OGF, PRS, ILT, IS, SHR, SLM, FTQ, SIM, SKP. Drawer now 83 entries.
 - New answers: T0 "It depends what you mean by God", H0 "God is beyond words", HS0 Israel 1948, B1/BG3 preservation, BG3 Prophet could not read, F0 Shroud, D6B laws need a maker.
 - Site: GitHub dukewilder/loseyourfaith (/docs), loseyourfaith.com, GSC + Bing verified, cert pending.
+
+## 2026-12-11 afternoon batches
+- Engine: LDONE check. A cross-link into a reason lane already walled asks "go through it again, or back?" (AGAIN target). Hub alt text rotates (" || " variants). Phone back gesture steps back a question or closes the sheet (not in iframes). Copied answers end with challenge + site.
+- XB2 repeat: "The same reason I gave before" / "A different reason" once gr=1.
+- 21_convert.txt: VC1-VC7 (came to faith as an adult: parity, memory, read the case against). H0 + drawer entries.
+- 22_book.txt: DRM (dreams, phantom buzz, Drouin 2012), FRE (free choice under hell; love-or-burn; separation view), MEM (memory, Neisser and Harsch 1992; first gospel about 70).
+- 20_gaps.txt: GEN (genetic fallacy), leading questions -> OWM1. Footer privacy line.
+- Tools: /home/claude/tools/persona.js + personas/*.json for scripted playthroughs.
