@@ -31,6 +31,8 @@ $ Drouin, Kaiser and Miller, "Phantom vibrations among undergraduates," Computer
 Then does being awake show that your feeling of God came from outside your mind?
 > No. => AEND ;; say=Being awake doesn't show that my feeling of God came from outside my mind.
 > Yes. => AEND ;; say=Being awake shows that my feeling of God came from outside me, and awake I have felt things that were never there.
+> Then nobody can trust anything they feel. => PB1
+# closed
 
 == FRE1 | objection | Free under hell
 If turning God down meant hell forever, would choosing Him be free?
@@ -87,3 +89,21 @@ Could stories told for thirty years before the first gospel was written have cha
 > I don't know. => HUB ;; say=I don't know how much the stories about Jesus changed in the thirty years before the first gospel.
 # closed
 $ Encyclopaedia Britannica, Gospel According to Mark, written about the year 70 | checked
+
+== PB1 | objection | Checking a stove
+When you think a stove is hot, can you check it without trusting the thought?
+> Yes. I can touch it, or use a thermometer. => PB2
+> No. => BACK ;; say=I can't check whether a stove is hot without trusting my own thought about it.
+# closed
+
+== PB2 | objection | Whether you want it
+Does a hot stove burn you whether or not you want it to?
+> Yes. => PB3
+> No. => BACK ;; say=A hot stove only burns me if I want it to.
+
+== PB3 | objection | What pushes back
+Can you check your sense of God that way, against something that pushes back whether you want it to or not?
+> No. => BACK ;; say=A hot stove pushes back on my hand whether I want it to or not, and nothing pushes back on my sense of God.
+> Yes. Prayers get answered. => E2
+> Yes. The world itself shows Him. => BACK ;; say=I say the world pushes back on my sense of God the way a stove pushes back on my hand.
+# closed
