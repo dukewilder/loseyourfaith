@@ -96,6 +96,17 @@ textarea.field.need{border-style:dashed}
 .link,.wl{font-size:.72rem;letter-spacing:.15em;line-height:1.2;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line);padding:0 0 3px}
 .link{display:inline-block;margin:.85rem 0 0}
 .own{display:table;margin-top:1.1rem}
+.mine{display:flex;align-items:stretch;gap:.5rem;margin:.62rem 0 0}
+.mine .field{flex:1 1 auto;min-width:0;margin:0;border-style:dashed;font-size:1.2rem;line-height:1.26;padding:.74rem .95rem .7rem;resize:none;overflow:hidden;min-height:0}
+.mine .field:focus{border-style:solid;outline:none}
+.mine .go{flex:none;display:none;border:1.5px solid var(--bone);background:var(--bone);color:var(--ink);padding:0 1rem;font-size:1.05rem}
+.mine.typed .go{display:block}
+.echo{margin:0 0 .9rem;font-size:1.05rem;line-height:1.35;font-style:italic;color:var(--bone)}
+.echo span{font-style:normal;color:var(--dim)}
+.near-h{margin:1.3rem 0 .55rem;font-size:.95rem;line-height:1.2;color:var(--dim)}
+.said.typed li{font-style:normal}
+.said.typed .q{display:block;font-size:.95rem;color:var(--dim);margin:0 0 .15rem}
+.said.typed .a{display:block;font-style:italic}
 .ret{display:table;margin-top:1.3rem}
 @media (hover:hover){.link:hover,.wl:hover{color:var(--bone);border-color:var(--bone)}}
 .link:focus-visible,.wl:focus-visible{color:var(--bone)}

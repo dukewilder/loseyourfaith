@@ -6,6 +6,7 @@ def main():
     s = rd('shell.html')
     s = s.replace('/*__CSS__*/', rd('page.css').strip())
     s = s.replace('/*__CORE__*/', rd('core.js').strip())
+    s = s.replace('/*__MATCH__*/', rd('match.js').strip())
     s = s.replace('/*__APP__*/', rd('app.js').strip())
     open(os.path.join(ROOT, 'template.html'), 'w', encoding='utf-8').write(s)
 if __name__ == '__main__':

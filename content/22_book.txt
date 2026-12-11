@@ -107,3 +107,77 @@ Can you check your sense of God that way, against something that pushes back whe
 > Yes. Prayers get answered. => E2
 > Yes. The world itself shows Him. => BACK ;; say=I say the world pushes back on my sense of God the way a stove pushes back on my hand.
 # closed
+
+== BPI1 | objection | The servant
+Who do most Jewish readers today say the suffering servant of Isaiah 53 is?
+> The people of Israel. => BPI2
+> I don't know. => BPI2 ;; say=I trust Isaiah 53 as a prophecy of Jesus, and I don't know who the people who kept the book say the servant is.
+> The Messiah. => BPI2 ;; say=I say most Jewish readers today take the servant of Isaiah 53 to be the Messiah.
+# closed
+$ Wikipedia, Isaiah 53, interpretive options concerning the servant's identity | checked
+
+== BPI2 | objection | Whose reading
+If most of the people who kept Isaiah read the servant as their own nation, what makes your reading the right one?
+> The New Testament says so. => BACK ;; say=I read Isaiah 53 as Jesus because the New Testament says so.
+> It fits Jesus too well to be anyone else. => BPW1
+> Older Jewish writings saw the Messiah in it. => BPT1
+# closed
+
+== BPW1 | objection | Did they know it
+Did the gospel writers know the passage, and quote it, when they told the story of Jesus?
+> Yes. => BPW2
+> I don't know. => BPW2
+> No. => BACK ;; say=I say the gospel writers did not know the passages they quote.
+# closed
+$ Acts 8:32-33 and Luke 22:37 quote Isaiah 53. Mark 15:34 and John 19:24 quote Psalm 22. | verse
+
+== BPW2 | objection | Told to fit
+Could a writer who knew the passage tell the story so that it fit?
+> Yes. => BACK ;; say=A writer who knew the old passage could tell the story of Jesus to fit it.
+> No. => BACK ;; say=I say a writer who knew the old passage could not shape his story to fit it.
+
+== BPP1 | objection | The psalm
+Did the gospel writers know Psalm 22 when they told how Jesus died?
+> Yes. => BPW2
+> I don't know. => BPP2
+> No. => BACK ;; say=I say the gospel writers did not know Psalm 22, though they quote it.
+> It says they pierced his hands, and nobody shaped that. => BPP3
+# closed
+$ Mark 15:34 quotes Psalm 22:1. John 19:24 quotes Psalm 22:18. | verse
+
+== BPP2 | objection | Whose words
+When Jesus cries out "My God, my God, why have you forsaken me" (Mark 15:34), whose words is he saying?
+> The first line of Psalm 22. => BPW2
+> I didn't know that. => BPW2 ;; say=I trust Psalm 22 as a prophecy, and I didn't know that Jesus's cry on the cross is its first line.
+
+== BPP3 | objection | One word
+Do most Hebrew copies of that line in Psalm 22 say "pierced", or "like a lion"?
+> Like a lion. => BACK ;; say=Most Hebrew copies of the line I trust say "like a lion", and I read it as "pierced".
+> Pierced. => BACK ;; say=I say most Hebrew copies of Psalm 22 say "pierced" in that line.
+> I don't know. => BACK ;; say=I trust the word "pierced" in Psalm 22, and I don't know what most Hebrew copies say.
+> The oldest copy, from the Dead Sea, says pierced. => BPP4
+# closed
+$ Wikipedia, They have pierced my hands and my feet, the Masoretic reading | checked
+
+== BPP4 | objection | The oldest copy
+Does the word in that Dead Sea copy mean "pierced" for certain, or do scholars still argue over it?
+> They still argue over it. => BACK ;; say=Scholars still argue over the one word in Psalm 22 that I read as "pierced".
+> It certainly means pierced. => BACK ;; say=I say the word in the Dead Sea copy of Psalm 22 certainly means "pierced".
+> I don't know. => BACK ;; say=I trust one word in one old copy of Psalm 22, and I don't know what it means for certain.
+# closed
+$ Wikipedia, They have pierced my hands and my feet, the Nahal Hever reading | checked
+
+== BPT1 | objection | Who suffers
+In the Targum, the old Aramaic reading of Isaiah that names the servant as the Messiah, who suffers?
+> His people. The Messiah wins. => BPT2
+> The Messiah. => BACK ;; say=I say the Messiah suffers in the Targum of Isaiah 53.
+> I don't know. => BPT2 ;; say=I lean on the old Jewish readings of Isaiah 53, and I don't know who suffers in them.
+# closed
+$ University of St Andrews, The Servant-Messiah and the Messiah's servants in Targum Jonathan | checked
+
+== BPT2 | objection | The same chapter
+Did the rabbis who read the servant as the Messiah take him to be Jesus?
+> No. => BACK ;; say=The rabbis who saw the Messiah in Isaiah 53 read the same chapter I read and did not find Jesus in it.
+> Yes. => BACK ;; say=I say the rabbis who saw the Messiah in Isaiah 53 took him to be Jesus.
+> I don't know. => BACK ;; say=I lean on rabbis who saw the Messiah in Isaiah 53, and I don't know whether they took him to be Jesus.
+# closed

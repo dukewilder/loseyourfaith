@@ -1,16 +1,16 @@
 == T0 | start | Start
 Do you believe in God?
-> Yes. => T_REL
-> I believe in something. I can't say what. => T_CERT ;; set certq=there is something ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong ;; set taughtby=the people closest to you
-> I keep my religion's ways. I don't know if it's true. => T_REL ;; set whyq=What is your biggest reason for keeping it
-> No God. I hold to karma, rebirth, fate, or the stars. => K00 ;; set certline=after starting out with no God and holding to something else ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong ;; set taughtby=the people closest to you
-> I used to. I stopped, and the fear stayed. => TX_REL ;; set certline=after starting out not believing and still afraid ;; set whyq=What was your biggest reason for believing
-> I don't know. => T_NON ;; set certline=after starting out not knowing ;; set whyq=What reason for believing do you hear most
-> No. => T_NON ;; set certline=after starting out not believing ;; set whyq=What reason for believing do you hear most
-> Yes. A maker who started it all and does not act. => H0 ;; set certline=after starting out believing in a maker who does not act ;; set whyq=What is your biggest reason for believing ;; say=I believe in a maker who started the world and does not act.
-> No God. A source or energy runs everything. => K00 ;; set certline=after starting out with no God and holding to a source of energy ;; say=I say there is no God, and I say a source runs everything. ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong ;; set taughtby=the people closest to you
-> I keep the commandments and believe, whatever my doubts. => T_REL ;; say=I keep the commandments and believe, whatever my doubts.
-> It depends what you mean by God. => TDEF
+> Yes. => T_REL ;; also=jesus, lord, savior, saviour, christ, allah, christian, muslim, jewish, catholic, believer, i believe, of course
+> I believe in something. I can't say what. => T_CERT ;; set certq=there is something ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong ;; set taughtby=the people closest to you ;; also=higher power, something greater, spiritual, spirituality, something out there, not religious, spiritual but not religious
+> I keep my religion's ways. I don't know if it's true. => T_REL ;; set whyq=What is your biggest reason for keeping it ;; also=practice, observe, cultural, culturally, traditions, for my family
+> No God. I hold to karma, rebirth, fate, or the stars. => K00 ;; set certline=after starting out with no God and holding to something else ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong ;; set taughtby=the people closest to you ;; also=karma, rebirth, reincarnation, fate, astrology, stars, buddhist, buddhism
+> I used to. I stopped, and the fear stayed. => TX_REL ;; set certline=after starting out not believing and still afraid ;; set whyq=What was your biggest reason for believing ;; also=used to, deconverted, left the church, lost my faith, still afraid, still scared, the fear
+> I don't know. => T_NON ;; set certline=after starting out not knowing ;; set whyq=What reason for believing do you hear most ;; also=agnostic, unsure, not sure, no idea, undecided, questioning
+> No. => T_NON ;; set certline=after starting out not believing ;; set whyq=What reason for believing do you hear most ;; also=atheist, don't believe, do not believe
+> Yes. A maker who started it all and does not act. => H0 ;; set certline=after starting out believing in a maker who does not act ;; set whyq=What is your biggest reason for believing ;; say=I believe in a maker who started the world and does not act. ;; also=deist, deism, watchmaker, clockmaker, doesn't intervene, does not intervene, started it
+> No God. A source or energy runs everything. => K00 ;; set certline=after starting out with no God and holding to a source of energy ;; say=I say there is no God, and I say a source runs everything. ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong ;; set taughtby=the people closest to you ;; also=source, pantheist, pantheism, everything is god, the universe is god, consciousness
+> I keep the commandments and believe, whatever my doubts. => T_REL ;; say=I keep the commandments and believe, whatever my doubts. ;; also=commandments, observant, orthodox, mitzvot, halakha
+> It depends what you mean by God. => TDEF ;; also=depends, define god, what do you mean, which god, what is god
 # closed
 % Every reader has a way in. A reader with no God gets a path of their own.
 
@@ -115,24 +115,25 @@ What are you still afraid of?
 == H0 | why | Why do you believe
 {whyq}?
 ~ What other reason is there? || What else makes you believe? || Is there any other reason you believe? || What other reason do you have?
-> I have felt God. => A0 ;; wall=felt
-> My holy book says so. => B0 ;; wall=read
-> I was raised to believe. => C0 ;; wall=taught
-> People I trust say so. My teachers, my leaders, a prophet. => U00 ;; wall=trust
-> The world needs a maker. => D00 ;; wall=figured
-> Prayers get answered. Miracles happen. => E0 ;; wall=happened
-> Jesus rose from the dead. => F0 ;; wall=history ;; show=xn
-> History proves it. => HS0 ;; wall=past
-> It is good for me. Comfort, meaning, right and wrong. => N0 ;; wall=need
-> It is how I live. I don't claim to know. => L0 ;; wall=live
-> I just have faith. => X0 ;; wall=nothing
+> That reason still holds for me. => LHD1 ;; show=laneback
+> I have felt God. => A0 ;; wall=felt ;; also=felt, feel, holy spirit, presence, experience, experienced, touched me, heard god, heard his voice, spoke to me, sensed, chills, born again
+> My holy book says so. => B0 ;; wall=read ;; also=bible, quran, koran, torah, scripture, word of god, gospel, it is written, the book says
+> I was raised to believe. => C0 ;; wall=taught ;; also=grew up, raised, parents, family, childhood, born into, my mom, my dad, my mother, my father, sunday school, brought up
+> People I trust say so. My teachers, my leaders, a prophet. => U00 ;; wall=trust ;; also=pastor, priest, imam, rabbi, elders, mentor, my church, people i trust, my teachers
+> The world needs a maker. => D00 ;; wall=figured ;; also=creation, created, creator, design, designed, designer, fine tuning, fine tuned, first cause, big bang, something from nothing, complexity, complex, dna, laws of physics, accident, by chance, random chance, had a beginning, someone made
+> Prayers get answered. Miracles happen. => E0 ;; wall=happened ;; also=prayer, prayed, answered, miracle, healed, healing, cancer, cured, recovered, a sign
+> Jesus rose from the dead. => F0 ;; wall=history ;; show=xn ;; also=resurrection, rose, risen, empty tomb, 500, appeared, apostles, disciples, died for, martyrs
+> History proves it. => HS0 ;; wall=past ;; also=history, historical, historians, evidence, the jews survived
+> It is good for me. Comfort, meaning, right and wrong. => N0 ;; wall=need ;; also=meaning, purpose, comfort, hope, peace, happy, morality, moral, right and wrong, good and evil, values, without god, nihilism, makes me better, changed my life
+> It is how I live. I don't claim to know. => L0 ;; wall=live ;; also=way of life, how i live, practice, tradition, culture
+> I just have faith. => X0 ;; wall=nothing ;; also=faith, just believe, i just do, no reason, don't need reasons
 > All of my reasons together. => XC0 ;; show=walked
 > I have no reasons left. => W0 ;; show=walked ;; say=I have no reasons left.
 > Those are all my reasons. I stand by them. => HR1 ;; show=walked
-> Signs, energy, the universe. => K00 ;; set sg=1 ;; hide=sg
+> Signs, energy, the universe. => K00 ;; set sg=1 ;; hide=sg ;; also=energy, signs, vibes, manifest, manifestation, synchronicity
 > Karma and rebirth, under God. => K0 ;; show=hin ;; set kh=1 ;; hide=kh
-> I came to it as an adult. Looking into it convinced me. => VC1 ;; set cv=1 ;; hide=cv
-> God is beyond words. No answer here can hold Him. => GBW1 ;; ret=HUB ;; set bw=1 ;; hide=bw
+> I came to it as an adult. Looking into it convinced me. => VC1 ;; set cv=1 ;; hide=cv ;; also=convert, converted, as an adult, was an atheist, looked into it, studied, researched, investigated
+> God is beyond words. No answer here can hold Him. => GBW1 ;; ret=HUB ;; set bw=1 ;; hide=bw ;; also=beyond words, ineffable, indescribable, can't describe, mystery
 >? Something else. => S0 ;; set s0=1 ;; hide=s0
 # hub
 % Eleven kinds of reason. Each one, once answered, drops off the list.

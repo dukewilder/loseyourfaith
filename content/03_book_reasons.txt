@@ -76,7 +76,10 @@ Why not?
 Which prophecy do you trust most?
 @input proph | The one I trust most is
 > Done. => BP6
+> Isaiah 53, the servant who suffers. => BPI1 ;; set bpi=1 ;; hide=bpi
+> Psalm 22, his pierced hands and feet. => BPP1 ;; set bpp=1 ;; hide=bpp
 > I can't name one. => B1 ;; say=I say the prophecies came true, and I can't name one I trust.
+# closed
 
 == BP6 | book | Who told you
 Who told you that what you wrote, "{proph}", was written before the thing happened?

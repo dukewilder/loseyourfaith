@@ -62,96 +62,99 @@ christian | If Christianity went from a few followers to the state religion of R
 [objections]
 # About these questions
 None of the answers fit me. => OWN1
-I'm scared. I want to stop. => OS1
-I don't want to answer this one. => SKP1
-Your test fails its own test. => P6CK1
-This is the devil talking. => OD1
-You take verses out of context. => OC1
-Smarter people than me have answered this. => OA1
-Who are you to question God? => OW1
-You just want to sin. You're angry at God. => ON1
-These questions are one-sided. => OBI1
-What would you put in its place? => ONP1
-Leaving is against the law where I live. => OLAW1
+I'm scared. I want to stop. => OS1 ;; also=scared, afraid, frightened, anxious, anxiety, panic, want to stop, quit, upset, uncomfortable
+I don't want to answer this one. => SKP1 ;; also=skip, rather not answer, won't answer, refuse to answer, next question, don't want to answer, not answering
+Your test fails its own test. => P6CK1 ;; also=self refuting, self-refuting, own test, double standard, hypocritical, hypocrisy, apply it to yourself, same questions to atheism
+This is the devil talking. => OD1 ;; also=devil, satan, satanic, lucifer, the evil one, tempting me, temptation
+You take verses out of context. => OC1 ;; also=context, out of context, cherry pick, cherry picking, cherrypicking, misquote, misquoting, misread, misreading, misinterpret, misinterpreting, misinterpretation, mistranslated, mistranslation, bad translation, original greek, original hebrew
+Smarter people than me have answered this. => OA1 ;; also=smarter, scholars, theologians, apologists, apologetics, experts, already been answered, been answered, church fathers
+Who are you to question God? => OW1 ;; also=question god, questioning god, how dare, arrogant, arrogance, prideful, pride, who are you
+You just want to sin. You're angry at God. => ON1 ;; also=want to sin, sinful, angry, anger, rebel, rebellion, rebellious, hate god, hating god, mad at god, bitter
+These questions are one-sided. => OBI1 ;; also=one sided, one-sided, biased, bias, slanted, unbalanced, propaganda
+What would you put in its place? => ONP1 ;; also=put in its place, replace it with, nihilism, nihilist, meaningless, no meaning, hopeless, no hope, what is left
+Leaving is against the law where I live. => OLAW1 ;; also=against the law, illegal, apostasy, apostate, blasphemy law, prison, executed, death penalty, arrested
 The answers put words in my mouth. => OWM1
 The name tells me this is rigged. => OTN1
-Whoever made this wants me to lose my faith. => OTN1
+Whoever made this wants me to lose my faith. => OTN1 ;; also=agenda, atheist propaganda, made to make me, designed to make, motive, your motives, ai, chatgpt, computer, bot, robot
 A computer wrote these questions. => OTN1
-These questions assume there is no God. => OAS1
-These questions mock my faith. => OMK1
-Your sources are biased. => OSRC1
-This is just a website. It can't judge faith. => OQZ1
-I've heard all these questions before. => OHB1
-My faith has survived harder questions than these. => OSV1
-You haven't proved anything. => OPV1
-These are leading questions. => OWM1
-Where a belief came from doesn't make it false. => GEN1
-These questions are too simple. => SIM1
-You left out the strongest reasons. => SLM1
-I don't have time for this. => OTM1
+These questions assume there is no God. => OAS1 ;; also=assume, assumes, assuming, assumption, presuppose, presupposes, presupposition, begging the question, begs the question, already decided, naturalism, materialism, materialist
+These questions mock my faith. => OMK1 ;; also=mock, mocking, mockery, insult, insulting, disrespectful, disrespect, offensive, condescending, smug, sneering, ridicule, contempt
+Your sources are biased. => OSRC1 ;; also=sources, source, citations, citation, wikipedia, references
+This is just a website. It can't judge faith. => OQZ1 ;; also=website, a website, online, internet, an app, can't judge, cannot judge
+I've heard all these questions before. => OHB1 ;; also=heard before, heard it all, heard all this, heard these, old arguments, same old, tired arguments, nothing new, recycled
+My faith has survived harder questions than these. => OSV1 ;; also=survived, harder questions, tougher questions, stronger faith, been through worse
+You haven't proved anything. => OPV1 ;; also=proved nothing, proven nothing, prove anything, proves nothing, no proof, not proof, doesn't prove, didn't prove, haven't proved
+These are leading questions. => OWM1 ;; also=leading, loaded, false dichotomy, dichotomy, false choice, false dilemma, dilemma, either or, black and white, binary, straw man, strawman, gotcha, trick question, words in my mouth, twisting my words, twist my words, bad options, bad choices, wrong options
+Where a belief came from doesn't make it false. => GEN1 ;; also=genetic fallacy, where it came from, doesn't make it false, does not make it false, how i came to it
+These questions are too simple. => SIM1 ;; also=simple, simplistic, shallow, oversimplified, oversimplify, nuance, nuanced, complicated, more complex, childish, naive, sophomoric, superficial
+You can't capture this with multiple choice. => MCQ1 ;; also=multiple choice, form fields, checkboxes, check boxes, can't capture, cannot capture, can't be captured, quiz, survey, the options, the choices, not enough options, none of the options, none of the choices, answers don't fit, doesn't fit, choices are limited, options are limited
+You left out the strongest reasons. => SLM1 ;; also=strongest, best arguments, best argument, steelman, steel man, left out, aquinas, plantinga, william lane craig, kalam, ontological, cosmological, teleological, moral argument, contingency, five ways
+I don't have time for this. => OTM1 ;; also=no time, too long, takes too long, busy, don't have time
 My objection isn't on this list. => OR1
 # About how I know
-I was an atheist, and I came to it on my own. => VC1
-I converted as an adult. => VC1
-Faith is a gift. You can't argue it away. => OGF1
-Logic itself comes from God. => DL1
-If my mind can fool me, so can yours. => PB1
+I was an atheist, and I came to it on my own. => VC1 ;; also=used to be an atheist, former atheist, ex atheist, ex-atheist, was an atheist, was agnostic, on my own, came to faith, became a christian, became a believer, born again, found god, found jesus
+I converted as an adult. => VC1 ;; also=convert, converted, conversion, as an adult
+Faith is a gift. You can't argue it away. => OGF1 ;; also=gift, grace, gift of faith, gift from god, argue it away
+Logic itself comes from God. => DL1 ;; also=laws of logic, logic, reason itself, rationality, presuppositional, transcendental argument
+If my mind can fool me, so can yours. => PB1 ;; also=your mind, you too, same applies, cuts both ways, you could be fooled, you are deceived, your brain
 Faith can't be tested by questions. => FTQ1
-It's about my community, not about being true. => L0
-I just know. => GJK1
-I believe it by faith. => GFA1
-God is beyond words. => GBW1
-Human reason can't judge God. => GRL1
-It's a symbol. It isn't meant literally. => GSY1
-My religion teaches it, and that is enough. => GAU1
-I'll find out when I die. => GDI1
-So what? I still believe. => GSW1
-God is love. That is all I need to know. => GLO1
-It's between me and God. It can't be shared. => GPR1
-I don't need answers. I trust Him. => GTR1
-It's true at a deeper level. => GLV1
-You shouldn't put God to the test. => GTS1
-Other religions are the devil's work. => GDV1
+It's about my community, not about being true. => L0 ;; also=community, culture, cultural, tradition, traditions, heritage, belonging, belong, identity, my people
+I just know. => GJK1 ;; also=just know, know in my heart, in my heart, deep down, i know it, i know god is real, i know he is real, certainty
+I believe it by faith. => GFA1 ;; also=by faith, through faith, faith alone, take it on faith, leap of faith, i have faith
+God is beyond words. => GBW1 ;; also=beyond words, ineffable, indescribable, can't describe, cannot describe, words fail, put into words, beyond description, beyond language, transcends language
+Human reason can't judge God. => GRL1 ;; also=human reason, our reason, human understanding, beyond human understanding, beyond our understanding, beyond understanding, comprehend, finite mind, finite minds, too small, our minds, limited minds, ways are higher, higher than our ways
+It's a symbol. It isn't meant literally. => GSY1 ;; also=symbol, symbolic, symbolically, metaphor, metaphorical, metaphorically, allegory, allegorical, not literal, not literally, literal, literally, poetry, poetic, myth, mythology, figurative, figuratively
+My religion teaches it, and that is enough. => GAU1 ;; also=church teaches, religion teaches, my church says, catechism, magisterium, the pope, my imam, my pastor, my priest, my rabbi
+I'll find out when I die. => GDI1 ;; also=when i die, after i die, after death, find out, we will see, when we die
+So what? I still believe. => GSW1 ;; also=so what, still believe, doesn't matter, don't care, whatever, irrelevant
+God is love. That is all I need to know. => GLO1 ;; also=god is love, god's love, his love, god loves, loves me, love of god
+It's between me and God. It can't be shared. => GPR1 ;; also=personal, private, between me and god, between me and him, personal relationship, can't be shared, cannot be shared
+I don't need answers. I trust Him. => GTR1 ;; also=trust him, trust god, trust in god, don't need answers, no need for answers, he knows best, god knows best
+It's true at a deeper level. => GLV1 ;; also=deeper level, deeper truth, deeper meaning, spiritual truth, spiritually true, deeper sense, mystical truth, higher truth
+You shouldn't put God to the test. => GTS1 ;; also=test god, testing god, put god to the test, tempt god, tempting god
+Other religions are the devil's work. => GDV1 ;; also=false religions, false gods, other gods, devil's work, deceived by satan, pagan, paganism, idols, idolatry, cults, cult
 # About God
-My religion has the marks of the true one. => P9MK1
-The Bible says this would look foolish to unbelievers. => P8FO1
-I have seen it done in public, with doubters watching. => P8PS1
-All history is stories we were told. => P8HI1
-Faith goes beyond reason. It never goes against it. => P8FR1
-The mind can't tell God from itself, so God sent a guide. => P8GD1
-Everyone has their own path. => P8PA1
-The oral law tells me what each verse means. => P8OL1
-Disagreeing doesn't mean nobody is right. => P6RF1
-Religions are ten words for one water. => P6WA1
-Answers that clash are what mystery looks like. => M5OMY1
-You can't prove there is no God. => OB1
-God works in mysterious ways. => OM1
-God hides so that faith stays free. => OH1
-Science can't explain everything. => OG1
-God has a plan. Everything happens for a reason. => OER1
-Suffering comes from free will. => OE1
-Love has to be free. That is why there is hell. => FRE1
-God is beyond logic. => OLG1
-You can't see wind or love either. => OV1
+My religion has the marks of the true one. => P9MK1 ;; also=true church, true religion, one true, only true, the only religion, only way, the only way
+The Bible says this would look foolish to unbelievers. => P8FO1 ;; also=foolish, foolishness, fools, wisdom of the world, worldly wisdom, corinthians
+I have seen it done in public, with doubters watching. => P8PS1 ;; also=in public, crowd, saw a miracle, saw a healing, witnessed a miracle, witnessed a healing, saw it happen, i saw it
+All history is stories we were told. => P8HI1 ;; also=historians, julius caesar, caesar, alexander the great, ancient history, all history
+Faith goes beyond reason. It never goes against it. => P8FR1 ;; also=beyond reason, above reason, not against reason, reasonable faith, faith and reason, compatible with reason
+The mind can't tell God from itself, so God sent a guide. => P8GD1 ;; also=sent a guide, sent a prophet, sent prophets, revelation, god revealed, revealed himself
+Everyone has their own path. => P8PA1 ;; also=own path, own way, own journey, journey, different paths, everyone is different, different for everyone, whatever works
+The oral law tells me what each verse means. => P8OL1 ;; also=oral law, oral torah, talmud, rabbis, rabbinic, mishnah
+Disagreeing doesn't mean nobody is right. => P6RF1 ;; also=disagree, disagreement, disagreeing, someone is right, one of them is right, people disagree
+Religions are ten words for one water. => P6WA1 ;; also=all religions, same god, all the same, many paths, many names, all paths, all lead to god, different names
+Answers that clash are what mystery looks like. => M5OMY1 ;; also=paradox, paradoxes, both true, contradiction is a mystery, tension
+You can't prove there is no God. => OB1 ;; also=prove there is no god, prove god doesn't exist, prove god does not exist, prove he doesn't exist, disprove, disproved, burden of proof, prove a negative, absence of evidence
+God works in mysterious ways. => OM1 ;; also=mysterious ways, mysterious, works in mysterious, his ways
+God hides so that faith stays free. => OH1 ;; also=hidden, hides, hiddenness, show himself, reveal himself, appear to everyone, why doesn't god show
+Science can't explain everything. => OG1 ;; also=science can't explain, can't explain everything, science doesn't know, consciousness, big bang, before the big bang, where did everything come from, scientism
+God has a plan. Everything happens for a reason. => OER1 ;; also=god's plan, his plan, a plan, happens for a reason, purpose, destiny, fate
+Suffering comes from free will. => OE1 ;; also=suffering, problem of evil, why does god allow, bad things happen, pain, evil exists
+Love has to be free. That is why there is hell. => FRE1 ;; also=free will, freely, free choice, choose god, choose him, love has to be free, forced to love, robots, puppets
+God is beyond logic. => OLG1 ;; also=beyond logic, above logic, logic doesn't apply, illogical, transcends logic, not bound by logic
+You can't see wind or love either. => OV1 ;; also=wind, can't see, cannot see, invisible, unseen, gravity, can't see love
 # About belief
-Atheists have faith too. => OF1
-Better safe than sorry. => OP1
-Billions believe. They can't all be wrong. => OMB1
-Great scientists believed. => OSB1
-Atheists have killed millions. => OK1
-My religion does so much good. => OGD1
-It makes me happy. => OHP1
+Atheists have faith too. => OF1 ;; also=atheists have faith, takes faith, takes more faith, faith to be an atheist, atheism is a religion, atheism is faith, faith in science
+Better safe than sorry. => OP1 ;; also=pascal, pascal's wager, wager, better safe, safe than sorry, nothing to lose, just in case, insurance, what do i lose, lose nothing
+Billions believe. They can't all be wrong. => OMB1 ;; also=billions, billion, millions believe, most people, majority, everyone believes, so many people, most of the world
+Great scientists believed. => OSB1 ;; also=newton, einstein, galileo, kepler, francis collins, great scientists, scientists believed, scientists believe, many scientists, lemaitre, mendel, faraday
+Atheists have killed millions. => OK1 ;; also=stalin, mao, pol pot, hitler, communism, communist, soviet, atheist regimes, gulag, killed millions
+My religion does so much good. => OGD1 ;; also=charity, charities, hospitals, does good, do good, good works, helps people, feeds the poor, makes people better
+It makes me happy. => OHP1 ;; also=happy, happiness, joy, joyful, peace, peaceful, comfort, comforting, helps me, gives me hope
 # About me
-What if I'm wrong? Hell is forever. => FH1
-It's true for me. => OT1
-It's a relationship. Religion is man-made. => AR1
-People who leave were never real believers. => OL1
-I have seen evil spirits. => ODM1
-People have died and come back. => AN1
+What if I'm wrong? Hell is forever. => FH1 ;; also=what if i'm wrong, what if you're wrong, hell is forever, eternity, eternal, forever, hell, burn in hell, damned, damnation, eternal punishment
+It's true for me. => OT1 ;; also=true for me, true to me, my truth, subjective, my own truth, personal truth
+It's a relationship. Religion is man-made. => AR1 ;; also=relationship, not a religion, not religion, man made, manmade, organized religion
+People who leave were never real believers. => OL1 ;; also=never real, never truly, weren't real, never were christians, no true scotsman, true scotsman, fake christians, never saved, weren't saved
+I have seen evil spirits. => ODM1 ;; also=demon, demons, possessed, possession, exorcism, exorcisms, evil spirit, evil spirits, ghost, ghosts, haunted, spiritual warfare
+People have died and come back. => AN1 ;; also=near death, near-death, nde, ndes, died and came back, came back to life, clinically dead, flatlined, saw heaven, saw the light, out of body, heaven is for real
 # About the Bible
-Its prophecies came true. => BP1
-It has no contradictions. => BE1
-Digging has proved it right. => BA1
-It was copied with care, and the old copies agree. => PRS1
-Israel came back in 1948, as the prophets said. => IS1
-The Shroud of Turin shows he rose. => SHR1
+Its prophecies came true. => BP1 ;; also=prophecy, prophecies, prophesied, fulfilled, fulfillment, foretold, predicted, predictions, came true
+Isaiah 53 describes Jesus. => BPI1 ;; also=isaiah 53, isaiah, suffering servant
+Psalm 22 foretold the cross. => BPP1 ;; also=psalm 22, psalm, pierced, pierced hands, cast lots, my god my god
+It has no contradictions. => BE1 ;; also=contradiction, contradictions, contradicts, contradict, inerrant, inerrancy, infallible, no mistakes, no errors, without error
+Digging has proved it right. => BA1 ;; also=archaeology, archeology, archaeological, archeological, archaeologists, archaeologist, digging, excavation, excavations, jericho, hittites, pool of siloam, tel dan
+It was copied with care, and the old copies agree. => PRS1 ;; also=copyist, copyists, scribes, scribe, scribal, manuscripts, manuscript, copies, copied, copying, transmission, preserved, dead sea scrolls, textual
+Israel came back in 1948, as the prophets said. => IS1 ;; also=israel, 1948, jews returned, return of the jews, regathered, regathering, nation reborn, israel became a nation
+The Shroud of Turin shows he rose. => SHR1 ;; also=shroud, turin, burial cloth

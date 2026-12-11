@@ -6,7 +6,7 @@ What is your answer, in your own words?
 
 == OWN1N | objection | No words for it
 If you can't put an answer in words, how can you tell it is true?
-> I can't. => BACK ;; say=I have an answer I can't put in words, and I can't tell if it is true.
+> I can't. => SKIP ;; say=I have an answer I can't put in words, and I can't tell if it is true.
 > I just can. => GJK1 ;; say=I have an answer I can't put in words, and I can tell it is true.
 
 == OWN2 | objection | Could it be wrong
@@ -18,35 +18,35 @@ Is "{ownans}" something a person could be wrong about?
 
 == OWN3 | objection | What would show it
 What would show you that you are wrong about it?
-> Something could, and I would want to know. => BACK ;; say=I answered "{ownans}", and I would want to know if it is wrong.
+> Something could, and I would want to know. => SKIP ;; say=I answered "{ownans}", and I would want to know if it is wrong.
 > Nothing could. => OWN4
 
 == OWN4 | objection | Held the same way
 Could a believer in {rfaith} hold his own answer the same way, so that nothing could show it wrong?
-> Yes. => BACK ;; say=I answered "{ownans}", nothing could show it wrong, and a believer in {rfaith} can hold his answer the same way.
+> Yes. => SKIP ;; say=I answered "{ownans}", nothing could show it wrong, and a believer in {rfaith} can hold his answer the same way.
 > No. => OWN4B
 
 == OWN4B | objection | What stops him
 What would stop him?
-> I don't know. => BACK ;; say=Nothing could show my answer wrong, and I don't know what stops a believer in {rfaith} from holding his the same way.
-> He would be wrong, and I am right. => BACK ;; say=Nothing could show my answer wrong, and a believer in {rfaith} who holds his that way is wrong.
+> I don't know. => SKIP ;; say=Nothing could show my answer wrong, and I don't know what stops a believer in {rfaith} from holding his the same way.
+> He would be wrong, and I am right. => SKIP ;; say=Nothing could show my answer wrong, and a believer in {rfaith} who holds his that way is wrong.
 
 == OWN5 | objection | Tells what is real
 If no one could be wrong about it, does it tell anyone what is real?
-> Yes. => BACK ;; say=No one could be wrong about "{ownans}", and it tells what is real.
-> No. => BACK ;; say=My answer, "{ownans}", tells no one what is real.
+> Yes. => SKIP ;; say=No one could be wrong about "{ownans}", and it tells what is real.
+> No. => SKIP ;; say=My answer, "{ownans}", tells no one what is real.
 
 == OWN6 | objection | A feeling
 Do believers in {rfaith} have that same feeling about {rfaith}?
 > Yes. => OWN6B
-> No. => BACK ;; say=I answered with a feeling, and I say believers in {rfaith} don't feel it about {rfaith}.
-> I don't know. => BACK ;; say=I answered with a feeling, and I don't know if believers in {rfaith} feel it too.
+> No. => SKIP ;; say=I answered with a feeling, and I say believers in {rfaith} don't feel it about {rfaith}.
+> I don't know. => SKIP ;; say=I answered with a feeling, and I don't know if believers in {rfaith} feel it too.
 # closed
 
 == OWN6B | objection | Which one it shows
 Does the feeling show which of you is right?
-> No. => BACK ;; say=Believers in {rfaith} have the feeling I answered with, and it doesn't show which of us is right.
-> Yes. It shows I am. => BACK ;; say=Believers in {rfaith} have the same feeling I do, and mine shows I am right.
+> No. => SKIP ;; say=Believers in {rfaith} have the feeling I answered with, and it doesn't show which of us is right.
+> Yes. It shows I am. => SKIP ;; say=Believers in {rfaith} have the same feeling I do, and mine shows I am right.
 
 == TDEF | start | What you mean by God
 Is there any meaning of the word God that you would say yes to?
@@ -242,8 +242,10 @@ Which question had a true answer too deep for any of its choices?
 
 == SKP1 | objection | This one
 Is there an answer here you don't want to give, or no answer you could give?
-> An answer I don't want to give. => BACK ;; say=There is an answer here I don't want to give.
-> No answer I could give. => OWN1
+> An answer I don't want to give. => SKIP ;; say=Asked "{leftq}", I had an answer I didn't want to give.
+> No answer I could give. => SKIP ;; say=Asked "{leftq}", I had no answer I could give.
+> I don't know enough to answer it. => SKIP ;; say=Asked "{leftq}", I didn't know enough to answer.
+# closed
 
 == GEN1 | objection | Where it came from
 Does where a belief came from show that it is true?
@@ -260,3 +262,29 @@ What does yours have that his doesn't?
 @input strong | Only mine has
 > Done. => SLM2
 > I can't put it in words. => BACK ;; say=I say my belief has something his doesn't, and I can't put it in words.
+
+== MCQ1 | objection | What the choices left out
+What answer did the choices leave out?
+@input ownans | The answer they left out is
+> Done. => OWN2
+> I can't put it in words. => OWN1N
+> It is beyond any words. => GBW1
+# closed
+
+== LHD1 | why | Still holds
+After what you said about "{lanewhat}", what still makes it a reason to believe?
+@input lanehold | It still holds because
+> Done. => LHD2
+> I can't say. => HUB ;; say=I say "{lanewhat}" still holds, and after my answers I can't say why.
+# closed
+
+== LHD2 | why | The same way
+You say "{lanewhat}" holds because "{lanehold}". Could a believer in {rfaith} say that about his own reason just as well?
+> Yes. => HUB ;; say=I say "{lanewhat}" still holds because "{lanehold}", and a believer in {rfaith} could say the same about his.
+> No. => LHD3
+
+== LHD3 | why | What stops him
+What stops him?
+@input lanestop | What stops him is
+> Done. => HUB ;; say=I say "{lanewhat}" still holds because "{lanehold}", and a believer in {rfaith} can't say the same because "{lanestop}".
+> I don't know. => HUB ;; say=I say "{lanewhat}" still holds because "{lanehold}", and I don't know what stops a believer in {rfaith} from saying the same.

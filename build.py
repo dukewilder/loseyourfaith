@@ -12,7 +12,7 @@ OUT = os.path.join(ROOT, "out")
 FC = os.path.join(ROOT, "factcheck")
 os.makedirs(OUT, exist_ok=True)
 
-PSEUDO = {"HUB": "H0", "BACK": "H0", "CLEAR": "T0", "AGAIN": "H0"}  # BACK modeled as hub for graph checks
+PSEUDO = {"HUB": "H0", "BACK": "H0", "CLEAR": "T0", "AGAIN": "H0", "SKIP": "H0"}  # BACK modeled as hub for graph checks
 GATE = None  # set from the node flagged gate
 START = "T0"
 END = "END"
@@ -46,8 +46,12 @@ def parse_meta(path):
             if line.startswith("# "):
                 cat = line[2:].strip()
                 continue
-            t, to = [x.strip() for x in line.rsplit("=>", 1)]
-            meta["objections"].append({"t": t, "to": to, "cat": cat})
+            t, rest = [x.strip() for x in line.rsplit("=>", 1)]
+            to, *ex = [x.strip() for x in rest.split(";;")]
+            ob = {"t": t, "to": to, "cat": cat}
+            for e in ex:
+                if e.startswith("also="): ob["also"] = e[5:].strip()
+            meta["objections"].append(ob)
     return meta
 
 
@@ -79,6 +83,8 @@ def parse_opt(line, where):
             opt["empty"] = s[6:].strip()
         elif s.startswith("ret="):
             opt["ret"] = s[4:].strip()
+        elif s.startswith("also="):
+            opt["also"] = s[5:].strip()
         else:
             errors.append(f"{where}: unknown option meta '{s}'")
     return opt
@@ -536,6 +542,11 @@ def main():
             with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
                 f.write(art)
         site_pack.write_site(ROOT, html.replace("/*__TREE__*/null", page_tree.replace("</", "<\\/")), fonts)
+        import shutil
+        for d in (os.path.join(ROOT, "site", "m"), os.path.join(pub, "m"), os.path.join(OUT, "m")):
+            os.makedirs(d, exist_ok=True)
+            for fn in ("vocab.txt", "emb.bin", "NOTICE.txt"):
+                shutil.copyfile(os.path.join(ROOT, "model", fn), os.path.join(d, fn))
 
     with open(os.path.join(OUT, "audit.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(errors + [""] + lint_out) + "\n")
