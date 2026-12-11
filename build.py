@@ -85,6 +85,8 @@ def parse_opt(line, where):
             opt["ret"] = s[4:].strip()
         elif s.startswith("also="):
             opt["also"] = s[5:].strip()
+        elif s.startswith("only="):
+            opt["only"] = s[5:].strip()
         else:
             errors.append(f"{where}: unknown option meta '{s}'")
     return opt

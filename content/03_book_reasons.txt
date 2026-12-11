@@ -472,10 +472,10 @@ How does it tell you that?
 
 == E0 | prayer | A yes
 When you pray for something and get it, what does that show?
-> That God answered. => EC1
-> Nothing. It might have happened anyway. => HUB ;; say=I said prayers get answered, and what I pray for might have happened anyway.
+> That God answered. => EC1 ;; also=god heard me, he heard me, he listens, he answers, god answers, he answered, it shows god cares, god is faithful, god is good, god provides, he provides, answered prayer
+> Nothing. It might have happened anyway. => HUB ;; say=I said prayers get answered, and what I pray for might have happened anyway. ;; also=coincidence, could be coincidence, luck, chance, random, it would have happened anyway, probability, confirmation bias, nothing really
 > Someone was healed. => EH1
-> I saw a miracle. => EM0
+> I saw a miracle. => EM0 ;; also=miracles, a miracle, miraculous, it was a miracle
 > I get signs. => AR2
 > My biggest prayer was not answered. => E1 ;; also=never came, wasn't answered, not answered, never answered, unanswered, didn't get it, never got it
 > I pray most when I'm scared. => PS1
@@ -483,7 +483,7 @@ When you pray for something and get it, what does that show?
 > Tens of thousands saw the sun move at Fatima. => Q8A27 ;; show=cath
 > Every year the holy fire comes down at Jerusalem before thousands. => Q9A1 ;; show=apos
 > A saint's body did not decay, or an icon gave off oil. => Q9A4 ;; show=apos
->? I don't pray to get things. I pray to be near God. => EN1
+>? I don't pray to get things. I pray to be near God. => EN1 ;; also=i pray to be close to god, prayer is about relationship, i pray to know him, his will, thy will be done, not my will, i pray for guidance, i pray to be near him, relationship
 
 == E1 | prayer | A no
 When you pray and don't get it, what does that show?

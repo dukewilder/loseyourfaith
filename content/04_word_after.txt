@@ -966,12 +966,12 @@ What stops them from giving it?
 
 == Z0 | after | How sure now
 How sure are you now, {certline}?
-> Just as sure. => Z1 ;; also=same as before, no change, unchanged, still the same, the same
-> Less sure. => Z2 ;; also=less sure, not as sure, a bit less, shaken, doubting
-> I don't believe it anymore. => Z3 ;; also=don't believe anymore, do not believe anymore, not anymore, i stopped believing, lost it
+> Just as sure. => Z1 ;; also=same as before, no change, unchanged, still the same, the same, just as sure, still sure, still positive, still certain, still 100, nothing changed, hasn't changed, has not changed, same as when i started, as sure as ever, as sure as before, still completely sure, still totally sure, no different ;; only=same, sure, positive, certain, 100, 100 percent, completely, totally, absolutely, very sure, still, unchanged, steady, solid, firm, the same, as before
+> Less sure. => Z2 ;; also=less sure, not as sure, a bit less, shaken, doubting, less certain, less confident, a little less, a lot less, somewhat less, less than before, less than i was, i have doubts now, some doubts, more doubts, more doubtful, not so sure now, not as certain, it dropped, went down, lower now, i have doubts, have some doubts, doubts now, a bit less sure, a little less sure, less sure now ;; only=less, lower, down, shaken, shaky, doubtful, unsure now, not as much, a bit less, a little less, somewhat less, much less, way less
+> I don't believe it anymore. => Z3 ;; also=don't believe anymore, do not believe anymore, not anymore, i stopped believing, lost it, i do not believe it now, i do not believe now, not at all now, i lost my faith, lost my faith, faith is gone, it is gone, no longer believe, i no longer believe ;; only=zero, 0, none, not at all, gone, no longer, i do not, not anymore, nope not anymore
 > I never did. => END ;; set never=1
-> More sure. => Z1 ;; say=After these questions I am more sure than when I started. ;; also=more sure, surer, stronger, more certain
-> Just as sure, and I could be wrong. => ZW1
+> More sure. => Z1 ;; say=After these questions I am more sure than when I started. ;; also=more sure, surer, stronger, more certain, more confident, more than ever, even more, more sure than before, stronger than before, my faith is stronger, it grew ;; only=more, higher, up, stronger, even more, more so, more than before
+> Just as sure, and I could be wrong. => ZW1 ;; also=could be wrong, might be wrong, i could be wrong, but i could be wrong, open to being wrong, i might be wrong, could be mistaken, might be mistaken, open to it
 > I was never sure, and I am not now. => END ;; say=I was never sure, and I am not sure now.
 # closed
 
@@ -1075,8 +1075,8 @@ Could a believer in {rfaith} answer the hardest question his own way, with his o
 
 == Z2 | after | What moved you
 What moved you?
-> My own answers. => Z5 ;; say=My own answers made me less sure.
-> A fact I had never heard. => Z5 ;; say=One fact I had never heard made me less sure.
+> My own answers. => Z5 ;; say=My own answers made me less sure. ;; also=the questions, answering the questions, my answers, thinking it through, thinking about it, my own thinking, working through it, my own reasoning, the way i answered, what i said
+> A fact I had never heard. => Z5 ;; say=One fact I had never heard made me less sure. ;; also=something i learned, learning, what i learned, new information, new info, the facts, a fact, history, the history, the evidence, sources, something new
 > I'm not sure. => Z5 ;; set moved=1
 # closed
 

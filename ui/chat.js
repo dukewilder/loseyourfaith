@@ -73,14 +73,17 @@ function makeChat(core, match, HIDECAT){
     S.log.push({k: 'a', t: text, read: null, how: 'clar'});
     S.clar = {text: text, c: cands};
     const ts = cands.map(c => '“' + bare(c.t) + '”');
-    S.log.push({k: 'c', t: 'Do you mean ' + (ts.length > 1 ? ts.slice(0, -1).join(', ') + ' or ' + ts[ts.length - 1] : ts[0]) + '?'});
+    S.log.push({k: 'c', t: 'Do you mean ' + (ts.length > 1 ? ts.slice(0, -1).join(', ') + ' or ' + ts[ts.length - 1] : ts[0]) + '?', o: cands.map(c => bare(c.t))});
     return 'clarify';
   }
   const ORD = {'1': 0, one: 0, first: 0, 'the first': 0, '2': 1, two: 1, second: 1, 'the second': 1, '3': 2, three: 2, third: 2, 'the third': 2, '4': 3, four: 3, fourth: 3, 'the fourth': 3, '5': 4, five: 4, fifth: 4, last: -1, 'the last': -1};
   function ordinal(text, len){ const t = text.toLowerCase().replace(/[.!?"']/g, '').replace(/ one$/, '').trim(); if (!(t in ORD)) return -2; const i = ORD[t]; return i < 0 ? len - 1 : (i < len ? i : -2); }
   const NEITHER = /^(neither|none|none of (them|those|these)|not (any|one) of (them|those|these)|something else|other|another one|nope,? neither|no,? neither)\b/i;
+  /* "I mean positive", "like I said, 100" */
+  const RESTATE = /^((no|well|um+|uh+|ok|okay)[,.!]?\s+)?(i mean|i meant|i said|like i said|as i said|i'?m saying|i am saying|what i mean is|what i meant was|i already said|i just said|i told you|i'?m telling you|i am telling you|again|i mean to say)\b[,:.!]?\s*/i;
   function inClar(S, text){
-    const n = core.N[S.cur], cl = S.clar;
+    const n = core.N[S.cur], cl = S.clar, typed = text;
+    text = text.replace(RESTATE, '').trim() || typed;
     const list = cl.c.map(x => x.obj ? {t: x.t, obj: x.obj, cat: x.cat} : (x.raw ? {t: x.t, raw: true, i: -1} : Object.assign({}, n.opts[x.i], {t: x.t, i: x.i})));
     let pick = null; const k = ordinal(text, list.length);
     const yn = list.length === 1 ? match.polarity(text) : '';
@@ -103,6 +106,16 @@ function makeChat(core, match, HIDECAT){
       if (real) return take(S, real, text, undefined, orig);
     }
     S.clar = null;
+    /* None of the offered readings fit: read the reply as a fresh answer to the question itself. */
+    if (!cl.fresh && !NEITHER.test(text) && text.toLowerCase() !== String(orig).toLowerCase()){
+      const keep = S.log.length;
+      const r = answer0(S, text);
+      for (let i = S.log.length - 1; i >= keep; i--) if (S.log[i].k === 'a'){ if (S.log[i].t === text) S.log[i].t = typed; break; }
+      if (r !== 'clarify') return r;
+      const same = S.clar && S.clar.c.length === cl.c.length && S.clar.c.every((x, j) => x.t === cl.c[j].t);
+      if (!same){ S.clar.fresh = 1; S.clar.tries = cl.tries; return r; }
+      S.log.splice(keep); S.hist.pop(); S.clar = null;
+    }
     if (n.sec === 'start' || !core.N.OWN2){
       const opts = core.opts(S).filter(o => !o.raw), other = opts.find(o => o.e);
       if (other) return take(S, other, text, undefined, orig);
@@ -211,6 +224,12 @@ function makeChat(core, match, HIDECAT){
     const opts = core.opts(S).filter(o => !o.raw);
     const ident = IDENT.test(ct) && !/^T_(REL|XN|OTH)$|^TX_REL$/.test(S.cur);
     const gib = !match.known(ct) || !/[a-z0-9]/i.test(ct);
+    /* "I'm an atheist" is an identity, and still a plain answer when an answer's own words say it */
+    if (ident && !gib){
+      const r0 = match.rank(text, opts, o => label(S, o), hideObj(S)), a0 = r0.local[0], b0 = r0.local[1] || {s: 0};
+      if (r0.exact) return take(S, r0.exact, text);
+      if (a0 && a0.al && a0.s >= 2.5 && a0.s - b0.s >= 1.5) return take(S, a0.o, text);
+    }
     if (HUH.test(ct) || FILLER.test(ct) || ident || gib) return clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)})));
     if (PASS.test(ct) && n.sec !== 'start') return skip(S, text, 'I won’t answer this one', 'Asked "{leftq}", I passed.');
     const r = match.rank(text, opts, o => label(S, o), hideObj(S));

@@ -41,12 +41,16 @@ function makeMatch(tree, meta){
   meta.objections.forEach(o => count(o.t + ' ' + (o.also || '')));
   const idf = w => Math.log((D + 1) / ((DF[w] || 0) + 1));
   function overlap(a, b){ let s = 0, hits = 0; a.forEach(w => { if (b.has(w)){ s += idf(w); hits++; } }); return {s, hits}; }
+  const SWEAR = /\b(darn|damn|dang|freaking|frickin|fricking|fucking|fuckin|effing|bloody|goddamn|goddamned)\s+(?=[a-z0-9])/gi;
   const HEDGE = /^ (ugh|duh|bruh|dude|lol|lmao|oh|ah|eh|meh|look|listen|seriously|wow|omg|man|well well|i would say|i d say|i guess|i suppose|i think|i believe|i feel like|probably|maybe|perhaps|honestly|well|um+|uh+|hmm+|ok|okay|so|actually|personally|to be honest|i mean|in my opinion|imo|tbh|definitely|absolutely|surely|certainly|of course|obviously|clearly|sure|yeah|yes|no|nope|nah)\b ?/;
+  /* takes off only the throat-clearing ("honestly", "I'd say"), never a yes or a no */
+  const SOFT = /^ (ugh|duh|bruh|dude|lol|lmao|oh|ah|eh|meh|look|listen|seriously|wow|omg|man|i would say|i d say|i guess|i suppose|i think|i believe|i feel like|honestly|well|um+|uh+|hmm+|ok|okay|so|actually|personally|to be honest|i mean|in my opinion|imo|tbh)\b ?/;
+  function soft(s){ let t = ' ' + toks(s).join(' ') + ' ', prev; do { prev = t; const m = t.match(SOFT); if (m && t.length > m[0].length + 1) t = ' ' + t.slice(m[0].length); } while (t !== prev); return t.trim(); }
   function unhedge(s){ let t = ' ' + toks(s).join(' ') + ' ', prev; const used = []; do { prev = t; const m = t.match(HEDGE); if (m && t.length > m[0].length + 1){ used.push(m[1]); t = ' ' + t.slice(m[0].length).trim() + ' '; } } while (t !== prev && used.length < 4); return {rest: t, used}; }
-  const DK = /^ (no se|no lo se|i do not know|do not know|dont know|i am not sure|not sure|unsure|no idea|no clue|idk|dunno|i can not say|can not say|hard to say|never heard|i have never heard|i know nothing|know nothing|not familiar|i am not familiar|who knows|beats me|i can not tell|can not tell|unclear|undecided|i have no idea|agnostic|i am agnostic|i really do not know|honestly i do not know) /;
+  const DK = /^ (no se|no lo se|i do not know|do not know|dont know|i am not sure|not sure|unsure|no idea|no clue|idk|dunno|i can not say|can not say|hard to say|never heard|i have never heard|i know nothing|know nothing|not familiar|i am not familiar|who knows|beats me|i can not tell|can not tell|unclear|undecided|i have no idea|agnostic|i am agnostic|i really do not know|honestly i do not know|not certain|i am not certain|uncertain|i am unsure|can not be sure|i can not be sure|no way to know|there is no way to know|nobody knows|no one knows|god knows|only god knows|heaven knows|i wish i knew|i have no clue|not a clue|i have not a clue|no opinion|i do not have an answer|i have no answer|i am not positive|not positive|good question|that is a good question|great question|tough question|hard question) /;
   const MIX = /^ (maybe|perhaps|possibly|it depends|depends|both|neither|sort of|kind of|somewhat|partly|sometimes|in a way|in some ways|yes and no|yes or no|50 50|fifty fifty|it is complicated|complicated|not exactly|more or less|a little|a bit) /;
-  const NOS = /^ (hell no|fuck no|heck no|god no|lord no|no fucking way|absolutely fucking not|not a chance in hell|no|nope|nah|not really|not at all|not a chance|no chance|no way|not likely|hardly|not one bit|i doubt it|i do not think so|i do not think|i do not believe so|of course not|course not|absolutely not|certainly not|definitely not|obviously not|surely not|never|never ever) /;
-  const YESS = /^ (hell yes|hell yeah|fuck yes|fuck yeah|heck yes|heck yeah|damn right|damn straight|you bet|si|yes|yeah|yep|yup|ya|yea|sure|for sure|sure thing|surely|of course|absolutely|definitely|certainly|correct|true|right|indeed|affirmative|obviously|clearly|totally|agreed|i agree|uh huh|true enough|always|probably|usually|mostly|often|generally|i think so|i guess so|i suppose so|i believe so|guess so|very much|i would say so) /;
+  const NOS = /^ (hell no|fuck no|heck no|god no|lord no|no fucking way|absolutely fucking not|not a chance in hell|no|nope|nah|not really|not at all|not a chance|no chance|no way|not likely|hardly|not one bit|i doubt it|i do not think so|i do not think|i do not believe so|of course not|course not|absolutely not|certainly not|definitely not|obviously not|surely not|never|never ever|negative|no sir|no maam|by no means|not in the slightest|not even close|not ever|false|that is false|not true|that is not true|wrong|incorrect|no it is not|no they do not|no he did not|no it does not) /;
+  const YESS = /^ (hell yes|hell yeah|fuck yes|fuck yeah|heck yes|heck yeah|damn right|damn straight|you bet|si|yes|yeah|yep|yup|ya|yea|sure|for sure|sure thing|surely|of course|absolutely|definitely|certainly|correct|true|right|indeed|affirmative|obviously|clearly|totally|agreed|i agree|uh huh|true enough|always|probably|usually|mostly|often|generally|i think so|i guess so|i suppose so|i believe so|guess so|very much|i would say so|positive|absolutely positive|i am positive|certain|i am certain|for certain|exactly|precisely|undoubtedly|unquestionably|without a doubt|without question|no doubt|no doubt about it|yes sir|yessir|yes maam|you know it|you got it|a hundred percent|one hundred percent|100 percent|100|1000 percent|110 percent|totally|naturally|i know so|i am sure|it is true|that is true|that is right|that is correct|amen) /;
   const YAUX = /^ (i do|i did|i would|i will|i can|i have|i am|it does|it did|it is|it was|it would|it can|it could|they do|they did|they are|they can|they would|they could|that is|there is|there are|he does|he did|he is|he can|he would|she does|she is|we do|we can|we are|you can|you do|you are)( so| too| indeed| yes| always| of course)? $/;
   const NAUX = /^ (i do not|i did not|i would not|i will not|i can not|i have not|i am not|it does not|it did not|it is not|it was not|it would not|it can not|it could not|they do not|they did not|they are not|they can not|they would not|that is not|there is not|there are not|he does not|he did not|he is not|he can not|she is not|we do not|we can not|you can not|you do not)( really| at all| anymore| either| no)? $/;
   const NONE3 = /^ (nothing|nobody|none|no one|not one|nothing at all|none at all|nobody at all) $/;
@@ -121,16 +125,19 @@ function makeMatch(tree, meta){
   let EMB = null;
   function use(e){ EMB = e; }
   const VOC = {};
-  const addV = t => String(t).toLowerCase().replace(/[^a-z ]+/g, ' ').split(/\s+/).forEach(w => { if (w.length >= 4){ (VOC[w[0]] || (VOC[w[0]] = new Set())).add(w); } });
-  tree.forEach(n => n.opts.forEach(o => { addV(o.t); if (o.also) addV(o.also); }));
+  const DOM = new Set();
+  const addV = t => String(t).toLowerCase().replace(/[^a-z ]+/g, ' ').split(/\s+/).forEach(w => { if (w.length >= 2) DOM.add(w); if (w.length >= 4){ (VOC[w[0]] || (VOC[w[0]] = new Set())).add(w); } });
+  tree.forEach(n => n.opts.forEach(o => { addV(o.t); if (o.also) addV(o.also); if (o.only) addV(o.only); }));
   meta.objections.forEach(o => { addV(o.t); if (o.also) addV(o.also); });
   ['bible','quran','torah','islam','jesus','christ','christian','muslim','jewish','catholic','mormon','hindu','buddhist','prayer','miracle','resurrection','heaven','prophet','scripture','religion','believe','faith','church','spirit','feeling','evidence','argument','arguments','because','something','nothing','everything','experience','universe','creator','science'].forEach(addV);
   const fixCache = new Map();
-  function correct(text){
+  const ELONG = [[/^y+e+s+$/, 'yes'], [/^y+e+a+h+$/, 'yeah'], [/^y+e+p+$/, 'yep'], [/^y+u+p+$/, 'yup'], [/^n+o{2,}$/, 'no'], [/^n+o+p+e+$/, 'nope'], [/^n+a+h+$/, 'nah'], [/^o+k{2,}$/, 'ok'], [/^s+u+r+e{2,}$/, 'sure'], [/^a+m+e+n{2,}$/, 'amen']];
+  const LEX = new Set();
+  function correct(text){ text = String(text).replace(SWEAR, '').replace(/[A-Za-z]+/g, w => { const lw = w.toLowerCase(); if (!/(.)\1/.test(lw)) return w; for (const [re, to] of ELONG) if (re.test(lw)) return to; return w; });
     if (!EMB || !EMB.has) return text;
     return String(text).replace(/[A-Za-z]{4,}/g, w => {
       const lw = w.toLowerCase();
-      if (EMB.has(lw) || STOP.has(lw)) return w;
+      if (EMB.has(lw) || STOP.has(lw) || LEX.has(lw) || DOM.has(lw)) return w;
       if (fixCache.has(lw)) return fixCache.get(lw);
       let best = null; const lim = lw.length >= 9 ? 2 : 1;
       [lw[0], lw[1]].forEach(c => (VOC[c] || []).forEach(v => { if (Math.abs(v.length - lw.length) > lim) return; const k = dl(lw, v); if (k <= lim && (!best || k < best.k)) best = {v, k}; }));
@@ -146,7 +153,7 @@ function makeMatch(tree, meta){
     return raw;
   }
   function clean(text){
-    const raw = stripTail(text), parts = raw.split(/[.!?;]+/).map(x => x.trim()).filter(Boolean);
+    const raw = stripTail(text).replace(SWEAR, ''), parts = raw.split(/[.!?;]+/).map(x => x.trim()).filter(Boolean);
     if (parts.length < 2) return raw;
     const keep = parts.filter(p => !FILL.test(toks(p).join(' ')));
     if (!keep.length || keep.length === parts.length) return raw;
@@ -154,8 +161,8 @@ function makeMatch(tree, meta){
   }
   function rank(text, opts, label, hidden){
     text = clean(correct(text));
-    const tb = bag(text), pol = polarity(text), ts = seq(text), tneg = neg(text);
-    const pure = bag(unhedge(text).rest).size === 0;
+    const tb = bag(text), pol = polarity(text), ts = seq(text), tneg = neg(text), tr = seq(soft(text));
+    const pure = bag(unhedge(text).rest).size === 0 || WHOLE.some(re => re.test(' ' + toks(text).join(' ') + ' '));
     if (pure && pol){ tb.clear(); }
     const tv = EMB && !(pure && pol) ? EMB.embed(text) : null;
     const local = opts.map((o, i) => {
@@ -166,7 +173,8 @@ function makeMatch(tree, meta){
       const bare = /^(yes|no|i don't know|i do not know|i can't say|i'm not sure|not sure)\.?$/i.test(String(lt).trim());
       if (bare && pol && op === pol && pure) s += 1.2;
       if (bare && pol && op === pol && !pure && /^(yes|yeah|sure|no|nope|nah)$/.test((unhedge(text).used.find(w => /^(yes|yeah|sure|no|nope|nah)$/.test(w))) || '')) s += 1.0;
-      const alHits = o.also ? String(o.also).split(',').filter(a => a.trim() && ts.indexOf(seq(a)) >= 0) : [];
+      /* an alias right after "not" or "never" in the answer does not count: "not certain" is not "certain" */
+      const alHits = o.also ? String(o.also).split(',').filter(a => { if (!a.trim()) return false; const k = ts.indexOf(seq(a)); if (k < 0) return false; if (neg(a)) return true; const before = ts.slice(0, k).trim().split(' ').slice(-2); return !before.some(w => /^(not|never|no|nor|hardly|barely)$/.test(w)); }) : [];
       const al = alHits.length > 0, alLen = alHits.reduce((m, a) => Math.max(m, seq(a).trim().split(' ').length), 0);
       const lab0 = bag(String(lt).split(/[.!?](\s|$)/)[0]); let inl = lab0.size > 0 && !op; lab0.forEach(w => { if (!tb.has(w)) inl = false; });
       if (!bare && !al && neg(lt) !== tneg && !(op && op === pol)) s -= 0.8;
@@ -176,13 +184,15 @@ function makeMatch(tree, meta){
         if (extra && rest){ const eb = bag(extra), rb = bag(rest), ov2 = overlap(rb, eb).hits; const c2 = EMB ? EMB.cos(EMB.embed(rest), EMB.embed(extra)) : 0; if (!ov2 && c2 < 0.35) s -= 1.2; }
       }
       if (al) s += 2.5;
-      const aex = !!(o.also && String(o.also).split(',').some(a => a.trim() && seq(a) === ts));
+      const aex = [o.also, o.only].some(L => L && String(L).split(',').some(a => a.trim() && (seq(a) === ts || seq(a) === tr)));
       let uni = new Set(tb); lb.forEach(w => uni.add(w)); const jac = uni.size ? ov.hits / uni.size : 0;
       return {o, s, i, exact: same(text, lt) || aex, pol: op, spol: strictPol(lt), al, alLen, inl, jac, pre};
     });
     const exact = local.find(x => x.exact);
     const rest = unhedge(text).rest.trim();
-    const twins = rest ? local.filter(x => toks(String(label(x.o)).split(/[.!?](\s|$)/)[0]).join(' ') === rest).map(x => x.o) : [];
+    let twins = rest ? local.filter(x => toks(String(label(x.o)).split(/[.!?](\s|$)/)[0]).join(' ') === rest).map(x => x.o) : [];
+    /* the answer is the opening words of two or more answers ("No God", "Eleven is too few"): ask which */
+    if (twins.length < 2 && rest && rest.split(' ').length >= 2 && !exact){ const pf = local.filter(x => x.pre && !x.al); if (pf.length >= 2 && !local.some(x => x.al && !x.pre)) twins = pf.map(x => x.o); }
     local.sort((a, b) => (b.s - a.s) || (a.i - b.i));
     const global = G.map(g => {
       const o = g.o;
@@ -205,7 +215,10 @@ function makeMatch(tree, meta){
   }
   function close(a, b){ if (!EMB) return 0; return EMB.cos(EMB.embed(a), EMB.embed(b)); }
   const CHATW = new Set('idk dunno yea yep yup nah nope lol lmao tbh imo okay hmm smh wtf omg ngl fr bc cuz cause gonna wanna kinda sorta yeah ya'.split(' '));
-  function known(t){ if (polarity(t)) return true; if (!EMB || !EMB.has) return true; const w = String(t).toLowerCase().match(/[a-z]{2,}/g) || []; return w.length === 0 || w.some(x => EMB.has(x) || STOP.has(x) || CHATW.has(x)); }
+  [YESS, NOS, DK, MIX, HEDGE, NONE3, FILL, TAILF].forEach(re => re.source.toLowerCase().replace(/[^a-z ]+/g, ' ').split(/\s+/).forEach(w => { if (w.length >= 3) LEX.add(w); }));
+  CHATW.forEach(w => LEX.add(w));
+  const WHOLE = [YESS, NOS, DK].map(re => new RegExp(re.source.replace(/\) $/, ') $')));
+  function known(t){ if (polarity(t)) return true; if (!EMB || !EMB.has) return true; const w = String(t).toLowerCase().match(/[a-z]{2,}/g) || []; return w.length === 0 || w.some(x => EMB.has(x) || STOP.has(x) || CHATW.has(x) || DOM.has(x)); }
   return {rank, polarity, bag, use, close, known, neg, clean: t => clean(correct(t))};
 }
 if (typeof module !== 'undefined') module.exports = makeMatch;

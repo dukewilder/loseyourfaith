@@ -16,10 +16,10 @@ html,body{margin:0;width:1200px;height:630px;background:#000;color:#fff;font-fam
 .t{margin:0;font-size:200px;line-height:.84;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}
 .t span{display:block}
 .r{width:max-content;display:flex;flex-direction:column;align-items:flex-start}
-.q{margin:0 0 30px;font-size:52px;line-height:1.08;white-space:nowrap}
-.a{align-self:flex-end;border:2px solid rgba(255,255,255,.92);padding:20px 26px 18px;font-size:38px;line-height:1.1;margin:6px 0 12px;white-space:nowrap}
+.q{margin:0 0 26px;font-size:52px;line-height:1.08;white-space:nowrap;color:rgba(255,255,255,.55)}
+.a{align-self:flex-end;background:rgba(255,255,255,.13);border-radius:34px 34px 10px 34px;padding:18px 30px 20px;font-size:38px;line-height:1.1;margin:4px 0 8px;white-space:nowrap}
 .q2{margin:22px 0 22px;font-size:40px;line-height:1.12;max-width:560px}
-.in{align-self:stretch;border:2px solid #fff;padding:22px 26px 20px;font-size:34px;font-style:italic;line-height:1.1;color:rgba(255,255,255,.55);white-space:nowrap;min-width:560px}
+.in{align-self:stretch;position:relative;border:2px solid rgba(255,255,255,.9);border-radius:40px;padding:20px 30px 22px;font-size:34px;font-style:italic;line-height:1.1;color:rgba(255,255,255,.55);white-space:nowrap;min-width:560px}
 </style></head><body>
 <div id="w"><p class="t"><span>Lose</span><span>Your</span><span>Faith</span></p>
 <div class="r"><p class="q">Do you believe in God?</p><p class="a">With all my heart.</p><p class="q2">Which religion were you raised in, or hold now?</p><p class="in">Type your answer</p></div></div>

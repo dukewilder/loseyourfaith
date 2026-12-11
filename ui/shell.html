@@ -17,34 +17,54 @@
 <body class="first">
 <a class="skip" href="#say">Skip to the answer box</a>
 <header id="top">
-  <h1 id="mark">Lose Your Faith</h1>
-  <button id="tally" type="button" hidden></button>
-  <button id="theme" type="button" role="switch" aria-checked="false" aria-label="Light mode" title="Light mode"></button>
-</header>
-<main id="main">
-  <div id="hero">
-    <p class="t" aria-hidden="true"><span>Lose</span><span>Your</span><span>Faith</span></p>
-    <p class="dare">Can you answer honestly and keep your faith intact?</p>
+  <div class="bar">
+    <h1 id="mark">Lose Your Faith</h1>
+    <div class="tools">
+      <button id="tally" type="button" hidden></button>
+      <button id="b-menu" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16M4 15.5h16"/></svg></button>
+    </div>
   </div>
-  <section id="log" aria-live="polite" aria-relevant="additions">
-    <noscript><!--__INTRO__--></noscript>
-  </section>
-  <form id="dock" aria-label="Your answer" autocomplete="off"><div class="in">
-    <button id="b-undo" class="undo" type="button" disabled aria-label="Undo my last answer" title="Undo my last answer">Undo</button>
-    <textarea id="say" rows="1" maxlength="400" placeholder="Type your answer" aria-label="Your answer" enterkeyhint="send" autocapitalize="sentences" spellcheck="true"></textarea>
-    <button id="send" class="send" type="submit" aria-label="Send">Send</button>
-  </div></form>
-  <div id="tail"></div>
-  <footer id="whisper">
-    <button id="b-how" class="wl" type="button">How it reads you</button>
-    <button id="b-object" class="wl" type="button">Objections</button>
-    <button id="b-sources" class="wl" type="button">Sources</button>
-    <button id="b-clear" class="wl" type="button">Clear my answers</button>
-    <span id="priv">Your answers never leave this device</span>
-  </footer>
-</main>
+</header>
+<div id="menu" hidden>
+  <button id="b-said" class="mi" type="button"><span>Your own words</span><span id="said-n" class="n"></span></button>
+  <button id="b-object" class="mi" type="button"><span>Objections</span></button>
+  <button id="b-sources" class="mi" type="button"><span>Sources</span></button>
+  <button id="b-how" class="mi" type="button"><span>How it reads you</span></button>
+  <button id="theme" class="mi" type="button" role="switch" aria-checked="false"><span>Light mode</span><span class="sw" aria-hidden="true"></span></button>
+  <hr>
+  <button id="b-clear" class="mi" type="button"><span>Clear my answers</span></button>
+</div>
+<div id="frame">
+  <main id="main">
+    <div id="hero">
+      <p class="t" aria-hidden="true"><span>Lose</span><span>Your</span><span>Faith</span></p>
+      <p class="dare">Can you answer honestly and keep your faith intact?</p>
+    </div>
+    <section id="log" aria-live="polite" aria-relevant="additions">
+      <noscript><!--__INTRO__--></noscript>
+    </section>
+    <div id="tail"></div>
+    <form id="dock" aria-label="Your answer" autocomplete="off">
+      <button id="jump" type="button" aria-label="Back to the latest question" title="Back to the latest question" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+      <div class="in">
+        <button id="b-undo" class="undo" type="button" disabled aria-label="Undo my last answer" title="Undo my last answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 4.5 9.5l5-5"/><path d="M4.5 9.5h9.75a5.25 5.25 0 0 1 0 10.5H11"/></svg><span>Undo</span></button>
+        <div class="box">
+          <textarea id="say" rows="1" maxlength="400" placeholder="Type your answer" aria-label="Your answer" enterkeyhint="send" autocapitalize="sentences" spellcheck="true"></textarea>
+          <button id="send" class="send" type="submit" aria-label="Send" title="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
+        </div>
+      </div>
+      <p id="priv">Your answers never leave this device</p>
+    </form>
+  </main>
+  <aside id="ledger" aria-label="Your own words">
+    <h2>Your own words</h2>
+    <p class="empty">Each time an answer of yours says something, it lands here in your words.</p>
+    <ol id="ledger-l"></ol>
+  </aside>
+</div>
+<div id="scrim" hidden></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-h" hidden><div class="in">
-  <div class="bar"><h2 id="sheet-h"></h2><button id="sheet-x" class="door x" type="button">Close</button></div>
+  <div class="bar"><h2 id="sheet-h"></h2><button id="sheet-x" class="x" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div id="sheet-b"></div>
 </div></div>
 <script>

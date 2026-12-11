@@ -1,6 +1,6 @@
 ++ A0
 > I was healed, or saw someone healed. => EH1 ;; also=healed, healing, cured, cancer, recovered
-> I felt one with everything. => AO1 ;; also=one with everything, oneness, one with the universe, nondual, unity, connected to everything
+> I felt one with everything. => AO1 ;; also=one with everything, oneness, one with the universe, nondual, unity, connected to everything, ego death, at one with everything
 > Nothing special. I just sense that something is there. => AS8 ;; also=sense something, something there, just sense, something out there, just a sense
 
 ++ A1

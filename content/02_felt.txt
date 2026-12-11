@@ -1,17 +1,17 @@
 == A0 | felt | What happened
 What did you feel or experience?
-> God's presence. Peace. Being held. => A1 ;; also=presence, felt his presence, peace, felt peace, held, comfort, warmth, surrounded, worship, felt him, his love, felt loved, joy
-> A voice, or a clear message. => AV1 ;; also=voice, spoke to me, heard him, still small voice, a message, told me, heard god, he said
+> God's presence. Peace. Being held. => A1 ;; also=presence, felt his presence, peace, felt peace, held, comfort, warmth, surrounded, worship, felt him, his love, felt loved, joy, love, calm, a sense of peace, his presence, felt god
+> A voice, or a clear message. => AV1 ;; also=voice, spoke to me, heard him, still small voice, a message, told me, heard god, he said, he spoke to me, god spoke to me, god told me, he told me, i heard god, i heard his voice, i heard him, heard his voice
 > My life changed. => AC1 ;; also=changed my life, life changed, got saved, saved me, transformed, new person, turned my life around, born again, set me free
 > My body shook or burned, or I spoke in unknown words. => AB1 ;; also=shaking, shook, trembling, crying, wept, slain in the spirit, fell down, body shook, burned
 > A dream or a vision. => AD1 ;; also=dream, vision, dreamed, dreamt
-> I almost died and saw the other side. => AN1 ;; also=near death, almost died, died, operating table, flatlined, saw heaven, saw the light, other side
+> I almost died and saw the other side. => AN1 ;; also=near death, almost died, died, operating table, flatlined, saw heaven, saw the light, other side, nde, near death experience, i died, died and came back, clinically dead, the other side
 > I talk to God every day, and He answers. => AR1 ;; also=talk to god, talk to him, pray every day, conversation, he answers me, answers me
 > I speak in tongues. => TG1 ;; show=xn ;; also=tongues, speaking in tongues, prayer language
 > I saw Jesus, wide awake. => VJ1 ;; show=xn ;; also=saw jesus, jesus appeared, standing in my room, appeared to me
 > The Holy Spirit tells me it is true. => SH1 ;; show=xn ;; also=holy spirit, confirms it, testifies, spirit tells me, the spirit
 > I see signs, or feel angels near me. => AR2 ;; say=I feel signs or angels near me. ;; also=signs, angels, angel, synchronicity, sign from god
-> A warm burning in my chest after I prayed. => Q4D1 ;; say=I felt a burning in my chest when I prayed about the book. ;; also=burning, bosom, burning in my chest, warm feeling, warmth in my chest
+> A warm burning in my chest after I prayed. => Q4D1 ;; say=I felt a burning in my chest when I prayed about the book. ;; also=burning, bosom, burning in my chest, warm feeling, warmth in my chest, burning in my bosom, warm feeling in my chest, warm burning, burning of the bosom
 > Not a feeling. My heart was cleaned until it knew Him. => Q8B12 ;; also=heart was cleaned, purified, pure heart, purification, cleansed, cleansing
 > I made an offering or did a rite, and felt a god take it. => Q8B17 ;; also=offering, ritual, rite, puja, sacrifice, offering to
 > I receive Christ in the bread and wine. => P9SC1 ;; show=apos ;; ret=AEND ;; also=communion, eucharist, the mass, bread and wine, sacrament, holy communion
