@@ -41,3 +41,9 @@ Artifact slug 88b0dc5a-02a2-4988-910e-5362d5b4d0cc, version 1796972180-fdaa.
 6. Stopping rule. One fresh adversary round, findings sorted into new kinds vs repeats. Done when no new kinds.
 7. Real believers, 5 to 10, watch where they quit.
 Also: typed answers echoed back can be abused for screenshots; pacing and pattern fatigue (avg run 63 screens, max 424).
+
+## 2026-12-11 gap pass
+- Engine: "My answer isn't here" link on every non-start question screen -> OWN1 lane (typed answer, wrong-able test, parity), returns to the screen.
+- content/20_gaps.txt: OWN, TDEF, OTN (rigged/author/computer), OWM, OAS, OQZ, OHB, OSV, OSRC, OMK, OTM, OPV, OGF, PRS, ILT, IS, SHR, SLM, FTQ, SIM, SKP. Drawer now 83 entries.
+- New answers: T0 "It depends what you mean by God", H0 "God is beyond words", HS0 Israel 1948, B1/BG3 preservation, BG3 Prophet could not read, F0 Shroud, D6B laws need a maker.
+- Site: GitHub dukewilder/loseyourfaith (/docs), loseyourfaith.com, GSC + Bing verified, cert pending.
