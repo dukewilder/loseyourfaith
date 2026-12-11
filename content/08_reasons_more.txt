@@ -1219,6 +1219,7 @@ Do you love Him because He is real, or do you hold that He is real because you l
 > Because He is real. => NV2
 > I love Him first. => M5NV3 ;; say=I love God first, and that is why I say He is real.
 > Love is how a person knows God. => Q6D68 ;; say=I say love is how a person knows God.
+> I love Him freely. There is no threat in it. => FRE1
 # closed
 
 == NV2 | need | How you know
