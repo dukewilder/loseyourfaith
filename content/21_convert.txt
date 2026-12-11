@@ -4,11 +4,11 @@ Do you want to go through that reason again, or back to your other reasons?
 > Through it again. => AGAIN
 # closed
 
-== VC1 | why | Coming from no God
-Do some people go from no religion to {rfaith} after years of looking into it?
+== VC1 | why | Coming to it
+Do some people come to {rfaith} as adults, after years of looking into it?
 > Yes. => VC2
 > I don't know. => VC2
-> No. => VC2 ;; say=I say nobody comes to {rfaith} from no religion after looking into it.
+> No. => VC2 ;; say=I say nobody comes to {rfaith} as an adult after looking into it.
 # closed
 
 == VC2 | why | Just as sure
@@ -25,13 +25,13 @@ How do you know how sure they are?
 
 == VC3 | why | What being sure shows
 Then does being sure of the way you came to believe show which of you is right?
-> No. => VC4 ;; say=People come to {rfaith} from no religion as sure of the way as I am, and being sure of the way doesn't show which of us is right.
+> No. => VC4 ;; say=People who come to {rfaith} as adults are as sure of the way as I am, and being sure of the way doesn't show which of us is right.
 > Yes. => VC4 ;; say=Being sure of how I came to believe shows I am right, and people who came to {rfaith} that way are sure of theirs.
 
 == VC4 | why | Told many times
 Have you told the story of how you came to believe many times since?
 > Yes. => VC5
-> No. => V0
+> No. => VC7
 
 == VC5 | why | A memory that changed
 Have you ever been sure of a memory, then found out it happened differently?
@@ -41,10 +41,17 @@ Have you ever been sure of a memory, then found out it happened differently?
 == VC5S | why | Sure and wrong
 If students later got most of how they heard the Challenger news wrong, and still felt sure, could your memory do the same?
 > Yes. => VC6
-> No. => V0 ;; say=I say my memory does not change the way other people's memories do.
+> No. => VC7 ;; say=I say my memory does not change the way other people's memories do.
 $ Neisser and Harsch, "Phantom flashbulbs," in Affect and Accuracy in Recall, Cambridge University Press, 1992 | checked
 
 == VC6 | why | Told and retold
 Could your story of coming to believe have changed the same way, each time you told it?
-> Yes. => V0 ;; say=I have told the story of how I came to believe many times, and it could have changed with the telling.
-> No. Mine is different. => V0 ;; say=Memories change as they are retold, and I say mine of coming to believe did not.
+> Yes. => VC7 ;; say=I have told the story of how I came to believe many times, and it could have changed with the telling.
+> No. Mine is different. => VC7 ;; say=Memories change as they are retold, and I say mine of coming to believe did not.
+
+== VC7 | why | Both sides
+Before you came to believe, did you read the best case against it as closely as the case that convinced you?
+> No. => V0 ;; say=I read the case that convinced me more closely than the best case against it.
+> Yes. => V0
+> It wasn't reading. Something happened to me. => V0
+# closed

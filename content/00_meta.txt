@@ -92,6 +92,7 @@ I don't have time for this. => OTM1
 My objection isn't on this list. => OR1
 # About how I know
 I was an atheist, and I came to it on my own. => VC1
+I converted as an adult. => VC1
 Faith is a gift. You can't argue it away. => OGF1
 Logic itself comes from God. => DL1
 Faith can't be tested by questions. => FTQ1
