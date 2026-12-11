@@ -84,11 +84,11 @@ function boot(){
     const box = el('div', 'opts');
     core.opts(S).forEach(o => box.appendChild(btn('opt' + (o.e ? ' else' : '') + (o.raw ? ' mine' : ''), typo(o.raw ? o.t : core.fill(S, o.t)), () => pick(o))));
     scr.appendChild(box);
-    if (n.flags.indexOf('terminal') >= 0){
+    if (n.flags.indexOf('terminal') >= 0 || n.flags.indexOf('share') >= 0){
       const st = el('div', 'stack');
-      if (S.said.length) st.appendChild(btn('door', 'Copy my answers', function(){ copy(answersText(), this); }));
-      if (!framed) st.appendChild(btn('door', 'Send this to someone', function(){ share(this); }));
-      st.appendChild(btn('door free', 'Clear my answers and start over', askClear));
+      if (S.said.length && n.flags.indexOf('terminal') >= 0) st.appendChild(btn('door', 'Copy my answers', function(){ copy(answersText(), this); }));
+      if (!framed) st.appendChild(btn(n.flags.indexOf('share') >= 0 ? 'door hot' : 'door', 'Send this to someone', function(){ share(this); }));
+      if (n.flags.indexOf('terminal') >= 0) st.appendChild(btn('door free', 'Clear my answers and start over', askClear));
       scr.appendChild(st);
     }
     if (!n.input && !n.chips && !n.pick && n.flags.indexOf('terminal') < 0 && n.sec !== 'start' && !/^OWN/.test(S.cur) && core.N.OWN1)

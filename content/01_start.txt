@@ -98,6 +98,8 @@ Did you read what people who left your religion say about it?
 Do you want to answer the way a believer would, or go straight to what the word God means?
 > The way a believer would. => H0 ;; set xn=1
 > Straight to the word. => W0
+> Neither. I came to send it to someone who believes. => SENDIT
+# closed
 
 == T_EX | start | The fear stayed
 What are you still afraid of?
@@ -456,3 +458,9 @@ Who wrote them, and who kept them?
 > Inside, but they graded every report and threw out the weak. => Q6A70
 # closed
 
+
+== SENDIT | start | Send it
+Who do you know who believes, and would take this challenge?
+> I'll answer them myself first, the way a believer would. => H0 ;; set xn=1
+> I'll go straight to what the word God means. => W0
+# share
