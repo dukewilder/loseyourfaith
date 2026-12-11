@@ -1,0 +1,451 @@
+== T0 | start | Start
+Do you believe in God?
+> Yes. => T_REL
+> I believe in something. I can't say what. => T_CERT ;; set certq=there is something ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong ;; set taughtby=the people closest to you
+> I keep my religion's ways. I don't know if it's true. => T_REL ;; set whyq=What is your biggest reason for keeping it
+> No God. I hold to karma, rebirth, fate, or the stars. => K00 ;; set certline=after starting out with no God and holding to something else ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong ;; set taughtby=the people closest to you
+> I used to. I stopped, and the fear stayed. => TX_REL ;; set certline=after starting out not believing and still afraid ;; set whyq=What was your biggest reason for believing
+> I don't know. => T_NON ;; set certline=after starting out not knowing ;; set whyq=What reason for believing do you hear most
+> No. => T_NON ;; set certline=after starting out not believing ;; set whyq=What reason for believing do you hear most
+> Yes. A maker who started it all and does not act. => H0 ;; set certline=after starting out believing in a maker who does not act ;; set whyq=What is your biggest reason for believing ;; say=I believe in a maker who started the world and does not act.
+> No God. A source or energy runs everything. => K00 ;; set certline=after starting out with no God and holding to a source of energy ;; say=I say there is no God, and I say a source runs everything. ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong ;; set taughtby=the people closest to you
+> I keep the commandments and believe, whatever my doubts. => T_REL ;; say=I keep the commandments and believe, whatever my doubts.
+# closed
+% Every reader has a way in. A reader with no God gets a path of their own.
+
+== T_REL | start | Religion
+Which religion were you raised in, or hold now?
+> Christian. => T_XN
+> Muslim. => T_CERT ;; set isl=1 ;; set fam=muslim ;; set rfaith=Christianity ;; set rpeople=Christians ;; set rplace=in Texas, to Christian parents ;; set rbook=the Bible ;; set house=the mosque ;; set leader=imam ;; set leaders=imams ;; set abr=the Quran says Ibrahim was told in a dream to sacrifice his son (37:102)
+> Jewish. => T_CERT ;; set jew=1 ;; set fam=jewish ;; set house=synagogue ;; set leader=rabbi ;; set leaders=rabbis ;; set clash=Jews say the law of Moses stands forever and Muslims say the Quran took its place ;; set rfaith=Hinduism ;; set rpeople=Hindus ;; set rplace=in India, to Hindu parents ;; set rbook=the Vedas
+> Hindu. => T_CERT ;; set hin=1 ;; set fam=hindu ;; set house=the temple ;; set leader=guru ;; set leaders=gurus ;; set clash=many Hindus bow to images of God and Muslims call that a great sin ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran
+> Sikh. => T_CERT ;; set sik=1 ;; set house=the gurdwara ;; set leaders=teachers ;; set clash=Muslims say Muhammad was God's last prophet and Sikhs follow ten Gurus who came after him ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran
+> Buddhist. => K00 ;; set bud=1 ;; set certline=after starting out with no God and holding to the Buddha's way ;; set house=the temple ;; set leaders=teachers ;; set clash=Buddhists say no God made the world and Muslims say one did
+> Another religion. => T_OTH
+>? None of these. => T_CERT ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong
+# closed
+% The answer sets which rival religion the later questions use, so a reader is never shown their own.
+
+== T_XN | start | Which church
+Which kind of Christian?
+> Baptist, Evangelical, Pentecostal, or Adventist. => T_CERT ;; set evan=1 ;; set fam=christian ;; set xn=1 ;; set house=church ;; set leader=pastor ;; set leaders=pastors ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; set trin=1
+> Catholic. => T_CERT ;; set cath=1 ;; set fam=christian ;; set xn=1 ;; set house=church ;; set leader=priest ;; set leaders=priests ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; set apos=1 ;; set trin=1
+> Orthodox Christian. => T_CERT ;; set orth=1 ;; set fam=christian ;; set xn=1 ;; set house=church ;; set leader=priest ;; set leaders=priests ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; set apos=1 ;; set trin=1
+> Methodist, Lutheran, Presbyterian, Episcopal. => T_CERT ;; set main=1 ;; set fam=christian ;; set xn=1 ;; set house=church ;; set leader=pastor ;; set leaders=pastors ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; set trin=1
+> Latter-day Saint (Mormon). => T_CERT ;; set lds=1 ;; set fam=mormon ;; set xn=1 ;; set house=church ;; set leader=bishop ;; set leaders=church leaders ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran
+> Jehovah's Witness. => T_CERT ;; set jw=1 ;; set fam=jw ;; set xn=1 ;; set house=the Kingdom Hall ;; set leader=elder ;; set leaders=elders ;; set clash=Witnesses say Muhammad was no prophet and Muslims say he was God's last one ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran
+>? Just Christian. => T_CERT ;; set evan=1 ;; set fam=christian ;; set xn=1 ;; set house=church ;; set leader=pastor ;; set leaders=pastors ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; set trin=1
+
+== T_OTH | start | Which religion
+Which one?
+> Bahá'í. => T_CERT ;; set bah=1 ;; set house=the center ;; set leaders=teachers ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; set clash=Bahá'ís say God sent Bahá'u'lláh after Muhammad and Muslims say Muhammad was the last prophet
+> Jain. => K00 ;; set jain=1 ;; set certline=after starting out with no maker God and holding to the Jain way ;; set house=the temple ;; set leaders=teachers ;; set clash=Jains say no God made the world and Muslims say one did
+> Pagan, Wiccan, or many gods. => T_CERT ;; set pag=1 ;; set house=a sacred place ;; set leaders=elders ;; set rfaith=Christianity ;; set rpeople=Christians ;; set rplace=in Texas, to Christian parents ;; set rbook=the Bible ;; set clash=pagans say there are many gods and Christians say there is one ;; set certq=the gods are real ;; set whyq=What is your biggest reason for honoring the gods ;; set taughtby=the people who share your path
+>? Another. => T_CERT
+
+== TX_REL | start | The one you left
+Which religion did you leave?
+> A Christian one. => T_EX ;; set fam=christian ;; set xn=1 ;; set house=church ;; set leader=pastor ;; set leaders=pastors
+> Islam. => T_EX ;; set fam=muslim ;; set rfaith=Christianity ;; set rpeople=Christians ;; set rplace=in Texas, to Christian parents ;; set rbook=the Bible ;; set house=the mosque ;; set leader=imam ;; set leaders=imams
+>? Another. => T_EX
+
+== T_CERT | start | How sure
+How sure are you that {certq}?
+> 100 out of 100. => TW1 ;; set certline=after starting at 100 out of 100
+> About 90. => TW1 ;; set certline=after starting at about 90 out of 100
+> About 75. => TW1 ;; set certline=after starting at about 75 out of 100
+> About 50. => TW1 ;; set certline=after starting at about 50 out of 100
+> Less than 50. => TW1 ;; set certline=after starting at less than 50 out of 100
+> I can't doubt it. It isn't a number. => TW1 ;; set certline=after saying you could not doubt it ;; say=I say I can't doubt that God is real.
+>? I won't put a number on it. => TW1 ;; set certline=after starting out refusing to put a number on it
+% The number comes back at the end, next to the reader's own answers.
+
+== TW1 | start | The rule about doubt
+Were you ever taught that doubt is a fault, or that hard questions are a test of your faith?
+> Yes. => TW2
+> Something like that. => TW2
+> No. => H0
+> No. I teach that doubt is part of faith. => Q6C12
+> Doubting on purpose is a sin. Hard questions are not. => Q8B38
+# closed
+
+== TW2 | start | Who else has that rule
+Does a rule against doubt like that keep people in true religions only, or in false ones too?
+> In false ones too. => H0 ;; say=My religion has a rule against doubt, and that rule keeps people in false religions too.
+> Only in true ones. => TW3
+
+== TW3 | start | How the rule knows
+How would the rule know which kind of religion it is in?
+> It wouldn't. => H0 ;; say=I said the rule against doubt is only in true religions, and it can't tell a true religion from a false one.
+> Mine comes from God. Theirs doesn't. => TW4 ;; say=I say the rule against doubt is right in my religion because mine comes from God.
+
+== TW4 | start | Finding out
+If they say that about theirs too, how do you find out who is right without asking questions?
+> You can't. You have to ask. => H0 ;; say=I said mine comes from God, and I can't find out which religion is right without asking questions.
+> I just know. => GJK1 ;; ret=HUB
+> I asked, and mine held up. => TW5 ;; say=I say I asked, and mine held up.
+# closed
+
+== TW5 | start | Who you asked
+Did you read what people who left your religion say about it?
+> No. => RW1
+> Yes. A lot. => RW3 ;; set readout=1 ;; say=I read a lot of what people who left say about my religion, and I stayed.
+> Yes. A little. => H0 ;; set readout=1 ;; say=I read a little of what people who left say about my religion, and I stayed.
+# closed
+
+== T_NON | start | Not a believer
+Do you want to answer the way a believer would, or go straight to what the word God means?
+> The way a believer would. => H0 ;; set xn=1
+> Straight to the word. => W0
+
+== T_EX | start | The fear stayed
+What are you still afraid of?
+~ What else are you afraid of?
+> Hell. => FH1
+> That I was wrong to stop. => TXW1
+> My family or my friends finding out. => OS8
+> The law, or being hurt, where I live. => OS6
+> Small things. Coffee, swearing, skipping church. => FLN1
+> Being cut off from my family forever. => FAM1
+>? Nothing else. I want to look at the reasons I had. => H0
+
+== H0 | why | Why do you believe
+{whyq}?
+~ What other reason is there?
+> I have felt God. => A0 ;; wall=felt
+> My holy book says so. => B0 ;; wall=read
+> I was raised to believe. => C0 ;; wall=taught
+> People I trust say so. My teachers, my leaders, a prophet. => U00 ;; wall=trust
+> The world needs a maker. => D00 ;; wall=figured
+> Prayers get answered. Miracles happen. => E0 ;; wall=happened
+> Jesus rose from the dead. => F0 ;; wall=history ;; show=xn
+> History proves it. => HS0 ;; wall=past
+> It is good for me. Comfort, meaning, right and wrong. => N0 ;; wall=need
+> It is how I live. I don't claim to know. => L0 ;; wall=live
+> I just have faith. => X0 ;; wall=nothing
+> All of my reasons together. => XC0 ;; show=walked
+> I have no reasons left. => W0 ;; show=walked ;; say=I have no reasons left.
+> Those are all my reasons. I stand by them. => HR1 ;; show=walked
+> Signs, energy, the universe. => K00 ;; set sg=1 ;; hide=sg
+> Karma and rebirth, under God. => K0 ;; show=hin ;; set kh=1 ;; hide=kh
+>? Something else. => S0 ;; set s0=1 ;; hide=s0
+# hub
+% Eleven kinds of reason. Each one, once answered, drops off the list.
+
+== HR1 | why | Without them
+If every one of those reasons were taken away, would you still believe?
+@seen WG
+> Yes. => M5HR2 ;; say=I would still believe with every one of my reasons taken away.
+> No. => W0 ;; say=I would not still believe if every one of my reasons were taken away.
+> The covenant my fathers made binds me. => Q8B25 ;; show=jew
+>? I don't claim to believe. I keep the ways. => W0 ;; say=I keep my religion's ways, and I do not claim to believe.
+% A reason that could be removed with no change is no reason. Asked only of a reader who stands by the whole list.
+
+== U00 | trust | Who told you
+Who told you?
+> The leaders of my religion. => U0
+> A prophet or founder God spoke to. => P0
+> A teacher or guru I follow. => U0
+> My parents. => Q2B5
+> The Church Christ founded. => U0 ;; show=xn ;; say=I say the people who told me were the Church Christ founded.
+# closed
+
+== S0 | why | Another reason
+In one sentence, what is your reason?
+~ What is your reason, in one sentence?
+@input reason | My reason is
+> Done. => S1
+> I can't put it in words. => M5S0N ;; say=I have a reason, and I can't put it in words.
+> It feels true to me. => S1 ;; set reason=it feels true to me
+> My family and my people believe it. => S1 ;; set reason=my family and my people believe it
+> Something had to make the world. => S1 ;; set reason=something had to make the world
+# closed
+
+== S1 | why | The same reason for them
+Would "{reason}" work just as well for a believer in {rfaith}, about {rfaith}?
+> Yes. => S2
+> No. => S3
+> Yes, and he would be right. It is about God, not my religion. => P6RV1
+# closed
+
+== S2 | why | Is theirs true
+Does what you wrote show their religion is true?
+> No. => HUB ;; say=My reason works just as well for a religion I say isn't true.
+> Yes. => XB1
+> Partly. => XB1
+# closed
+
+== S3 | why | What stops them
+What makes it work for you and not for him?
+> Something I felt. => A0 ;; wall=felt
+> Something in my holy book. => B0 ;; wall=read
+> How I was raised. => C0 ;; wall=taught
+> A prayer was answered, or a miracle. => E0 ;; wall=happened
+> Their God could not make reasoning work. Mine does. => Q4D11
+> Jews, Christians, and Muslims all agree God spoke to Moses. => P8TW1 ;; show=jew
+> An event in my people's history. => HS0
+> In the Liturgy the bread and wine become Christ. => P9SC1 ;; show=apos ;; ret=HUB
+>? I can't say. => HUB ;; say=I can't say why my reason wouldn't work for another religion.
+
+== XB1 | why | Can both be right
+When {clash}, can both be right?
+~ When {clash}, can both be right?
+> No. One is wrong. => XB2
+> Yes. Both are right. => XB4 ;; set xb4=1 ;; hide=xb4
+> They are two views of the same God. => M5XBU1
+> Both hold some truth. Mine holds more. => XB9
+> That is a detail. It doesn't matter to God. => XBD
+> All paths lead to the same God. => GT1 ;; show=hin
+> They see the same God from different sides, and Krishna is the highest. => X6 ;; show=hin ;; say=I say other religions see the same God from another side, and I say Krishna is the highest.
+> Neither is a fact. Both are symbols. => Q6D23
+> Yes. There are many gods, and each is right about his own. => Q8D32 ;; show=pag ;; say=I say both are right, because there are many gods.
+>? I don't hold it as true or false. It is what we do. => L0 ;; wall=live
+% A named clash between two religions, set by the reader's own. A Muslim reader is never asked to say God has a son.
+
+== XB2 | why | Which one is wrong
+If one of you is wrong, how do you know it isn't you?
+> I don't. => HUB ;; say=Where my religion and another disagree, I don't know that I'm the one who is right.
+> I have another reason. => Q6C1
+> My religion's leaders teach it, and they can't be wrong. => BHC1
+> God opened my eyes, and not theirs. => XB2G ;; set xb2g=1 ;; hide=xb2g
+> The whole Church keeps the faith as the Fathers received it. => HS3 ;; show=apos ;; say=I say I know I am not the wrong one because the whole Church keeps the faith as the Fathers received it.
+> Two doctors can disagree and one is right. => P6RF1
+> My book said others would go wrong. => P6PR1
+> Christ left a living teacher in His Church to settle it. => P8MG1 ;; show=apos
+>? I may hold it until someone shows me I'm wrong. => XB2R
+
+== XB2G | why | Opened eyes
+How do you know it was God who opened your eyes, and not the way you were raised?
+> I don't. => HUB ;; say=I say God opened my eyes, and I can't tell that from the way I was raised.
+> I just know. => AX5
+
+== XB2R | why | His right too
+May a believer in {rfaith} hold his belief the same way, until someone shows him he's wrong?
+> Yes. => XB2S
+> No. => HUB ;; say=I may keep my belief until I'm proven wrong, and a believer in another religion may not.
+
+== XB2S | why | Which is true
+Does holding a belief until shown wrong tell you which one is true, when it works for both of you?
+> No. => Q6A87 ;; say=Holding a belief until I'm shown wrong does not tell me which religion is true.
+> Yes. Mine. => HUB ;; say=Holding my belief until I'm shown wrong tells me that mine is the true religion.
+
+== XB4 | why | Two doctors
+Would you take "both are right" from two doctors, if one said you were sick and one said you were well?
+> No. => M5XB4B ;; say=I would not take "both are right" from two doctors, one saying I am sick and one saying I am well.
+> Yes. => HUB ;; say=I would accept "both are right" from two doctors, one saying I am sick and one saying I am well.
+> Two people on opposite sides of a mountain can both be right. => Q6C27
+# closed
+
+== XB5 | why | The one truth
+What is one thing that every religion says about God?
+@input onetruth | They all say that
+@seen HUB
+> Done. => Q6B27
+> I can't put it in words. => HUB ;; say=I say religions share one truth, and I can't say what it is.
+> They are ten words for water. The water is real. => P6WA1
+# closed
+
+== XB6 | why | Would they agree
+Would a Baptist and a Muslim and a Jew and a Sikh each agree that "{onetruth}" is what their religion says?
+@seen HUB
+> No. => XB7
+> Yes. => XB8
+
+== XB7 | why | Knowing them better
+If they would not agree it is the same, how do you know their religions better than they do?
+> I don't. => HUB ;; say=I say all religions teach one thing, and I don't know their religions better than the people who hold them.
+> I see deeper than they do. => Q6D26
+
+== XB8 | why | Sending people out
+Then why do some of them try to turn people from one of these religions to another?
+> They don't understand their own religions. => XB7
+> I don't know. => HUB ;; say=Two religions agree with what I wrote, and I don't know why they keep trying to convert each other.
+> They want to share what they love. => Q2B17 ;; say=I say they convert each other because they want to share what they love.
+> They hold to the outward law, and the heart sees one God. => XB7 ;; say=I say the outward law divides people and the heart does not.
+> Some do it for power or pride, and their religion does not ask it. => XBD ;; say=I say some convert people for power or pride, and their religion does not ask it.
+> My religion does not do that. => Q10A24
+# closed
+
+== XB9 | why | On this point
+Then on this point, which of you is wrong?
+> They are. => XB2
+> I can't say. => HUB ;; say=I say my religion holds more truth, and I can't say who is wrong where we disagree.
+
+== XBD | why | A detail
+Then does God care which religion a person holds?
+> No. => Q6A76 ;; say=God doesn't care which religion a person holds.
+> Yes. => XB2 ;; say=I called the difference between the religions a detail, and I say God cares which one a person holds.
+>? For my people, yes. For others, no. => XBD2
+
+== XBD2 | why | Your people
+How do you know God gave your people their rules, and gave no other people theirs?
+> My holy book says so. => B0 ;; wall=read
+> It was handed down to us. => HS3
+> I don't. => HUB ;; say=I say God gave my people their rules, and I don't know that He gave no other people theirs.
+# closed
+
+== XC0 | why | All together
+When the {rpeople} add up their own best reasons, does that make {rfaith} true?
+> No. => XC1
+> Yes. => XB1
+
+== XC1 | why | Why yours
+Then why do yours add up?
+> Mine are better reasons. => XC2
+> I don't know. => HUB ;; say=I say my reasons add up and theirs do not, and I don't know why.
+> Each one adds a little. Together they make it likely. => XC3
+# closed
+
+== XC2 | why | Which is better
+Which one of the reasons you have been through is better?
+> I can't name one. => HUB ;; say=I can't name one reason of mine that is better than theirs.
+> None is good alone. Together they are. => XC3
+> I can name one. => Q6C9
+# closed
+
+== XC3 | why | Their pile
+Does piling reasons up the same way make {rfaith} likely for the {rpeople}?
+> No. => HUB ;; say=My reasons piled up make my religion likely, and the same kind of pile does not make theirs likely.
+> Yes. => XB1
+> Theirs is not the same pile. It goes against what historians agree on. => Q9C34 ;; say=I say the pile for another religion goes against what historians agree on, and mine does not.
+# closed
+
+== L0 | live | How you live
+Do you hold that it is true, or do you keep it for other reasons?
+> I hold that it's true. => L7
+> I keep it for family, for my people, or from habit. => L1
+> It doesn't have to be true. It is a way to live. => L2 ;; say=I keep my faith as a way to live, and it does not have to be true.
+> God is a name for what is highest in us. => GA1
+> The stories aren't meant to be taken as fact. => LS1
+> I go now and then, and skip most of the rules. => RS1
+> I lead others in it, and I stopped believing. => PU1
+> God is being itself, not a being. => P6GB1 ;; say=I say God is being itself, not a being.
+>? I don't know. => L1
+
+== L7 | live | The reason
+Then is the way you live your reason for holding it true?
+> No. I have other reasons. => HUB ;; say=I gave how I live as a reason to believe, and I say how I live is not why I hold my religion true.
+> Yes. => L2
+
+== L1 | live | The words
+When you pray or preach in front of others, do you mean the words?
+> Yes. => L1B
+> No. I just say them. => L3
+> Some of them. => L5
+> I do not pray in front of others. => L3
+>? I don't say prayers. I keep the fasts and the feasts. => L2
+
+== L1B | live | True words
+When you mean the words, do you hold that they are true?
+> Yes. => L7
+> I mean them as a promise, not as a fact. => L2
+> I don't know. => HUB ;; say=I mean the words of the prayers, and I don't know if they are true.
+# closed
+
+== L3 | live | A child
+Will you teach a child that the words are true?
+> Yes. => L4 ;; say=I would teach a child that the words of my religion are true.
+> No. => L4 ;; say=I would not tell a child that the words of my religion are true.
+>? I would let the child decide. => L4 ;; say=I would leave a child to judge the words of my religion.
+
+== L5 | live | Which words
+Who decides which words you mean?
+> I do. => L4 ;; say=I mean some of the words I say in prayer, and I decide which ones.
+> My {leader}. => U0 ;; wall=trust
+> The people who pay me. => U0 ;; wall=trust ;; say=The people who pay me decide which words I mean.
+# closed
+
+== L4 | live | The ones who taught you
+If the people who taught you the prayers meant every word, were they right to?
+> Yes. => HUB ;; say=The people who taught me were right to mean every word of my religion.
+> No. => HUB ;; say=The people who taught me my religion were wrong to mean every word.
+> I don't know. => HUB ;; say=I don't know if the people who taught me my religion were right.
+> They didn't mean every word either. => HUB ;; say=Some of the people who taught me did not mean every word either.
+# closed
+
+== L2 | live | With no God
+Would you live the same way if every sentence about God were taken out of your life?
+> Yes. => L6 ;; say=I would live the same way with every sentence about God taken out of my life.
+> No. => L2B
+> I can't say. => HUB ;; say=I can't say if I would live the same way without God in it.
+> That can't be. With no God there would be nothing at all. => Q6A81
+# closed
+
+== L2B | live | Needing Him
+Does needing God for your way of life show that He is there?
+> No. => HUB ;; say=My way of life needs God, and needing Him doesn't show that He is there.
+> Yes. => Q8C48
+> I never said I need Him. My fathers swore an oath, and I keep it. => P8CV1
+# closed
+
+== L6 | live | Listening
+When you pray, is anyone listening?
+> Yes. => HUB ;; say=I would live the same way with no God, and I say someone hears my prayers.
+> No. => HUB ;; say=I pray, and nobody is listening.
+> I can't say. => HUB ;; say=I pray, and I can't say whether anyone is listening.
+> I don't pray. => L6B
+# closed
+
+== L6B | live | Any God
+Apart from the feasts and the family, do you hold that any God is real?
+> Yes. => HUB ;; say=I keep my religion's ways without praying, and I hold that a God is real.
+> No. => WR ;; say=I keep my religion's ways, and I don't hold that any God is real.
+> I don't know. => W0 ;; say=I keep my religion's ways, and I don't know if any God is real.
+# closed
+
+== HS0 | past | What in history
+What in history?
+> A whole people saw God act. => BG8
+> People died before they would give it up. => F6
+> It spread fast and has lasted. => HS1
+> My people have lasted against all odds. => HS2
+> It was handed down, unbroken, from the start. => HS3
+> My people stood up against rulers who oppressed them. => Q4D8
+> Tens of thousands saw the sun move at Fatima. => Q8A27 ;; show=cath
+>? Something else. => S0
+
+== HS1 | past | Spreading fast
+[[m:spread]]
+> No. => HUB ;; say=I said my religion spread fast and lasted as a reason, and spreading fast doesn't make a religion true.
+> Yes. => XB1
+$ The Umayyad conquests of Spain and Sindh, 711 to 713; the Edict of Thessalonica, 380 | checked
+
+== HS2 | past | Lasting
+If other small religions also lasted through centuries of being hunted, are their gods real because of it?
+> No. => HUB ;; say=I said my people lasting is a reason, and a people lasting through hard times doesn't show that its God is real.
+> Yes. => XB1
+>? Mine was foretold. Theirs were not. => HS2B
+
+== HS2B | past | Foretold
+Who wrote down that your people would last, your own people or someone outside?
+> My own people. => HUB ;; say=I say my people's lasting was foretold, and my own people wrote that down.
+> I don't know. => HUB ;; say=I say my people's lasting was foretold, and I don't know who wrote that down.
+> Someone outside my people. => HS2C
+# closed
+
+== HS2C | past | Who it was
+Can you name that writer?
+> No. => HUB ;; say=I say an outsider foretold that my people would last, and I can't name the writer.
+> Yes. => HUB ;; say=I can name an outsider who foretold that my people would last.
+
+== HS3 | past | Handed down
+If Hindus say their teachers were handed it unbroken from the start, and Catholics say it of their bishops, does saying it show either is true?
+> No. => HUB ;; say=Saying a religion was handed down unbroken from the start does not show that it is true.
+> Ours was handed down unbroken. => HS3B
+> No. But the line of bishops gives my Church the right to settle it. => P8MG1 ;; show=apos ;; say=Saying a religion was handed down unbroken from the start does not show that it is true.
+# closed
+
+== HS3B | past | Checking it
+How would you check, other than by asking the people who handed it down?
+> I couldn't. => HUB ;; say=I couldn't check that my tradition is unbroken other than by asking the people who handed it down.
+> By old writings. => HS3C
+> Every link is named, from Moses down. => P8CH1
+# closed
+
+== HS3C | past | Whose writings
+Who wrote them, and who kept them?
+> People inside my religion. => HUB ;; say=The old writings that vouch for my tradition were written and kept by my tradition.
+> I don't know. => HUB ;; say=I point to old writings, and I don't know who wrote them or kept them.
+> Inside, but they graded every report and threw out the weak. => Q6A70
+# closed
+

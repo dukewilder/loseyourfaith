@@ -1,0 +1,316 @@
+% The escapes a believer can use on any screen. Each is built once, sealed, and returns the reader to the question they were on.
+
+== GJK1 | objection | Just knowing
+Does a believer in {rfaith} just know the opposite, as sure as you are?
+@seen GJKR
+> Yes. => GJK2
+> No. His is not true knowing. => GJK3
+> I don't know. => BACK ;; say=I just know, and I don't know whether people of other religions just know the opposite.
+# closed
+
+== GJK2 | objection | Opposite knowing
+When two people just know opposite things, what tells you which one is wrong?
+> Nothing. => BACK ;; say=Someone can just know the opposite of what I just know, and nothing tells us which of us is wrong.
+> Mine comes from God. => GJK4
+> I can't say. => BACK ;; say=I just know, and I can't say why my just knowing beats his.
+# closed
+
+== GJK3 | objection | Telling them apart
+How do you tell your knowing from his, when his feels the same to him as yours feels to you?
+> I can't. => BACK ;; say=I can't tell my just knowing from the just knowing of people I say are wrong.
+> Mine is from God. => GJK4
+> My heart was trained for years, the way a taster's tongue is. => P8EX1
+# closed
+
+== GJK4 | objection | From God too
+Does he say his comes from God too?
+> Yes. => BACK ;; say=I say my just knowing comes from God, and people who just know the opposite say the same.
+> No. => BACK ;; say=I say people who just know the opposite of what I know never say theirs comes from God.
+
+== GJKR | objection | Just knowing again
+Does the line you saved the last time you said you just know hold here too?
+> Yes. => BACK
+> No. => GJK2
+
+== GFA1 | objection | By faith
+Could a believer in {rfaith} believe the opposite by faith, just as firmly?
+@seen GFAR
+> Yes. => GFA2
+> No. => GFA3
+
+== GFA2 | objection | Opposite answers
+Then is faith a way to find out what is true, when it leads people to opposite answers?
+> No. => BACK ;; say=Faith leads people to opposite answers, so it is no way to find out what is true, and I believe by faith.
+> Yes, when it is in the true God. => GFA4
+
+== GFA3 | objection | What his lacks
+What does his faith lack that yours has, other than being yours?
+> Nothing I can name. => BACK ;; say=I can't name anything my faith has that the faith of people I say are wrong lacks, except that it is mine.
+> Mine is in the true God. => GFA4
+
+== GFA4 | objection | Before your faith
+How did you find out which God is the true one, before your faith was in Him?
+> By faith. => BACK ;; say=I know my faith is in the true God by faith.
+> I was raised in it. => BACK ;; say=I found out which God is the true one by being raised in it.
+> I can't say. => BACK ;; say=I can't say how I found out which God is true before I had faith in Him.
+# closed
+
+== GFAR | objection | Faith again
+Does the line you saved the last time you said you believe by faith hold here too?
+> Yes. => BACK
+> No. => GFA2
+
+== GBW1 | objection | Beyond words
+If God is beyond words, are the words "God loves me" true of Him?
+@seen GBWR
+> Yes. => GBW2
+> No. => BACK ;; say=God is beyond words, so even "God loves me" is not true of Him.
+> In a way beyond words. => GBW3
+# closed
+
+== GBW2 | objection | Words that fit
+Then is He beyond words, if words like "loves me" are true of Him?
+> No. => BACK ;; say=I said God is beyond words, and then I said words that are true of Him.
+> Yes. => BACK ;; say=God is beyond words, and words are true of Him.
+
+== GBW3 | objection | Loves or hates
+What does "loves me" mean, in a way beyond words, that "hates me" does not?
+> I can't say. => BACK ;; say=I say God loves me in a way beyond words, and I can't say how that differs from hating me.
+> That He is good to me. => BACK ;; say=I say God's love is beyond words, and I put it in words.
+> I am joined to Him in prayer. I don't know it by saying it. => Q9B24 ;; show=apos
+# closed
+
+== GBWR | objection | Beyond words again
+Does the line you saved the last time you said God is beyond words hold here too?
+> Yes. => BACK
+> No. => GBW2
+
+== GRL1 | objection | Reason and God
+Did you use your reason to decide that reason can't judge God?
+@seen GRLR
+> Yes. => GRL2
+> No. God told me. => GRL3
+
+== GRL2 | objection | Good enough
+Then is your reason good enough to judge that, and too weak to judge anything else about Him?
+> Yes. => BACK ;; say=My reason is good enough to judge that reason can't judge God, and too weak for anything else about Him.
+> No. => BACK ;; say=My reason can't judge God, and I used my reason to decide it.
+
+== GRL3 | objection | God told you
+Did you use your reason to tell that it was God telling you, and not your own mind?
+> Yes. => BACK ;; say=Reason can't judge God, and I used reason to judge that God was the one telling me.
+> No. => BACK ;; say=I can't tell by reason whether it was God telling me or my own mind.
+
+== GRLR | objection | Reason again
+Does the line you saved the last time you said reason can't judge God hold here too?
+> Yes. => BACK
+> No. => GRL2
+
+== GSY1 | objection | A symbol
+What is it a symbol of?
+@input symof | It is a symbol of
+@seen GSYR
+> Done. => GSY2
+> I can't say. => BACK ;; say=I say it is a symbol, and I can't say what it is a symbol of.
+
+== GSY2 | objection | Without God
+Could a person with no God believe in "{symof}" just as fully as you?
+> Yes. => BACK ;; say=Anyone, with or without God, can believe in what I say my faith is a symbol of.
+> No. => GSY3
+
+== GSY3 | objection | The part that needs God
+What part of "{symof}" needs God, in a way anyone could check?
+> None. => BACK ;; say=What I say my faith is a symbol of needs no God that anyone could check.
+> I can't say. => BACK ;; say=I can't say what part of what my faith is a symbol of needs God.
+
+== GSYR | objection | A symbol again
+Does the line you saved the last time you said it is a symbol hold here too?
+> Yes. => BACK
+> No. => GSY1B
+
+== GSY1B | objection | A symbol
+What is it a symbol of this time?
+@input symof | It is a symbol of
+> Done. => GSY2
+> I can't say. => BACK ;; say=I say it is a symbol, and I can't say what it is a symbol of.
+
+== GAU1 | objection | Your church
+Do the teachers of {rfaith} teach the opposite, just as firmly?
+@seen GAUR
+> Yes. => GAU2
+> I don't know. => BACK ;; say=My religion's teaching is enough for me, and I don't know what other religions teach against it.
+
+== GAU2 | objection | Enough for you
+If their teaching is not enough for you, why is your religion's teaching enough?
+> It is mine. => BACK ;; say=My religion's teaching is enough for me because it is mine, and theirs is not enough because it is theirs.
+> Mine is true. => GAU3
+> I can't say. => BACK ;; say=I can't say why my religion's teaching is enough and the teaching of another religion is not.
+# closed
+
+== GAU3 | objection | Apart from your religion
+How did you find out it is true, apart from your religion teaching it?
+> Only through my religion. => BACK ;; say=I know my religion's teaching is true only because my religion teaches it.
+> I can't say. => BACK ;; say=I can't say how I know my religion's teaching is true, apart from my religion teaching it.
+> From history first. Then I took the Church's word. => BACK ;; show=xn ;; say=History pointed me to my Church, and then I took my Church's word for the rest.
+# closed
+
+== GAUR | objection | Your church again
+Does the line you saved the last time you said your religion's teaching is enough hold here too?
+> Yes. => BACK
+> No. => GAU2
+
+== GDI1 | objection | When you die
+If you die and there is nothing after, will you find out?
+@seen GDIR
+> No. => GDI2
+> There will be something. => GDI3
+
+== GDI2 | objection | Never finding out
+Then can you ever find out that you were wrong?
+> No. => BACK ;; say=If I am wrong about God, I will never find out, not even when I die.
+> Yes. => BACK ;; say=I can find out I was wrong after I die, even if there is nothing after.
+
+== GDI3 | objection | Something after
+How do you know there will be something, before you die?
+> By faith. => GFA1
+> My holy book says so. => BACK ;; say=I know there is something after death because my holy book says so, and I can only check it after I die.
+> I don't. => BACK ;; say=I don't know there will be anything after I die to find out.
+# closed
+
+== GDIR | objection | When you die again
+Does the line you saved the last time you said you will find out when you die hold here too?
+> Yes. => BACK
+> No. => GDI2
+
+== GSW1 | objection | Still believing
+If every answer you gave showed your belief had nothing under it, would you still believe?
+@seen GSWR
+> Yes. => GSW2
+> No. => BACK ;; say=I still believe, and if my answers showed my belief stood on nothing, I would stop believing.
+
+== GSW2 | objection | Why you believe
+Then do your answers have anything to do with why you believe?
+> No. => BACK ;; say=My answers have nothing to do with why I believe, and I would believe with nothing under it.
+> Yes. => BACK ;; say=My answers are why I believe, and I would believe even if they showed nothing.
+
+== GSWR | objection | Still believing again
+Does the line you saved the last time you said you still believe hold here too?
+> Yes. => BACK
+> No. => GSW2
+
+== GLO1 | objection | God is love
+If God is love, is love God?
+@seen GLOR
+> Yes. => GLO2
+> No. => GLO3
+
+== GLO2 | objection | A loving father
+Then does a man with no God who loves his children have God?
+> Yes. => BACK ;; say=God is love, so a man with no God who loves his children has God.
+> No. => BACK ;; say=I say God is love, and a man with no God who loves his children does not have God.
+
+== GLO3 | objection | Besides love
+Then what is God, besides love?
+> A person who loves. => GLO4
+> I can't say. => BACK ;; say=God is love and more than love, and I can't say what more.
+
+== GLO4 | objection | Love and a lover
+Is a person who loves the same thing as love?
+> No. => BACK ;; say=I say God is love, and I say God is a person who loves, and those are not the same.
+> Yes. => BACK ;; say=A person who loves is the same thing as love.
+
+== GLOR | objection | God is love again
+Does the line you saved the last time you said God is love hold here too?
+> Yes. => BACK
+> No. => GLO3
+
+== GPR1 | objection | Between you and God
+If it can't be shared, how do you tell it from something you made up, which can't be shared either?
+@seen GPRR
+> I can't. => BACK ;; say=What is between me and God can't be shared, and I can't tell it from something I made up.
+> I just know. => GJK1
+> By how it feels. => BACK ;; say=I tell what is between me and God from something I made up by how it feels.
+# closed
+
+== GPRR | objection | Between you and God again
+Does the line you saved the last time you said it is between you and God hold here too?
+> Yes. => BACK
+> No. => GPR1B
+
+== GPR1B | objection | Made up
+Could something you made up feel just as real to you?
+> Yes. => BACK ;; say=Something I made up could feel just as real to me as what is between me and God.
+> No. => BACK ;; say=Nothing I made up could ever feel real to me.
+
+== GTR1 | objection | Trusting Him
+Did someone tell you who He is before you trusted Him?
+@seen GTRR
+> Yes. => GTR2
+> No. => GTR3
+
+== GTR2 | objection | Whom you trust
+Then are you trusting Him, or the people who told you about Him?
+> Him. => GTR3
+> Both. => BACK ;; say=Someone told me who God is before I trusted Him, and I am trusting them as well as Him.
+> The people. => BACK ;; say=When I say I trust God, I am trusting the people who told me about Him.
+# closed
+
+== GTR3 | objection | Meeting Him
+How did you meet Him, apart from what people told you?
+> In prayer, or a feeling. => BACK ;; say=Apart from what people told me, I met the God I trust only in prayer or a feeling.
+> Through His book. => BACK ;; say=Apart from what people told me, I met God only through a book.
+> I can't say. => BACK ;; say=I trust God, and I can't say how I met Him apart from what people told me.
+# closed
+
+== GTRR | objection | Trusting again
+Does the line you saved the last time you said you trust Him hold here too?
+> Yes. => BACK
+> No. => GTR2
+
+== GLV1 | objection | A deeper level
+When a question about your faith gets hard, who decides which level it belongs to?
+@seen GLVR
+> I do. => GLV2 ;; say=I decide which level a hard question about my faith belongs to.
+> My teacher. => GLV2 ;; say=My teacher decides which level a hard question about my faith belongs to.
+> It is plain which level. => GLV2
+> Nobody decides when it gets hard. The inner meaning was taught from the start. => Q8D21
+# closed
+
+== GLV2 | objection | A false teaching
+Could a false teaching be kept the same way, true at a deeper level whenever it got hard?
+> Yes. => BACK ;; say=Any teaching, true or false, could be kept by moving it to a deeper level when it gets hard.
+> No. => BACK ;; say=Only a true teaching can be kept by moving it to a deeper level when it gets hard.
+
+== GLVR | objection | A deeper level again
+Does the line you saved the last time you said it is true at a deeper level hold here too?
+> Yes. => BACK
+> No. => GLV2
+
+== GTS1 | objection | Testing God
+If God must not be tested, how did you find out He is there, and not some other god?
+@seen GTSR
+> I believed without testing. => GFA1
+> My holy book says so. => BACK ;; say=God must not be tested, and I know He is there because a book says so.
+> I can't say. => BACK ;; say=God must not be tested, and I can't say how I found out He is there and not another god.
+# closed
+
+== GTSR | objection | Testing again
+Does the line you saved the last time you said God must not be tested hold here too?
+> Yes. => BACK
+> No. => GFA1
+
+== GDV1 | objection | The devil's work
+Do some believers in other religions say that yours is the devil's work?
+@seen GDVR
+> Yes. => GDV2
+> No. => BACK ;; say=No believer in any other religion says that mine is the devil's work.
+
+== GDV2 | objection | From inside
+If yours were the one the devil made, how would you tell from inside it?
+> I couldn't. => BACK ;; say=If my religion were the devil's work, I could not tell from inside it.
+> God would show me. => Q8B24
+
+== GDVR | objection | The devil again
+Does the line you saved the last time you said other religions are the devil's work hold here too?
+> Yes. => BACK
+> No. => GDV2

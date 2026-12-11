@@ -1,0 +1,79 @@
+function makeCore(tree, meta){
+  const N = {}; tree.forEach(n => { N[n.id] = n; });
+  const WALLS = ['felt','read','taught','trust','figured','happened','history','past','need','live','nothing'];
+  const LIMIT = {};
+  function fresh(){ return {cur:'T0', vars:{fam:'other', rfaith:'another religion', rpeople:'people of other religions', rplace:'somewhere else, to parents of another religion', rbook:"another religion's holy book", certline:'after starting without giving a number', house:'a place of worship', leader:'teacher', leaders:'teachers', clash:'Christians say Jesus is God and Muslims say he is not', abr:'the Bible says God told Abraham to kill his son (Genesis 22)', whyq:'What is your biggest reason for believing', certq:'God is real', rbel:'a believer in another religion', feeldet:'your holy book, your prophet, or heaven', feeldet2:'my holy book, my prophet, or heaven', taughtby:'the people who taught you to believe'}, inputs:{}, chips:{}, said:[], walls:{}, stack:[], seen:{}, gate:false, hist:[]}; }
+  function snap(S){ const h = S.hist; S.hist = undefined; const s = JSON.stringify(S); S.hist = h; return s; }
+  function push(S){ S.hist.push(snap(S)); if (S.hist.length > 120) S.hist.shift(); }
+  function opts(S){
+    const n = N[S.cur];
+    const hub = n.flags.indexOf('hub') >= 0;
+    const mine = n.pick ? S.said.slice(-6).map(l => ({t: l, to: n.pick, set: {picked: l}, raw: true})) : [];
+    return mine.concat(n.opts.filter(o => {
+      if (hub && o.wall && S.walls[o.wall]) return false;
+      if (o.show && !S.vars[o.show]) return false;
+      if (o.hide && S.vars[o.hide]) return false;
+      return true;
+    }));
+  }
+  function enter(S, id){
+    S.seen[S.cur] = (S.seen[S.cur] || 0) + 1;
+    for (let k = 0; k < 4 && N[id] && N[id].seen && S.seen[id]; k++) id = N[id].seen === 'HUB' ? 'H0' : N[id].seen;
+    S.cur = id;
+    if (id === 'H0') S.stack = [];
+    if (N[id].flags.indexOf('gate') >= 0) S.gate = true;
+  }
+  function choose(S, o){
+    if (o.need && !String(S.inputs[o.need] || '').trim()) return false;
+    push(S);
+    if (o.to === 'CLEAR'){ const f = fresh(); Object.keys(S).forEach(k => { delete S[k]; }); Object.assign(S, f); return true; }
+    if (o.set) Object.keys(o.set).forEach(k => { S.vars[k] = o.set[k]; });
+    if (o.say){ let line = fill(S, o.say); line = line.charAt(0).toUpperCase() + line.slice(1); if (S.said.indexOf(line) < 0) S.said.push(line); }
+    if (o.wall){ S.walls[o.wall] = true; S.vars.walked = '1'; }
+    let to = o.to;
+    const here = N[S.cur];
+    if (o.empty && here.chips && !((S.chips[here.chips.key] || []).length)) to = o.empty;
+    if (to === 'HUB') to = 'H0';
+    if (to === 'BACK'){ enter(S, S.stack.length ? S.stack.pop() : 'H0'); return true; }
+    const from = N[S.cur], dest = N[to];
+    if (dest.sec === 'objection' && from.sec !== 'objection') S.stack.push(o.ret ? (o.ret === 'HUB' ? 'H0' : o.ret) : S.cur);
+    else if (from.sec === 'objection' && dest.sec !== 'objection') S.stack = [];
+    enter(S, to);
+    return true;
+  }
+  function object(S, to){ push(S); S.stack.push(S.cur); enter(S, to); }
+  function ret(S){ if (!S.stack.length) return; push(S); enter(S, S.stack.pop()); }
+  function undo(S){
+    const h = S.hist.pop(); if (!h) return S;
+    const p = JSON.parse(h); p.hist = S.hist; return p;
+  }
+  function list(items){
+    if (items.length < 2) return items.join('');
+    if (items.length === 2) return items[0] + ' and ' + items[1];
+    return items.slice(0, -1).join(', ') + ', and ' + items[items.length - 1];
+  }
+  function lower(s){ return s.charAt(0).toLowerCase() + s.slice(1); }
+  function fill(S, s){
+    return s.replace(/\{(\w+)\}/g, (m, k) => {
+      if (S.chips[k] && S.chips[k].length) return list(S.chips[k].map(lower));
+      const v = (S.inputs[k] != null && String(S.inputs[k]).trim()) ? String(S.inputs[k]).trim().replace(/[\s.!?,;:]+$/, '').replace(/"/g, "'") : S.vars[k];
+      return v ? v : 'nothing';
+    });
+  }
+  function expand(S, n){
+    const src = (S.seen[n.id] && n.alt && n.alt.length) ? n.alt : n.text;
+    const out = [];
+    src.forEach(p => {
+      let m = p.match(/^\[\[m:(\w+)\]\]$/);
+      if (m){
+        const fam = S.vars.fam || 'other';
+        (meta.mirrors[m[1]] || []).filter(r => r.fam !== fam).slice(0, LIMIT[m[1]] || 1).forEach(r => out.push({k:'p', t:r.t}));
+        return;
+      }
+      if (p === '[[said]]'){ if (S.said.length) out.push({k:'said', items:S.said.slice()}); return; }
+      out.push({k:'p', t:fill(S, p)});
+    });
+    return out;
+  }
+  return {N, WALLS, fresh, opts, choose, object, ret, undo, expand, fill};
+}

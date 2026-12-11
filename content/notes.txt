@@ -1,0 +1,36 @@
+## The rules this version follows
+
+- Every screen is one question. No screen has a single button, and only the last screen ends in a statement.
+- A screen averages {{avgwords}} words. The reading level comes out near grade {{grade}}.
+- A fact appears only as one line inside a question. Its verse or source is in the Sources tab.
+- Every answer is in the reader's voice. Every path through a reason ends in one of three places. Two of the reader's own answers that can't both be true, a sentence nobody would defend out loud, or "I don't know."
+- Each of those answers is saved in the first person and shown back as the reader's own list. Where the reader typed something, the saved line quotes it.
+- No author, no book, no metaphor.
+
+## What the machine checked
+
+- {{nodes}} screens and {{options}} answers. Every answer leads to a screen, and every screen can reach the end.
+- No route from a reason back to the list of reasons, or on to the last question, gets through without at least one saved answer. The same holds for the path with no God in it.
+- The end can't be reached without the screen that reads the reader's answers back to them.
+- A screen with a typed answer always has a choice for a reader who types nothing.
+- {{walks}} random playthroughs all finished on the last screen, and every screen was visited. The shortest route is {{shortest}} screens. The average was {{avg}}.
+
+## Who it was played as
+
+- Four rounds of hostile play, as believers from the Pope to "there must be something." Catholic, Orthodox, evangelical, Pentecostal, mainline, Latter-day Saint, Witness, Adventist, Sunni, Shia, Sufi, Salafi, Jewish, Hindu, Sikh, Buddhist, and readers with no God.
+- Also as a grieving parent, a frightened former believer, a reader where leaving is a crime, a fourteen-year-old, a doubting pastor, and trained defenders of each faith.
+- The third round read every screen one by one and replayed it as 40 kinds of reader. The fourth checked every saved line against the tap that saves it.
+- A script hunts for circles. No reader can go round the same screens by giving the same answers.
+
+## What is in it
+
+- Eleven kinds of reason on the main list, and a separate path for readers with no God (karma, rebirth, fate, the stars, a simulation).
+- The reader's religion sets the rival religion, the place of worship, the leader's title, and one named clash between the two, so nobody is asked about a faith that is not theirs.
+- The last section asks what the word God means. It ends on two worlds that look the same from inside, and then reads the reader's list back.
+- The drawer holds {{objections}} objections, each a chain of questions.
+- A reader who wants to stop can clear every answer from the drawer or from the last screen. Answers are kept only in the reader's own browser.
+
+## Decisions for you
+
+- The address. The site folder is ready. The share picture and the page's own address get set once the domain is chosen.
+- Other languages. The tool is English only.

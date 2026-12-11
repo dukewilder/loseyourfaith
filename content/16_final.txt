@@ -1,0 +1,369 @@
+% Lanes from the final round of opponents. Each meets a new kind of answer and follows it to a saved line.
+
+== P8IN1 | word | Seen in a man
+When people looked at Jesus, what did their eyes see that a man's eyes would not show?
+> Nothing. They saw a man. => P8IN2
+> His miracles. => P8IN3
+> His glory, shining. => P8IN3
+# closed
+
+== P8IN2 | word | What told them
+Then what told them the man was God, if their eyes saw only a man?
+> What he said about himself. => WR ;; say=People who saw Jesus saw a man, and they knew he was God only from what he said about himself.
+> Faith. => GFA1 ;; ret=WR
+> I can't say. => WR ;; say=People who saw Jesus saw a man, and I can't say what told them he was God.
+> What he said, and then he rose. => Q8B23
+# closed
+
+== P8IN3 | word | Other wonder workers
+Were other men of that time also said to do wonders that people saw?
+> Yes, and they were not God. => WR ;; say=I say Jesus's wonders showed he was God, and other men of that time were said to do wonders and were not God.
+> No. => WR ;; say=I say nobody else of that time was ever said to do wonders.
+> None of them rose from the dead. => Q8B23
+# closed
+
+== P8FO1 | objection | Foolish to outsiders
+If a false religion's book said outsiders would call it foolish, would their mocking show it was true?
+> No. => BACK ;; say=A holy book that says outsiders will call it foolish is not shown true when they do.
+> Yes. => BACK ;; say=Any religion whose book says outsiders will mock it is shown true when they do.
+> Not your mocking. Only the Spirit lets a man see it (1 Corinthians 2:14). => Q9C26 ;; show=xn
+# closed
+
+== P8PS1 | objection | In public
+Do healers and exorcists in other religions also work in public, with doubters watching?
+> Yes. => P8PS2
+> No. => BACK ;; say=No healer or exorcist in any other religion works in public.
+
+== P8PS2 | objection | What public shows
+Then does working in public show which religion is true?
+> No. => BACK ;; say=Healers in every religion work in public, so working in public shows nothing about which is true.
+> Mine are real. Theirs are tricks or demons. => P8PS3
+
+== P8PS3 | objection | What they say of yours
+Do their followers say the same about yours?
+> Yes. => BACK ;; say=I say other religions' healers are tricks or demons, and their followers say the same about mine.
+> I don't know. => BACK ;; say=I call other religions' healers tricks or demons, and I don't know what they call mine.
+
+== P8GM1 | word | A gold mountain
+Can you picture a gold mountain from gold and a mountain?
+> Yes. => P8GM2
+> No. => WG ;; say=I can't picture a gold mountain from gold and a mountain.
+
+== P8GM2 | word | Picturing God
+Can you picture God from the old words you put together, the way you picture the gold mountain?
+> No. => WG ;; say=I can picture a gold mountain from its parts, and I can't picture God from the words I put together for Him.
+> Yes. => P8GM3
+
+== P8GM3 | word | Put together
+Then is God made of things you have seen, made bigger and put together?
+> Yes. => WG ;; say=My God is things I have seen, made bigger and put together.
+> No. => WG ;; say=I picture God from things I have seen put together, and I say He is not made of things I have seen.
+
+== P8HI1 | objection | Caesar
+Could you picture Caesar crossing a river from things you have seen?
+> Yes. => P8HI2
+> No. => BACK ;; say=I can't picture a man crossing a river.
+
+== P8HI2 | objection | God raising a man
+Could you picture God raising a man from the dead the same way, from things you have seen?
+> No. => BACK ;; say=I can picture Caesar crossing a river from things I have seen, and I can't picture God raising a man that way.
+> Yes. => P8HI3
+
+== P8HI3 | objection | The part that is God
+What part of what you picture is God, and not the man getting up?
+> I can't say. => BACK ;; say=When I picture God raising a man, I can't say what part of the picture is God.
+> A light around him. => BACK ;; say=When I picture God raising a man, the part that is God is a light like lights I have seen.
+> No part. A cause is never in a picture. I see what it does and reason to it. => Q9C11
+# closed
+
+== P8TS1 | objection | The test you named
+Could anyone, in your lifetime, actually carry out that test?
+> No. => BACK ;; say=The test I named that could show me wrong is one nobody could carry out in my lifetime.
+> Yes. => Q10A15
+
+== P8TS2 | objection | Carried out
+Has anyone carried it out?
+> No. => BACK ;; say=The test I named could be carried out, and nobody has done it.
+> Yes, and it came out my way. => P8TS3
+> Yes, and parts came out against me. I believe anyway. => Q9A30 ;; say=A test of my belief was carried out, parts came out against me, and I believe anyway.
+# closed
+
+== P8TS3 | objection | His test too
+Would a believer in {rfaith} say a test came out his way too?
+> Yes. => BACK ;; say=I say a test came out my way, and a believer in another religion says the same about his.
+> No, a believer in {rfaith} would say it did not. => Q9B16
+
+== P8MG1 | why | Who gave the job
+How do you know Christ gave your Church the job of settling it, apart from your Church saying so?
+> The Bible says so. => P8MG2
+> History shows it. => P8MG2
+> I don't, apart from the Church. => HUB ;; say=I know my Church was given the job of settling disputes only because my Church says so.
+# closed
+
+== P8MG2 | why | Who chose the books
+Who decided which books went into that Bible, and who tells you what the old history means?
+> The Church. => HUB ;; say=My Church shows it was given the job by pointing to books it chose and history it reads for me.
+> I can't say. => HUB ;; say=I can't say who settled which books show my Church's job, if not my Church.
+
+== P8FR1 | objection | Beyond reason
+When faith tells you something reason can't reach, can reason tell whether it is true, false, or empty?
+> No. => P8FR2
+> Yes. => BACK ;; say=Reason can check what faith tells me, and I say it is beyond reason.
+
+== P8FR2 | objection | Something empty
+Then how would you know if faith told you something empty?
+> I couldn't. => BACK ;; say=If faith told me something empty, I could not tell.
+> My teachers would tell me. => BACK ;; say=I would know faith told me something empty only if my teachers told me.
+
+== P8NG1 | word | What it adds
+What does it add, that you could say without the word not?
+> I can't say. => WG ;; say=I say taking every limit away from a good adds something, and I can't say what without the word not.
+> It adds fullness. => P8NG2
+
+== P8NG2 | word | Fullness
+What is fullness, if you leave out every word about an end, a lack, or a limit?
+> I can't say. => WG ;; say=I say God is fullness, and I can't say what fullness is without saying what it lacks.
+> More of the good I know. => WG ;; say=My God is more of the good I know, with the limits crossed out.
+
+== P8EX1 | objection | A wine taster
+When a wine taster is tested with the labels hidden, does he name the wine right?
+> Yes, often. => P8EX2
+> Not always. => P8EX2 ;; say=A wine taster does not always name the wine right with the labels hidden.
+
+== P8EX2 | objection | A trained heart
+Has a trained heart ever been tested with the names of the gods hidden, and named the right one?
+> No. => BACK ;; say=A wine taster is tested with the labels hidden, and a trained heart has never been tested that way.
+> Yes. => BACK ;; say=A trained heart has named the right God with the names hidden.
+
+== P8IM1 | trust | Hidden truth
+If any saying that clashes can be called a hidden truth, could any saying ever show an Imam wrong?
+> No. => HUB ;; say=No saying could ever show an Imam wrong, because any saying that clashes is called a hidden truth.
+> Yes. => HUB ;; say=A saying could show an Imam wrong, and any saying that clashes is called a hidden truth.
+
+== P8FN1 | felt | No one there
+Who came back from that station and told about it?
+> I did. => AEND ;; say=I say there was no me in that station, and I came back to tell of it.
+> The masters. => AEND ;; say=The masters say there was no one there, and they came back to tell of it.
+
+== P8GD1 | objection | Which guide
+If your mind can't tell God from itself, how did it tell which guide God sent?
+> It couldn't. The guide showed himself. => P8GD2
+> I can't say. => BACK ;; say=My mind can't tell God from itself, and I can't say how it told which guide God sent.
+
+== P8GD2 | objection | Shown to what
+Did the guide show himself to your mind, or to something else in you?
+> To my mind. => BACK ;; say=My mind can't tell God from itself, and I trust my mind to tell God's guide from a false one.
+> To my heart. => BACK ;; say=My mind can't tell God from itself, and my heart told me which guide God sent.
+
+== P8SN1 | book | A feast every year
+Do other peoples keep feasts every year for things that never happened?
+> Yes. => P8SN2
+> No. => BEND ;; say=No people has ever kept a feast for something that never happened.
+
+== P8SN2 | book | What a feast shows
+Then does keeping a feast every year show the thing happened as told?
+> No. => BEND ;; say=Peoples keep feasts for things that never happened, so a feast does not show it happened as told.
+> Ours is different. A whole nation saw it. => P8SN3
+
+== P8SN3 | book | Where you learn it
+Where do you learn that a whole nation saw it, other than the book and the people who keep the feast?
+> Nowhere else. => BEND ;; say=I learn that a whole nation saw it only from the book and the people who keep the feast.
+> I can't say. => BEND ;; say=I can't say where I learn that a whole nation saw it, other than my book.
+
+== P8TW1 | why | Three faiths
+Do Christians and Muslims know God spoke to Moses from anything but your book?
+> No. => HUB ;; say=Three religions agree God spoke to Moses, and the other two know it only from my book.
+> Yes. => HUB ;; say=Christians and Muslims know God spoke to Moses from something other than my book.
+
+== P8CV1 | live | The oath
+Who did your fathers swear to, and how did they know who it was?
+> God, at the mountain. => P8SN3
+> I can't say. => HUB ;; say=I keep a covenant my fathers swore, and I can't say how they knew who they swore it to.
+
+== P8EAR1 | word | The stomach
+Then shall He who formed the stomach not eat?
+> No. => WG ;; say=I say He who made ears must hear, and I don't say He who made stomachs must eat.
+> Yes. => WG ;; say=I say He who made stomachs eats.
+> No. Hearing is a power. Eating fills a need. He has every power and no needs. => Q9C24
+# closed
+
+== P8RG1 | raised | A righteous gentile
+Would you then know that God spoke at Sinai?
+> No. => HUB ;; say=Born somewhere else I would not know God spoke at Sinai, so where I was born decides whether I know it.
+> Yes. => HUB ;; say=Born to parents of another religion, I would still know God spoke at Sinai.
+
+== P8OL1 | objection | An eye for an eye
+If the oral law can make "an eye for an eye" mean money, could it make any verse mean anything?
+> Yes. => BACK ;; say=The oral law can make any verse mean anything.
+> No. => P8OL2
+
+== P8OL2 | objection | What stops it
+What stops it, other than the oral law itself?
+> Nothing. => BACK ;; say=Nothing but the oral law stops the oral law from making a verse mean what it likes.
+> I can't say. => BACK ;; say=I can't say what stops the oral law from making a verse mean anything.
+
+== P8CH1 | past | The named chain
+When was that list of links first written down, and how long after Moses?
+> I don't know. => HUB ;; say=I trust a named chain back to Moses, and I don't know when the list was written down.
+> Long after. => HUB ;; say=The list of links back to Moses was written down long after Moses.
+
+== P8BW1 | trust | Both rulings
+If two opposite rulings can both be the words of God, could any ruling ever be shown not to be?
+> No. => HUB ;; say=Opposite rulings can both be God's words, so no ruling could ever be shown not to be.
+> Yes. => HUB ;; say=Opposite rulings can both be God's words, and I say some ruling could still be shown not to be.
+
+== P8PA1 | objection | Your own path
+Is a path a way of living, or a claim about what is real?
+> A way of living. => BACK ;; say=My path is a way of living, and it says nothing about what is real.
+> A claim about what is real. => P8PA2
+> Both. => P8PA2
+# closed
+
+== P8PA2 | objection | Two paths
+If your path says a loving power looks after you, and another path says nothing does, can both be real?
+> Yes. => BACK ;; say=A loving power can look after me and nothing can look after me, both at once.
+> No. => BACK ;; say=Only one of two opposite paths can be real, and I say everyone has their own.
+
+== P8EN1 | other | Energy
+Can any instrument measure the energy you mean, the way a scale measures weight?
+> Yes. => KEND ;; say=A machine can measure the energy I mean.
+> No. => P8EN2
+> Not yet. => P8EN2
+# closed
+
+== P8EN2 | other | The word energy
+Then what does the word energy add, when nothing could ever measure it?
+> Nothing. => KEND ;; say=I use the word energy for something nothing could ever measure, and the word adds nothing.
+> It sounds like what I feel. => KEND ;; say=I say energy because the word sounds like what I feel.
+
+== P8AG1 | other | Guides
+How do you tell a guide looking after you from things just going well?
+> I can't. => KEND ;; say=I can't tell angels or guides looking after me from things going well.
+> By the signs. => AR2
+
+== P8RL1 | objection | Two realities
+If your reality says your grandmother hears you, and your neighbour's says nobody does, can she be hearing you and not hearing you?
+> Yes. => BACK ;; say=My grandmother can be hearing me and not hearing me at the same time.
+> No. => BACK ;; say=Two realities that disagree cannot both be true, and I said they can.
+
+== P8MA1 | other | Picturing or acting
+When the thing came, did the picturing do it, or the acting?
+> The acting. => KEND ;; say=When what I pictured came, the acting did it, not the picturing.
+> Both. => KEND ;; say=I say picturing helps bring things, and I can't tell it from the acting.
+
+== P8KD1 | felt | Kind without it
+Can a kind person with no feeling of God do the same kind acts?
+> Yes. => AEND ;; say=A kind person with no feeling of God does the same kind acts, so the feeling adds nothing I can point to.
+> No. => AEND ;; say=A person with no feeling of God cannot do the kind acts I do.
+
+== P8HL1 | objection | If it were not so
+If what helps you were not so, would you want to know?
+> Yes. => BACK ;; say=I would want to know if what helps me were not so.
+> No. => BACK ;; say=I would rather keep what helps me than know whether it is so.
+
+== P8WL1 | word | Love, light, energy
+Does what you mean hear you and answer you?
+> Yes. => W2 ;; say=What I mean by God is love, light, or energy, and it hears me and answers.
+> No. => WG ;; say=What I mean by God does not hear me or answer.
+
+== P8ND1 | word | A working brain
+When people told of seeing awareness with no brain, did they have a working brain while they told it?
+> Yes. => KT1 ;; say=Everyone who told of awareness with no brain told it with a working brain.
+> I don't know. => KT1 ;; say=I don't know if the people who told of awareness with no brain had a working brain as they told it.
+
+== P8PG1 | word | At the river
+When you stand at the river and say she is there, what could a person beside you check, besides the river?
+> Nothing. => WG ;; say=I say the goddess is in the river, and nobody beside me could check anything but the river.
+> What I feel there. => GPR1 ;; ret=WG
+
+== P8PG2 | felt | One god or many
+If his god tells him there is only one god, and yours say there are many, did one of them say something false?
+> Yes. => AEND ;; say=The gods people meet tell them opposite things, so at least one of them says something false.
+> No. => AEND ;; say=One god can say there is only one god while other gods say there are many, and none of them is wrong.
+
+== P8PG3 | objection | Every god named
+Do you believe in every god anyone has named?
+> Yes. => BACK ;; say=I believe in every god anyone has named, including the ones who say no other god exists.
+> No. => BACK ;; say=I believe in some gods people have named and not others, and I can't prove the others aren't there.
+
+== P8PG4 | objection | Questioning the gods
+Did anyone in the old stories of your gods question them?
+> Yes. => OW2
+> No. => BACK ;; say=Nobody in the old stories of my gods ever questioned them.
+
+== P9SC1 | objection | After the blessing
+After the blessing, could anyone tell it from the same thing never blessed, by any test at all?
+> No. => P9SC2
+> Yes. => BACK ;; say=I say a test could tell blessed bread or a blessed image from one never blessed.
+
+== P9SC2 | objection | What changed
+Then what changed that anyone could ever find?
+> Nothing anyone could find. => BACK ;; say=I say it changes at the blessing, and nothing anyone could ever find in it changes.
+> What it is, not how it looks. => BACK ;; say=I say it changes in what it is, and that change could never be found by anyone.
+
+== P9NM1 | felt | The Name
+When someone says the Name without believing, is God there just the same?
+> Yes. => Q10A22 ;; say=I say God is there whenever the Name is said.
+> No. => P9NM2
+> He is there for the humble heart, and by His grace. => Q10A22 ;; say=I say the Name brings God to a humble heart by His grace.
+# closed
+
+== P9NM2 | felt | Name or believing
+Then is it the Name that brings Him, or the believing?
+> The believing. => AEND ;; say=I say the Name is God, and it is my believing that brings Him.
+> Both. => AEND ;; say=I say the Name is God Himself, and it does not bring Him without my believing.
+
+== P9OR1 | objection | Reason or fix
+Is what you hold a reason to believe, or only a fix to the question?
+> A reason to believe. => OR2
+> Only a fix to the question. => BACK ;; say=I said a question missed what I hold, and what I hold fixes the question without being a reason to believe.
+
+== P9GN1 | need | God's nature
+When you say God's nature makes good good, what does that tell you that "good is good" does not?
+> Nothing I can name. => HUB ;; say=I say God's nature makes good good, and it tells me nothing that "good is good" does not.
+> That good can never change. => P9GN2
+
+== P9GN2 | need | Never changing
+Could good be just as unchanging if nobody's nature stood behind it?
+> Yes. => HUB ;; say=Good could be just as unchanging with nobody's nature behind it, and I say God's nature makes it good.
+> No. => HUB ;; say=I say good needs someone's nature behind it to stay the same.
+
+== P9MW1 | rose | Many writers
+Did any of those writers say he watched God raise him, or that he saw a man alive?
+> A man alive. => P9MW2
+> I don't know. => HUB ;; say=I say many writers saw him, and I don't know if any says more than that he saw a man alive.
+
+== P9MW2 | rose | What it showed
+What did seeing him alive show about God, beyond that he was alive?
+> Nothing more. => HUB ;; say=The writers saw a man alive, and seeing him alive shows nothing about God.
+> That God raised him. => HUB ;; say=The writers say they saw a man alive, and none says he watched God raise him.
+
+== P9JW1 | rose | A body for the day
+If he rose as a spirit and his body was taken away, what did the people who saw him see?
+> A body made for the moment. => HUB ;; say=I say the people who saw Jesus risen saw a body made for the moment, and the body that died was taken away.
+> I can't say. => HUB ;; say=I say Jesus rose as a spirit, and I can't say what the people who saw him saw.
+
+== P9JW2 | trust | The faithful slave
+Does your book name the men who lead you, or only describe a job that your leaders say they fill?
+> Only a job. They say they fill it. => HUB ;; say=My book describes a job, and my leaders are the ones who say they fill it.
+> It names them. => HUB ;; say=I say my book names the men who lead me.
+
+== P9JW3 | book | Who translated it
+When your teachers' translation and other translations differ, who decides which is right?
+> My teachers. => P9JW4 ;; say=When my teachers' translation differs from others, my teachers decide which is right.
+> The first languages. => P9JW4
+
+== P9JW4 | book | Reading the first languages
+Can you read the first languages yourself?
+> No. => HUB ;; say=When my teachers' translation differs from others, I can't check it, because I can't read the first languages.
+> Yes. => HUB ;; say=I can read the first languages of my Bible myself.
+
+== P9MK1 | objection | The marks
+Does another religion say it has the marks of the true one, and list different marks?
+> Yes. => P9MK2
+> No. => BACK ;; say=No other religion claims to have the marks of the true faith.
+
+== P9MK2 | objection | Who chose the marks
+Who chose which marks count?
+> My religion. => BACK ;; say=The marks that show my religion is true were chosen by my religion.
+> God, in the Bible. => BACK ;; say=I say God chose the marks in the Bible, and other religions read their own marks in their own books.

@@ -1,0 +1,598 @@
+== A0 | felt | What happened
+What did you feel or experience?
+> God's presence. Peace. Being held. => A1
+> A voice, or a clear message. => AV1
+> My life changed. => AC1
+> My body shook or burned, or I spoke in unknown words. => AB1
+> A dream or a vision. => AD1
+> I almost died and saw the other side. => AN1
+> I talk to God every day, and He answers. => AR1
+> I speak in tongues. => TG1 ;; show=xn
+> I saw Jesus, wide awake. => VJ1 ;; show=xn
+> The Holy Spirit tells me it is true. => SH1 ;; show=xn
+> I see signs, or feel angels near me. => AR2 ;; say=I feel signs or angels near me.
+> A warm burning in my chest after I prayed. => Q4D1 ;; say=I felt a burning in my chest when I prayed about the book.
+> Not a feeling. My heart was cleaned until it knew Him. => Q8B12
+> I made an offering or did a rite, and felt a god take it. => Q8B17
+> I receive Christ in the bread and wine. => P9SC1 ;; show=apos ;; ret=AEND
+>? Something else. => AM1
+
+== A1 | felt | Where it happened
+Where or when did it happen?
+> At {house}, or in a crowd of believers. => A1A
+> Alone, praying. => A1D
+> In the worst time of my life. => A1F
+> Outdoors. => A1G
+>? Somewhere else. => AM1
+
+== A1A | felt | Music and a crowd
+Was there music or chanting, and a crowd?
+> Yes. => A1B
+> No. It was quiet. => AM1
+
+== A1B | felt | Concerts
+Does a feeling of being moved ever come from music and a crowd, in a place that is not holy?
+> Yes. => A1C
+> No. => AM1 ;; say=A feeling of being moved never comes from music and a crowd outside a holy place.
+
+== A1C | felt | Which kind
+How do you know yours was a different kind of feeling?
+> I don't. => AM1 ;; say=I can't tell what I felt at worship from what music and a crowd do to anyone.
+> It felt holy. => AM1 ;; say=I say mine was a different kind of feeling because it felt holy.
+
+== A1D | felt | Asking for it
+Were you hoping or asking to feel something?
+> Yes. => A1E
+> No. It came by surprise. => AM1
+
+== A1E | felt | A mind can supply it
+Can a mind give itself a feeling it is asking for?
+> Yes. => AM1 ;; say=A mind can give itself the feeling it asks for.
+> No. => A1E2
+
+== A1E2 | felt | In the dark
+Have you ever been sure someone was near you in the dark, and nobody was?
+> Yes. => AM1 ;; say=I have felt someone there when nobody was.
+> No. => AM1
+
+== A1F | felt | The worst time
+When people of every religion feel their God close in their worst hour, does the closeness tell them which religion is true?
+> No. => AEND ;; say=I felt God close in my worst hour, and it tells me nothing about which religion is true.
+> Yes. => AM1
+>? It tells me someone was there. => A1F2
+
+== A1F2 | felt | Someone there
+Was someone there for the {rpeople} who feel that in their worst hour too?
+> Yes. The same God. => AS1
+> No. => AX ;; say=In their worst hour, people of other religions feel someone there, and I say nobody was.
+>? I don't know. => AU1
+
+== A1G | felt | Outdoors
+Do people who don't believe in God feel wonder under a night sky?
+> Yes. => A1H
+> No. => A1H2
+
+== A1H | felt | What wonder shows
+Then does the wonder show that there is a God?
+> No. => AEND ;; say=I felt God outdoors, and wonder under the sky doesn't show there is a God.
+> Yes. => AM1
+
+== A1H2 | felt | Are they lying
+Are people with no God lying when they say a night sky fills them with wonder?
+> No. => A1H
+> Yes. => A1H ;; say=People who say a night sky fills them with wonder without believing in God are lying.
+
+== AM1 | felt | The other believer
+[[m:felt]]
+~ Is what the other believer feels from God?
+@seen AEND
+> Yes. The same God reaches him. => AS1
+> No. It's emotion, or how he was raised. => AX ;; say=Another believer's feeling of God is emotion or how he was raised.
+> No. He is being fooled. => AX ;; say=I say a believer in another religion who feels God is being fooled.
+> I don't know. => AU1
+> Yes. A god reaches him, even if it is one I don't know. => P8PG2 ;; show=pag
+# closed
+% The center of this path. Whatever the reader says about the rival's feeling gets asked about the reader's own.
+
+== AS1 | felt | Both right
+If his feeling tells him his religion is true and yours tells you yours is, can both feelings be right?
+@seen AEND
+> No. One of us is wrong. => AX
+> Yes. => XB1
+> The feeling is from God. People add the details. => AS6
+# closed
+
+== AS6 | felt | No details
+Then does your feeling tell you anything about {feeldet}?
+> No. => M5AS6C ;; say=My feeling tells me nothing about {feeldet2}.
+> Yes. => AS6B
+> No. Those are what my community added to it. => Q6D65 ;; say=My feeling tells me nothing about {feeldet2}. My community added those.
+# closed
+
+== AS6B | felt | His details
+Is the feeling of a believer in {rfaith} right when it tells that believer his holy book is the true one?
+> No. => AX ;; say=A feeling from God can tell a person the wrong thing about which book is true.
+> Yes. => XB1
+
+== AX | felt | What makes yours real
+What makes your feeling the one to trust, and not the feeling of a believer in another religion?
+~ What else makes yours the one to trust?
+> Mine was stronger. => AX1 ;; set ax1=1 ;; hide=ax1
+> Mine matches my holy book. => AX2 ;; set ax2=1 ;; hide=ax2
+> Mine changed my life. => AX3 ;; set ax3=1 ;; hide=ax3
+> God would not let me be fooled. => AX4 ;; set ax4=1 ;; hide=ax4
+> I just know. => AX5 ;; set ax5=1 ;; hide=ax5
+> Nothing. I can't tell them apart. => AEND ;; say=I can't tell my feeling of God from a false one.
+> I trust it the way I trust my eyes. => P6SE1 ;; ret=AEND
+> Anyone who sits and looks can find it. => P6AW5
+>? Something else. => AX6 ;; set ax6=1 ;; hide=ax6
+% Each answer can be used once. When they run out, the only answers left are the last two.
+
+== AX1 | felt | Stronger
+How do you know how strong the feeling of a believer in {rfaith} was?
+> I don't. => AX ;; say=I don't know that my feeling was stronger than his.
+> Nobody could feel more than I did. => AX1B
+
+== AX1B | felt | He says the same
+If he says that too, which of you is right?
+> I can't know. => AX ;; say=I can't know whose feeling was stronger.
+> I am. => AX1C
+
+== AX1C | felt | Measuring
+How did you measure his?
+> I didn't. => AX ;; say=I say my feeling was stronger than his, and I did not measure his.
+> I just know. => AX5
+
+== AX2 | felt | Matches the book
+If the feeling of a believer in {rfaith} matches his holy book, does that show his book is right about God?
+> No. => AX2B
+> Yes. => XB1
+
+== AX2B | felt | What matching shows
+Then does your feeling matching your holy book show that yours is right?
+> No. => AX ;; say=A feeling matching a holy book doesn't show the book is right.
+> It does when the book is true. => Q8D1 ;; say=My feeling matching my book shows it is right only if my book is true.
+
+== AX3 | felt | Changed life
+If the feeling of a believer in {rfaith} changed his life too, is it real?
+> No. => AX ;; say=A changed life doesn't show that a feeling came from God.
+> Yes. => XB1
+
+== AX4 | felt | God would not let me
+Was a believer in {rfaith} fooled, even though he trusted God not to let him be?
+> Yes. => AX4B
+> No. => XB1
+
+== AX4B | felt | Why not you
+If a person trusts God and is still fooled, how would you tell it had happened to you?
+> I don't know. => AX ;; say=I say I don't know how I would tell if I trusted God and was still fooled.
+> I would know. => AX4C
+
+== AX4C | felt | The circle
+How do you know you have the true faith?
+> My feeling tells me. => AM1 ;; say=I know my faith is true because my feeling tells me.
+> I don't. => AX ;; say=I don't know that I have the true faith.
+
+== AX5 | felt | I just know
+Does a believer in {rfaith} just know too?
+> Yes. => AX5B
+> No. => AX5E
+
+== AX5B | felt | Both just know
+Can you both be right?
+> No. => AX5C
+> Yes. => XB1
+
+== AX5C | felt | Finding out
+If just knowing can be wrong, how would you find out if you were the one who was wrong?
+> I couldn't. => AEND ;; say=If I were wrong about what I just know, I would have no way to find out.
+> God would show me. => AX5D
+
+== AX5D | felt | Show you how
+How would He show you? With a feeling?
+> Yes. => AM1 ;; say=If I were wrong, God would show me with a feeling.
+> Some other way. => AX5F
+
+== AX5F | felt | Some other way
+Has God ever shown you that you were wrong, in a way you could check?
+> No. => AEND ;; say=God has never corrected me in any way I could check.
+> Yes. => AX5G
+
+== AX5G | felt | Who checked
+Did anyone else check it, or only you?
+> Only me. => AX ;; say=God once showed me I was wrong, and only I checked it.
+> Others checked it. => Q2B4 ;; say=I say God once showed me I was wrong, and others checked it.
+
+== AX5E | felt | What he knows
+How do you know what he knows?
+> I don't. => AX ;; say=I say a believer in {rfaith} has no such knowing, and I don't know what he knows.
+> He can't know. His religion is false. => AEND ;; say=I say a believer in {rfaith} does not know, because his religion is false.
+
+== AX6 | felt | Something else
+Whatever it is, could he say the same about his feeling?
+> Yes. => AX ;; say=Whatever makes my feeling special, he can say the same about his.
+> No. => AX7
+
+== AX7 | felt | Name it
+What is it?
+@input diff | What he doesn't have is
+> Done. => AX8
+> I can't name it. => AEND ;; say=I say he lacks something I have, and I can't name it.
+
+== AX8 | felt | Ask him
+Have you ever asked a believer in another religion whether he has what you wrote, "{diff}", too?
+> No. => AEND ;; say=I never asked another believer whether he has what I say only I have.
+> Yes. He said he does. => AX ;; say=Another believer told me he has it too.
+> Yes. He said he doesn't. => AEND ;; say=One believer told me he lacks what I have.
+# closed
+
+== AU1 | felt | I don't know
+If you can't tell whether his feeling is from God, how can you tell about yours?
+> I don't. => AEND ;; say=I can't tell whether my own feeling is from God.
+> Mine is different. => AX
+> I check it with my elder and my Church. => Q3C2 ;; show=xn
+> I check it the way I check my eyes. => P6SE1 ;; ret=AEND
+> I check it with my guru and my teachers. => Q9A16 ;; show=hin
+# closed
+
+== AEND | felt | Still a good reason
+[[said]]
+
+Is that feeling still a good reason to believe?
+@seen HUB
+> No. => HUB ;; say=My feeling is not a good reason to believe.
+> Yes. => AE2
+> I'm not sure. => HUB ;; say=I'm not sure my feeling is a good reason to believe.
+# closed
+
+== AE2 | felt | What makes it good
+After those answers, what makes it a good reason?
+> I can't say. I still believe. => X0 ;; wall=nothing ;; say=I can't say why my feeling is a good reason, and I still count it as one.
+> It shows there is a God, if not which religion. => ASL1
+> Let me answer again. => AM1
+> The feeling is its own reason. => Q2B1 ;; say=I say my feeling is a good reason to believe, and what makes it good is that I feel it.
+> It is more than a feeling. Signs follow, and others see them (Mark 16:17). => Q8C11 ;; show=xn
+# closed
+
+== AV1 | felt | A voice
+Was it a sound in your ears, or a thought in your mind?
+> A thought. => AV2
+> A sound. => AV6
+
+== AV2 | felt | Telling thoughts apart
+How do you tell that thought from your own thoughts?
+> It is wiser or kinder than I am. => AV3
+> I was taught how. => AV2B
+> I can't always tell. => AV4 ;; say=I can't always tell God's voice from my own thoughts.
+>? Some other way. => AV4
+
+== AV2B | felt | Who taught you
+Who taught you which thoughts to call God?
+> My teachers or my parents. => AV2C
+> God did. => AV2D
+
+== AV2C | felt | Their children too
+Do {rpeople} teach their children which thoughts come from their God?
+> Yes. => AV4 ;; say=People taught me which of my thoughts to call God, the way other religions teach theirs.
+> I don't know. => AV4
+
+== AV2D | felt | Taught by a thought
+How did He teach you? With a thought?
+> Yes. => AV4 ;; say=A thought taught me which of my thoughts are God.
+> Another way. => AV4
+
+== AV3 | felt | Your own good thoughts
+Have you ever had a wise or surprising thought that was only yours?
+> Yes. => AV3B
+> No. => AV3C
+
+== AV3B | felt | This one
+Then how do you know this one wasn't yours?
+> I don't. => AV4 ;; say=I don't know that the voice wasn't my own thought.
+> It felt different. => AM1
+# closed
+
+== AV3C | felt | Whose thoughts
+Then how do you tell your own thoughts from God's?
+> I can't. => AV4 ;; say=I can't tell my own thoughts from God's.
+> The good ones are His. The bad ones are mine. => AV3D
+
+== AV3D | felt | Sorting
+Who sorts them into good and bad?
+> I do. => AV4 ;; say=I sort my thoughts into God's and mine by whether I judge them good.
+> I was taught how. => AV2B
+
+== AV4 | felt | One fact
+Has God ever told you a fact you had no way to know, that you then checked and found true?
+> Yes. => AV5
+> No. => AV7
+> He doesn't work that way. => AV8
+# closed
+
+== AV5 | felt | Ever wrong
+Has it ever told you something that turned out wrong?
+> No. => AV5B
+> Yes. => AV5E
+
+== AV5B | felt | The list
+Do you write down every time it speaks, so you could check each one?
+> No. => AM1 ;; say=I do not write down every time it speaks.
+> Yes. => AV5C
+
+== AV5C | felt | Show the list
+Would you show your list of checked facts from God to a stranger who doubts?
+> Yes. => AV5D
+> No. => AM1 ;; say=I have a list of checked facts from God, and I would not show it to a stranger who doubts.
+
+== AV5D | felt | Checked from outside
+Has anyone outside your religion ever checked that list?
+> No. => AM1 ;; say=My list of facts from God has never been checked by anyone outside my religion.
+> Yes, and it held up. => AV5H
+
+== AV5H | felt | Where to read it
+Where can a stranger read that list?
+> Nowhere. => AM1 ;; say=I say outsiders checked my list of facts from God, and no stranger can read it.
+> I will show anyone who asks. => Q8D9
+
+== AV5E | felt | Is God wrong
+Is God ever wrong?
+> No. => AV5F
+> Yes. => AM1 ;; say=God is sometimes wrong.
+
+== AV5F | felt | Whose voice
+Then whose voice was it that time?
+> Mine. => AV5G
+> The devil's. => AV5G ;; set dev=1
+> I misunderstood Him. => AV5G ;; say=I say the voice was God's and I misunderstood it that time.
+>? I don't know. => AV5G
+# closed
+
+== AV5G | felt | Before it turns out
+How do you tell which voice it is before you see how things turn out?
+> I can't. => AM1 ;; say=I can't tell which voice it is until I see how things turn out.
+> By how it feels. => AM1
+
+== AV7 | felt | Nothing you could check
+Why has God never told you one fact you could check?
+> I don't know. => AM1 ;; say=God has never told me one thing I could check.
+> He doesn't work that way. => AV8
+> I never asked. => AV7B
+# closed
+
+== AV7B | felt | If you ask
+If you ask tonight and nothing comes, what will that mean?
+> That nobody answered. => AM1 ;; say=If I ask God for one fact and get nothing, nobody answered.
+> That He chose not to. => AV7C
+
+== AV7C | felt | Anything at all
+Is there anything that could happen that would mean nobody is there?
+> No. => AM1 ;; say=Nothing that could ever happen would count against it being God.
+> Yes. => AV7D
+
+== AV7D | felt | Name it
+What would it be?
+@input wouldshow | It would mean nobody is there if
+> Done. => AV7E
+> I can't name it. => AM1 ;; say=I say something could show that nobody is there, and I can't name it.
+
+== AV7E | felt | Has it happened
+Has what you wrote, "{wouldshow}", happened yet?
+> No. => AM1
+> Yes. => AEND ;; say=The thing I said would mean nobody is there has already happened.
+
+== AV8 | felt | Signs in the book
+In your holy book, did God give signs to people who asked for them?
+> Yes. => AV8B
+> No. => AV8E
+
+== AV8B | felt | Why not for you
+If He does work that way, why not for you?
+> I don't know. => AM1 ;; say=God gave signs to people in my book and gives none to me, and I don't know why.
+> He hides now so that faith stays free. => AV8C
+
+== AV8C | felt | Free to choose
+Did the people who got signs lose their freedom to choose?
+> No. => AV8D
+> Yes. => AV8D2
+
+== AV8D | felt | So why none
+If a sign would not take away your freedom, why no sign?
+> I don't know. => AM1 ;; say=A sign would not take away my freedom, and I get none, and I don't know why.
+> I don't deserve one. => AM1 ;; say=God gives signs to some people and none to me, because I don't deserve one.
+
+== AV8D2 | felt | Were they free
+So the people in your holy book who saw miracles had no free choice?
+> They were free. => AV8D
+> They were not free. => AM1 ;; say=The people in my holy book who saw miracles had no free will.
+
+== AV8E | felt | How they knew
+Then how did the people in your book know it was God?
+> He showed them. => AV8B
+> They just believed. => AM1 ;; say=The people in my holy book believed it was God with no sign at all.
+
+== AV6 | felt | A sound
+If the voice had told you to do something cruel, would you have done it?
+> No. => AV6B
+> Yes. => AV6F
+
+== AV6B | felt | Who is the judge
+When you refuse the cruel thing, who is the judge, you or the voice?
+> I am. => AV4 ;; say=I am the judge of what the voice says.
+> The voice is. => AV6C
+
+== AV6C | felt | Why refuse
+Then why would you refuse it?
+> God would never ask that. => AV6D
+> I don't know. => AV4 ;; say=The voice is my judge, and I would still refuse it, and I don't know why.
+
+== AV6D | felt | Abraham
+When {abr}, was that God?
+> Yes. => AV6E
+> No. => AV4 ;; say=The voice that told Abraham to kill his son was not God.
+>? I don't know that story. => AV4
+$ Genesis 22:1-2; Quran 37:102 | verse
+
+== AV6E | felt | Obey or judge
+If He might ask it, would you obey, or would you judge?
+> I would judge. => AV4 ;; say=I would judge God's voice by my own sense of right.
+> I would obey. => AV6F
+> He won't ask it now. That is finished. => Q6C26
+# closed
+
+== AV6F | felt | The man who obeyed
+If a man obeys a voice that tells him to do something cruel and says it was God, how is your voice different from his?
+> It wouldn't. => AV4 ;; say=I can't tell my voice from the voice of a man who did something cruel and said God told him to.
+> Mine would be God. => AV6G
+
+== AV6G | felt | What you can show
+If he says his is God too, what can you show that he can't?
+> Nothing. => AV4 ;; say=I can show nothing that a man hearing voices can't show.
+> My feeling. => AM1
+
+== AC1 | felt | A changed life
+Do people's lives change when they join other religions?
+> Yes. => AC2
+> No. Only mine does that. => AC1B
+
+== AC1B | felt | Are they lying
+Are the {rpeople} who quit drinking and turn their lives around for their God all lying?
+> No. => AC2
+> Yes. => AC2 ;; say=The {rpeople} who say they quit drinking and turned their lives around for their God are all lying.
+
+== AC2 | felt | What it shows for them
+If the lives of other believers do change, does that show that their religions are true?
+> No. => AC3
+> Yes. => XB1
+
+== AC3 | felt | What it shows for you
+Then does yours show that your religion is true?
+> No. => AEND ;; say=My life changed because of my religion, and I say a changed life doesn't show a religion is true.
+> Mine is different. => AX
+
+== AB1 | felt | The body
+[[m:body]]
+> No. => AB3
+> Yes. => XB1
+> I don't know. => AU1
+# closed
+$ William Samarin, Tongues of Men and Angels (1972); shaktipat in Hindu practice | checked
+
+== AB3 | felt | What does it
+Then what is doing it?
+> The crowd, the music, their own minds. => AB4
+> The devil. => AB5
+> I don't know. => AEND ;; say=I say their God is not doing it, and I don't know what is.
+
+== AB4 | felt | And you
+How do you know that isn't what happened to you?
+> I don't. => AEND ;; say=I don't know that what I felt in my body was not the crowd and my own mind.
+> Mine was real. => AX
+
+== AB5 | felt | The devil's feeling
+If the devil can make a body shake and burn so it feels like God, how do you know yours was not him?
+> I don't. => AEND ;; say=The devil can make a body shake and burn, and mine could have been him.
+> Mine was real. => AX
+
+== AD1 | felt | A dream or vision
+Who or what did you see?
+> Jesus. => AD2 ;; set saw=Jesus
+> Mary, a saint, or an angel. => AD2 ;; set saw=that figure
+> God, or a great light. => AD2 ;; set saw=God
+>? Something else. => AD2 ;; set saw=what you saw
+
+== AD2 | felt | Told beforehand
+Before it happened, had you seen pictures of {saw}, or been told what to expect?
+> Yes. => AD3
+> No. => AD5
+
+== AD3 | felt | Who sees whom
+When Catholics see Mary and Hindus see Krishna, does anyone see a holy figure they were never told about?
+> No. => AD4
+> Yes. => AD5
+> I don't know. => AD4
+> Yes. A French girl was told words about Mary she did not know. => Q8D17
+# closed
+
+== AD4 | felt | Where the picture came from
+Then where did your vision get its picture?
+> From what I had already been shown. => AEND ;; say=My vision used pictures I had already been shown.
+> From God. => AD4C
+
+== AD4C | felt | Mary and Krishna
+Why would God show Catholics Mary and Hindus Krishna?
+> He uses what each person knows. => AD4D
+> Theirs are false. Mine was real. => AX
+
+== AD4D | felt | Which part was God
+If the picture comes from the person, which part came from God?
+> The feeling. => AM1
+> I don't know. => AEND ;; say=I don't know which part of my vision came from God.
+
+== AD5 | felt | How you knew
+Then how did you know who it was?
+> I just knew. => AX5
+> It told me. => AV4
+
+== AN1 | felt | Near death
+Why do Americans who nearly die tend to see dead family and sometimes Jesus, while Indians see messengers of Yama, the Hindu god of death?
+> God shows each person what they know. => AN2
+> Theirs are false. Mine was real. => AX
+> The brain makes it. => AEND ;; say=The brain makes what people see when they nearly die.
+>? I don't know. => AN2
+$ Pasricha and Stevenson, "Near-death experiences in India," Journal of Nervous and Mental Disease, 1986 | checked
+
+== AN2 | felt | What is really there
+Then how do you know what is there?
+> I don't. => AEND ;; say=I don't know what is on the other side.
+> Mine was the true one. => AX
+
+== AR1 | felt | Every day
+How does He answer you?
+> With a thought in my mind. => AV2
+> Through things that happen. => AR2
+> Through my holy book. => AR4
+> With a feeling of peace. => AM1
+> In my heart, by what I feel. => Q3C1
+>? Another way. => AM1
+
+== AR2 | felt | Signs
+Do you decide what counts as a sign before it happens, or after?
+> After. => AR3
+> Before. => Q8B51
+
+== AR3 | felt | Almost anything
+Could almost anything have counted?
+> Yes. => AM1 ;; say=I pick my signs after they happen, and almost anything could count.
+> No. => AR3B
+
+== AR3B | felt | When it doesn't come
+When what you hoped for doesn't come, what do you tell yourself?
+> That God said no, or wait. => AM1 ;; say=When what I hoped for doesn't come, I tell myself God said no, or wait.
+> That nobody answered. => AEND ;; say=When what I hoped for doesn't come, nobody answered.
+> The universe sent me something better. => Q8A42 ;; say=When what I hoped for doesn't come, I tell myself the universe sent something better.
+# closed
+
+== AR4 | felt | The verse that fits
+When you open the book with a question in mind, do you find a verse that fits?
+> Yes. => AR5
+> Not always. => AR5B
+
+== AR5 | felt | Horoscopes
+Do people find a line that fits them in a horoscope?
+> Yes. => AR5D
+> No. => AR5C
+
+== AR5B | felt | When none fits
+When no verse fits, what do you do?
+> Keep looking until one does. => AM1 ;; say=I keep looking in my holy book until a verse fits.
+> Take it as a no. => AM1 ;; say=When no verse fits, I take it as a no from God.
+
+== AR5C | felt | Millions of readers
+Are the millions of people who read a horoscope each day and feel that it fits wrong about that feeling?
+> Yes. => AR5D
+> No. => AR5E
+
+== AR5D | felt | Your verse
+If a text can feel like it is speaking to you when it isn't, how do you know your verse was different?
+> I don't. => AM1 ;; say=A text can feel like it is speaking to me when it isn't.
+> Mine is God's word. => B0 ;; wall=read ;; say=A text can feel like it is speaking to me when it isn't, and I say my verse is different because the book is God's word.

@@ -1,0 +1,454 @@
+% Answers to the attacks on the method itself. Each meets the attack with a question and follows it to a saved line.
+
+== P6IB1 | word | A thousand sides
+Could you build a shape with a thousand sides out of sides and corners you have seen, one after another?
+> Yes. => P6IB2
+> No. => P6IB2 ;; say=I can't build a thousand sided shape out of sides I have seen.
+
+== P6IB2 | word | No end
+Could you build the idea of no end the same way, by counting and never stopping?
+> Yes. => P6IB3
+> No. => P6IB3 ;; say=I have an idea of no end that I did not build by counting.
+
+== P6IB3 | word | Building God
+How would you build God out of things you have met, so that something is left that is not one of them made bigger?
+> A mind, made bigger with no end. => P6IB4
+> By taking away every limit. => P6IB4
+> I can't build Him from anything I have met. => P6IB5
+# closed
+
+== P6IB4 | word | Without limits
+Is a mind with every limit taken away still a mind like yours, only without limits?
+> Yes. => WG ;; say=My God is a mind like mine with every limit taken away.
+> No. Something else. => P6IB5
+
+== P6IB5 | word | What you think of
+Then when you think of God, what are you thinking of, if it is built from nothing you have met?
+> Nothing I can say. => WG ;; say=I can't build God from anything I have met, and I can't say what my idea of Him is made of.
+> The word, and what I feel when I hear it. => WG ;; say=When I turn my mind to God, I find a word and a feeling.
+> Something beyond thought. => P6IB6
+# closed
+
+== P6IB6 | word | Beyond thought
+Can you think of something beyond thought?
+> No. => WG ;; say=I say God is beyond thought, and I can't think of something beyond thought.
+> Yes. => WG ;; say=I can think of something that is beyond thought.
+
+== P6PN1 | word | Has to
+Where did you learn the words "has to"?
+> From rules, like a game that has to end when the king is caught. => P6PN2
+> From things that always happen, like a dropped cup that has to fall. => P6PN3
+> From reason, not from anything I learned. => P6PN4
+# closed
+
+== P6PN2 | word | A rule
+Is God having to exist like a rule people made for a game?
+> Yes. => WG ;; say=God has to exist the way a game has to follow rules people made.
+> No. => P6PN4
+
+== P6PN3 | word | Always happens
+Have you watched God always happen, the way you watched cups fall?
+> No. => WG ;; say=I learned "has to" from cups that always fall, and I have never watched God happen.
+> Yes. => WG ;; say=I have watched God always happen, the way cups always fall.
+
+== P6PN4 | word | Plain to anyone
+Can a person with no God see, just by thinking, that God has to exist, the way anyone sees that two and two make four?
+> No. => WG ;; say=Anyone can see that two and two make four, and only believers see that God has to exist.
+> Yes. => P6PN5
+
+== P6PN5 | word | Both sides
+Then why do people who think hard about it all their lives come out on both sides?
+> They don't want to see it. => WG ;; say=I say anyone can see God has to exist, and everyone who thinks hard and doesn't see it does not want to.
+> I don't know. => WG ;; say=I say anyone can see God has to exist, and I don't know why people who think hard about it don't.
+> Long proofs are easy to get wrong, and people want things. => Q8B41
+# closed
+
+== P6PC1 | word | Two and two
+Can anyone check that two and two make four by counting stones, and get the same answer you get?
+> Yes. => P6PC2
+> No. => WR ;; say=Nobody can check that two and two make four by counting stones.
+
+== P6PC2 | word | The same way
+Can anyone check that God is there in the same way, and get the same answer you get?
+> No. => P6PC3
+> Yes. => Q10A9 ;; say=Anyone can check that two and two make four with stones, and anyone can check that God is there the same way.
+
+== P6PC3 | word | From the words
+Is "God is there" true just from what the words mean, the way four is two and two?
+> Yes. => P6PC4
+> No. => WR ;; say=Two and two make four can be checked with stones, and God being there can't be checked or known from the words.
+
+== P6PC4 | word | The number four
+Would a God who is there only because of what words mean hear your prayers any more than the number four does?
+> No. => WR ;; say=The God I know the way I know two and two make four hears prayers no more than the number four does.
+> Yes. => WR ;; say=A God who is there only because of what words mean hears my prayers.
+
+== P6CK1 | objection | Its own test
+Is "what would count as you being wrong" a claim about the world, or a question?
+> A question. => P6CK2
+> A claim. => P6CK3
+
+== P6CK3 | objection | A claim
+What does a question claim?
+> Nothing. => P6CK2
+> I can't say. => BACK ;; say=I can't say what a question claims.
+
+== P6CK2 | objection | Answered
+Have you answered it about God?
+> No. => BACK ;; say=The test is only a question, and I have not answered it about God.
+> Yes. I named a test that could show me wrong. => P8TS1 ;; say=I say I named a test that could show me wrong.
+
+== P6DL1 | objection | Holding steady
+If logic needs God's mind to hold it steady, what holds God's mind steady?
+> Nothing. It is steady on its own. => P6DL2
+> God holds Himself. => P6DL2
+> I can't say. => BACK ;; say=I say logic needs God's mind to hold it steady, and I can't say what holds God's mind steady.
+# closed
+
+== P6DL2 | objection | Steady on its own
+If something can be steady on its own, with nothing behind it, could logic be steady on its own?
+> No. => BACK ;; say=God's mind can be steady with nothing behind it, and logic can't.
+> Yes. => BACK ;; say=I say logic needs God's mind to hold it steady, and logic could be steady on its own, with nothing behind it.
+
+== P6XP1 | faith | Your friend
+Could anything ever show you that your friend has no mind, like finding out he was a machine?
+> Yes. => P6XP2
+> No. => X5 ;; say=Nothing could show me my friend has no mind, not even finding out he was a machine.
+
+== P6XP2 | faith | Shown wrong
+Could anything ever show you that God is not there?
+> No. => HUB ;; say=I could find out I was wrong about my friend having a mind, and nothing could show me I was wrong about God.
+> Yes. => WR ;; say=I know God is there the way I know my friend has a mind, and something could show me God is not there.
+
+== P6SE1 | objection | A cup
+When you see a cup, can you also touch it, and can a friend see it too?
+> Yes. => P6SE2
+> No. => BACK ;; say=I can't touch a cup I see, and no friend can see it with me.
+
+== P6SE2 | objection | Touching God
+When you sense God, can you touch Him, and does a believer in {rfaith} sense the same God telling him the same things?
+> No. => BACK ;; say=My eyes are checked by my hands and my friends, and my sense of God is checked by nothing but itself.
+> Yes. => BACK ;; say=I can touch God, and a believer in another religion senses God telling him what He tells me.
+> I can't touch Him, but he senses the same God. => BACK ;; say=I can't touch God, and I say a believer in another religion senses the same God telling him what He tells me.
+# closed
+
+== P6AS1 | felt | Learning red
+When you learned the word red, could the person teaching you point at something red so you both saw it?
+> Yes. => P6AS2
+> No. => HUB ;; say=Nobody could point at something red when I learned the word.
+
+== P6AS2 | felt | Learning God
+When you learned the word God, what did the person teaching you point at?
+> Nothing. They told me about Him. => HUB ;; say=The person who taught me red pointed at red, and the person who taught me God pointed at nothing.
+> The world He made. => HUB ;; say=The person who taught me the word God pointed at the world, and the world is not God.
+> A book, or a church. => HUB ;; say=The person who taught me the word God pointed at a book or a church, and a book or a church is not God.
+> A feeling in me. => HUB ;; say=The person who taught me the word God pointed at a feeling in me, and a feeling in me is not God.
+# closed
+
+== P6RF1 | why | Two doctors
+When two doctors disagree, what settles it?
+> A test, like a scan. => P6RF2
+> Another doctor. => P6RF2
+> Nothing ever does. => BACK ;; say=When two doctors disagree, nothing ever settles it.
+# closed
+
+== P6RF2 | why | What settles it
+When you and a believer in {rfaith} disagree about God, what test settles it?
+> None. => BACK ;; say=Two doctors who disagree can run a test, and nothing can settle which of our religions is right.
+> My holy book. => P6RF3
+> Death. We will find out then. => GDI1 ;; set ep6rf2=1 ;; hide=ep6rf2
+> Among Christians, the Church settles it. Christ left it for that. => Q8B32 ;; show=cath
+# closed
+
+== P6RF3 | why | His book
+Does his holy book settle it his way?
+> Yes. => BACK ;; say=My holy book settles it my way and his settles it his way, and that is the only test we have.
+> No. => BACK ;; say=I say his holy book does not settle it his way.
+
+== P6PR1 | why | Others would go wrong
+Does the holy book of {rfaith} also say that other people would go wrong?
+> Yes. => HUB ;; say=My book says other religions would go wrong, and theirs says the same about mine.
+> I don't know. => HUB ;; say=My book says others would go wrong, and I don't know if theirs says the same about mine.
+> No. => HUB ;; say=The holy book of {rfaith} does not say that other people would go wrong.
+# closed
+
+== P6WA1 | why | Water
+When ten people say water in ten languages, can they all point at one cup and agree it is that?
+> Yes. => P6WA2
+> No. => HUB ;; say=Ten people with ten words for water could not agree on one cup.
+
+== P6WA2 | why | Ten words for God
+When ten religions say God, can they all point at one thing and agree what it has done?
+> No. => HUB ;; say=Ten words for water point at one cup, and ten words for God point at nothing all of them agree on.
+> Yes. => P6WA3
+> No. I honor many gods, and they do not agree on what any of them did. => HUB ;; say=Ten religions name their gods, and they do not agree on what any of them did. ;; show=pag
+# closed
+
+== P6WA3 | why | What it has done
+What has it done, that all ten agree on?
+@input onetruth | All ten agree that it
+> Done. => XB6
+> I can't put it in words. => HUB ;; say=I say ten religions agree on what God has done, and I can't say what it is.
+
+== P6RV1 | why | He would be right
+If his case for God is as good as yours, does it show which religion is right?
+> No. => P6RV2
+> It shows God is there. That is enough. => P6RV2 ;; say=My case for God is as good as his, and I say that is enough, though it does not say which religion is right.
+
+== P6RV2 | why | Which God
+Then what shows that your religion's God is the one who is there?
+> Nothing in my case. => HUB ;; say=My case for God shows nothing about which religion is right, and I follow one.
+> My holy book. => B0
+> Faith. => X0
+# closed
+
+== P6OB1 | objection | Not one being
+Then what is God, said without listing what He is not?
+> Being itself. => P6GB1
+> I can't say it any other way. => BACK ;; say=I can say what God is not, and I can't say what He is.
+
+== P6GB1 | word | False to them
+Then what do you say about God that a person with no God would call false?
+> Nothing. He could agree with all of it. => WR ;; say=Everything I say about God, a person with no God could agree with.
+> That being has a ground. => P6GB2
+> That God is good and loves us. => P6GB3
+# closed
+
+== P6GB2 | word | No ground
+If being had no ground, what would look different, that anyone could see?
+> Nothing. => WR ;; say=I say being has a ground, and nothing would look different if it had none.
+> There would be nothing at all. => P6GB4
+
+== P6GB4 | word | Finding out
+How could anyone find that out, from inside a world that is here?
+> Nobody could. => WR ;; say=I say a world with no ground would not be here, and nobody could ever find that out.
+> By thinking it through. => P6PN4
+
+== P6GB3 | word | Who loves
+Have you ever seen loving done by anything other than one being toward another?
+> No. => P6GB5
+> Yes. => WR ;; say=I have seen love done by something that was not a being.
+
+== P6GB5 | word | A being after all
+Then when being itself loves you, is it a being after all?
+> Yes. => WR ;; say=I say God is not a being, and when He loves me He is one.
+> No. => WR ;; say=I say being itself loves me, and I have only ever seen love done by beings.
+
+== P6UC1 | word | What you care about most
+If God is what a person cares about most, is a man who cares most about money bowing to God?
+> Yes. => WG ;; say=A man who cares most about money is bowing to God.
+> No. => P6UC2
+
+== P6UC2 | word | The caring or the thing
+Then is God your caring, or the thing your caring is about?
+> The caring. => WG ;; say=God is my caring, and a man who cares most about money has caring too.
+> The thing it is about. => WG
+
+== P6AW1 | word | Awareness
+Is there anything God is that your awareness is not?
+> No. => P6AW2
+> Yes. => W3
+
+== P6AW2 | word | What the word adds
+Then what does the word God add to the word awareness?
+> Nothing. => WG ;; say=God and my awareness are the same, and the word God adds nothing.
+> Holiness. => P6AW3
+> I can't say. => P6AW3
+# closed
+
+== P6AW3 | word | Asleep
+When you sleep without dreaming, is God gone?
+> Yes. => WG ;; say=God goes away when I sleep without dreaming.
+> No. => P6AW4
+
+== P6AW4 | word | While you sleep
+Then who is aware of God while you sleep?
+> Nobody. Awareness goes on with nothing in it. => P6AW8
+> I can't say. => WG ;; say=God is my awareness, He goes on while I am not aware, and I can't say who is aware of Him.
+
+== P6AW8 | word | Knowing with no one
+Have you ever found knowing with nothing known and no one knowing?
+> No. => WG ;; say=I have never found knowing without someone who knows, and I say knowing comes first.
+> Yes. => WG ;; say=I have found knowing with nothing known and no one knowing.
+
+== P6AW5 | felt | Sitting and looking
+If some who sit for years find one awareness behind everything, and others who sit as long find no self at all, which check is right?
+> Mine. => AEND ;; say=People who sit and look for years find opposite things, and I say mine is the right one.
+> Neither. => AEND ;; say=People who sit and look for years find opposite things, and neither finding is right.
+> I can't tell. => AEND ;; say=I can't tell which of two opposite findings from sitting and looking is right.
+# closed
+
+== P6AW7 | maker | Shows up in awareness
+Does everything showing up in your awareness show that things are made of awareness, or only that you have to be aware to know about them?
+> Only that I have to be aware to know them. => HUB ;; say=I say awareness comes first, and I say everything showing up in it shows only that I have to be aware to know it.
+> That things are made of awareness. => P6AW9
+
+== P6AW9 | maker | A rock nobody found
+Was a rock deep under the ground in anyone's awareness before anyone found it?
+> No. => HUB ;; say=Everything is made of awareness, and a rock nobody has found is in nobody's awareness.
+> Yes, in God's. => HUB ;; say=I say things are made of awareness, and a rock nobody has found is in God's awareness.
+
+== P6LV1 | need | Levels
+When a question about your faith gets hard, who decides which level it belongs to?
+> I do. => P6LV2 ;; say=I decide which level a hard question about my faith belongs to.
+> My teacher. => P6LV2 ;; say=My teacher decides which level a hard question about my faith belongs to.
+> It is plain which level. => P6LV2
+# closed
+
+== P6LV2 | need | A false teaching
+Could a false teaching be kept the same way, true at a lower level whenever it got hard?
+> Yes. => HUB ;; say=Any teaching, true or false, could be kept by moving it to a lower level when it gets hard.
+> No. => HUB ;; say=Only a true teaching can be kept by moving it to a lower level when it gets hard.
+
+== P6FT1 | raised | Turned
+If parents can turn a child from the true way, could yours have turned you?
+> No. Mine kept me on it. => P6FT2
+> Yes. => HUB ;; say=My parents could have turned me from the true way, and my parents are the ones who raised me in my religion.
+
+== P6FT2 | raised | From the inside
+If they had turned you, how would it feel from the inside?
+> The same as now. => HUB ;; say=If my parents had turned me from the true way, it would feel the same as now.
+> I would feel something was wrong. => P6FT3
+
+== P6FT3 | raised | The turned ones
+Do the children your prophet says were turned feel that something is wrong?
+> No. => HUB ;; say=Children turned from the true way feel nothing wrong, and I say I would feel it if I were turned.
+> Yes. => HUB ;; say=Every child raised in another religion feels that something is wrong.
+
+== P6OF1 | objection | If the sun failed
+If the sun did not come up tomorrow, would you change what you believe about the sun?
+> Yes. => P6OF2
+> No. => BACK ;; say=I would go on believing the sun comes up even if it didn't.
+
+== P6OF2 | objection | If prayers failed
+Is there anything that could happen that would change what you believe about God?
+> No. => BACK ;; say=I would change my mind about the sun if it failed, and nothing that happened would change my mind about God.
+> Yes. => P8TS1
+
+== P6FA1 | rose | Which way of checking
+If a historian's way of checking can never say God did something, what way of checking can?
+> None. => HUB ;; say=I say Jesus rose, and no way of checking can say God raised Him.
+> Faith. => P6FA2
+> Reasoning from the facts to the best cause. => Q9C14
+# closed
+
+== P6FA2 | rose | A Muslim's faith
+Does faith tell a Muslim that Jesus was never killed on the cross?
+> Yes. => HUB ;; say=Faith tells me God raised Jesus, and faith tells a Muslim he was never killed.
+> That isn't faith. => HUB ;; say=My faith is faith and a Muslim's faith is not.
+$ Quran 4:157 | verse
+
+== P6FM1 | word | A finger at the moon
+When a finger points at the moon, can someone follow it and see the moon?
+> Yes. => P6FM2
+> No. => WG ;; say=Nobody can follow a finger pointing at the moon and see the moon.
+
+== P6FM2 | word | Following your words
+When your words point at God, can someone follow them and find what they point at?
+> No. => WG ;; say=Anyone can follow a finger to the moon, and nobody can follow my words to God.
+> Yes, if they pray. => P6FM3
+> Yes, if they look within. => P6FM3
+# closed
+
+== P6FM3 | word | Whose God they find
+Do people of other religions who pray, or look within, find what your words point at, or what theirs point at?
+> What theirs point at. => WG ;; say=Whoever follows his own religion's words finds what his own words point at, and so do I.
+> What mine point at. => M5W6K5 ;; say=People of every religion who pray find the God my words point at.
+> I can't say. => WG ;; say=I can't say whether people who follow other religions' words find my God or theirs.
+# closed
+
+== P6WP1 | word | A black hole
+When scientists said a black hole was there that nobody had seen, could they say what would show them wrong?
+> Yes. => P6WP2
+> No. => WG ;; say=Scientists who said a black hole was there could not say what would show them wrong.
+
+== P6WP2 | word | Your words
+When you say God is there, can you say what would show you wrong?
+> No. => WG ;; say=Words for a black hole nobody had seen could be shown wrong, and my words for God can't.
+> Yes. => P8TS1 ;; ret=WR
+
+== P6SY1 | word | Stretched
+When a word is stretched past every case you learned it from, how do you tell whether it still points at anything?
+> I can't. => WG ;; say=My words for God are stretched past every case I learned them from, and I can't tell if they still point at anything.
+> By faith. => GFA1 ;; ret=WG
+> By what they do to me. => W6K3
+# closed
+
+== P6KF1 | word | God hears
+What does "God hears" mean, once ears, sound, and one moment after another are taken out?
+@input hears | God hears means
+> Done. => P6KF2
+> I can't say. => WG ;; say=I know what "God hears" means, and I can't say what it means without ears, sound, or time.
+
+== P6KF2 | word | Whose words
+Does what you wrote, "{hears}", still use words you learned from people who hear?
+> Yes. => WG ;; say=When I say what "God hears" means without ears or sound, I still use words from people who hear.
+> No. => WG ;; say=I can say what "God hears" means in words that have nothing to do with people hearing.
+
+== P6WG2 | word | A square circle
+Can anyone see that a square circle can't be, just from knowing the words?
+> Yes. => P6WG3
+> No. => WR ;; say=Nobody can see from the words alone that a square circle can't be.
+
+== P6WG3 | word | A world with no God
+Can a person with no God see, just from the words, that a world with no God can't be?
+> No. => WR
+> Yes, if he is honest. => WR ;; say=I say my steps show a world with no God can't be, and careful people with no God who follow them do not come out where I do.
+
+== P6RT1 | word | Known from what He made
+What in a made thing tells you its maker is outside everything, and not one more thing like it?
+> Nothing in the thing itself. => WG ;; say=I know God from the things He made, and nothing in a made thing shows its maker is outside everything.
+> Its order, or its beauty. => WG ;; say=I say order and beauty show a maker outside everything, and I learned order and beauty from things in the world.
+> That it is here at all. => Q8A31
+# closed
+
+== P6W51 | word | A sum
+Does a sum choose its answer, or could the answer be no other way?
+> It could be no other way. => P6W52
+> It chooses. => WG ;; say=A sum chooses its answer.
+
+== P6W52 | word | No choice
+Then did God make the world the way a sum makes its answer, with no choice?
+> Yes. => WG ;; say=God made the world the way a sum makes its answer, with no choice.
+> No. He chose. => WG ;; say=God acts with no before and no after, like a sum, and He chose, which a sum can't.
+
+== P6K71 | word | From no stuff
+Have you ever seen a thing come from no stuff at all, or seen one fail to?
+> Neither. => P6K72
+> I have seen things fail to. => P6K73
+
+== P6K73 | word | Watching nothing
+Have you ever watched nothing at all, to see it fail to make a thing?
+> No. => P6K72
+> Yes. => W6 ;; say=I have watched nothing at all fail to make a thing.
+
+== P6K72 | word | Come from
+Then where did you learn what "come from" means?
+> From things made out of other things. => P6K74
+> From reason. => W6 ;; say=I learned what "come from" means by thinking, not from seeing anything come from anything.
+
+== P6K74 | word | Out of what
+Did God make the world out of other things, or out of no stuff at all?
+> Out of no stuff at all. => W6 ;; say=I say God made the world out of no stuff at all.
+> Out of Himself. => W6 ;; say=God made the world out of Himself.
+> Out of other things. => W6 ;; say=God made the world out of things that were already there.
+> Out of no stuff, but by Someone. Nothing comes from nothing with no one to make it. => Q8A1
+# closed
+
+== P6EV1 | objection | The same good
+When you call God good, do you mean good the way a doctor is good, or something else?
+> The same good. => BACK ;; say=I call God good the way I would call a doctor good, and I would not call a doctor good who did this.
+> Something else. => P6EV2
+
+== P6EV2 | objection | Another good
+What is that good, if it is not the good you learned from people?
+> I can't say. => BACK ;; say=I call God good, and I can't say what good means when I say it of Him.
+> Whatever God does. => BACK ;; say=Good means whatever God does, so "God is good" means God does what God does.
+
+== P6EV3 | book | Where you learned it
+When you say owning people is wrong, did you learn that from Leviticus 25, or from somewhere else?
+> From somewhere else. => BEND ;; say=I learned that owning people is wrong from somewhere other than my holy book, and my holy book allows it.
+> From God's law. => BM4C
+> That is how I know it. What makes it wrong is God's nature. => P9GN1
+# closed
+

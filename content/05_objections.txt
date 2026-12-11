@@ -1,0 +1,418 @@
+== OB1 | objection | You can't prove there is no God
+Can you prove there is no Zeus?
+> No. => OB2
+> Yes. Nobody has ever seen him. => OB1C
+> Zeus is one being among others. God is not. => P6OB1
+> Yes. Zeus lived on a mountain, and people climbed it. My God is in no place. => Q6A31
+# closed
+
+== OB1C | objection | Seen
+Has anybody seen your God?
+> No. => OB2 ;; say=Nobody has seen my God, the same as Zeus.
+> Yes. => A0
+
+== OB2 | objection | Zeus
+Do you believe in Zeus?
+> No. => OB3
+> Yes. => P8PG3
+
+== OB3 | objection | No reason to believe
+Is "nobody can prove he isn't there" a good reason to believe in someone?
+> No. => BACK ;; say=I said you can't prove there is no God, and I say nobody being able to disprove a claim is no reason to hold it.
+> It is for my God. => OB4
+
+== OB4 | objection | Why yours
+Why does it work for your God and not for Zeus?
+> I have other reasons. => BACK ;; say=I say nobody being able to disprove a god is a reason for my God and not for Zeus, and I say that is because I have other reasons.
+> I don't know. => BACK ;; say="Nobody can prove he isn't there" counts for my God and not for Zeus, and I don't know why.
+
+== OD1 | objection | The devil talking
+How would you tell a question from the devil from the same question asked by someone who wants to know?
+> I was taught that doubts come from the devil. => OD2
+> By where it leads. => Q8C21
+> I can't. => BACK ;; say=I can't tell a question from the devil from the same question asked by someone who wants to know.
+> By how it makes me feel. => BACK ;; say=I tell the devil's questions by how they make me feel.
+# closed
+
+== OD2 | objection | And yours
+Then does being told that about your doubts make your religion true?
+> No. => BACK ;; say=I was told my doubts come from the devil, and I say being told that does not make a religion true.
+> Yes. => OD3
+
+== OD3 | objection | Why for you
+Why does it work for you and not for them?
+> Mine is the true one. => OD4 ;; say=The rule about doubt works for my religion and not for theirs because mine is the true one.
+> I don't know. => BACK ;; say=The rule about doubt works for my religion and not for theirs, and I don't know why.
+
+== OD4 | objection | Finding out
+If yours were false, how would you ever find out, with a rule against asking?
+> I couldn't. => BACK ;; say=If my religion were false, the rule against doubt would keep me from ever finding out.
+> I would just know. => BACK ;; say=If my religion were false, I would know.
+
+== OS1 | objection | I want to stop
+What are you afraid will happen if you keep going?
+> I'll stop believing. => OS2
+> God will be angry with me. => OS4
+> My family will be angry, or cut me off. => OS8
+> This could hurt me. My safety, or my recovery. => OS6
+> I just want to stop. => OS6
+> I'm afraid of what this will say about my child. => Q4D13 ;; say=I am afraid of what this will say about my child.
+> People will find out, and I will lose my work and my home. => OS8 ;; say=I am afraid that if people find out what I believe, I will lose my work and my home.
+>? I don't know. => OS2
+
+== OS2 | objection | Can questions make it false
+If it's true, can a few questions make it false?
+> No. => OS3
+> Yes. => BACK ;; say=A few questions could make my religion false.
+>? I'm too scared to go on. => OS6
+
+== OS3 | objection | The risk
+Then what is the risk in answering them?
+> None. => BACK ;; say=I say a few questions can't make my religion false.
+> I might be fooled. => OS5
+
+== OS5 | objection | Fooled by whom
+Fooled by your own answers?
+> Yes. => BACK ;; say=I'm afraid my own answers will fool me.
+> No. => BACK ;; say=I said I might be fooled, and then said my own answers cannot fool me.
+
+== OS4 | objection | An angry God
+Would a good God punish you for asking a question?
+> No. => BACK ;; say=I was afraid God will be angry with me for asking, and I say a good God would not punish me for asking questions.
+> Yes. => OS4B
+
+== OS4B | objection | A good father
+Would a good father?
+> No. => BACK ;; say=God would punish me for asking a question, and a good father would not.
+> Yes. => BACK ;; say=A good father punishes his children for asking questions.
+
+== OS6 | objection | Stopping
+Do you want to clear your answers, which anyone using this browser could see?
+> Clear them. => CLEAR
+> Keep them. I may come back. => BACK ;; set stopped=1
+
+== OS8 | objection | Who can see
+Do you want to clear your answers now, which anyone using this browser could see, or keep going?
+> Clear them. => CLEAR
+> Keep going. => BACK ;; set goon=1
+
+== TXW1 | objection | Before you stopped
+Before you stopped, how did you know it was true?
+> I didn't. I was taught it. => BACK ;; say=I am afraid I was wrong to stop, and when I believed I did not know it was true.
+> I had reasons. => H0
+
+== FH1 | objection | Hell
+[[m:hell]]
+~ Are you afraid of the other religion's hell?
+> No. => FH2
+> Yes. => FH7
+$ Quran 5:72 | verse
+
+== FH2 | objection | Why not
+Why not?
+> It isn't real. => FH3
+> I am safe from it. => FH2S
+> No hell lasts forever. God saves everyone. => NH7 ;; say=I say no hell lasts forever, and God saves everyone in the end.
+> I don't know. => BACK ;; say=I am not afraid of another religion's hell, and I don't know why.
+> It is another religion's. => FH3 ;; say=I do not fear their hell because it is not the one I was taught.
+> God sends nobody there. Hell is His love, felt as pain by those who refuse it. => Q9A70 ;; show=apos
+# closed
+
+== FH2S | objection | Safe
+What makes you sure you are safe from theirs?
+> It isn't real. => FH3
+> I don't know. => BACK ;; say=I feel safe from another religion's hell, and I don't know why.
+> My God keeps me safe from it. => FH2T
+# closed
+
+== FH2T | objection | Which of you
+If the {rpeople} say their God keeps them safe from yours, which of you is safe?
+> I am. => BACK ;; say=The {rpeople} and I each say our God keeps us safe from the other's hell, and I say I am the safe one.
+> I can't tell. => BACK ;; say=The {rpeople} and I each say our God keeps us safe from the other's hell, and I can't tell which of us is.
+
+== FH3 | objection | Theirs and yours
+How do you know that one isn't real and the one you were taught is?
+~ How do you know their hell isn't real and the one you were taught is?
+> Mine is the one I was taught. => FH4
+> My holy book says mine is real. => FH3B
+> I don't. => FH5 ;; say=I don't know that my hell is real and theirs is not.
+> I was taught that no hell is real. => FH3N
+# closed
+
+== FH3N | objection | No hell
+When the {rpeople} are as sure of their hell as you are that there is none, how do you know you are right?
+> I don't. => BACK ;; say=I say no hell is real, and I don't know that I am right.
+> My holy book says so. => B0 ;; wall=read
+> My teachers say so. => U0 ;; wall=trust
+# closed
+
+== FH3B | objection | Their book
+If their book says theirs is real, does a book saying so make a hell real?
+> No. => FH5 ;; say=Their book saying their hell is real doesn't make it real.
+> Yes. => BACK ;; say=Their book says their hell is real, and I say a book saying so makes it real.
+
+== FH4 | objection | Taught as a child
+Does being taught something as a child make it real?
+> No. => FH5 ;; say=Being taught a hell as a child doesn't make it real.
+> Yes. => FH4B
+
+== FH4B | objection | Their children
+Is the hell that children there are taught real?
+> No. => FH5 ;; say=Being taught a hell as a child makes mine real, and it does not make theirs real.
+> Yes. => BACK ;; say=Children in the other religion are taught their hell, and I say theirs is real.
+
+== FH5 | objection | What the fear shows
+Then is your fear a sign of a real place, or of what you were taught?
+> Of what I was taught. => BACK ;; say=My fear of hell comes from what I was taught.
+> Of a real place. => BACK ;; say=I take my fear as a sign of a real place.
+> I'm still afraid. => FH6
+# closed
+
+== FH6 | objection | What the fear has shown
+Has the fear ever shown you that the place is real?
+> No. => BACK ;; say=My fear of hell has never shown me that hell is real.
+> Yes. In bad dreams. => BACK ;; say=My bad dreams have shown me that hell is real.
+
+== FH7 | objection | Two hells
+When two religions each say their hell is the real one, does fear tell you which one is?
+> No. => BACK ;; say=Fear can't tell me which hell is real.
+> Yes. Mine. => FH8
+
+== FH8 | objection | Why yours
+Why yours?
+> It's the one I was taught. => FH4
+> It scares me the most. => FH9
+> My holy book says so. => FH3B
+# closed
+
+== FH9 | objection | The scariest
+Does being the scariest make a hell real?
+> No. => BACK ;; say=How much a hell scares me doesn't make it real.
+> Yes. => BACK ;; say=The scariest hell is the real one.
+
+== OC1 | objection | Out of context
+Did you read the whole chapter the verse is in?
+> Yes. => OC2
+> No. => OC3
+
+== OC2 | objection | What changes it
+What in the chapter changes what the verse says?
+@input ctx | The chapter says
+> Done. => OC2B
+> Nothing I can point to. => BACK ;; say=I said the verse was out of context, and I can't point to what changes it.
+> The oral law tells me what it means. => P8OL1
+# closed
+
+== OC2B | objection | For their book
+Would you accept an answer like "{ctx}" for a hard verse in {rbook}?
+> No. => BACK ;; say=I would not accept an answer like mine for a hard verse in {rbook}.
+> Yes. => Q6D39 ;; say=I would accept an answer like mine for a hard verse in {rbook}.
+
+== OC3 | objection | How you know
+Then how do you know it's out of context?
+> I was told. => BACK ;; say=I said the verse is out of context because I was told so, and I have not read the chapter.
+> I'll read it. => BACK ;; say=I said a verse was out of context before I had read the chapter.
+
+== OA1 | objection | Smarter people answered
+What was their answer?
+> I don't know it. => OA2
+> I know it. => OA3
+
+== OA2 | objection | Trusting that it exists
+If you trust that an answer exists, do {rpeople} trust their scholars the same way?
+> Yes. => BACK ;; say=I trust that an answer exists, and {rpeople} trust their scholars the same way.
+> No. => BACK ;; say=I trust that an answer exists, and I say {rpeople} don't trust their scholars the same way.
+
+== OA3 | objection | The answer
+What is it?
+@input ans | Their answer is
+> Done. => OA4
+> I can't give it well. => BACK ;; say=I say smart people have answered this. I can't give their answer well.
+
+== OA4 | objection | For their religion
+Could a scholar of {rfaith} say "{ans}" to defend it?
+> Yes. => BACK ;; say=A scholar of {rfaith} could say the same thing to defend it.
+> No. => OA5
+
+== OA5 | objection | Their scholars
+Have you read a scholar of {rfaith} answer the same question, in his own words?
+> No. => BACK ;; say=I say a scholar of {rfaith} could not answer the same way, and I have never read one answer it.
+> Yes. => OA6 ;; set ansok=1
+
+== OA6 | objection | Did it move you
+Did his answer make you doubt your own religion, even a little?
+> No. => BACK ;; say=I read a scholar of {rfaith} answer the same question, and it did not make me doubt mine at all.
+> Yes. => BACK ;; say=A scholar of {rfaith} answering the same question made me doubt my own religion.
+
+== OW1 | objection | Who are you to question God
+Did anyone in your holy book question God?
+> Yes. => OW2
+> No. => OW3
+> I have no holy book. => P8PG4
+# closed
+
+== OW2 | objection | Were they wrong
+Were they wrong to?
+> No. => BACK ;; say=People in my own holy book questioned God, and they were not wrong to.
+> Yes. => BACK ;; say=The people in my holy book who questioned God were wrong to.
+> Some were. God put Job in his place, and Job put his hand on his mouth (Job 40:4). => Q9C36
+# closed
+
+== OW3 | objection | Abraham
+Was Abraham wrong to argue with God to spare a city, as the Bible and the Quran tell it?
+> No. => BACK ;; say=Abraham questioned God, and he was not wrong to.
+> Yes. => BACK ;; say=Abraham was wrong to plead with God for a city.
+$ Genesis 18:22-33 | verse
+$ Quran 11:74-76 | verse
+
+== ON1 | objection | You want to sin
+Can a person be angry at someone he thinks isn't there?
+> No. => BACK ;; say=A person cannot be angry at someone he thinks isn't there.
+> Yes. => ON2
+> They know He is there and push it down (Romans 1:18). => Q9C29 ;; show=xn
+# closed
+
+== ON2 | objection | Zeus again
+Are you angry at Zeus?
+> No. => BACK ;; say=I am not angry at Zeus.
+> Yes. => BACK ;; say=I am angry at Zeus.
+
+== OR1 | objection | Not on the list
+What is your objection?
+@input realarg | My objection is
+> Done. => Q6D9
+> I can't put it in words. => BACK ;; say=I have an objection, and I can't put it in words.
+
+== OR2 | objection | For their religion
+Could a believer in {rfaith} make the same kind of objection to defend {rfaith}, with his own names in it?
+> Yes. => OR3
+> No. => OR4
+
+== OR3 | objection | Does it make theirs true
+Does it make {rfaith} true?
+> No. => BACK ;; say=A believer in {rfaith} could say the same to defend {rfaith}, and that does not make {rfaith} true.
+> Yes. => XB1 ;; say=I say a believer in {rfaith} could say the same as I did, and it makes {rfaith} true.
+
+== OR4 | objection | What stops them
+What stops them from saying it?
+> A feeling I have. => A0 ;; wall=felt ;; say=I say another believer can't give my answer, and what stops him is a feeling I have.
+> My holy book. => B0 ;; wall=read ;; say=I say another believer can't give my answer, and what stops him is in my holy book.
+> I can't say. => BACK ;; say=I can't say why my objection wouldn't work for another religion.
+> Their book does not say what mine says. => Q8B8
+> Their God could not make reasoning work. Mine does. => Q4D12
+# closed
+
+== OM1 | objection | Mysterious ways
+If you can't understand His ways, how do you know they are good?
+~ If you can't understand His ways, how do you know they are good?
+> I trust Him. => OM2
+> My holy book says so. => OM3 ;; set om3=1 ;; hide=om3
+> I don't. => BACK ;; say=I can't understand God's ways. I don't know that they are good.
+# closed
+
+== OM2 | objection | Why trust
+Why do you trust Him?
+> Because He is good. => BACK ;; say=I know God's ways are good because I trust Him. I trust Him because He is good.
+> I don't know. => BACK ;; say=I trust God's ways, and I don't know why.
+> The saints trusted Him and I have met Him in the Liturgy. => W6K2 ;; say=I trust Him because the saints did and because of what I meet in the Liturgy.
+# closed
+
+== OM3 | objection | The book
+Do you understand what the book says about Him?
+> Yes. => OM4
+> No. => BACK ;; say=I don't understand what my holy book says about God.
+> I understand some of it. => OM9
+# closed
+
+== OM4 | objection | Not a mystery
+If you understand what the book says about Him, are His ways a mystery, or can they be understood?
+> They can be understood. => OM5
+> They are a mystery. => OM1
+> I understand some, not all. => OM9
+# closed
+
+== OM5 | objection | A good person
+Then why does a good person get a slow, painful illness?
+> I don't know. => BACK ;; say=God's ways can be understood, and I can't explain one of them.
+> It's a mystery. => M5OM5 ;; say=I said God's ways can be understood. Then I called one a mystery.
+> For a greater good I can't see. => OM9
+# closed
+
+== OH1 | objection | God hides
+Did the people in your holy book who saw miracles lose their freedom to choose?
+> No. => OH2
+> Yes. => BACK ;; say=The people in my holy book who saw miracles had no free will.
+
+== OH2 | objection | Why hide
+If proof would not take away your freedom to choose, why does He hide from you?
+> I don't know. => BACK ;; say=God could show Himself without taking my freedom, and He doesn't, and I don't know why.
+> To test me. => OH3
+> He isn't hiding. People push Him away. => OH4
+>? Signs would not change hard hearts. => OH5
+
+== OH3 | objection | The test
+Does He already know how the test comes out?
+> Yes. => Q6C7
+> No. => BACK ;; say=God does not already know how my test comes out.
+
+== OG1 | objection | Science can't explain everything
+When nobody can explain something yet, does that show a god did it?
+> No. => BACK ;; say=A thing nobody can explain yet is no proof of what I hold.
+> Yes. => OG2
+> It shows there is more than science can see. => Q1A7 ;; say=I say what science can't explain shows there is more.
+>? I mean why there is anything at all. => OG3
+
+== OG2 | objection | Lightning
+When people once said that about lightning, was it a god?
+> No. => BACK ;; say=People said a god threw lightning, and they were wrong.
+> Yes. => BACK ;; say=Lightning is thrown by a god.
+
+== OT1 | objection | True for me
+If God is real, is He real for people who don't believe in Him too?
+> Yes. => OT3
+> No. => OT2
+
+== OT2 | objection | True or not
+Is it true for everyone, or do you mean something else by true?
+> It is true for everyone. => BACK ;; say=I said "true for me." I mean true for everyone.
+> I mean it helps me. => P8HL1
+> It is true in my own reality. => Q3C6
+# closed
+
+== OT3 | objection | Real for them
+When you say He is real for people who don't believe in Him, what could one of them see, hear, or feel that would show it?
+> Nothing they could point to. => BACK ;; say=I say God is real for people who don't believe in Him, and nothing they could point to would show it.
+> They will see it when they die. => BACK ;; say=I say God is real for everyone, and nobody alive who doubts it could ever see it.
+> I don't know. => BACK ;; say=I say God is real for everyone, and I don't know what would show it to someone who doubts.
+# closed
+
+== OL1 | objection | Never real believers
+Can you tell for sure that your own faith is real?
+> Yes. => OL2
+> No. => BACK ;; say=I can't tell for sure that my own faith is real.
+
+== OL2 | objection | Could they tell
+Did the people who left your religion know, before they left, if their faith was real?
+~ Before they left, did they know if their faith was real?
+> Yes. They knew theirs was fake. => OL3
+> No. They took it for real. => BACK ;; say=I can tell my faith is real, and the people who left took their fake faith for real.
+> They had real faith and lost it. => OL4
+# closed
+
+== OL4 | objection | Faith that dies
+If real faith can die in a person, how do you know yours hasn't?
+> I don't. => BACK ;; say=If real faith can die in a person, I can't be sure mine hasn't.
+> I would know. => OL4B
+
+== OL4B | objection | Seeing it go
+Did the people who lost theirs see it happening?
+> No. => BACK ;; say=Other people's real faith died without their seeing it, and I say I would see it in mine.
+> Yes. => BACK ;; say=People saw their own real faith die.
+
+== OL3 | objection | Faking for years
+If some {leaders} taught the faith for twenty years and then left, were they faking for twenty years?
+> Yes. => BACK ;; say=The {leaders} who taught my faith for twenty years and then left were faking the whole time.
+> No. => OL4
+> Not faking. They fooled themselves. => Q6C25
+# closed
+

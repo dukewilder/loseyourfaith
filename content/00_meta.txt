@@ -1,0 +1,128 @@
+[mirror felt]
+muslim | When a Muslim bows in prayer, weeps, and feels God right there with him, as sure as you are, is what he feels from God?
+christian | When a Christian walks to the altar in tears and feels Jesus beside him, as sure as you are, is what he feels from God?
+mormon | When a Mormon prays about the Book of Mormon and feels a burning in his chest, as sure as you are, is what he feels from God?
+hindu | When a Hindu sings to Krishna and feels him all around him, as sure as you are, is what he feels from God?
+
+[mirror alarm]
+mormon | Does a rule like the Mormon one, to doubt your doubts before you doubt your faith, keep people in true religions only, or in false ones too?
+muslim | Does a rule like the Muslim teaching that doubts are whispers from Satan keep people in true religions only, or in false ones too?
+christian | Does a rule like the teaching in some churches that doubt is the devil at work keep people in true religions only, or in false ones too?
+jw | Does a rule like the Witness one against reading what critics write keep people in true religions only, or in false ones too?
+
+[mirror hell]
+muslim | Are you afraid of the Fire where, the Quran says, people who call Jesus God will burn (5:72)?
+christian | Are you afraid of the hell where, many churches teach, everyone who dies without accepting Jesus burns forever?
+hindu | Are you afraid of the hells that Hindu scripture describes for people who break its rules?
+
+[mirror body]
+hindu | When a guru touches a Hindu and he shakes, laughs, and falls down, is his God doing that to him?
+mormon | When a Mormon prays about the Book of Mormon and feels a burning in his chest, is his God doing that to him?
+muslim | When a Sufi Muslim chants for hours until he shakes and weeps, is his God doing that to him?
+christian | When a Pentecostal Christian falls to the floor and speaks in sounds nobody understands, is his God doing that to him?
+
+[mirror prayer]
+hindu | When a Hindu student prays to Ganesha before his exam and passes, did his God answer that prayer?
+muslim | When a Muslim farmer prays to Allah for rain and it rains, did his God answer that prayer?
+christian | When a Christian prays to Jesus for a job and gets one, did his God answer that prayer?
+
+[mirror witness]
+mormon | Did eleven men see the golden plates of Joseph Smith, the Mormon founder, as they signed their names to say?
+hindu | Did statues of Ganesha drink milk from spoons in 1995, as millions of Hindus saw?
+muslim | Did Muhammad split the moon in two in front of a crowd, as Muslims hold?
+christian | Did five hundred people see Jesus alive after he died, as Christians hold?
+
+[mirror witnessf]
+mormon | Do you believe the eleven men who signed their names to say they saw the golden plates an angel gave Joseph Smith, who founded the Mormon church?
+hindu | Do you believe the millions of Hindus who say they saw statues of Ganesha drink milk from spoons in 1995?
+muslim | Do you believe the crowd that Muslims say saw Muhammad split the moon in two?
+christian | Do you believe the five hundred people who Christians say saw Jesus alive after he died?
+
+[mirror witnessm]
+mormon | What explains the eleven men who signed their names to say they saw the golden plates of Joseph Smith, the Mormon founder?
+hindu | What explains the millions of Hindus who say they saw statues of Ganesha drink milk from spoons in 1995?
+muslim | What explains the crowd that Muslims say saw Muhammad split the moon in two?
+christian | What explains the five hundred people who Christians say saw Jesus alive after he died?
+
+[mirror book]
+muslim | Is the Quran the word of God, since it says it is?
+christian | Is the Bible the word of God, since it says it is?
+mormon | Is the Book of Mormon the word of God, since it says it is?
+hindu | Are the Vedas the word of God, since they are said to have no human writer at all?
+
+[mirror prophet]
+muslim | If the people closest to Muhammad believed an angel gave him God's words, does that show he was right?
+mormon | If the family and friends of Joseph Smith, the Mormon founder, believed an angel showed him golden plates, does that show he was right?
+christian | If the churches believed Paul when he said Jesus spoke to him from the sky, does that show he was right?
+
+[mirror spread]
+muslim | If Islam reached from Spain to India within a hundred years of Muhammad's death, does spreading fast make a religion true?
+christian | If Christianity went from a few followers to the state religion of Rome in under four hundred years, does spreading fast make a religion true?
+
+[objections]
+# About these questions
+Your test fails its own test. => P6CK1
+This is the devil talking. => OD1
+I'm scared. I want to stop. => OS1
+You take verses out of context. => OC1
+Smarter people than me have answered this. => OA1
+Who are you to question God? => OW1
+You just want to sin. You're angry at God. => ON1
+These questions are one-sided. => OBI1
+What would you put in its place? => ONP1
+Leaving is against the law where I live. => OLAW1
+My objection isn't on this list. => OR1
+# About how I know
+I just know. => GJK1
+I believe it by faith. => GFA1
+God is beyond words. => GBW1
+Human reason can't judge God. => GRL1
+It's a symbol. It isn't meant literally. => GSY1
+My religion teaches it, and that is enough. => GAU1
+I'll find out when I die. => GDI1
+So what? I still believe. => GSW1
+God is love. That is all I need to know. => GLO1
+It's between me and God. It can't be shared. => GPR1
+I don't need answers. I trust Him. => GTR1
+It's true at a deeper level. => GLV1
+You shouldn't put God to the test. => GTS1
+Other religions are the devil's work. => GDV1
+# About God
+My religion has the marks of the true one. => P9MK1
+The Bible says this would look foolish to unbelievers. => P8FO1
+I have seen it done in public, with doubters watching. => P8PS1
+All history is stories we were told. => P8HI1
+Faith goes beyond reason. It never goes against it. => P8FR1
+The mind can't tell God from itself, so God sent a guide. => P8GD1
+Everyone has their own path. => P8PA1
+The oral law tells me what each verse means. => P8OL1
+Disagreeing doesn't mean nobody is right. => P6RF1
+Religions are ten words for one water. => P6WA1
+Answers that clash are what mystery looks like. => M5OMY1
+You can't prove there is no God. => OB1
+God works in mysterious ways. => OM1
+God hides so that faith stays free. => OH1
+Science can't explain everything. => OG1
+God has a plan. Everything happens for a reason. => OER1
+Suffering comes from free will. => OE1
+God is beyond logic. => OLG1
+You can't see wind or love either. => OV1
+# About belief
+Atheists have faith too. => OF1
+Better safe than sorry. => OP1
+Billions believe. They can't all be wrong. => OMB1
+Great scientists believed. => OSB1
+Atheists have killed millions. => OK1
+My religion does so much good. => OGD1
+It makes me happy. => OHP1
+# About me
+What if I'm wrong? Hell is forever. => FH1
+It's true for me. => OT1
+It's a relationship. Religion is man-made. => AR1
+People who leave were never real believers. => OL1
+I have seen evil spirits. => ODM1
+People have died and come back. => AN1
+# About the Bible
+Its prophecies came true. => BP1
+It has no contradictions. => BE1
+Digging has proved it right. => BA1

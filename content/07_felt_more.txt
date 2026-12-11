@@ -1,0 +1,266 @@
+++ A0
+> I was healed, or saw someone healed. => EH1
+> I felt one with everything. => AO1
+> Nothing special. I just sense that something is there. => AS8
+
+++ A1
+> Saying the same prayer over and over. => A1R
+
+== A1R | felt | The same prayer
+When people in every religion say a prayer over and over and feel peace, does the peace show who is listening?
+> No. => AEND ;; say=Saying a prayer over and over brings peace in every religion, so the peace doesn't show who is listening.
+> Yes. => AM1
+> The Name is God Himself, not a sign of Him. => P9NM1
+# closed
+
+++ A1H
+>? It proves nothing. It just makes me believe. => AEND ;; say=Wonder makes me believe, and I say it proves nothing.
+
+++ AM1
+> Partly. He feels God, but he understands Him wrongly. => AS7
+> Deep down he knows the true God and runs from Him. => AS11 ;; show=xn
+
+== AS7 | felt | Who understands
+How do you know you are the one who understands Him rightly?
+> My holy book tells me. => AX2
+> My teachers say so. => U0 ;; wall=trust
+> I just know. => AX5
+> I don't. => AEND ;; say=He feels God and gets Him wrong, and I don't know that I am the one who gets Him right.
+> What I feel when I pray shows me. => Q2B2 ;; say=I know I understand Him rightly by what I feel when I pray.
+# closed
+
+== AS11 | felt | Deep down
+How do you know what he knows deep down?
+> My holy book says so. => AX ;; say=I say people of other religions know my God deep down, and I know that because my holy book says so.
+> I can't know it. => AX ;; say=I say what another believer knows deep down, and I can't know it.
+
+++ AS1
+> I have no religion. My feeling only says something is there. => AS8
+
+== AS8 | felt | Something there
+Does it tell you that the something is a someone? That it knows you, or wants anything?
+> No. Only that it's there. => AS9
+> Yes. => AS10
+
+== AS9 | felt | A strong feeling
+If people feel that under a night sky, at a concert, and when they fall in love, is "something is there" more than a strong feeling?
+> No. => AEND ;; say=My feeling that something is out there is a strong feeling and nothing more.
+> Yes. => M5AS9C
+> Yes. Those are the places God is met. => Q6A84
+# closed
+
+== AS10 | felt | How it tells you
+How does a feeling tell you more than that you felt something?
+> I don't know. => AEND ;; say=My feeling tells me something is there, and I don't know how it tells me anything more.
+> It just does. => AX5
+
+== AO1 | felt | One with everything
+When people feel one with everything after a pill, a long fast, or a calm hour, did it show them a truth, or change their brain?
+> It changed their brain. => AO2
+> It showed them a truth. => AO4
+> Both. The brain changed, and that let a truth show. => Q6C36
+>? I don't know. => AO2
+$ Griffiths and others, "Psilocybin can occasion mystical-type experiences," Psychopharmacology, 2006 | checked
+
+== AO2 | felt | Yours
+How do you know yours was more than a change in the brain?
+> I don't. => AEND ;; say=I can't tell my feeling of being one with everything from what a drug does to a brain.
+> Mine came from prayer or practice, with no pill. => AO3
+> It made me kinder and humbler, and it stays. => AO3 ;; say=My feeling has lasted and changed how I treat people.
+> In the highest station there is no me left to fool. => P8FN1
+# closed
+
+== AO3 | felt | How it starts
+Could a feeling of union that came from a pill feel exactly the same as yours from inside?
+> No. => AEND ;; say=I say a union from a pill would feel different from mine, and I only know mine from inside.
+> Yes. => AEND ;; say=A union I got from a pill could feel exactly like my union.
+> I don't know. => AEND ;; say=I don't know if a union from a pill would feel the same as mine.
+# closed
+
+== AO4 | felt | What it told you
+If a pill can give the same feeling, what did the feeling tell you that anyone could check?
+> Nothing anyone could check. => AEND ;; say=My feeling of being one with everything tells me nothing anyone could check.
+> That we are all joined. => AO5
+> Anyone who sits and looks can check it. => P6AW5
+# closed
+
+== AO5 | felt | Joined
+Joined by what?
+> I can't say. => AEND ;; say=I say we are all joined, and I can't say by what.
+> By God. => AM1
+> Nothing joins us. It is all one awareness. => AO6
+# closed
+
+== AO6 | felt | One awareness
+If every awareness you know of belonged to somebody with a body, how do you know there is one that belongs to nobody?
+> I felt it. => AM1
+> I don't. => AEND ;; say=I say all is one awareness, and I don't know that there is any awareness with no body.
+
+== ASL1 | felt | Without the word
+If nobody had ever told you about God, what would you have called that feeling?
+> Peace, or love, or awe. => ASL2
+> God. I would have known. => ASL3
+> I don't know. => HUB ;; say=I don't know what I would have called my feeling if nobody had told me about God.
+% The feeling and the name for it are two things. This asks where the name came from.
+# closed
+
+== ASL2 | felt | Who added the word
+Then who added the word God to it?
+> The people who raised me. => Q6D29 ;; say=Without the word God, my feeling would have been peace or awe. Other people added the word.
+> I did. => Q6D29 ;; say=My feeling was peace or awe, and I added the word God to it myself.
+> God showed me it was Him. => ASL3
+> Others taught me the word red too, and red is real. => P6AS1
+# closed
+
+== ASL3 | felt | With no religion
+Do children raised with no religion call their peace and awe God without being told?
+> No. => HUB ;; say=Children raised with no religion feel peace and awe, and they don't call it God unless they are told.
+> Yes. => ASL4
+> Every soul met God before it was born. => Q6A43 ;; say=I say every soul met God before it was born.
+# closed
+
+== ASL4 | felt | Which God
+Which God? Would they know His name, or what He wants?
+> No. => Q8B64 ;; say=The feeling comes with no name and no message.
+> Yes. => HUB ;; say=A child raised with no religion would know God's name, or what He wants, from a feeling alone.
+
+++ AX
+> My teachers tested it. => AX9 ;; set ax9=1 ;; hide=ax9
+
+== AX9 | felt | Tested
+What did they test your feeling against?
+> What they already teach. => AX ;; say=My teachers tested my feeling against what they already teach.
+> I don't know. => AX ;; say=My teachers tested my feeling, and I don't know what they tested it against.
+> My holy book. => AX2
+> My teacher watched what it did to my life. => Q2B3 ;; say=My teachers tested my feeling by watching what it did to my life.
+> The way my teacher lives. => AX ;; say=My teacher tested my feeling against the way my teacher lives.
+# closed
+
+++ AV3B
+> It said things I would never have come up with. => AVW1
+
+== AVW1 | felt | New words
+Did it use any word, or any idea, that you had never met before?
+> No. => AV4 ;; say=The voice has not used any word or idea that I had never met before.
+> Yes. => AV4
+
+++ AR1
+> We just talk. He knows me. => AG1
+
+== AG1 | felt | Disagreeing
+Does God ever disagree with you?
+> Yes. => AG4
+> No. => AG2
+% A second mind would sometimes say no. This asks whether this one ever has.
+
+== AG2 | felt | Changing your mind
+Have you changed your mind about anything big in the last ten years?
+> Yes. => AG3
+> No. => ARP1 ;; say=I have not changed my mind about anything big in ten years.
+
+== AG3 | felt | Before and after
+Did God agree with you before you changed, and agree with you after?
+> Yes. => ARP1 ;; say=God agreed with me before I changed my mind, and agreed with me after.
+> He was the one who changed my mind. => AG3B
+
+== AG3B | felt | How He told you
+Did He tell you with a thought?
+> Yes. => ARP1 ;; say=When God changes my mind, He does it with a thought.
+> Another way. => AV4
+
+== AG4 | felt | Finding out
+When He disagrees, how do you find out?
+> My conscience tells me. => AG5
+> My holy book tells me. => AR4
+> Things stop going my way. => AR3B
+# closed
+
+== AG5 | felt | Conscience
+Do people with no God have a conscience that tells them no?
+> Yes. => ARP1 ;; say=I find out that God disagrees with me through my conscience, and people with no God have a conscience too.
+> No. => ARP1 ;; say=People with no God have no conscience.
+
+== ARP1 | felt | About you
+Has He ever said one thing about you that isn't true of everybody?
+> No. => AM1 ;; say=God has never said one thing about me that isn't true of everybody.
+> Yes. => ARP2
+
+== ARP2 | felt | Already knew
+Did you already know it about yourself?
+> Yes. => AM1 ;; say=I already knew the thing God said about me that isn't true of everybody.
+> No. => AV4
+
+++ AB3
+>? Some is God, some is the mind, some is evil. => AB6
+
+== AB6 | felt | Which is which
+How do you tell which is which, for them and for you?
+> By what it leads to. A better life. => AB7
+> I can't. => AEND ;; say=I can't tell which feelings in the body come from God, theirs or mine.
+
+== AB7 | felt | Fruit
+When people in other religions live better lives after theirs, does that make theirs from God?
+> No. => AEND ;; say=I judge a spirit by the better lives it makes, and people in other religions live better lives too.
+> Yes. => XB1
+
+++ AB4
+> The body proves nothing. I go by my book. => B0 ;; wall=read ;; say=I felt my body shake, and I say that proves nothing about God.
+>? Mine was real. Someone understood the words I spoke. => AB8
+
+== AB8 | felt | The words
+Did a stranger who speaks that language ever check what was said?
+> No. => AEND ;; say=No stranger who speaks the language ever checked what I say was spoken.
+> Yes. => AB9
+> Yes, and it was recorded. => Q8A12
+# closed
+
+== AB9 | felt | Written down
+Where is that written down, so a doubter can check it?
+> I don't know. => AEND ;; say=I say a stranger checked the language I spoke, and I can't say where that is written down.
+> Nowhere. => AEND ;; say=A stranger understood the language I spoke, and it was never written down.
+> In my church's records. => AEND ;; say=The only record of the language I spoke is kept by my own church.
+# closed
+
+++ AC3
+>? I don't know if it's true. It saved my life. => AEND ;; say=I don't know if my religion is true. It saved my life.
+
+++ AD1
+> A prophet, a guru, or a god of my religion. => AD2 ;; set saw=that holy one
+
+++ AN1
+> Both are real. Each goes to his own. => AN3
+
+== AN3 | felt | Who gets which
+If Jesus meets some Americans and Yama's messengers meet Indians, what decides which one a person gets?
+> Where he was born. => AEND ;; say=Which god meets a dying person depends on where he was born.
+> What he already believed. => AEND ;; say=A dying person meets whichever god he already believed in.
+> I don't know. => AEND ;; say=Dying people in different countries meet different gods, and I don't know what decides which.
+# closed
+
+== AR5E | felt | The wrong sign
+If you were handed the wrong sign's horoscope by mistake, would it fit you too?
+> Yes. => AM1 ;; say=The wrong sign's horoscope would fit me too.
+> No. => AR5F
+
+== AR5F | felt | Names hidden
+Has anyone ever tested that on you, with the names of the signs hidden?
+> No. => AM1 ;; say=I say the wrong sign's horoscope would not fit me, and nobody has tested me with the names hidden.
+> Yes, and I picked mine. => AM1 ;; say=I picked my own star sign from the rest with the names hidden.
+
+++ AR1
+> He guides my choices. => AGD1
+
+== AGD1 | felt | Guided out
+If a man prays hard for guidance and then leaves your religion for another, did God guide him there?
+> No. => AGD2
+> Yes. => XB1
+
+== AGD2 | felt | Led wrong
+If prayer for guidance can lead a man wrong, how do you know it led you right?
+> I don't. => AM1 ;; say=Prayer for guidance can lead a person wrong, and I don't know that it led me right.
+> He did not mean his prayer. => AGD3
+
+== AGD3 | felt | How you know
+How do you know he did not mean it?
+> I don't. => AM1 ;; say=I say the man whose prayer led him out of my religion did not mean it, and I can't know that.
+> Because he left. => AM1 ;; say=I know a man did not mean his prayer because it led him out of my religion.

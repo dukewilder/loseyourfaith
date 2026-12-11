@@ -1,0 +1,417 @@
+== K00 | other | What you hold to
+What do you hold to?
+> Karma and rebirth. => K0
+> A Buddha or holy one who hears me. => KP1
+> The stars, fate, or signs. => KA1
+> I only practice. I hold no beliefs. => KZ1
+> That we live in a simulation. => KS1
+> The Buddha woke up and showed the way. => BU1 ;; show=bud
+> The universe gives back what I put out. => KM1
+> Energy healing, crystals. => KH1
+> Energy and vibration run through everything. => P8EN1
+> A loving presence, angels, or guides watch over me. => P8AG1
+> Many gods, spirits of places, or my ancestors. => Q8C7 ;; show=pag
+>? Something else. => KO1
+# hub2
+% A path for readers with no God. It ends at the same last screens as every other path.
+
+== K0 | other | Karma and rebirth
+How do you know there is karma or rebirth?
+~ What else tells you there is karma or rebirth?
+> My teachers and my tradition say so. => K1
+> My scriptures say so. => K6
+> I have seen it. Good comes back to good people. => K2
+> It explains why life is unfair. => K3B
+> Children remember past lives. => K3
+> Meditation showed me. => K4
+> I tried the practice, and it works. => K5
+> No self passes on, but the karma goes on. => KR1 ;; show=bud
+>? I don't know. I just hold to it. => KEND ;; say=I hold to karma and rebirth, and I don't know how I know.
+
+== K1 | other | Teachers
+Why trust your teachers over those of {rfaith}, who teach something different?
+> Mine are wiser. => K1B
+> I was raised with mine. => KEND ;; say=I trust my teachers because I was raised with them.
+> I don't know. => KEND ;; say=I can't say why I trust my teachers over anyone else's.
+# closed
+
+== K1B | other | Wiser
+How did you check that they are wiser, without using what they taught you?
+> I didn't. => KEND ;; say=I never checked that my teachers are wiser than the others.
+> By how they live. => K1C
+
+== K1C | other | How they live
+Do holy people in other religions live well too?
+> Yes. => KEND ;; say=I said my teachers are wiser by how they live, and holy people in other religions live well too.
+> No. => KEND ;; say=Holy people in other religions do not live well.
+
+== K6 | other | Scriptures
+Who checked that your very old scriptures got it right?
+> Teachers who came after. => K1
+> Nobody could. => KEND ;; say=My scriptures were written long ago, and nobody could check them.
+> They were seers who saw the truth. => K4
+# closed
+
+== K2 | other | Good and bad luck
+Do bad things happen to good people?
+> Yes. => K2B
+> No. => KEND ;; say=Bad things do not happen to good people.
+
+== K2B | other | When it doesn't fit
+When that happens, what do you say?
+> It comes from a past life, or will be paid in the next. => K2C
+> Then karma failed. => KEND ;; say=I said I have seen good come back to good people, and I say karma sometimes fails.
+> Karma is one cause among many. Some things are chance. => K2F
+# closed
+
+== K2F | other | Karma or chance
+Then how do you tell what karma caused from what chance caused?
+> I can't. => KEND ;; say=I say karma is one cause among many, and I can't tell which events it caused.
+> My teachers can tell. => K1
+
+== K2C | other | Anything at all
+If it is karma when it fits and karma when it doesn't, could anything ever count against it?
+> No. => KEND ;; say=Nothing that happens could ever count against karma.
+> Yes. => K2D
+
+== K2D | other | Name it
+What would count against it?
+@input kcount | It would count against karma if
+> Done. => K2E
+> I can't name it. => KEND ;; say=I say something could count against karma, and I can't name it.
+
+== K2E | other | Has it happened
+Has what you wrote, "{kcount}", ever happened?
+> Yes. => KEND ;; say=The thing I said would count against karma has happened.
+> No. => KEND ;; say=I named what would count against karma, and I say it has never once happened.
+
+== K3 | other | Past lives
+Why do stories of past lives come mostly from places that already teach rebirth?
+> I don't know. => KEND ;; say=Stories of past lives come from places that already teach rebirth, and I don't know why.
+> It happens everywhere. Others pay it no mind. => K3B
+$ Ian Stevenson, Twenty Cases Suggestive of Reincarnation (1966) | checked
+
+== K3B | other | Born sick
+When a person is born blind, or in great pain, is that payment for a past life?
+> Yes. => K3C
+> No. => KEND ;; say=I hold to karma, and I say it does not explain why a person is born blind or in great pain.
+
+== K3C | other | Say it out loud
+Would you say that to the mother?
+> No. => KEND ;; say=I hold that a person born sick is paying for a past life, and I would not say it to the mother.
+> Yes. => KEND ;; say=A person born blind earned it in a past life.
+
+== K4 | other | Meditation
+If people in other religions pray or meditate and come back sure of things that disagree with what you hold, did they see wrong?
+> Yes. => K4B
+> No. => Q8D30 ;; say=People in other religions look inward and come back sure of things that clash with what I hold, and I say they saw right.
+
+== K4B | other | And you
+How do you know you were not the one who saw wrong?
+> I don't. => KEND ;; say=Looking inward shows different people different truths, and I can't tell that mine is the right one.
+> I went deeper. => K4C
+> I tested it myself by sitting, and anyone can do the same. => Q2B11
+# closed
+
+== K4C | other | Deeper
+How do you know how deep they went?
+> I don't. => KEND ;; say=I say I went deeper than they did, and I have no way to know how deep they went.
+> My teachers say so. => K1
+
+== K5 | other | It works
+If people in every religion grow calmer with years of practice, does growing calm show that rebirth is real?
+> No. => KEND ;; say=I said the practice works, and I say growing calm from it does not show that rebirth is real.
+> Yes. => K5B
+
+== K5B | other | A calm Christian
+Then does a calm Christian show that heaven is real?
+> No. => KEND ;; say=I say calm from practice shows what I hold is true, and I say a calm Christian does not show heaven is real.
+> Yes. => KEND ;; say=A calm Christian shows that heaven is real.
+
+== KP1 | other | One who hears
+Does he hear you and act, or is he a way of turning your mind?
+> He hears and acts. => KP2
+> A way of turning my mind. => KEND ;; say=The holy one I hold to is a way of turning my mind, and does not hear me.
+> I trust. I don't need to know. => KP5
+# closed
+
+== KP2 | other | How you know
+How do you know he hears?
+> My scriptures say so. => K6
+> I feel it. => KP3
+> I don't. => KEND ;; say=I hold to a holy one who hears me, and I don't know that he hears.
+# closed
+
+== KP3 | other | They feel it too
+If people in other religions feel that their God hears them, did they feel right?
+> Yes. => KEND ;; say=People in other religions who feel their God hears them are right.
+> No. => KP4
+
+== KP4 | other | And you
+How do you know that you are the one who is right?
+> I don't. => KEND ;; say=I can't tell that I am the one who is right.
+> Mine is different. => KEND ;; say=I say I am right and they are wrong, and I say my case is different.
+
+== KP5 | other | Trust
+If a believer in {rfaith} trusts their own holy one the way you trust yours, how do you tell whose trust is rightly placed?
+> I can't. => KEND ;; say=A believer in {rfaith} trusts the way I trust, and I can't tell whose trust is rightly placed.
+> Mine is. => KP4
+
+== KA1 | other | Which one
+Which one?
+> My star sign fits me. => KA2
+> I get signs. => KA5
+> Everything happens for a reason. => KA7
+# closed
+
+== KA2 | other | The wrong page
+Have you ever read the wrong sign's page by mistake and found that it fit?
+> Yes. => KEND ;; say=I read the wrong star sign's page by mistake and it fit me too.
+> No. => KA3
+
+== KA3 | other | Twelve with no names
+If you were handed all twelve with the names removed, could you pick yours?
+> Yes. => KA4
+> No. => KEND ;; say=With the names removed, I could not pick my own star sign.
+
+== KA4 | other | Tried it
+Have you tried it?
+> No. => KEND ;; say=I say I could pick my own sign from twelve with no names, and I have never tried.
+> Yes, and I picked mine. => KA4B
+> Yes, and I could not. => KEND ;; say=I could not pick my own star sign from twelve with no names.
+# closed
+
+== KA4B | other | Before you picked
+Before you picked, did you know what each sign is said to be like?
+> Yes. => KEND ;; say=I picked my own sign from twelve with no names, and I already knew what each one is said to be like.
+> No. => KEND ;; say=I picked my own star sign from twelve with no names, knowing nothing of what the signs are said to be like.
+
+== KA5 | other | Before or after
+Do you decide what counts as a sign before it happens, or after?
+> After. => KA6
+> Before. => KA6B
+
+== KA6 | other | Almost anything
+Could almost anything have counted?
+> Yes. => KEND ;; say=I pick my signs after they happen, and almost anything could count.
+> No. => KA6B
+
+== KA6B | other | When it doesn't come
+When the sign you hoped for doesn't come, what do you tell yourself?
+> Not yet, or not meant to be. => KEND ;; say=When the sign I hoped for doesn't come, I say it is not yet, or not meant to be.
+> That nobody sent one. => KEND ;; say=When my sign doesn't come, nobody sent one.
+> It came and I missed it. => KEND ;; say=When the sign I hoped for does not come, I say it came and I missed it.
+# closed
+
+== KA7 | other | The reason
+Do you find the reason before the thing happens, or after?
+> After. => KA8
+> Before. => KA9
+
+== KA8 | other | The opposite
+Could you have found a reason for the opposite?
+> Yes. => KEND ;; say=I find a reason for whatever happens, and I could find one for the opposite.
+> No. => KEND ;; say=I find the reason after the thing happens, and I could not have found one for the opposite.
+
+== KA9 | other | This year
+Then what is one thing that will happen this year, and what is the reason for it?
+@input kpred | This year
+> Done. => KEND ;; say=I wrote "{kpred}" as what will happen this year, and why.
+> I can't. => KEND ;; say=I say everything happens for a reason, and I can't name one reason ahead of time.
+
+== KZ1 | other | Waking up
+Do you hold that the Buddha woke up, or that anyone ever has?
+> Yes. => KZ2
+> No. I just sit. => KZ5
+> I don't know. => KEND ;; say=I don't know if anyone ever woke up.
+# closed
+
+== KZ2 | other | How you know
+How do you know they did?
+> My teacher says so. => K1
+> I can see it in them. => KZ3
+> The old texts say so. => K6
+# closed
+
+== KZ3 | other | Calm teachers
+If calm, kind teachers are found in every religion, did they all wake up?
+> Yes. => KZ4
+> No. => KEND ;; say=I said I can see it in my teacher, and I say not every calm and kind teacher in every religion woke up.
+
+== KZ4 | other | To what
+If they teach opposite things about what is real, what did they wake up to?
+> I can't say. => KEND ;; say=I say teachers in every religion woke up, and I can't say to what.
+> It is beyond words. => GBW1 ;; ret=KEND
+
+== KZ5 | other | Why this one
+Why this practice, and not one from another religion?
+> It works for me. => KZ6
+> It is what I found first. => KEND ;; say=I have no reason to practice this one over the others except that I found it first.
+
+== KZ6 | other | What working shows
+Does it working show that anything in your practice is true, or only that you feel calmer?
+> Only that I feel calmer. => KEND ;; say=I hold to my practice, and all it has shown me is that I feel calmer.
+> That it is true. => K5B
+
+== KS1 | other | A mind in a machine
+Do you know that a computer can make a mind that feels, or is that a guess?
+> A guess. => KS2 ;; say=My belief rests on a guess that a computer can make a mind that feels.
+> I know it. => KS1B
+
+== KS1B | other | Which computer
+Which computer has done it?
+> None yet. => KS2 ;; say=No computer has made a mind that feels yet, and I say we live inside one.
+> We are the proof. => KS2 ;; say=I say we are the proof that a computer can make a mind that feels.
+
+== KS2 | other | What would be different
+What could we see that would show we are in a simulation?
+> Nothing. => KEND ;; say=Nothing I could ever see would show that we are in a simulation.
+> Glitches. => KS3
+
+== KS3 | other | A glitch
+Has anyone caught one that a second person could check?
+> No. => KEND ;; say=I say glitches would show a simulation, and no glitch has been caught that a second person could check.
+> Yes. => KEND ;; say=I say someone has caught a glitch that a second person could check.
+
+== KO1 | other | In one sentence
+In one sentence, what do you hold to?
+@input khold | I hold that
+> Done. => KO2
+> I can't put it in words. => KEND ;; say=I hold to something I can't put in words.
+
+== KO2 | other | How you found out
+How did you find out what you wrote, "{khold}"?
+> I was taught it. => K1
+> I felt it or saw it. => K4
+> I worked it out. => KO3
+# closed
+
+== KO3 | other | If it were false
+What would be different if it were false?
+@input kdiff | If it were false,
+> Done. => KO4
+> I can't say. => KEND ;; say=I can't say what would be different if what I hold were false.
+
+== KO4 | other | Checked
+Have you checked whether what you wrote, "{kdiff}", is so?
+> No. => KEND ;; say=I know what would show my belief false, and I have never checked.
+> Yes. => KO5 ;; set kchecked=1
+
+== KO5 | other | Who could repeat it
+Who else could repeat your check and get the same answer?
+> Anyone. => KEND ;; set kchecked=1
+> Only people who already hold it. => KEND ;; say=I checked my belief, and only people who already hold it could repeat my check.
+> I can't say. => KEND ;; say=I checked my belief, and I can't say who else could repeat the check.
+# closed
+
+== KEND | other | Still a good reason
+[[said]]
+
+Is that still a good reason to hold what you hold?
+> No. => KW00 ;; say=My reason for what I hold is not a good one.
+> Yes. => KE2
+> I'm not sure. => KW00 ;; say=I'm not sure my reason for what I hold is a good one.
+# closed
+
+== KE2 | other | What makes it good
+After those answers, what makes it a good reason?
+> I can't say. I still hold to it. => KW00 ;; say=I can't say why my reason is good, and I still count it.
+> Let me answer again. => K00
+> It works in my life. => Q4D10 ;; say=I say it is a good reason because it works in my life.
+# closed
+
+== KW00 | word | After death
+Does what you hold say that something of you lives on after death?
+> Yes. => KW0
+> No. => KT1
+
+== KW0 | word | What lives on
+What is it that lives on?
+> The soul. => KW1
+> Nothing. There is no self. => KW2
+> A stream of awareness. => KW3
+> My body, raised again. => KT1 ;; say=I hold that my body will be raised again after I die.
+>? I don't know. => KT1 ;; say=I hold that something lives on, and I don't know what.
+
+== KW1 | word | A soul
+What is a soul, in words for what it is and not what it lacks?
+@input soul | A soul is
+> Done. => KW1B
+> I can't. => KT1 ;; say=I say a soul lives on, and I can't say what a soul is.
+
+== KW1B | word | Your words
+Could anyone find what you wrote, "{soul}", weigh it, or see it leave a body?
+> No. => KT1 ;; say=I put the soul that lives on into words for what it is, and nobody could find it, weigh it, or see it leave a body.
+> Yes. => KW1C
+
+== KW1C | word | Where
+Where has it been found?
+> Nowhere yet. => KT1 ;; say=The soul can be found, and nobody has ever found one.
+> In what I have felt. => KT1 ;; say=I say my soul has been found in what I have felt.
+
+== KW2 | word | No self
+If nothing crosses over to the next life, who pays for what you did in this one?
+> I don't know. => KT1 ;; say=Nothing crosses from one life to the next, and I don't know who pays for what I did.
+> The karma crosses, with no one carrying it. => KW2B
+>? It is like a flame lit from a flame. Not the same, not another. => KW2C
+
+== KW2C | word | The new flame
+If the new flame gets the old one's debt, is that fair to the new one?
+> No. => KT1 ;; say=A new person pays the debt of an old one who is gone, and I don't call that fair.
+> Yes. => KT1 ;; say=It is fair for a new person to pay the debt of someone who is gone.
+
+== KW2B | word | No one carrying it
+What does it mean to have a debt with nobody who owes it?
+> I don't know. => KT1 ;; say=I hold to a debt that nobody owes.
+> It is beyond words. => GBW1 ;; ret=KT1
+
+== KW3 | word | A stream
+If every stream of awareness you know runs in a living brain, what carries it between bodies?
+> I don't know. => KT1 ;; say=I say awareness moves between bodies, and I don't know what carries it.
+> It needs no carrier. => KW3B
+
+== KW3B | word | No carrier
+Has anyone ever seen awareness with no brain under it?
+> No. => KT1 ;; say=Nobody has ever seen awareness without a brain, and I say it travels without one.
+> Yes. => KT1 ;; say=People have seen awareness with no brain under it.
+> Yes. People who nearly died have seen it. => P8ND1
+# closed
+
+== KT1 | word | If it were false
+If what you hold were false, what would be missing that you can see now?
+> Nothing. => WR ;; say=Nothing I can see would be missing if what I hold were false.
+> I can name something. => KT2
+
+== KT2 | word | Name it
+What is it?
+@input kt | In the true world you would see
+> Done. => KT3
+> I can't name it after all. => WR ;; say=Nothing I can see would be missing if what I hold were false.
+
+== KT3 | word | Looked for it
+Have you looked for what you wrote, "{kt}"?
+> No. => WR ;; say=I know what would show my belief true, and I have never looked for it.
+> Yes, and I found it. => KT4
+
+== KT4 | word | Their proof
+Do people who hold other beliefs find the same thing and count it for theirs?
+> Yes. => WR ;; say=What I count as proof of my belief, others count as proof of theirs.
+> No. => KT5
+> Yes. It speaks to everyone in their own way. => Q8D27 ;; say=What I count as proof of my belief, others count as proof of theirs, and I say it speaks to everyone in their own way.
+# closed
+
+== KT5 | word | A doubter
+Has a doubter looked where you looked and found it too?
+> No. => WR ;; say=I found what I wrote, and no doubter has looked where I looked and found it too.
+> Yes. => KT6
+
+== KT6 | word | Still doubting
+Do they still doubt?
+> Yes. => WR ;; say=Doubters found what I found, and they still doubt.
+> No. They hold it now. => KT7
+
+== KT7 | word | Coming round
+If doubters have come round to {rfaith} too, does that make {rfaith} true?
+> No. => WR ;; say=I say doubters coming round to {rfaith} does not make it true, and I count doubters coming round to mine.
+> Yes. => WR ;; say=I say doubters coming round makes a belief true, so {rfaith} is true as well as mine.
+

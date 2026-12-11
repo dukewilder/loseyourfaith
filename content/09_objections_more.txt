@@ -1,0 +1,305 @@
+++ OM1
+> Whatever He does is good, because He does it. => OM7 ;; set om7=1 ;; hide=om7
+
+== OM6 | objection | A father
+Would you call a human father good if he let his child suffer for a good he never explained?
+> No. => BACK ;; say=I call a death part of a plan I can't see, and I would not call a human father good who did the same.
+> Yes. => BACK ;; say=I would call a human father good if he let his child suffer for a good he never explained.
+> God is not a human father. => GRL1
+# closed
+
+== OM7 | objection | For no reason
+Then if He made someone suffer for no reason at all, would that be good?
+> Yes. => BACK ;; say=It would be good for God to make someone suffer for no reason.
+> He never would. => OM8
+
+== OM8 | objection | What He would never do
+How do you know what He would never do, if you can't understand His ways?
+> I don't. => BACK ;; say=I can't understand God's ways, and I say what He would never do.
+> My holy book says so. => OM3
+
+== OM9 | objection | The part you can't see
+How do you know the part you can't see is as good as the part you can?
+> I don't. => BACK ;; say=I call the part of God I understand good, and I can't check the rest.
+> I trust Him. => OM2
+
+== OH4 | objection | People who looked
+If people in every country look for Him with all their hearts and find nothing, or find another religion's God, are they lying?
+> Yes. => BACK ;; say=Everyone who looked for God and didn't find mine is lying.
+> No. => BACK ;; say=I said people push Him away, and I say honest people look for Him with all their hearts and do not find Him.
+> They are honest and mistaken. => OH4B
+> Nobody who seeks Him with all their heart fails to find Him. => Q6B15
+# closed
+
+== OH4B | objection | One of them
+Could you be one of them?
+> Yes. => BACK ;; say=Honest people who look for God find the wrong one, and I could be one of them.
+> No. => BACK ;; say=Honest people who look for God find the wrong one, and I say I could not be one of them.
+
+== OH5 | objection | Signs in your book
+Then why did He give signs to the people in your book?
+> I don't know. => BACK ;; say=I say signs would not change hard hearts, and God gave signs to the people in my holy book, and I don't know why.
+> They were special. => BACK ;; say=I said signs would not change hard hearts, and I say God gave signs to the people in my holy book because they were special.
+
+== OG3 | objection | Just is
+Could the world just be here, with no reason behind it?
+> Yes, it could. => BACK ;; say=I asked why there is anything at all, and I say the world could just be here with no reason behind it.
+> No. Everything needs a reason. => OG4
+
+== OG4 | objection | The reason for God
+Then what is the reason for God?
+> He is His own reason. => Q6A26
+> I don't know. => BACK ;; say=Everything needs a reason, and I can't give the reason for God.
+
+== OF1 | objection | Atheists have faith too
+Do you trust that the sun will come up tomorrow?
+> Yes. => OF2
+> No. => BACK ;; say=I don't trust that the sun will come up tomorrow.
+> Yes, and my only reason is that it came up before. That is faith too. => Q6D36
+# closed
+
+== OF2 | objection | The sun and God
+Is trusting the sun, which you have watched come up every day, the same as trusting what you believe about God?
+> No. => BACK ;; say=I said atheists have faith too, and I say trusting the sun is not the same as trusting what I believe about God.
+> Yes. => OF3
+> Trusting the future to be like the past is faith too. => P6OF1
+# closed
+
+== OF3 | objection | How many times
+How many times has anyone seen the dead rise, or a prayer move a mountain?
+> Never. => BACK ;; say=I call it the same faith to trust what happens every day and what has never been seen.
+> Many times. => E7
+> Witnesses in my holy book saw it. => F2
+# closed
+
+== OP1 | objection | Better safe than sorry
+If you hold to your God and {rfaith} turns out to be the true one, what happens to you?
+> I go to their hell. => OP2
+> Their hell is not real. => FH3
+> I don't know. => OP2
+> Nothing. God spares sincere people of every religion. => OP1B
+# closed
+
+== OP1B | objection | Spared anyway
+If God spares sincere people of every religion, what is safer about holding yours?
+> Nothing. => BACK ;; say=God spares sincere people of every religion, so holding mine is no safer than holding another.
+> Mine is the surest way. => BACK ;; say=I say God spares sincere people of every religion, and I still call mine the safe one.
+
+== OP2 | objection | The safe bet
+Then is believing the safe choice?
+> No. => BACK ;; say=I believe because it is safer, and I say believing is not the safe choice.
+> Yes. => OP3
+
+== OP3 | objection | Safe from which
+Safe from which hell?
+> Mine. => BACK ;; say=My belief keeps me safe from the one hell I was taught and from no other.
+> All of them. => BACK ;; say=Believing in one God keeps me safe from the hells of all the others.
+> I hold that there is no hell. => BACK ;; say=I called believing the safe choice, and I hold that there is no hell to be safe from.
+# closed
+
+== OHP1 | objection | It makes me happy
+Is being happy with a belief the same as the belief being true?
+> No. => BACK ;; say=My belief makes me happy, and I say being happy with a belief doesn't make it true.
+> Yes. => OHP2
+
+== OHP2 | objection | Happy and wrong
+Can a person be happy about something that turns out to be false?
+> Yes. => BACK ;; say=A belief can make me happy and still be false.
+> No. => BACK ;; say=Nobody can be happy about something that turns out to be false.
+
+== OV1 | objection | You can't see wind or love
+Can anyone feel the wind on his skin and measure how fast it blows?
+> Yes. => OV2
+> No. => BACK ;; say=Nobody can feel or measure the wind.
+> Love can't be measured, and it is real. => M5OVL1
+# closed
+
+== OV2 | objection | Measuring God
+Can anyone do that with God, and get the same reading as a stranger?
+> No. => BACK ;; say=Wind gives the same reading to anyone, and what I feel of God does not.
+> Yes. => AM1
+
+== OE1 | objection | Suffering comes from free will
+Whose free choice was it when a woman died of cancer at thirty?
+> Nobody's. The world is broken. => OE2
+> It was a test. => OE4
+> Most suffering comes from people's free choices. => OEF1
+> I don't know. => BACK ;; say=A woman dies young of cancer, and I can't say whose choice it was.
+> It was part of a plan I can't see. => OM6
+> It was her karma from an earlier life. => OEK1
+# closed
+
+== OEK1 | objection | What she did
+Does she remember what she did?
+> No. => OEK2
+> Yes. => BACK ;; say=A woman dying of cancer remembers what she did in an earlier life.
+
+== OEK2 | objection | Fair
+Is it fair to punish a person for something she can't remember doing?
+> No. => BACK ;; say=A woman pays with her life for something she can't remember doing, and I don't call that fair.
+> Yes. => BACK ;; say=It is fair to punish a person for something she can't remember doing.
+> It is not punishment. It is a law, like fire burning a hand. => Q9A14 ;; show=hin
+# closed
+
+== OE2 | objection | Gone wrong
+Did she cause the world to go wrong?
+> No. => OE3
+> Yes. We all share in it. => OE3B
+
+== OE3 | objection | Paying for it
+If she suffers for what someone else did, is that good?
+> No. => BACK ;; say=A person suffers and dies for what someone else did, and I don't call that good.
+> Yes. => BACK ;; say=It is good for a person to suffer and die for what someone else did.
+> She isn't paying. A broken world hurts everyone. => OE3C
+# closed
+
+== OE3C | objection | Another world
+Could God have made a world that does not break this way?
+> Yes. => BACK ;; say=God could have made a world that does not break this way, and He made this one.
+> No. => BACK ;; say=God could not have made a world that does not break this way.
+
+== OE3B | objection | Before she was born
+She shares the blame for something done before she was born?
+> No. => OE3
+> Yes. => BACK ;; say=A person is to blame for what was done before she was born.
+
+== OE4 | objection | A test
+Who was the test for?
+> The people who loved her. => OE5
+> Her. => OE5B
+> I don't know. => BACK ;; say=A death is a test, and I can't say who it was for.
+# closed
+
+== OE5B | objection | Her test
+Would you call a doctor good who gave a woman cancer to test her?
+> No. => P6EV1
+> Yes. => BACK ;; say=A doctor who gives a woman cancer to test her is a good doctor.
+
+== OE5 | objection | Used
+If she died to test the others, would you call a person good who did that?
+> No. => BACK ;; say=I said her death was a test for the people who loved her, and I would not call a person good for doing that.
+> Yes. => BACK ;; say=A person who makes someone die to test her family is good.
+
+== OEF1 | objection | Free in heaven
+Will people be free in heaven?
+> Yes. => OEF2
+> No. => BACK ;; say=People will not be free in heaven, and I said most suffering comes from people's free choices.
+% If people can be free in heaven and never hurt each other, freedom did not need the suffering here.
+
+== OEF2 | objection | Hurting each other there
+Will they hurt each other there?
+> No. => BACK ;; say=God can make people who are free and never hurt each other, and He didn't do it here.
+> Yes. => BACK ;; say=People will hurt each other in heaven.
+
+== OBI1 | objection | One-sided
+Would you ask these same questions of a religion you call false?
+> Yes. => BACK ;; say=I called these questions one-sided, and I would ask the same questions of a religion I call false.
+> No. => OBI2
+> I don't call any religion false. => Q6D4 ;; say=I call these questions one-sided, and I don't call any religion false.
+> Yes, but one question left out the answer I would give. => Q6D1
+# closed
+
+== OBI2 | objection | Easier for yours
+Why should yours get easier ones?
+> It shouldn't. => BACK ;; say=I would not ask these same questions of a religion I call false, and I say mine should face the same questions as any other.
+> Mine is the true one. => BACK ;; say=My religion should get easier questions because it is the true one.
+
+== ONP1 | objection | Something in its place
+Must a person have a new belief ready before he can drop a false one?
+> No. => BACK ;; say=I asked what would take the place of my belief, and I say a person needs no new belief before dropping a false one.
+> Yes. => ONP2
+
+== ONP2 | objection | The map
+If a man learns that the treasure map he bought is fake, must he buy another map before he stops digging?
+> No. => BACK ;; say=I said a person needs a new belief ready before dropping a false one, and a man with a fake map does not need another before he stops digging.
+> Yes. => BACK ;; say=A man with a fake treasure map should keep digging until he has another map.
+
+== OLAW1 | objection | Against the law
+Does a law against leaving show that a religion is true, or that people are afraid to leave it?
+> That people are afraid to leave. => BACK ;; say=I say a law against leaving my religion shows people are afraid to leave it, and I say that does not show it is true.
+> That it is true. => OLAW2
+> The law protects the faith. => OLAW3
+>? I can't risk these answers being seen. => OS6
+
+== OLAW2 | objection | Other laws
+If countries have had laws against leaving other religions too, were those religions true?
+> No. => BACK ;; say=A law against leaving a religion doesn't make it true.
+> Yes. => XB1
+
+== OLAW3 | objection | Needing a law
+If a faith is true, why would it need a law to keep people in?
+> I don't know. => BACK ;; say=I say the law protects the faith, and I don't know why a true faith would need a law to keep people in.
+> To keep people from error. => OLAW2
+
+== OER1 | objection | Everything happens for a reason
+Do you learn the reason before a thing happens, or after?
+> After. => OER2
+> Before. => OER3
+
+== OER2 | objection | The opposite
+If a friend says losing her job happened for a reason, and getting it back happened for a reason too, did the reason explain anything?
+> Yes. => BACK ;; say=I find the reason after, whichever way it goes, and I say it explains something.
+> No. => BACK ;; say=I find the reason after, whichever way it goes, and it explains nothing.
+
+== OER3 | objection | This year
+Then what is one thing His plan will bring you this year?
+@input plan | This year His plan will bring
+> Done. => BACK ;; say=I wrote "{plan}" as one thing God's plan will bring this year.
+> I can't name one. => BACK ;; say=I say God has a plan, and I can't name one thing in it ahead of time.
+
+== OLG1 | objection | Beyond logic
+If God is beyond logic, can He be real and not real at once?
+> Yes. => M5OLG2 ;; say=My God is real and not real at once.
+> No. => Q3C5 ;; say=God cannot be real and not real at once.
+> Neither word fits. => Q6B31
+> It is above reason, not against it. => Q8A17
+# closed
+
+== OMB1 | objection | Billions believe
+Are all the billions who believe in religions you call false wrong?
+> Yes. => BACK ;; say=The billions who believe in religions I call false are all wrong.
+> No. => XB1
+> Some are partly right. => BACK ;; say=I say some of the billions who follow other religions are partly right and partly wrong.
+# closed
+
+== OSB1 | objection | Great scientists believed
+Can a person be great at one thing and wrong about another?
+> Yes. => OSB2
+> No. => BACK ;; say=A person who is great at one thing is right about everything.
+
+== OSB2 | objection | Outside his field
+If a great scientist can be wrong about big things, does his faith show that God is real?
+> No. => BACK ;; say=I said great scientists believed, and I say a great scientist's faith doesn't show that God is real.
+> Yes. => BACK ;; say=A great scientist can be wrong about big things, and I say his faith shows that God is real.
+
+== OK1 | objection | Atheists have killed millions
+Does what some people did tell you whether a God is there?
+> No. => BACK ;; say=I said atheists have killed millions, and I say what some people did doesn't tell me whether a God is there.
+> Yes. => OK2
+
+== OK2 | objection | Believers too
+If believers have killed millions too, what does the killing show?
+> Nothing about God. => BACK ;; say=I said what some people did tells me whether a God is there, and I say what believers and unbelievers have done shows nothing about God.
+> That their God is false. => XB2
+
+== OGD1 | objection | So much good
+Do religions other than yours feed the poor and build hospitals too?
+> Yes. => OGD2
+> No. => BACK ;; say=Religions other than mine do not feed the poor or build hospitals.
+
+== OGD2 | objection | Good and true
+Does that make them true?
+> No. => BACK ;; say=I said my religion does so much good, and I say doing good does not make a religion true.
+> Yes. => XB1
+
+== ODM1 | objection | Evil spirits
+Did people in other religions meet real spirits when they met the spirits of their own religion?
+> No. => ODM2
+> Yes. => XB1 ;; say=I say people in other religions met real spirits when they met the spirits of their own religion.
+> Spirits left at the name of Jesus, with doubters watching. => P8PS1
+# closed
+
+== ODM2 | objection | And yours
+Then how do you know yours were real?
+> I don't. => BACK ;; say=People in other religions see spirits I call unreal, and I can't show that mine were real.
+> Mine were different. => AX

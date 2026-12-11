@@ -1,0 +1,192 @@
+% Edits from the last check.
+
+== Q10A1 | book | Missing line
+Then does a missing line in a book tell you the book is from God, or does it tell you nothing?
+> It tells me nothing. => B1 ;; say=A line that is missing from every earlier book tells me nothing about whether my book is from God.
+> It tells me the book is from God. => Q10A2
+> It depends on the book. => Q10A3
+# closed
+
+== Q10A2 | book | The other book
+Is {rbook} from God, since it has lines found in no earlier book?
+> Yes. => B1 ;; say=I say a book with a line found in no earlier book is from God, and that makes {rbook} from God.
+> No. => Q10A4 ;; say=I say a missing line shows my book is from God, and I say it does not show {rbook} is from God.
+
+== Q10A3 | book | Who decides
+Who decides which book it depends on?
+> I do. => B1 ;; say=I decide which books get to use a play on words, and I pick mine.
+> My leaders do. => B1 ;; say=My leaders decide which books get to use a play on words.
+> I can't say. => B1 ;; say=A play on words is fine for some books and not others, and I can't say who decides.
+# closed
+
+== Q10A4 | book | Same move
+What makes the same move fine in one book and not the other?
+> Nothing. => B1 ;; say=The same move is fine in my book and not in {rbook}, and nothing makes the difference.
+> Mine is true. => B1 ;; say=I say a play on words is fine in my book because my book is true, and I used the move to show it is true.
+
+== Q10A5 | book | A fix nobody gave
+Does a fix nobody gave make the two lists fit, or does it make you feel they fit?
+> It makes them fit. => Q6A56
+> It makes me feel they fit. => Q6A56 ;; say=A fix nobody gave to join two lists makes me feel they fit.
+> I don't know. => Q6A56 ;; say=I can't say if a fix nobody gave makes two lists fit or only makes me feel they do.
+# closed
+
+== Q10A6 | book | Your clash
+Is the clash you wrote in your Bible now, or is it one you made up?
+> In my Bible now. => B1 ;; say=A clash in my Bible that a fix nobody gave could not mend is "{bec}".
+> I made it up. => Q10A7
+
+== Q10A7 | book | A real clash
+If every clash you name is one your Bible does not have, what would a real clash have to look like?
+> I could not say. => B1 ;; say=I could not say what a clash in my Bible would look like, and every one I named it does not have.
+> Two verses that cannot both be true. => Q10A8
+
+== Q10A8 | book | A pair
+Is there a pair like that in your Bible now?
+> Yes. => B1 ;; say=I say there is a pair of verses in my Bible that cannot both be true.
+> No. => B1 ;; say=I say no two verses in my Bible clash, and I fix every pair that looks like one with a fix my Bible never gives.
+
+== Q10A9 | word | How to check
+What does a person do to check, and what would he find if God were not there?
+> He looks at the world. He would find the same. => WR ;; say=Anyone can check that God is there by looking at the world, and he would find the same if God were not there.
+> He would find a world with no order. => Q10A10
+> He would find nothing. => WR ;; say=I say anyone can check that God is there, and if God were not there a person would find nothing at all.
+> I can't say. => WR ;; say=I say anyone can check that God is there, and I can't say what a checker does.
+# closed
+
+== Q10A10 | word | No order
+Is a world with no order one where anyone could live and ask this question?
+> No. => WR ;; say=A world with no order is one nobody could live in, so it is no test of whether God is there.
+> Yes. => Q10A11
+
+== Q10A11 | word | Seen one
+Have you seen a world with no order?
+> No. => WR ;; say=I say a world with no order is what a checker would find if God were not there, and I have never seen one.
+> Yes. => WR ;; say=I say I have seen a world with no order, and I say I live in a different one.
+
+== Q10A12 | start | Who decides
+Who decides whether a person looked hard enough, or refused to look?
+> I do. => H0 ;; say=I decide who looked hard enough, and I hold doubt is a sin only when a person refuses to look.
+> My elders do. => Q10A13
+> God does. => Q10A14
+# closed
+
+== Q10A13 | start | The elders
+What do your elders do with a person who looks hard, finds the case against your faith strong, and says so out loud?
+> Nothing. => H0 ;; say=I say a person who looks hard and doubts out loud is left alone by my elders.
+> They treat it as refusing to look. => H0 ;; say=I say doubt is a sin only when a person refuses to look, and my elders say a person who doubts out loud after looking has refused.
+> I don't know. => H0 ;; say=I say doubt is a sin only when a person refuses to look, and I don't know what my elders do with one who looks and doubts.
+# closed
+
+== Q10A14 | start | God decides
+How do you know what God decides about another man's looking?
+> I don't. => H0 ;; say=I say doubt is a sin when a person refuses to look, and I don't know who has.
+> My book says so. => H0 ;; say=I say doubt is a sin when a person refuses to look, and I know who has from my book.
+
+== Q10A15 | objection | An end day
+Is there a day by which your test must be over?
+> Yes. => Q10A16
+> No. It could come any day. => Q10A17 ;; say=The test I named has no day by which it must be over, so it can only come out my way or not yet.
+> The day has passed and the test is still not over. => Q10A19
+# closed
+
+== Q10A16 | objection | The day
+What is the day?
+@input tsday | The day is
+> Done. => P8TS2
+> I can't name it. => Q10A17
+
+== Q10A17 | objection | Never ends
+If the test never ends, can it ever show you wrong?
+> No. => BACK ;; say=A test with no end day could never show me wrong.
+> Yes. => Q10A18
+
+== Q10A18 | objection | When
+When could it show you wrong?
+@input tswhen | It could show me wrong when
+> Done. => P8TS2
+> I can't say. => BACK ;; say=I say my test could show me wrong, and I can't say when.
+
+== Q10A19 | objection | It moved
+When a day passes and your group says the real day is a later one, did the test fail, or did it move?
+> It failed. => BACK ;; say=A day my group named for the test has passed, and the test failed.
+> It moved. => BACK ;; say=When the day my group named for the test passed, my group said the day moved, and I say a test that moves can never fail.
+
+== Q10A20 | objection | Would you believe him
+Would you believe him if he said a test came out his way?
+> Yes. => BACK ;; say=I would believe a believer in another religion who said a test came out his way.
+> No. => BACK ;; say=I would not believe a believer in another religion who said a test came out his way, and I say mine did.
+> I don't know. => BACK ;; say=I don't know if I would believe a believer in another religion who said a test came out his way.
+# closed
+
+== Q10A21 | book | In front of you
+When you bow to the book and a Hindu bows to the statue, what does either of you have that the other could check?
+> Nothing. Each of us has a sign. => BEND ;; say=I bow to what my book teaches, the Hindu bows to what his statue stands for, and neither of us has anything in front of us that the other could check.
+> I can't say. => BEND ;; say=I can't say what I have in front of me when I bow that a Hindu bowing to a statue lacks.
+> God Himself is in the book. => GG2 ;; say=I say God Himself is in the book, beyond what it teaches.
+# closed
+
+== Q10A22 | felt | Their name too
+When a Muslim says Allah, or a Hindu says Ram, with a humble heart and the same peace, is God there as much?
+> Yes. => AEND ;; say=I say a Muslim saying Allah and a Hindu saying Ram have God there as much as I do when I say His Name.
+> No. => Q10A23
+
+== Q10A23 | felt | Their peace
+How do you know their peace is not God, and yours is?
+> I don't. => AEND ;; say=I don't know how to tell the peace of my Name from the peace of theirs.
+> My teachers told me. => U0 ;; say=I say my teachers told me their peace is not God and mine is.
+
+== Q10A24 | why | Wrong about theirs
+Then do you say the ones who do it are wrong about their own religion?
+> Yes. => HUB ;; say=I say some people who try to convert others are wrong about their own religion.
+> No. => HUB ;; say=I say some people who try to convert others are right about their own religion, and they still send people away from mine.
+
+== Q10A25 | after | Same for him
+Would a believer in {rfaith} say the same about his book and his teachers?
+> Yes. => Q10A26 ;; say=I say my book and my teachers pick my religion, and a believer in {rfaith} says the same about his.
+> No. => Q10A26 ;; say=I say my book and my teachers pick my religion, and a believer in {rfaith} cannot say the same about his.
+
+== Q10A26 | after | What you have
+What do you have that he does not, that you could show him?
+> Nothing I can show. => Z0 ;; say=I have nothing I could show a believer in {rfaith} that picks my book over his.
+> I can't say. => Z0 ;; say=I can't say what I have that a believer in {rfaith} lacks and that I could show him.
+> Something I can show. => Q8B1
+# closed
+
+== Q10A27 | after | Same belief
+Does that person already share your belief?
+> Yes. => ZS1 ;; say=The person I trust to see what would count against my belief already shares it.
+> No. => Q10A28
+
+== Q10A28 | after | Ever told you
+Has that person ever told you something counted against it?
+> Yes. => ZS1 ;; say=Someone close to me told me something counted against my belief, and I kept my belief.
+> No. => ZS1 ;; say=Nobody close to me has ever told me something counted against my belief.
+
+== Q10A29 | why | Not God
+Who tells you which religions worship what is not God?
+> My teachers. => U0 ;; say=I say my teachers tell me which religions worship what is not God.
+> I do. => XB6 ;; say=I decide which religions are views of the same God.
+> I don't know. => XB6 ;; say=I don't know which religions are views of the same God.
+# closed
+
+== Q10A30 | word | The promise
+Who told you what He promised?
+> My holy book. => Q10A31 ;; say=What makes my God mine is what He promised, and I know the promise from my book.
+> My leaders. => Q10A31 ;; say=What makes my God mine is what He promised, and I know the promise from my leaders.
+> He told me. => AM1
+# closed
+
+== Q10A31 | word | The day
+Has any promise your religion says He made come on the day your religion said it would?
+> Yes. => Q10A32
+> No. => WL4 ;; say=A day my religion named for what God promised came and nothing happened.
+> My religion has never named a day. => WL4 ;; say=My religion has named no day for what God promised.
+# closed
+
+== Q10A32 | word | His promise too
+Would a believer in {rfaith} say a promise of his religion came on its day too?
+> Yes. => WL4 ;; say=I say a promise of my religion came on its day, and a believer in {rfaith} says the same about his.
+> No. => WL4 ;; say=I say a promise of my religion came on its day, and I say a promise of {rfaith} did not.
+> I don't know. => WL4 ;; say=I say a promise of my religion came on its day, and I don't know if a believer in {rfaith} says the same.
+# closed

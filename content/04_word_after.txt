@@ -1,0 +1,1160 @@
+== W0 | word | What you mean
+[[said]]
+
+When you say God, which of these words fit what you mean?
+@seen WG
+@chips godwords | A father | A king | A judge | The maker | A person | A mind | A spirit | Light | Love | A force | Energy | Everything | Someone watching over me | Beyond words
+> Done. => WL1 ;; empty=W0N
+> None of these fit. => W0N
+% The last question, asked of every reader. It never asks whether God is real. It asks what the word means.
+
+== W0N | word | Your own word
+Then what do you mean by God?
+@input ownword | By God I mean
+> Done. => Q6C4
+> I can't say. => M5W0P ;; say=I can't say what I mean by God.
+
+== WL1 | word | Whose God
+Whose God is the one who made the world and sees everything?
+> Mine. => WL2
+> It fits several religions. => W1 ;; say=The God I described fits several religions.
+> Not mine. => M5WL5
+> The one I was taught. => WL2 ;; say=The God I describe is the one I was taught.
+> None of these. I meant love, light, or energy. => P8WL1
+> None of these. I only said what I tapped. => W1 ;; say=I said what I tapped about God, and I did not say He made the world or sees everything.
+# closed
+% A lineup with the names removed.
+
+== WL2 | word | What makes it yours
+If believers of other religions each say that of their own God, what makes it yours?
+> His name. => WL3
+> What He did. The story. => WL4
+> Nothing I can point to. => W1 ;; say=Nothing I can point to makes the God I described mine and not another religion's.
+> It is the same God. They describe Him wrongly. => Q6B19
+# closed
+
+== WL3 | word | The name
+Without the name, what is left that is only yours?
+> The story of what He did. => WL4
+> Nothing. => W1 ;; say=With the name taken away, nothing sets my God apart from the gods of other religions.
+> What He has promised to do. => Q10A30
+> His purpose. => Q10A30
+# closed
+
+== WL4 | word | The story
+Who told you the story?
+> My holy book, or my people. => W1 ;; say=What makes my God mine is a story I was told.
+> God did. => Q6A52
+> Every fact of history is a story I was told. => P8HI1
+# closed
+
+== W1 | word | Where the words came from
+Where did you learn what the words you tapped mean?
+> From people and things I have seen. => W2 ;; say=I learned the words I tapped for God from people and things I have seen.
+> From my holy book. => W1B
+> From God. => W1C
+> From this world, and every word for God points past it. => P6SY1
+> From before I was born. My soul met God then. => Q6A43
+>? I don't know. => W2
+
+== W1B | word | The book's words
+If the book uses human words, where did those words get their meaning?
+> From things people have seen. => W2 ;; say=The words in my holy book got their meaning from things people have seen.
+> From God. => W1C
+
+== W1C | word | Before you saw one
+Did you know what any of those words meant before you met anything like them in this world?
+> No. => W2 ;; say=I say God taught me what my words mean, and I did not know what any of them meant until I met things like them in this world.
+> Yes. => W1D
+> God is known from what He made. => P6RT1
+# closed
+
+== W1D | word | Already in you
+Which other words were already in you before you saw what they name?
+> None. => W2 ;; say=Every word I have for God, I learned from things I saw.
+> Father, king, and judge. => W1E
+> I can't say. => W2 ;; say=I say some words were in me before I saw what they name, and I can't say which.
+> I knew God before I knew any word. => Q6A42
+# closed
+
+== W1E | word | Before any king
+How would a small child who never saw a king know what one was?
+> He wouldn't. => W2 ;; say=A child who never saw a king would not know what one was.
+> God would tell him. => W2 ;; say=I say God tells children what kings are before they see one.
+
+== W2 | word | Like a person
+Is God like a person, only greater?
+> Yes. => W2B
+> No. Far more than a person. => W3
+> God is no person at all. => W2P
+> A person only by a word I stretch. => W3 ;; say=I say God is a person only by stretching a word I learned from people.
+> God is the awareness I am right now. => P6AW1
+> No. People are like Him, not He like people. => Q6C22
+> God is three persons and one God. => Q8C18 ;; show=xn
+# closed
+
+== W2B | word | A big person
+Does He have a body?
+> No. => W3
+> Yes. => W4A
+>? He has hands and a face, but not like ours. => W2H
+
+== W2H | word | A hand
+What is a hand that is nothing like any hand you know?
+> I can't say. => W4 ;; say=I say God has a hand, and I can't say what a hand is when it is nothing like a hand.
+> It is a way of speaking. => W3 ;; say=When I say God has hands and a face, it is a way of speaking.
+> It is his own form, shown to me in images and in the book. => Q1A8 ;; say=I say God's form is his own, and I know it from images and the book.
+> A real hand, as fits Him. I do not ask how. => Q6D44
+# closed
+
+== W2P | word | No person
+Does God know you and hear you?
+> Yes. => W2P2
+> No. => Q2B13 ;; say=My God doesn't know me or hear me.
+> God is the knowing itself. It does not know me as a thing. => W9
+> Those are ways of speaking. God is not a person who hears. => Q6A16
+> He who planted the ear, shall He not hear? => P8EAR1
+# closed
+
+== W2P2 | word | What persons do
+If knowing and hearing are things persons do, is God a person, or not?
+> A person, then. => W2B
+> No person, and He still knows me. => W2P3 ;; say=I say God knows me and hears me, and I say He is no person.
+> Persons show up in knowing, not the other way round. => P6AW8
+# closed
+
+== W2P3 | word | Knowing
+What does knowing mean, if it is not what a person does?
+> I can't say. => WG ;; say=I say God knows me, and I can't say what knowing is if no person does it.
+> Something beyond what people do. => WG ;; say=I say God knows me in a way beyond what people do, and I can't say what that way is.
+> Knowing itself, with nothing missing. => W9 ;; say=I say God knows me by knowing itself, with nothing missing.
+> He is someone, but not a person like us. => W6D ;; say=I say God is someone, but not a person like us.
+# closed
+
+== W3 | word | One thing
+What is one thing about God that is not a bigger version of something you have seen?
+@input more | One thing about God is
+> Done. => W3B
+> I can't name one. => M5W3N ;; say=I can't say one thing about God that isn't a bigger version of something I have seen.
+> He has to exist. Nothing else does. => P6PN1
+# closed
+
+== W3B | word | Sorting your word
+Is what you wrote, "{more}", something people have too, or does it say what God is not?
+> People have it too. God has more. => W4 ;; say=My best word for God is a human thing with more of it.
+> It says what He is not. He has no end, or no body. => W4 ;; say=My best word for God is a word for what He is not.
+> Neither. => W3C
+> Words only point. What they point at is not made of words. => P6FM1
+# closed
+% Every word offered for God is a human word made bigger, or a word for what He is not. The reader sorts their own.
+
+== W3C | word | In other words
+Then what does it mean, in other words?
+@input more2 | It means
+> Done. => W3D
+> I can't. => W4 ;; say=I have a word for God that I can't put into other words.
+
+== W3D | word | Those words
+Is there one word in what you wrote, "{more2}", that you did not learn from things in this world?
+> No. => W4 ;; say=Even my best description of God is made of words from this world.
+> Yes. => W3E
+> They fit God by likeness, not the way they fit us. => NX1
+> Yes. Infinite, must, and nothing. I never saw those. => P6IB1
+> So are words for a black hole nobody had seen. => P6WP1
+> I know what the words mean. I don't know how. => P6KF1
+> New ideas put old words together, like a gold mountain. => P8GM1
+# closed
+
+== W3E | word | Who taught it to you
+Who taught you that word?
+> My parents, or my {leader}. => W4 ;; say=The one word I have for God that is not from this world, I learned from people in this world.
+> I can't say. => W4 ;; say=I have a word for God that is not from this world, and I can't say where I got it.
+> God did. => W4 ;; say=God Himself taught me the one word I have for Him that is not from this world.
+# closed
+
+== W4 | word | Where
+Where is God?
+~ Where is God?
+> Everywhere. => W4B ;; set w4b=1 ;; hide=w4b
+> In heaven. => W4C ;; set w4c=1 ;; hide=w4c
+> In my heart. => W4H ;; set w4h=1 ;; hide=w4h
+> Outside space and time. => W5 ;; set w45=1 ;; hide=w45
+> A spirit, in no place. => WS1 ;; set w4s=1 ;; hide=w4s
+> God is everything. => W4D ;; set w4d=1 ;; hide=w4d
+> God is love. => W4F ;; set w4f=1 ;; hide=w4f
+> I can't say. He is beyond understanding. => W6B
+> In his own world, where he lives. => Q4D14
+> In the places that are theirs. A river, a hill, a hearth. => P8PG1 ;; show=pag
+> In the temple image, once the rite brings Him in. => P9SC1 ;; show=hin ;; ret=WG
+>? I never asked myself. => W4N ;; set w4n=1 ;; hide=w4n
+
+== W4A | word | Somewhere
+Where is He?
+> Everywhere. => W4B
+> In heaven. => W4C
+> Hidden. => W4C2
+# closed
+
+== W4B | word | With you now
+If He is with you now, what is it like on a day when you don't give Him a thought?
+> Like any other day. => W4BT
+> I always feel Him. => W4BF
+> He is with me always. I don't always feel Him. => W4B2
+# closed
+
+== W4BF | word | Always
+Even asleep? Even as a baby?
+> No. => W4BT
+> Yes. => Q6D63
+
+== W4BT | word | Thor
+On a day you never think of Him, what tells you He is with you that you could not say of any god?
+> Nothing I can name. => W6 ;; say=On a day I never think of God, nothing tells me He is with me that I could not say of any god.
+> God is there. That is different. => W4B2
+% The plain test of presence. An ordinary day with God near, next to an ordinary day without Thor.
+
+== W4B2 | word | Gone tomorrow
+If He were gone tomorrow, what would be different?
+> Nothing. I could not tell. => W6 ;; say=If God were gone tomorrow, I could not tell.
+> There would be no world. => W4B3
+> I would feel it. => W4B4
+# closed
+
+== W4B3 | word | Compared to what
+How do you know? Have you seen a world without Him to compare?
+> No. => W6 ;; say=I say the world needs God in it, and I have nothing to compare it to.
+> My holy book says so. => W6 ;; say=I say the world needs God, and I know it because my holy book says so.
+> I don't need to. It is true the way two and two make four. => P6PC1
+> Nobody could ever see a world without Him. => Q6A5
+> By thinking, the way I know a square circle can't be. => P6WG2
+# closed
+
+== W4B4 | word | When the feeling goes
+When people lose that feeling for years and are told He is still there, was He gone for them?
+> No. => W6 ;; say=I say the feeling can go while God stays.
+> Yes. => W6 ;; say=I say God was gone for people who lost the feeling for years.
+
+== W4C | word | Heaven
+Where is heaven?
+> Up above. => W4C3
+> Outside the universe. => W4C6
+> It is no place. It is being with God. => W4C5
+> A real place somewhere in the universe. => Q2B14
+>? I don't know. => W6 ;; say=God is in heaven, and I don't know where heaven is.
+
+== W4C3 | word | Up
+If the earth is a ball and up points a new way every hour, which way is up from where you stand?
+> I don't know. => W6 ;; say=I said up above, and I can't say which way that points.
+> No way you can point to. => W5
+
+== W4C5 | word | Being with
+If heaven is being with someone who is in no place, what does "with" mean there?
+> I don't know. => W6 ;; say=Heaven is being with God, who is in no place, and I can't say what "with" means there.
+> Close, the way two people are close. => W6 ;; say=Being with God is like two people being close, and God is in no place to be close to.
+
+== W4C2 | word | Hidden
+Hidden where? Behind what?
+> I don't know. => W6 ;; say=God is hidden somewhere, and I can't say where.
+> Outside the universe. => W4C6
+
+== W4C6 | word | Outside the universe
+Is that a place with its own space and time, or no place and no time at all?
+> No place and no time. => W5
+> A place with its own space and time. => W4C7
+>? Above His Throne. I do not ask how. => W4C9
+
+== W4C9 | word | The Throne
+Did He make the Throne?
+> Yes. => W4C8
+> I do not ask. => W6 ;; say=I say it is above His Throne, and I do not ask whether He made the Throne.
+
+== W4C7 | word | A second universe
+If God lives in a second universe like the one we live in, who made that one?
+> He did. => W4C8
+> It was always there. => W6 ;; say=God lives in a place that was always there and that He did not make.
+> I don't know. => W6 ;; say=God lives in a place, and I don't know who made it.
+# closed
+
+== W4C8 | word | Before it
+Where was He before He made the place He lives in?
+> I don't know. => W6 ;; say=God lives in a place He made, and I can't say where He was before He made it.
+> Nowhere. He needs no place. => WS1
+
+== W4H | word | In my heart
+Is that a place in your chest, a way of saying you feel Him, or something in you that knows?
+> A way of saying I feel Him. => W6 ;; say="God is in my heart" means that I have a feeling.
+> He is in there for real. => W4H2
+> Something in me that knows. => Q8B48
+# closed
+
+== W4H2 | word | In there
+What can you tell about Him being in there that you could not tell if you only felt that He was?
+> Nothing. => W6 ;; say=I can tell nothing about God being in my chest that I could not tell from only feeling that He is.
+> He changes me. => WG ;; say=I say I can tell God is in there because He changes me.
+
+== W4N | word | When you pray
+When you pray, where do you picture the one you are talking to?
+> Up above. => W4C3
+> Beside me, or in me. => W4B
+> I picture nothing. => W6 ;; say=When I pray, I picture nothing.
+> I don't pray. => W6 ;; say=I never asked myself where God is, and I don't pray.
+# closed
+
+== W4D | word | God is everything
+If we already have a word for everything there is, what does calling it God add?
+> That it is alive, or cares. => W4E
+> That I hold it sacred. => W4D2
+> Nothing. => W6 ;; say=Calling the universe God adds nothing.
+> That all of it is awareness. => W9
+# closed
+
+== W4D2 | word | Sacred
+When you call the universe sacred, is there any part of it you would not call sacred?
+> No part. => Q6B30 ;; say=I call all of the universe sacred, with no part left out.
+> Yes. => W4D3
+
+== W4D3 | word | Which parts
+What makes one part sacred and another not?
+> I can't say. => W6 ;; say=I call some of the universe sacred, and I can't say what makes one part sacred and another not.
+> The good parts are sacred. => W6 ;; say=I call only the good parts of the universe sacred.
+
+== W4E | word | Does it care
+Does a universe that is nearly all empty, freezing space act like it cares about you?
+> No. => W6 ;; say=The universe does not act like it cares about me.
+> Yes. => W4E2
+
+== W4E2 | word | What it has done
+What has it done that shows care?
+> It made me. => W4E3
+> I can't name anything. => W6 ;; say=The universe cares about me, and I can't name one thing it did to show it.
+
+== W4E3 | word | Cancer too
+What has the universe done for you that it has not done for a stone?
+> Nothing I can name. => W6 ;; say=The universe has done nothing for me that it has not done for a stone, and I say it cares.
+> It made me aware. => W6 ;; say=What the universe has done for me that it has not done for a stone is make me aware.
+
+== W4F | word | God is love
+When you say God is love, whose love is it?
+> Ours. God is what is deepest in it. => Q6A39
+> God's. He loves. => W6D
+> Nobody's. It is love itself. => W4F2
+# closed
+
+== W4F2 | word | Someone loving
+Then is there someone doing the loving?
+> Yes. => W4
+> No. => W6 ;; say=God is love, and there is no one doing the loving.
+
+== W4F3 | word | A feeling made the stars
+A feeling made the stars?
+> No. => W4F2
+> Yes. => W6 ;; say=A feeling made the stars.
+
+== W5 | word | Outside
+When you say outside space and time, what is in your mind besides not here and not now?
+> Light, or a glow. => W5A
+> A person, or a face. => W5A
+> A place. => W5A
+> Nothing besides that. => W5B
+> Something I know and can't picture. => W5C
+> I can't picture a shape with a thousand sides either, and I know what it is. => P6IB1
+# closed
+
+== W5A | word | What you pictured
+If light needs space, a face has a shape, and a place is space, is what you pictured outside space and time?
+> No. => W5B ;; say=When I try to picture what is outside space and time, I picture things inside it.
+> Yes. => W5C
+
+== W5C | word | Say what it means
+Without using anything from inside space and time, what does it mean?
+@input outside | Outside space and time means
+> Done. => W5D
+> I can't. => W5B ;; say=I say I know what "outside space and time" means, and I can't say it.
+
+== W5D | word | Your words again
+Is any word in what you wrote, "{outside}", from outside space and time?
+> No. => W5B ;; say=When I try to say what is outside space and time, I use words from inside it.
+> Yes. => W5B ;; say=I say one of my words for God came from outside space and time.
+> No. The same goes for my words for numbers, and numbers are real. => Q6B4
+# closed
+
+== W5B | word | Doing takes time
+Can something with no time do anything, when every doing you have ever seen had a before and an after?
+~ Can something with no time do anything?
+> No. => W5E
+> Yes. => W5F
+> Yes. He acts and never changes. => W5T
+> He was outside time. Since the world began, He is in it. => W5G2
+> Yes. The way an answer follows from a sum, with no before. => P6W51
+# closed
+
+== W5E | word | Never did a thing
+If it made no world and has heard no prayer, is that your God?
+> No. My God does things. => W5G
+> Yes. => Q6D62 ;; say=My God made no world and has heard no prayer.
+> He acted once, at the start, and never since. => W5G3
+> Yes. The highest God does nothing. A lower one acts. => W5E2
+# closed
+
+== W5E2 | word | The one you pray to
+Then is the God you pray to the real one?
+> Not in the end. => Q6D61 ;; say=I pray to a God I say is not real in the end.
+> Yes. => W5G
+
+== W5G | word | In time or out
+If something with no time cannot act, is your God in time or outside it?
+> In time. => W4A ;; say=I say my God is in time.
+> Outside. => W6 ;; say=I say nothing outside time can act, and I say my God is outside time and acts.
+> Both. It is a mystery of faith. => W5P
+# closed
+
+== W5P | word | Both at once
+If God is both in time and not in time, what could anyone say about Him that is wrong?
+> Nothing. => M5W5P2 ;; say=I say God is both in time and not in time, and nothing said about Him is wrong.
+> I don't know. => W6 ;; say=I hold two opposite things about God at once, and I can't say what would make that wrong.
+
+== W5G2 | word | From outside to inside
+If He went from outside time to inside it, when did that happen, with no time before it?
+> I can't say. => W6 ;; say=I said God went from outside time to inside it, and I can't say when.
+> He never changed. Only the world did. => W5T
+> There was no before the change. It came with the first moment. => Q4D15
+# closed
+
+== W5G3 | word | A moment
+Was God in time when He made the world, if making has a before and an after?
+> Yes. => W4A ;; say=I said God acted once at the start. Then I said He was in time when He made the world.
+> No. => W6 ;; say=I say God made the world at the start, and I say He was in no time when He made it.
+
+== W5T | word | Never changing
+If nothing in Him changes, what is the difference between God doing a thing and God doing nothing?
+> None I can name. => W6 ;; say=I can't say how God doing something differs from God doing nothing.
+> The world changes. He doesn't. => W5T2
+
+== W5T2 | word | Whose change
+Then how do you know the change came from Him, and not from the world?
+> I don't. => W6 ;; say=The world changes and God doesn't, and I can't show that any change came from Him.
+> My holy book says so. => W6 ;; say=I know that a God who never changes does things, because a book says so.
+> The world could not exist unless He gave it being. => W5T3
+# closed
+
+== W5T3 | word | Just here
+How do you know the world could not be here on its own?
+> I don't. => W6 ;; say=I say the world could not be here without God, and I don't know how I know.
+> Everything that changes needs a cause. => W10
+> Nothing comes from nothing. Reason tells me that. => P6K71
+# closed
+
+== W5F | word | What doing means
+What does "do" mean with no before and no after?
+> I don't know. => W6 ;; say=I say God does things outside time, and I don't know what that means.
+> It's a mystery. => W6B ;; say=I say God does things outside time, and I call it a mystery.
+>? A cause can come at the same moment as what it causes. => W5F2
+
+== W5F2 | word | Choosing
+How does anyone choose with no before, when a choice needs a before in which it was not yet made?
+> I don't know. => W6 ;; say=I say God chose to make the world, and I can't say how choosing works with no before.
+> He chose from all time. He never did not choose. => W5F3
+
+== W5F3 | word | Could He not
+Then could He ever have chosen not to?
+> No. => W6 ;; say=God never could have chosen not to make the world, and I call it a choice.
+> Yes. He was free not to. => W5F4
+
+== W5F4 | word | The other choice
+Then what in God would be different if He had chosen not to make the world?
+> Nothing. => W6 ;; say=God choosing to make the world and God choosing not to would be the very same in Him.
+> I can't say. => W6 ;; say=I say God could have chosen not to make the world, and I can't say what in Him would have been different.
+> Nothing in Him. The difference is only in the world. => Q6A50
+# closed
+
+== WS1 | word | Take away the body
+If you picture someone you know and take away the body, is someone still there?
+> Yes. => WS2
+> No. => WG ;; say=With the body gone, I can't say who is there.
+% A person with no body, no place, and no time, built by taking one thing away at a time. The reader says when nobody is left.
+
+== WS2 | word | Take away the place
+And with every place taken away, so they are nowhere, is someone still there?
+> Yes. => WS3
+> No. => WG ;; say=With every place gone, nobody is there.
+
+== WS3 | word | Take away time
+And with time taken away, no before and no after, can they still think, or choose, or love?
+> Yes. => M5WS3C
+> No. => WS3B
+>? My God is in time. => Q2B16 ;; say=I say God is in time.
+
+== WS3B | word | Outside time
+Is your God outside time?
+> Yes. => Q6D59 ;; say=Thinking, choosing, and loving take time, and my God is outside time.
+> No. He is in time. => WS4
+
+== WS4 | word | Anyone like that
+Besides God, have you ever met anyone with no body and no place?
+> No. => Q6A65
+> Yes. => WS5
+
+== WS5 | word | Met or told
+Did you meet them, or were you told about them?
+> I was told. => WG ;; say=I was told about the people I know of who have no body and no place.
+> I met them. => Q8A13 ;; say=I say I have met someone with no body and no place.
+
+== W6 | word | What exists
+When you say "God exists," what are you saying exists?
+~ When you say "God exists," what are you saying exists?
+> I don't know. => WG ;; say=I don't know what I mean when I say God.
+> Something beyond words. => W6Z ;; set m1=1 ;; hide=m1
+> A feeling. => W6C ;; set m2=1 ;; hide=m2
+> A being who is good, loving, and all-powerful. => W6D ;; set m3=1 ;; hide=m3
+> The reason there is anything at all. => W7 ;; set m4=1 ;; hide=m4
+> Pure awareness. => W9 ;; set m5=1 ;; hide=m5
+> A mind that made the world and stepped back. => WD1 ;; set m6=1 ;; hide=m6
+> The power for good in the world. => WP1 ;; set m7=1 ;; hide=m7
+> All that there is. The universe. => W4D ;; set m8=1 ;; hide=m8
+> Nothing by that name. I mean how I live. => W6F1 ;; set m9=1 ;; hide=m9
+> I don't say God exists. God is being itself, not a being. => P6GB1 ;; hide=m11
+> What I care about most, what I would give my life for. => P6UC1 ;; hide=m12
+> Gods with names, who live in the world. => P8PG1 ;; show=pag
+> God exists, and to be is what He is. => Q8D2
+>? Something else. => W6S ;; set m10=1 ;; hide=m10
+
+== W6F1 | word | Your neighbor
+When you say there is a God and your neighbor says there is none, do you two disagree?
+> Yes. => W6
+> No. => WG ;; say=When I say there is a God and my neighbor says there is none, we do not disagree.
+
+== W6Z | word | A zog
+If someone tells you only that a thing is beyond words, what do you know about that thing?
+> Nothing. => W6Z2
+> That it is great, or holy, or deep. => W6Z3
+
+== W6Z2 | word | And God
+Then what did your answer say about God?
+> Nothing. => WG ;; say=When I call God "beyond words," I have said nothing about Him.
+> That He is greater than any word. => W6Z3
+
+== W6Z3 | word | A word that fits
+If great is a word, is He beyond words, or does a word fit Him?
+~ Is He beyond words, or does a word fit Him?
+> A word fits Him. => W6L
+> He is beyond words. => M5Z6Z4 ;; say=I call God great, and I say He is beyond words.
+>? I can only say what He is not. => WN1
+
+== W6C | word | A feeling
+When you say God exists, do you mean a feeling you have, or something that is there whether you feel it or not?
+> Something there whether I feel it or not. => W6 ;; say=When I say God exists, I mean something there whether I feel it or not, and what I have to point to is a feeling.
+> A feeling I have. => W6 ;; say=When I say God exists, I mean a feeling I have.
+
+== W6D | word | Words for people
+If good, loving, and powerful are words for people, is God a person like the ones you know?
+> No. => W6E
+> Yes. => WG ;; say=I say God is a person like the ones I know.
+> A person with no body. => WS1
+> A person with a body of flesh and bones, in a place. => Q8E1 ;; show=lds
+# closed
+
+== W6E | word | If He did not love you
+What would the God you call loving do differently if He did not love you?
+~ What would be different if He did not love you?
+> Nothing I can name. => WG ;; say=I can't name one thing God would do differently if He did not love me.
+> He would let bad things happen to me. => W6E2
+> He would not have sent a book, a prophet, or a teacher. => W6E3
+> His love is like ours, in a higher way. => W11
+> I would feel no love from Him. => Q6A75
+> He would not have come as a man and died for me (Romans 5:8). => Q9C17
+>? It is beyond our understanding. => W6B
+
+== W6E2 | word | Bad things
+Do bad things happen to you?
+> Yes. => WG ;; say=If God did not love me, He would let bad things happen to me. Bad things happen to me.
+> No. => WG ;; say=Bad things do not happen to me.
+
+== W6E3 | word | Their book
+Did their God show His love by sending {rbook}, as the {rpeople} say?
+> No. => W6E4
+> Yes. => WG ;; say=The God of another religion showed His love by sending its book.
+> He sent the first one. People changed it. => Q6A73
+# closed
+
+== W6E4 | word | What a book shows
+If their book says their God loves them and yours says the same of yours, what does a book saying so show?
+> Nothing by itself. => WG ;; say=A book saying God loves me doesn't show that He does.
+> Mine is true, so mine shows it. => WG ;; say=My book shows God's love because my book is true.
+
+== W11 | word | Alike
+Have you seen God's love, to say it is like the human love you have seen?
+> No. => W11B
+> Yes. In my own life. => W11C
+
+== W11B | word | How alike
+Then how do you know how alike they are?
+> I don't. => WG ;; say=I say God's love is like ours, and I have not seen it to compare.
+> My holy book says so. => W6J
+
+== W11C | word | The bad things
+If the good things in your life came from Him, did the bad things too?
+> Yes. => W11D
+> No. => W11E
+
+== W11D | word | Good and bad
+If His love looks like good luck and bad luck both, how is that like any love you know?
+> It isn't. => WG ;; say=God's love looks the same as good and bad luck, and nothing like love as I know it.
+> We can't understand it. => W6B
+
+== W11E | word | Which is which
+If the good is His love and the bad is not His doing, how do you tell which is which?
+> By whether it is good or bad. => WG ;; say=I tell which things come from God by whether they are good or bad.
+> I can't. => WG ;; say=I can't tell which things in my life came from God.
+
+== W7 | word | The reason for everything
+Is that a someone who knows you, or only the fact that things exist?
+> A someone. => W7B
+> Only the fact that things exist. => WG ;; say=By God I mean only the fact that things exist.
+>? More than a fact, less than a someone. => W7C
+
+== W7B | word | A someone
+If it is a someone who knows and wants, is that someone in time, or outside it?
+> In time. => W4A
+> Outside. => W10
+> Neither word fits. => W6B
+# closed
+
+== W7C | word | In between
+Can you name one other thing that is more than a fact and less than a someone?
+> I can't. => WG ;; say=I say God is more than a fact and less than a someone, and I can't name anything else like that.
+> Love, or goodness. => W4F
+> God is the only one. => Q6B12
+# closed
+
+== W10 | word | Cause
+If a cause comes first and the thing it causes comes after, what is a cause with no first and no then?
+> I don't know. => WG ;; say=I don't know what a cause is with no first and no then.
+> It means He made everything. => W10B
+>? A cause can act at the same moment as its effect. => W10C
+
+== W10C | word | In no time
+If a hand moving a stick acts at the same moment, and both are in time, what is a cause in no time at all?
+> I don't know. => WG ;; say=I don't know what a cause is that is in no time at all.
+> It is beyond us. => Q6A20
+> What another thing depends on. A conclusion depends on its reasons with no before or after. => Q6A19
+> Something another thing depends on, the way an answer depends on its sum. => Q6A19
+# closed
+
+== W10B | word | Made
+If made is a word for what hands do over time, what is making with no time and no hands?
+> I don't know. => WG ;; say=I say God made everything, and I don't know what making is without time.
+> It is beyond us. => Q6A20
+
+== W9 | word | Awareness
+If every awareness you know of belonged to somebody with a body, what is an awareness that belongs to nobody?
+> I don't know. => WG ;; say=I say God is awareness itself, and I don't know what awareness is when it belongs to nobody.
+> It is everyone's. We are all part of it. => W9B
+> God is the awareness reading this. => P6AW1
+# closed
+
+== W9B | word | People being awake
+Then is God anything more than people and animals being awake?
+> No. => WG ;; say=God is a word for people and animals being awake.
+> Yes. It was there before any body. => W9C
+
+== W9C | word | Before any body
+Has anyone ever found awareness at a time when no living body was there?
+> No. => WG ;; say=I say awareness was there before any body, and nobody has ever found awareness without one.
+> The sages found it, looking inward. => Q6D58
+
+== WD1 | word | Stepped back
+If He never acts and never answers, how do you know He is still there?
+> I don't. => WG ;; say=I say a mind made the world and stepped back, and I can't say that it is still there.
+> The world is still here. => WD2
+
+== WD2 | word | Still here
+Would the world still be here if He had stopped existing the day after He made it?
+> Yes. => WG ;; say=The world would still be here if its maker had stopped existing the day after.
+> No. => W4B3
+
+== WP1 | word | A power for good
+Does that power hear prayer and do things, or is it a name for people doing good?
+> A name for people doing good. => Q2B15 ;; say=God is my name for people doing good.
+> It does things. => WP2
+
+== WP2 | word | One thing it did
+What is one thing it did that people did not do themselves?
+> I can't name one. => WG ;; say=I say a power for good does things, and I can't name one thing it did that people didn't do.
+> It moves people to do good. => WP3
+> It draws the whole world toward new and richer things. => Q6D71
+# closed
+
+== WP3 | word | Moved or deciding
+How do you tell being moved by it from deciding to do good yourself?
+> I can't. => WG ;; say=I can't tell being moved by God from deciding to do good myself.
+> By the feeling. => WG ;; say=I tell God moving me from my own choice to do good by a feeling.
+
+== W6B | word | Beyond understanding
+If God is beyond understanding, do you understand Him?
+~ If God is beyond understanding, do you understand Him?
+> No. => W6G
+> Yes. => W6H
+> A little. => W6I
+> I know only what He is not. => WN1
+> I know Him by meeting Him, not by words. => W6K2
+# closed
+
+== WN1 | word | What He is not
+What else lacks a body, a place, a limit, and an end?
+> No other thing does. => WN2
+> Only God. => WN2 ;; set onlygod=1
+> Numbers, and the laws of logic. => Q6C2
+# closed
+
+== WN2 | word | The same list
+Then how is your list for God different from a list for nothing at all?
+> It isn't. => WG ;; say=My list for God is no different from a list for nothing at all.
+> God is real. Nothing isn't. => WN3
+> The list is not how I know Him. It clears my pictures away so I can meet Him. => Q9B22 ;; show=apos
+% The list of what God is not, set beside the same list for nothing.
+# closed
+
+== WN3 | word | Real
+What does "real" add, when nothing else can be said of Him?
+> I can't say. => M5WN4 ;; say=I say God is real, and I can't say what "real" adds.
+> That He acts. => W5B
+> That a person can be joined to Him and changed. => Q9A60
+# closed
+
+== W6K2 | word | Meeting
+How do you tell meeting God from meeting your own mind?
+> I can't. => Q6B9 ;; say=I can't tell meeting God from meeting my own mind.
+> By what it does to me. => W6K3
+> I check it the way I check my eyes. => P6SE1 ;; ret=WG
+> Meeting the depth of my mind is meeting God. => Q6B9 ;; say=I say meeting the depth of my mind is meeting God.
+# closed
+
+== W6K3 | word | Whom they met
+Whom did people in other religions meet, when they were changed by meeting their God?
+> The same God. => M5W6K5 ;; say=People in other religions who meet their God meet the same God I do.
+> Their own minds. => WG ;; say=People in other religions are changed by meeting their God, and I say they met their own minds.
+> I can't tell. => WG ;; say=I can't tell whom other believers meet.
+> Something real. They misread it. => W6K4
+# closed
+
+== W6K4 | word | Reading it right
+How do you know you are the one who reads it right?
+> I don't. => WG ;; say=People in other religions meet something real and misread it, and I can't show that I read it right.
+> My holy book tells me. => WG ;; say=I know I read God right and they misread Him because my holy book tells me.
+> I just know. => GJK1 ;; ret=WG
+# closed
+
+== W6G | word | How you know
+Then how do you know He is good, or loves you, or wants anything from you?
+> My holy book tells me. => W6J
+> I don't. => WG ;; say=I don't understand God, and I don't know that He is good or that He loves me.
+> I feel it. => W6K
+> He showed us in Jesus. => W12 ;; show=trin
+> I know what He asks, if not what He is. => W6H2
+# closed
+
+== W6H2 | word | The orders
+If you can't know what He is, how do you know the orders came from Him?
+> My teachers say so. => GAU1 ;; ret=WG
+> I don't. => WG ;; say=I can't say what God is, and I can't show that the orders I follow are His.
+
+== W6J | word | The book again
+Do you understand what the book says about Him?
+> Yes. => W6H
+> No. => WG ;; say=I don't understand what my holy book says about God.
+> I know what the words mean. I don't know how. => P6KF1
+>? I understand the words. I can't grasp Him. => W6J2
+
+== W6J2 | word | What the words tell
+If the words don't let you grasp Him, what do they tell you?
+> True things, in a way I can't spell out. => WG ;; say=My words about God are true in a way I can't spell out.
+> Nothing sure. => WG ;; say=The words of my holy book tell me nothing sure about God.
+
+== W6H | word | Take one back
+Then is He beyond understanding, or can He be understood?
+> He can be understood. => W6L
+> He is beyond understanding. => GBW1 ;; ret=WG
+
+== W6L | word | Plain words
+Then what is He, in plain words?
+@input plain | God is
+> Done. => W6M
+> I can't say. => WG ;; say=I can't say in plain words what God is.
+
+== W6I | word | The little
+What is the little you understand?
+@input plain | What I understand is
+> Done. => W6M
+> I can't say it. => WG ;; say=I understand a little about God, and I can't say what.
+
+== W6M | word | This world
+Did you learn the words in "{plain}" from things in this world?
+> Yes. => WG ;; say=The words I wrote for what God is came from things in this world.
+> No. => WG ;; say=I have words for God that I did not learn from anything in this world.
+> From God. => WG ;; say=God gave me words for Him that I did not learn in this world.
+> Of course. Words only point past themselves. => P6FM1
+# closed
+
+== W6K | word | A feeling told you
+A feeling told you what something beyond all understanding is like?
+> Yes. => WG ;; say=A feeling told me what something beyond all understanding is like.
+> No. => WG ;; say=A feeling did not tell me what God is like.
+>? Yes. You know honey by tasting it. => M5W6KH
+
+== W12 | word | Jesus
+If Jesus had a body, a place, and a time, which part of him was God?
+> His divine nature. => W12B
+> All of him. => W12C
+> I don't know. => WG ;; say=I say God showed Himself in Jesus, and I can't say which part was God.
+> No part. One person, who is God, became a man. => Q6C5
+> God became a man, and people saw Him with their eyes. => P8IN1
+# closed
+
+== W12B | word | A divine nature
+Without the word God or divine, what is a divine nature?
+@input plain | A divine nature is
+> Done. => W6M
+> I can't. => WG ;; say=I say Jesus had a divine nature, and I can't say what that is.
+
+== W12C | word | Hungry and tired
+A man who got hungry and tired was outside space and time?
+> No. => WG ;; say=I said all of Jesus was God. Then I said a hungry man is not outside space and time.
+> Yes. => WG ;; say=A man who got hungry and tired was outside space and time.
+
+== WG | word | Taken out
+If everything you mean by God were taken out, and people still prayed, felt peace, and kept holy books, what would be missing?
+> Nothing anyone could point to. => M5WG2 ;; say=If everything I mean by God were taken out, nothing anyone could point to would be missing.
+> God would be missing. => WT0
+> Something I can point to. => WT1
+> I can't say. => WR ;; say=I can't say what would be missing if everything I mean by God were taken out.
+> Not every true thing can be pointed to. Two and two make four. => P6PC1
+> Nothing would be left. No world and no people. => W4B3
+> The book and the church would not be here. Nothing would have happened to write about. => Q9C22
+# closed
+
+== WT0 | word | Noticing
+How could anyone tell that He was missing?
+> They couldn't. => M5WT0B
+> By what He does. => WT1
+
+== WT1 | word | What you would point to
+What would you point to?
+> My feelings, my holy book, my prayers. => WT2
+> Things that happened. A healing, a sign, a miracle. => WT6
+> The world itself. Something had to make it. => WT3
+> Nothing. I just know. => WT5
+> Reason, the way I know two and two make four. => P6PC1
+> He rose from the dead. => Q8B23
+>? Something else. => WT8
+# closed
+
+== WT2 | word | Still there
+Which would go missing if everything you mean by God were taken out, feelings, holy books, or answered prayers?
+> None of them. => WR ;; say=I pointed to my feelings, holy book, and prayers, and I say none of them would go missing if everything I mean by God were taken out.
+> Things that happened. A healing, a sign, a miracle. => WT6
+> The world itself. Something had to make it. => WT3
+> I just know. => WT5
+# closed
+
+== WT6 | word | Their stories
+When people of every religion see the sick get well after prayer, which healings would stop if everything you mean by God were taken out?
+> None of them. => WR ;; say=I pointed to healings, and I say none would stop if everything I mean by God were taken out.
+> Ours would. Ours are checked. => WT6B
+
+== WT6B | word | Checked
+Have yours been checked by anyone who did not already believe?
+> No. => WR ;; say=I pointed to healings and miracles, and nobody who did not already believe has checked them.
+> Yes. => WT6C
+> At Lourdes, doctors of every faith check the cures. => Q9B25 ;; show=cath ;; say=I say doctors of every faith check the cures at Lourdes.
+# closed
+
+== WT6C | word | Where to read it
+Where can a stranger read what they found?
+> I don't know. => WR ;; say=I say outsiders checked the events I point to, and I can't say where anyone can read what they found.
+> In my religion's own books. => WR ;; say=Outsiders checked my miracles, and what they found is in my religion's own books.
+> In what outside scholars wrote. => Q6A58
+> In books and journals anyone can buy. => Q6A58
+> In what outside scholars wrote about the mountain. => Q4D16 ;; show=jew
+# closed
+
+== WT3 | word | The world itself
+If everything you mean by God were taken out, would the world look any less made?
+> No. => WR ;; say=I pointed to the world as what would be missing, and I say it would look just as made without God.
+> It couldn't be here at all. => WT4
+> It would look less likely. => WT7
+> I just know. => WT5
+# closed
+
+== WT4 | word | Held up
+Could you tell a world that God holds up from a world that just stands?
+> No. => WR ;; say=I can't tell a world God holds up from a world that just stands.
+> A world can't just stand. => WT4B
+
+== WT4B | word | What you can show
+What can you show people who say it just stands, and are as sure as you are?
+> Nothing they would accept. => WR ;; say=I say the world could not be here without God, and I can show nothing to a person who says it could.
+> My reasons. => Q6A1
+
+== WT7 | word | The odds
+How do you count how likely a world is, when you have only ever seen one?
+> I can't. => WR ;; say=I say a world like this looks likelier with God, and I can't count the odds from the one world I have seen.
+> By what a good God would want. => WR ;; say=I count the odds that God made the world by what God would want.
+
+== WT8 | word | Something else
+What did you look at?
+@input wt | I looked at
+> Done. => WT9
+> I can't name it. => WR ;; say=I can't name what would be missing if everything I mean by God were taken out.
+
+== WT9 | word | Missing there
+If what you mean by God were taken away, would what you wrote, "{wt}", be missing?
+> No. It would be there too. => WR ;; say=I pointed to "{wt}" as what would be missing, and it would still be there with everything I mean by God taken out.
+> Yes. => WT9B
+
+== WT9B | word | How you know
+How do you know it would be missing?
+> I don't. => WR ;; say=I say "{wt}" would be missing with everything I mean by God taken out, and I don't know how I know.
+> I just know. => WT5
+> Anyone who asks the question already uses it. => Q1A11 ;; say=I say "{wt}" would be missing without God, and I know that because anyone who asks the question already uses logic.
+> Matter can't give laws of logic that never change. => P6DL1 ;; ret=WR
+> By what the word means. Take away awareness and nobody is aware. => Q6A6
+> By what happened in history. Peoples that lost their land are gone. Mine kept its law. => WR
+# closed
+
+== WT5 | word | They just know too
+If someone who disagrees with you just knows the opposite, as sure as you are, how could either of you find out who is right?
+> Nobody could. => WR ;; say=Someone who disagrees with me can just know the opposite as sure as I am, and nobody could find out which of us is right.
+> I am right. I just know. => WR ;; say=Someone who disagrees with me just knows the opposite as sure as I am, and I say my just knowing wins.
+
+== WR | word | Your own answers
+[[said]]
+
+If {rbel} answered these same questions about his own beliefs the way you did, would his answers convince you?
+> No. => WQ1 ;; say=My own answers would not convince me if {rbel} gave them.
+> Yes. => WR2
+> Some of them. => WR2
+# closed
+# gate
+% Every route passes this screen. It shows the reader's own list and asks them to judge it as an outsider.
+
+== WR2 | after | A reason for yours
+Then do your answers give you a reason to believe what you believe, and not what they believe?
+> No. => WQ1 ;; say=My answers give me no reason to believe what I believe over what they believe.
+> Yes. => WR3
+> Every god anyone meets is real. => P8PG3 ;; show=pag
+> No. All paths reach Him, so I need no reason. => Q9B12 ;; show=hin ;; say=My answers give me no reason to believe what I believe over what they believe, and I say all paths reach Krishna.
+# closed
+
+== WR3 | after | Which answer
+Which answer?
+@input whichans | The one that
+> Done. => WR4 ;; say=The answer that gives me a reason to believe is the one that {whichans}.
+> I can't pick one. => WQ1 ;; say=I say my answers favor what I believe, and I can't pick the one that does.
+
+== WR4 | after | Could they give it
+Could a believer in {rfaith} give the same kind of answer for {rfaith}, with his own names in it?
+> Yes. => WQ1 ;; say=The answer I picked as my reason to believe my religion over {rfaith} could be given just as well by a believer in {rfaith}.
+> No. => WR5
+
+== WR5 | after | What stops them
+What stops them from giving it?
+> Their religion is false. => WQ1 ;; say=I say what stops them from giving my answer is that their religion is false.
+> I can't say. => WQ1 ;; say=I say believers in other religions could not give my answer, and I can't say why.
+> Their book has nothing like it. => Q6A85
+> Their religion says only its own God is real. => Q8A44
+# closed
+
+== Z0 | after | How sure now
+How sure are you now, {certline}?
+> Just as sure. => Z1
+> Less sure. => Z2
+> I don't believe it anymore. => Z3
+> I never did. => END ;; set never=1
+> More sure. => Z1 ;; say=After these questions I am more sure than when I started.
+> Just as sure, and I could be wrong. => ZW1
+> I was never sure, and I am not now. => END ;; say=I was never sure, and I am not sure now.
+# closed
+
+== Z1 | after | What it would take
+What would count as you being wrong about this?
+@input wouldtake | I would be wrong if
+> I wrote something. => Z1B
+> Nothing could. => Z1D ;; say=I can't name anything that would count against what I believe about God.
+> I don't know. => ZS1 ;; say=I don't know what would count as me being wrong about God.
+> If my holy book is shown to be made up. => Z1B ;; set wouldtake=my holy book is shown to be made up
+> If my prayers stop being answered. => Z1B ;; set wouldtake=my prayers stop being answered
+> If the bones of Jesus are found. => Z1B ;; set wouldtake=the bones of Jesus are found ;; show=xn
+> If my guru is shown to have lied about what he knows. => Z1B ;; set wouldtake=my guru is shown to have lied about what he knows ;; show=hin
+> If my book is shown to be written long after the one who is said to have spoken it. => Z1B ;; set wouldtake=my book is shown to be written long after the one who is said to have spoken it ;; show=hin
+> I trust the Church to tell me. I do not set my own test. => Q9B1 ;; show=apos
+# closed
+
+== Z1B | after | Have you looked
+Have you ever gone looking for what you said, "{wouldtake}"?
+> No. => ZS1 ;; say=I know what would change my mind, and I have never looked for it.
+> Yes. => Z1C
+> Nobody could ever find it. => ZS1 ;; say=What would change my mind is something nobody could ever find.
+# closed
+
+== Z1C | after | Where you looked
+Did you look in what people who disagree with you wrote, or only in what agrees?
+> Only in what agrees. => ZS1 ;; say=When I looked for what would count against my belief, I looked only in what agrees with me.
+> In what disagrees too. => Q6D56 ;; set looked=1 ;; say=I looked in what disagrees with me for what would count against my belief.
+> I watched my own life. => Q8B50
+# closed
+
+== Z1D | after | Nothing could
+If some {rpeople} say nothing could count against theirs either, does that show {rfaith} is true?
+> No. => Z1E
+> Yes. => ZS1 ;; say=Nothing could count against the belief of some {rpeople}, and I say that shows {rfaith} is true.
+
+== Z1E | after | What it tracks
+If nothing could count as you being wrong, what is your belief keeping track of?
+> God. => Z1G
+> Nothing. => ZS1 ;; say=My belief keeps track of nothing that could ever show me wrong.
+> That my faith is strong. => Z1F
+# closed
+
+== Z1G | after | Keeping track
+How would your belief be any different if it kept track of nothing?
+> It wouldn't. => M5Z1J
+> I can't say. => ZS1 ;; say=I can't say how my belief would differ if it kept track of nothing.
+> It would be blind. A man who sees the sun can't say what would show him wrong either. => Q8A38
+# closed
+
+== Z1F | after | Their faith
+Is the faith of believers in other religions strong too?
+> Yes. => Z1H
+> No. => ZS1 ;; say=I say the faith of people in other religions is weaker than mine.
+
+== Z1H | after | Strong faith
+Does strong faith tell anyone which religion is true?
+> No. => M5Z1I ;; say=Strong faith doesn't tell anyone which religion is true, and I called my faith strong.
+> Yes. => ZS1 ;; say=Strong faith shows which religion is true, and believers in other religions have strong faith too.
+
+== ZS1 | after | How sure
+Which are you more sure of, that the sun comes up tomorrow, or that what you believe is true?
+> The sun. => M5ZS1S ;; say=I am more sure the sun comes up tomorrow than I am of what I believe.
+> What I believe. => ZS1B
+> Equally sure. => ZS1B
+> I don't hold that it is true or false. => Q8B63 ;; say=I don't hold what I believe as true or false.
+% A plain ranking of two things the reader says they are sure of.
+# closed
+
+== ZS1B | after | Just as sure
+Does being sure make it true, when the {rpeople} are just as sure of theirs?
+> No. => Q9B21
+> Yes. => ZS1C
+
+== ZS1C | after | Both sure
+If being sure made it true, would you and the {rpeople} both be right?
+> Yes. => ZS2 ;; say=Being sure of a religion makes it true, and people of other religions are as sure as I am.
+> No. => ZS2 ;; say=I say being sure makes a religion true, and I say the {rpeople} and I would not both be right.
+
+== ZS2 | after | The hardest one
+Which question was the hardest for you?
+@input hardq | The hardest was
+> Done. => ZS3
+> None was hard. => Q3C7 ;; say=No question was hard for me.
+
+== ZS3 | after | Answered or passed
+Did you answer the question you wrote, "{hardq}", or get past it?
+> I answered it. => ZS4 ;; set answered=1
+> I got past it. => M5ZH1 ;; say=There was a question I got past without answering it.
+
+== ZS4 | after | Your answer
+What was your answer to it?
+@input hardans | My answer was
+> Done. => ZS5
+> I can't put it in words. => M5ZH1 ;; say=I answered the hardest question, and I can't put my answer in words.
+
+== ZS5 | after | Their answer too
+Could a believer in {rfaith} give the same kind of answer for {rfaith}, with his own names in it?
+> Yes. => M5ZH1 ;; say=My answer to the hardest question works just as well for {rfaith}.
+> No. => M5ZH1 ;; say=I say nobody in {rfaith} could answer the hardest question my way.
+
+== Z2 | after | What moved you
+What moved you?
+> My own answers. => Z5 ;; say=My own answers made me less sure.
+> A fact I had never heard. => Z5 ;; say=One fact I had never heard made me less sure.
+> I'm not sure. => Z5 ;; set moved=1
+# closed
+
+== Z3 | after | Out loud
+Have you ever said "I don't believe this" out loud?
+> Yes. => Z3B
+> No. => Z3C
+
+== Z3B | after | What happened
+What happened when you said it?
+> Nothing. => Z5 ;; say=I said out loud that I don't believe, and nothing happened.
+> I felt afraid of hell. => FH1
+> I felt lighter. => Z5 ;; say=I said out loud that I don't believe, and I felt lighter.
+> I felt afraid of what people would do. => Z5 ;; say=I said out loud that I don't believe, and I felt afraid of what people would do.
+# closed
+
+== Z3C | after | Saying it
+If it is safe where you are, do you want to say it now, alone?
+> I said it. => Z3B
+> Not yet. => Z5 ;; set notyet=1
+> It isn't safe here. => Z10
+# closed
+
+== Z5 | after | The cost
+Has believing cost you any of these?
+@chips costs | Fear of hell | Guilt over my own thoughts | Shame about my body | Money | Years of my time | Questions I wasn't allowed to ask | People I was told to avoid | Hiding who I am | Things I gave up on purpose | Nothing
+> Done. => Z6
+
+== Z6 | after | What to keep
+What would you want to keep, whatever you end up believing?
+@chips keep | The people | The music | The holidays | Helping others | Quiet time | The stories | Nothing
+> Done. => Z7
+
+== Z7 | after | Other people
+Do you want to talk with people who have had these doubts?
+> Yes. => Z7B
+> No. => END ;; set alone=1
+
+== Z7B | after | This device
+Is this phone or computer yours alone?
+> Yes. => Z9S
+> No. Others can see it. => Z8B
+
+== Z9S | after | Safe to look
+Where you live, is it safe to look up a group like this on it?
+> Yes. => Z8
+> No. => Z8B
+
+== Z8B | after | Somewhere safe
+Do you want to clear your answers now, and look up Recovering from Religion later somewhere safe?
+> Clear them. => CLEAR
+> Not now. => END ;; set shared=1
+
+== Z8 | after | Who to tell
+Besides the free helpline at 844-368-2848 and the chat on the Recovering from Religion website, is there one person in your own life you could tell?
+> Yes. => END ;; set tell=1
+> Not yet. => END ;; set tell=0
+> No. => Z9
+# closed
+$ Recovering from Religion, recoveringfromreligion.org | checked
+
+== Z9 | after | Is it safe
+Where you live, is it safe to say this out loud?
+> Yes. => END ;; set safe=1
+> No. => Z10
+
+== Z10 | after | Not safe
+If you don't have to tell anyone, is there still one person you trust with anything?
+> Yes. => Z11 ;; set trust=1
+> No. => Z11 ;; set trust=0
+
+== Z11 | after | Clear them
+Do you want to clear your answers now, so nobody who finds this device can read them?
+> Clear them. => CLEAR
+> Not now. => END
+
+== END | after | The end
+[[said]]
+
+Is there a line here you would not say out loud to {taughtby}?
+# terminal

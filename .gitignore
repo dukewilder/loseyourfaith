@@ -1,0 +1,8 @@
+__pycache__/
+*.bak
+*.zip
+out/
+pub/
+site/
+shots/
+content_*/

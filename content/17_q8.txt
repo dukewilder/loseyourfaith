@@ -1,0 +1,1113 @@
+% Edits from the final round of opponents.
+
+== Q8A1 | word | Made from nothing
+Have you ever seen someone make a thing with no stuff to make it from?
+> No. => Q8A2
+> Yes. => W6 ;; say=I have seen someone make a thing with no stuff to make it from.
+
+== Q8A2 | word | What make means
+Then where did you learn what make means, when there is no stuff, no hands and no time?
+> I can't say. => W6 ;; say=I say God made the world with no stuff, and I can't say what make means there.
+> From God. => W1C
+
+== Q8A3 | book | Their witness
+Do you take the Quran's word that God sent your Torah (5:44), but not its word that your people twisted it (5:13)?
+> Yes. I take the first only. => Q8A4 ;; say=I take the Quran's word that God sent my book and reject its word that my people changed it.
+> I take neither. => HUB ;; say=I take neither the Quran's word that God sent my Torah nor its word that my people twisted it.
+
+== Q8A4 | book | The end of the story
+If the New Testament says your covenant is old and ready to vanish (Hebrews 8:13), why trust that same witness on the start of the story?
+> I can't say. => HUB ;; say=I trust that book on the start of the story, and I can't say why I trust it there and not on the end.
+> His start agrees with mine. => HUB ;; say=I trust that book on the start of the story because it agrees with mine.
+
+== Q8A5 | maker | How you know
+Then is what He did in your book the only way you know He thinks and chooses?
+> Yes. Only people my book names saw it. => HUB ;; say=I know God thinks and chooses only from what my book says He did before people it names.
+> A whole nation saw it. => BG8
+
+== Q8A6 | maker | Thinks
+How does a cause that holds things in being show that it also thinks?
+> What is in a thing must first be in its cause. => Q8A7
+> The world is arranged for a purpose. => HUB ;; say=I say God thinks and chooses because the world is arranged for a purpose.
+> I can't say. => W2 ;; say=I can't say how a cause that holds things in being shows that it thinks.
+# closed
+
+== Q8A7 | maker | Stone in God
+Is stone in God, since stone is in the world?
+> Not as stone. Only what has no limit in it. => W2 ;; say=I say stone is not in God as stone, only what has no limit in it.
+> Yes. => W2 ;; say=I say there is stone in God.
+
+== Q8A10 | maker | What knowing is
+Where did you learn what knowing is, if not from minds that know one thing and then the next?
+> From minds like that. => Q8A11
+> From God. => W1C ;; say=I learned what knowing is from God.
+
+== Q8A11 | maker | Knowing it all
+What is left of the word know, when it means knowing endless things at once with no next?
+> I can't say. => D3 ;; say=I say God knows endless days at once, and I can't say what know means there.
+> It is beyond us. => GBW1 ;; ret=D3
+
+== Q8A12 | felt | The recording
+Has that recording been played to speakers of that language who did not know where it came from?
+> No. => AEND ;; say=My tongue was recorded, and no speaker of that language who did not know me has heard it.
+> Yes. => AB9
+> I don't know. => AEND ;; say=I don't know that a speaker of that language ever heard the recording without knowing me.
+# closed
+
+== Q8A13 | word | The body there
+When you met one, was there a body there that you could see and hear it through?
+> Yes. => Q8A14
+> No. => WG ;; say=I say I met someone with no body, and there was no body for me to see or hear.
+
+== Q8A14 | word | What you met
+Then what did you meet with no body, apart from what that body did and said?
+> I can't say. => WG ;; say=I say I met someone with no body, and I can't say what I met apart from what a body did and said.
+> Something I felt. => GPR1 ;; say=What I met with no body was something I felt. ;; ret=WG
+> Something I knew. => GJK1 ;; ret=WG ;; say=What I met with no body was something I just knew.
+# closed
+
+== Q8A15 | book | Built on older
+If Exodus 21 on an ox that gores is close to a Babylonian king's law carved centuries earlier, does that make his law from God?
+> No. => Q8A16 ;; say=My book's law on a goring ox is close to an older king's law, and that does not make his law God's.
+> My book did not take from it. => Q8A16
+
+== Q8A16 | book | What it shows
+Then what does it show about your book, that newer books are built on it?
+> That it is older. => BG3 ;; say=Newer books built on mine show only that mine is older.
+> That it is from God. => BG3 ;; say=Newer books built on mine show mine is from God, and mine built on an older law shows nothing about that law.
+
+== Q8A17 | objection | Above reason
+If reason can't reach a teaching, how can reason tell that it is not against reason?
+> Reason can answer every charge that it clashes. => Q8A18
+> I can't say. => BACK ;; say=I say my teaching is above reason and not against it, and I can't say how reason can tell.
+
+== Q8A18 | objection | Every charge answered
+Could a false teaching also have every charge of clashing answered by its own scholars?
+> Yes. => Q8A19
+> No. => BACK ;; say=I say only a true teaching can have every charge of clashing answered by its scholars.
+
+== Q8A19 | objection | Which one is true
+Then what tells you that yours is true, and not one of those?
+> God revealed it. => Q8A24
+> My Church teaches it. => GAU1
+> I can't say. => BACK ;; say=A false teaching can have every charge of clashing answered, and I can't say what tells me mine is not one.
+# closed
+
+== Q8A20 | objection | One and three
+Is God one and three in the same way, or in two different ways?
+> Two ways. One God, three persons. => Q8A21
+> I can't say. => BACK ;; say=I say God is one and three, and I can't say in what way.
+
+== Q8A21 | objection | A person in God
+What is a person in God, when it has no mind or will of its own apart from the other two?
+> I can't say. => BACK ;; say=I say God is three persons, and I can't say what a person is with no mind or will of its own.
+> A way of being related to the other two. => Q8A22
+
+== Q8A22 | objection | Being related
+Have you ever met a way of being related that could know and love?
+> No. => BACK ;; say=I say each person in God is a way of being related, and I have never met a way of being related that knows or loves.
+> In God. => BACK ;; say=I know a way of being related can know and love because I say it does in God.
+
+== Q8A24 | objection | Who revealed it
+How do you know God revealed it, and not the men who wrote it down?
+> By the signs. Christ rose. => F0
+> The Church says so. => GAU1
+
+== Q8A27 | rose | The sun
+If the sun itself had moved, would everyone in daylight across Europe and Africa have seen it?
+> Yes. => Q8A28
+> God showed it only there. => Q8A29
+> I don't know. => HUB ;; say=I don't know if everyone in daylight across Europe and Africa would have seen the sun move.
+# closed
+
+== Q8A28 | rose | Far away
+Did anyone far outside that region see the sun move that day?
+> No. => HUB ;; say=I say the sun moved, and nobody far outside one small region saw it move.
+> I don't know. => HUB ;; say=I say the sun moved at Fatima, and I don't know that anyone far away saw it.
+
+== Q8A29 | rose | A crowd waiting
+If the crowd had been told the date and hour for months, did anyone in it see nothing at all?
+> Yes. => HUB ;; say=I say some in the crowd saw nothing.
+> No. => Q8A30
+> I don't know. => HUB ;; say=I don't know if anyone in the crowd saw nothing.
+# closed
+
+== Q8A30 | rose | The unbelievers
+Were those unbelievers standing in the same crowd, looking at the same sun, after hearing what to expect?
+> Yes. => HUB ;; say=The unbelievers who saw the sun move stood in the same crowd and had heard what to expect.
+> I don't know. => HUB ;; say=I don't know that the unbelievers who saw the sun move were anywhere but in the same crowd.
+
+== Q8A31 | word | Where you learned it
+Where did you learn that being here needs a giver, if not from things that came from other things?
+> From things that came from other things. => Q8A32
+> From reason. => P6PC1
+
+== Q8A32 | word | The whole world
+Is the whole world one more thing that came from another thing?
+> No. => WG ;; say=I learned that being here needs a giver from things that came from other things, and I say the whole world is not one of them.
+> Yes. => WG ;; say=I say the whole world is one more thing that came from another thing.
+
+== Q8A33 | trust | The Imams
+Does the Quran name the twelve Imams?
+> No. => Q8A34 ;; say=The Quran does not name the twelve Imams.
+> Yes. => Q8A34 ;; say=I say the Quran names the twelve Imams.
+
+== Q8A34 | trust | Who settles it
+If most Muslims read this Quran and say no one after the Prophet is kept from error, what settles who is right?
+> Nothing. => Q8A36 ;; say=Most Muslims read my book and find no protected Imams, and nothing but my own teachers says they are wrong.
+> Reports from the Prophet. => Q8A35
+> My heart. => GJK1 ;; ret=Q8A36
+# closed
+
+== Q8A35 | trust | Their reports
+Do the other Muslims have their own reports, from their own chains, that say the opposite?
+> Yes. => Q8A36 ;; say=Each side has reports from its own chains, and they say opposite things about the Imams.
+> No. => Q8A36 ;; say=I say other Muslims have no reports that go against the Imams.
+
+== Q8A36 | trust | A hidden guide
+If a guide is hidden and nobody has heard him for over a thousand years, how would that look different from having no guide?
+> It wouldn't, to anyone looking. => HUB ;; say=A guide hidden for over a thousand years looks no different from no guide.
+> He guides hearts in secret. => Q8A37
+
+== Q8A37 | trust | Secret guiding
+How would a heart tell his secret guiding from its own thoughts?
+> It can't. => HUB ;; say=I say the hidden Imam guides hearts in secret, and a heart can't tell that from its own thoughts.
+> By my teacher. => HUB ;; say=I say God guides hearts in secret, and I tell whom He guides by what my teacher says.
+
+== Q8A38 | after | Seeing the sun
+Can a man who sees the sun be wrong, if he is dreaming or it is a lamp?
+> Yes. => Q8A39
+> No. => Q8A40
+
+== Q8A40 | after | Seen and not there
+Have people ever seen things that were not there, as sure as you are now?
+> Yes. => Q8A39 ;; say=People have seen things that were not there, as sure as I am now.
+> No. => ZS1 ;; say=I say nobody has ever seen something that was not there.
+
+== Q8A39 | after | Another check
+Besides his eyes, what can he use to find out?
+> Other people, his hands, a clock. => Q8A41
+> Nothing else. => ZS1 ;; say=I say a man who sees the sun has nothing but his eyes to find out.
+
+== Q8A41 | after | Checking the heart
+Besides your heart, what can you use to find out about your heart?
+> Nothing. => ZS1 ;; say=A man who sees the sun can check his eyes by other things, and I can check my heart by nothing but my heart.
+> My book and teachers. => GAU1 ;; ret=ZS1
+
+== Q8A42 | felt | Looked after
+If getting what you asked for and not getting it both show the universe is looking after you, what would show that it is not?
+> Nothing would. => AM1 ;; say=Nothing could show me the universe is not looking after me.
+> I can't name it. => AM1 ;; say=I can't name anything that would show the universe is not looking after me.
+> A long run of things going wrong. => Q8A43
+# closed
+
+== Q8A43 | felt | Things going wrong
+Would you call that the universe not looking after you, or a better thing coming?
+> Not looking after me. => AM1 ;; say=A long run of things going wrong would show me the universe is not looking after me.
+> A better thing coming. => AM1 ;; say=Even a long run of things going wrong I would call a better thing coming.
+
+== Q8A44 | after | Checked or told
+Is that something you checked, or something their religion says about itself?
+> Something it says about itself. => Q8A45 ;; say=I say {rfaith} cannot give my answer because it says about itself that only its own God is real.
+> I checked it. => Q8A45
+
+== Q8A45 | after | Anything to show
+Could anything in the world show that your faith is right and theirs is wrong?
+> No. => WQ1 ;; say=Nothing in the world could show that my faith is right and theirs is wrong.
+> Yes. => WQ1 ;; say=I say something in the world could show that my faith is right and theirs is wrong.
+> I don't know. => WQ1 ;; say=I don't know if anything in the world could show that my faith is right and theirs is wrong.
+# closed
+
+== Q8A46 | prayer | Two gods or one
+When the one he prays to answers him, and the one you pray to answers you, are they two gods or one?
+> Two gods. => Q8A47 ;; say=I say the one he prays to and the one I pray to are different gods, and both answer.
+> One God behind them. => M5XBU1 ;; say=I say the one he prays to and the one I pray to are one God.
+> I don't know. => HUB ;; say=I don't know if the one he prays to and the one I pray to are one or many.
+# closed
+
+== Q8A47 | prayer | What he says
+What does a believer in the other religion say about that?
+> He says only his God answers. => Q8A48 ;; say=A believer in the other religion says only his God answers, and I say mine answers.
+> I don't know. => HUB ;; say=I don't know what a believer in the other religion says about that.
+
+== Q8A48 | prayer | Is he wrong
+Is he wrong about that?
+> Yes. => HUB ;; say=I say a believer in the other religion is wrong that only his God answers.
+> No. => HUB ;; say=I say a believer in the other religion is right that only his God answers.
+
+== Q8A50 | live | Who decided
+If you keep the rules you like and skip the rest, who decided which rules you keep?
+> I did. => HUB ;; say=I decided which rules I keep, and I say my church speaks for God.
+> The church. => Q8A51
+> I don't know. => HUB ;; say=I don't know who decided which rules I keep.
+# closed
+
+== Q8A51 | live | The ones you skip
+Then why do you skip some of the rules your church teaches?
+> I follow the ones that matter. => HUB ;; say=I skip some rules my church teaches, and I say my church speaks for God.
+> I can't say. => HUB ;; say=I skip some rules my church teaches, and I can't say why.
+
+== Q8B1 | after | Rest on what
+Does the line you mean rest on anything besides your own book and teachers?
+> No. => Z0 ;; say=The one line that picks my religion rests only on my own book and teachers.
+> Yes. => WR3
+
+== Q8B2 | after | What picks it
+If no line you gave picks your religion over theirs, what does?
+> Christ rose. => P8TS1 ;; show=xn ;; say=I say Christ rising is what picks my religion over theirs. ;; ret=Z0
+> The Church Christ founded. => GAU1 ;; show=cath ;; say=I say the Church Christ founded is what picks my religion over theirs. ;; ret=Z0
+> My book and my teachers say so. => Q10A25
+> Nothing I can say. => Z0 ;; say=My best line is a reason for a God, and nothing I can say picks my religion over theirs.
+# closed
+
+== Q8B4 | prayer | Heard of it
+Have you heard of a lost limb grown back that a doctor saw before and after?
+> No. => EH7 ;; say=I have never heard of a lost limb grown back that a doctor saw before and after.
+> Yes. => EH6B
+
+== Q8B5 | objection | Did they join
+Do the people outside your faith who checked it now believe what you believe?
+> No. => Q8B6
+> Yes. => Q8B7
+
+== Q8B6 | objection | What they found
+Then what did they find, that still leaves them outside?
+> That the event happened, not that God did it. => BACK ;; say=Outsiders who checked my answer found the event and not God in it.
+> I don't know. => BACK ;; say=Outsiders checked my answer and stayed outside, and I don't know what they found.
+
+== Q8B7 | objection | Before or after
+Did they come to believe before they checked, or after?
+> Before. => BACK ;; say=The outsiders who checked my answer already believed.
+> After. => Q9C3 ;; say=I say outsiders checked my answer and came to believe after.
+
+== Q8B8 | objection | A book says
+Is what a book says a reason that someone outside both books could check?
+> No. => BACK ;; say=My objection rests on what my book says, and nobody outside it could check that.
+> Yes. => Q6D3 ;; say=I say what my book says could be checked by someone outside both books.
+
+== Q8B9 | after | Anyone can read
+If anyone can read that your book says it and theirs does not, does that show your book is right, or only that the books differ?
+> Only that the books differ. => WQ1 ;; say=Anyone can read that my book says it and theirs does not, and that shows only that the books differ.
+> That my book is right. => Q8B10
+
+== Q8B10 | after | Only one
+If a story is the only one of its kind, does that tell you whether it happened, or only that nobody else told it?
+> Only that nobody else told it. => WQ1 ;; say=My story being the only one of its kind shows only that nobody else told it that way.
+> It tells me it happened. => WQ1 ;; say=I say my story happened because no other book tells it.
+
+== Q8B11 | after | Rome
+Does a history of Rome tell you that he rose, or only that he died?
+> Only that he died. => WQ1 ;; say=A history of Rome tells me that he died, and it does not tell me that he rose.
+> That he rose. => WQ1 ;; say=I say a history of Rome shows that he rose.
+
+== Q8B12 | felt | Knowing or sure
+How do you tell a knowing of God from a feeling of being sure?
+> I can't from inside. => Q8B16 ;; say=I say my heart knows God, and from inside I can't tell that knowing from a feeling of being sure.
+> My teacher tells them apart. => Q8B13
+> Knowing does not fade. Feelings do. => Q8B14
+# closed
+
+== Q8B13 | felt | The teacher sees
+How does your teacher see inside your heart to tell them apart?
+> By what I tell him and how I live. => Q8B16 ;; say=My teacher sorts my knowing from my feelings by my words and my life, and he can't see inside my heart.
+> God shows him. => AM1
+
+== Q8B14 | felt | Never fades
+Do people in other religions have a sureness about their God that never fades?
+> Yes. => AM1 ;; say=People in other religions have a sureness about their God that never fades, as I do.
+> No. => Q8B16 ;; say=I say only my religion gives a sureness about God that never fades.
+
+== Q8B16 | felt | Still a reason
+Is that knowing still a good reason to believe?
+> No. => HUB ;; say=My knowing is not a good reason to believe.
+> Yes. => AE2
+> I'm not sure. => HUB ;; say=I'm not sure my knowing is a good reason to believe.
+# closed
+
+== Q8B17 | felt | The offering
+How do you tell a god taking the offering from your own wish that it be taken?
+> I can't. => AEND ;; say=I can't tell a god taking my offering from my own wish that it be taken.
+> By what happens after. => Q8B18
+> I just know. => GJK1 ;; ret=AEND
+# closed
+
+== Q8B18 | felt | After the offering
+If any thing that happens after the offering can mean the god took it, what would mean he did not?
+> Nothing. => AEND ;; say=Nothing that could happen after my offering would mean the god did not take it.
+> I can name something. => Q8B19
+
+== Q8B19 | felt | Name it
+What would mean the god did not take it?
+@input notake | It would mean no if
+> Done. => Q8B19B
+> I can't say. => AEND ;; say=I can't say what would mean the god did not take my offering.
+
+== Q8B20 | felt | Your spirit
+How do you tell your spirit speaking from your heart or your mind speaking?
+> I can't. => AEND ;; say=I say the Spirit speaks to my spirit, and I can't tell my spirit from my heart or my mind.
+> I was taught how. => Q8B21
+> I just know. => GJK1 ;; ret=AEND
+# closed
+
+== Q8B21 | felt | Who checks
+Could the one who taught you see inside your spirit to check?
+> No. => AEND ;; say=I was taught to tell my spirit from my heart and my mind, and my teacher can't see inside my spirit to check.
+> Yes. God shows him. => AEND ;; say=I was taught to tell my spirit from my heart and my mind, and I say God shows my teacher what is in my spirit.
+
+== Q8B22 | felt | Your own tongue
+When you understand your own tongue, how do you tell its meaning from a thought of your own?
+> I can't. => AEND ;; say=I understand my tongues, and I can't tell their meaning from a thought of my own.
+> It says things I would not think. => AV3
+> Others confirm it. => TG3
+# closed
+
+== Q8B23 | rose | What it shows
+If he did come back to life, what in that event would show that God did it, and not a cause nobody knows?
+> Nothing in the event. => HUB ;; say=Even if Jesus came back to life, nothing in that event would show God did it.
+> Nothing else explains it. => Q9C15
+> By faith. => X0 ;; say=I say God raised Jesus, and I know it was God by faith and not by the event.
+# closed
+
+== Q8B24 | objection | Others say it
+Do believers in other religions say God would show them if theirs were the devil's work?
+> Yes. => BACK ;; say=I say God would show me if my religion were the devil's work, and believers in other religions say the same.
+> No. => BACK ;; say=I say God would show me if my religion were the devil's work, and believers in other religions do not say the same.
+> I don't know. => BACK ;; say=I say God would show me if my religion were the devil's work, and I don't know what believers in other religions say.
+# closed
+
+== Q8B25 | why | The mountain
+Does your Talmud say God held the mountain over the people like a tub and said accept the law or be buried here?
+> Yes. => Q8B26
+> No. => Q8B28
+> I don't know that passage. => Q8B28
+# closed
+
+== Q8B26 | why | Under a mountain
+Is a promise made with a mountain held over your head a promise?
+> No. => Q8B28 ;; say=My Talmud says the covenant was made with a mountain over the people's heads, and I say a promise made that way is no promise.
+> Yes. => Q8B28 ;; say=I say a promise made with a mountain held over my head is still a promise.
+> They took it on again freely later. => Q8B27
+# closed
+
+== Q8B27 | why | What it added
+If the free yes came many hundreds of years after the mountain, from people who heard nothing there, what did the mountain add?
+> Nothing I can name. => Q8B28 ;; say=The free yes to my covenant came long after the mountain, and I can't say what the mountain added.
+> It is where it began. => Q8B28
+
+== Q8B28 | why | At birth
+Did you say yes to it, or were you signed up at birth by a law that says you can never leave?
+> Signed up at birth. => W0 ;; say=I was bound to my covenant at birth and never asked.
+> I said yes. => W0 ;; say=I say I said yes to my covenant.
+
+== Q8B29 | book | Two copies
+Does Exodus 20:8 say remember the Sabbath, and Deuteronomy 5:12 say keep it, with a different reason given in each?
+> Yes. The two were said in one word. => Q8B30
+> Yes. The nation heard only one of them. => BACK ;; say=The two copies of the ten commandments in my book do not match, and I say the nation heard only one.
+> I would have to look it up. => BACK ;; say=I would have to look up whether the two copies of the ten commandments in my book match.
+# closed
+
+== Q8B30 | book | In one word
+If your Talmud says both words were said at once, in a way no ear can hear, what did the nation hear?
+> I can't say. => BACK ;; say=My Talmud says both words were said at once in a way no ear can hear, and I can't say what the nation heard.
+> Thunder and a horn. => BACK ;; say=At the mountain the nation heard thunder and a horn.
+
+== Q8B31 | book | Tyre
+Is Tyre a city today, when Ezekiel 26:14 says it would never be built again?
+> Yes. => BACK ;; say=My prophet said Tyre would never be built again, and Tyre is a city today.
+> It means the old city. => BACK ;; say=I say my prophet meant only the old Tyre, and a city by that name stands there today.
+> I don't know. => BACK ;; say=I don't know if Tyre is a city today, and my prophet said it would never be built again.
+# closed
+
+== Q8B32 | why | Orthodox bishops
+Who settles it when the Orthodox, with bishops in a line from the apostles too, say the Pope has no say over them?
+> The Pope. => Q8B33
+> A council of all the bishops. => Q8B34
+> The Bible. => Q8B35
+> I can't say. => HUB ;; say=Two churches with bishops from the apostles disagree about who settles disputes, and I can't say who settles that.
+# closed
+
+== Q8B33 | why | Judge of the judge
+Would the Orthodox accept the Pope as the judge of whether the Pope is the judge?
+> No. => Q8B36 ;; say=The one I say settles disputes is the one the dispute is about.
+> They should. => Q8B36 ;; say=I say the other side should accept my judge as the judge of whether he is the judge.
+
+== Q8B34 | why | Which councils
+Which council decided which councils count, when your Church counts twenty one and the Orthodox count seven?
+> None did. => Q8B36 ;; say=No council settled which councils count, and I say councils settle disputes.
+> Ours did. => Q8B33
+
+== Q8B35 | why | Peter and the rock
+Does the verse about Peter and the rock read the same way to both churches?
+> No. Both read it their own way. => Q8B36 ;; say=Both churches read the verse about Peter their own way, and the verse settles nothing between them.
+> No. Theirs read it wrong. => Q8B33
+
+== Q8B36 | why | Three lists
+If a referee settles it, why do Catholics, Ethiopians and most Protestants keep lists of seventy three, eighty one and sixty six books?
+> Some do not accept the referee. => Q8B37
+> I can't say. => HUB ;; say=I say a living teacher settles disputes, and Christians still keep three lists of God's books.
+
+== Q8B37 | why | The real referee
+When someone does not accept the referee, how do you show him which referee is the real one, without that referee saying so?
+> I can't. => HUB ;; say=I can't show which church is the real referee except by that church saying so.
+> By the signs. Christ rose and founded it. => F0
+
+== Q8B38 | start | Looking hard
+Can a person look hard at the case against his faith and still be free to end up doubting?
+> Yes. => Q8B39
+> No. => H0 ;; say=I say a person who looks hard at the case against his faith is not free to end up doubting.
+
+== Q8B39 | start | Doubt after looking
+Then if he ends up doubting after looking hard, has he sinned?
+> Yes. => H0 ;; say=I say hard questions are fine, and doubting after looking at them hard is a sin.
+> No. => Q8B40
+
+== Q8B40 | start | Different how
+Then how is that different from doubting on purpose?
+> I can't say. => H0 ;; say=I say doubting on purpose is a sin and doubting after looking hard is not, and I can't say how they differ.
+> One looks and the other refuses to look. => Q10A12
+
+== Q8B41 | word | Your own step
+Then how do you know you are not the one who got a step wrong, or wanted the answer?
+> I don't. => WG ;; say=I say people get long proofs wrong and want answers, and I can't show I am not one of them.
+> I checked every step. => Q8B42
+
+== Q8B42 | word | Other side checked
+Did the careful people on the other side check every step too?
+> Yes. => WG ;; say=Careful people on both sides checked every step, and I say mine came out right.
+> No. => WG ;; say=I say only the people who agree with me checked every step.
+
+== Q8B43 | why | Who says so
+Who outside your faith says "{reason}" shows your religion is right, when it is something that happened?
+> Nobody. => HUB ;; say=My reason against the other religion is something that happened, and nobody outside my faith says it shows my religion is right.
+> Historians of every kind. => P6FA1 ;; show=xn
+> I can't say. => HUB ;; say=I can't say who outside my faith says my reason shows my religion is right.
+# closed
+
+== Q8B44 | word | Which words fit
+Which of your words fit God for real, and which are only ways of speaking, like calling Him a rock?
+> Good, wise and living fit Him. Rock is a way of speaking. => Q8B45
+> I can't sort them. => W4 ;; say=I can't tell which of my words for God fit Him and which are only ways of speaking.
+> All of them fit Him. => W6L
+# closed
+
+== Q8B45 | word | Good and rock
+What does good have that rock does not, when you learned both from things in this world?
+> Good does not need a body. Rock does. => Q8B46
+> I can't say. => W4 ;; say=I say good fits God and rock does not, and I can't say what sets them apart.
+
+== Q8B46 | word | Without a body
+Have you ever met good, or knowing, in anything with no body?
+> No. => WG ;; say=I say good and knowing can be without a body, and I have only ever met them in things with bodies.
+> In God. => WG ;; say=I know good can be without a body because I say God has it.
+> In numbers and reasons. => Q8B47
+# closed
+
+== Q8B47 | word | A number
+Is a number good to you, or does a reason know you?
+> No. => WG ;; say=The only things I know with no body are numbers and reasons, and they are not good to me and do not know me.
+> Yes. => WG ;; say=I say a number can be good to me, or a reason can know me.
+
+== Q8B48 | word | Who knows
+When your heart knows and your mind knows, which one is doing the knowing, and how do you tell?
+> I can't tell them apart. => W6 ;; say=I say my heart knows God, and I can't tell its knowing from my mind's.
+> The heart knows what the mind can't. => Q8B49
+
+== Q8B49 | word | Later check
+What has your heart known that your mind could check later?
+> Nothing. => WG ;; say=My heart knows what my mind can't, and nothing it knows can be checked.
+> Things that came true. => WG ;; say=I say my heart has known things that came true, and I have not said which.
+
+== Q8B50 | after | Your own life
+Who else could watch your life and say what counted against your belief?
+> Nobody. => ZS1 ;; say=Nobody but me could watch my life and say what counted against my belief.
+> Someone close to me. => Q10A27 ;; say=Someone close to me could watch my life and say what counted against my belief.
+
+== Q8B51 | felt | How often not
+How many times did you name a sign first and it did not come?
+> None. => Q8B52
+> A few. => AR3B
+> Many. => AR3B ;; say=I have named a sign first many times and it did not come.
+# closed
+
+== Q8B52 | felt | Counting
+Did you keep count of the times it did not come?
+> No. => AR3B ;; say=I name a sign first, and I did not count the times it did not come.
+> Yes. It always came. => Q8B53
+
+== Q8B53 | felt | Who counted
+Who else counted?
+> Nobody. => AM1 ;; say=Nobody but me counted how often my named signs came.
+> Someone did. => AM1
+
+== Q8B54 | start | Humble
+If your doubt has never changed what you hold, is that humble, or is humble only a word for what you already do?
+> It is humble. => Q8B55
+> It is only a word for what I already do. => H0 ;; say=My doubt has never changed what I hold, and I say humble is only a word for that.
+> I can't say. => H0 ;; say=My doubt has never changed what I hold, and I can't say what is humble about it.
+# closed
+
+== Q8B55 | start | One thing
+Can you name one thing you hold that your humility has loosened?
+@input loosened | One thing is
+> Done. => Q9B8 ;; say=One thing my humility has loosened is {loosened}.
+> I can't name one. => H0 ;; say=I can't name one thing my humility has loosened.
+
+== Q8B56 | after | Years of rites
+Could a person of another religion say the same about the years he spent in his rites?
+> Yes. => Z0 ;; say=A person of another religion could say the same about the years he spent in his rites.
+> No. => Q8B57
+
+== Q8B57 | after | What stops him
+What stops him?
+> I can't say. => Z0 ;; say=I can't say what stops a person of another religion from saying the same about his rites.
+> His rites are wrong. => Z0 ;; say=I say his rites are wrong and mine are right.
+
+== Q8B58 | word | Where to stand
+Where would you stand to point to Him?
+> In a holy place. => Q8B59
+> Anywhere. He is everywhere. => Q8B61
+> In heaven. => Q8B62
+> I can't say. => WG ;; say=I said God is in a place and a time I could point to, and I can't say where.
+# closed
+
+== Q8B59 | word | A stranger walks in
+Could a stranger walk in there today and see Him?
+> Yes. => Q8B60
+> No. => WG ;; say=I say God is in a place I could point to, and nobody who walks in can see Him.
+
+== Q8B60 | word | Same sight
+Do strangers who walk in there agree on what they saw?
+> Yes. => WG ;; say=I say strangers who walk in see the same God I do.
+> No. => WG ;; say=I say God can be seen in a place, and the people who see Him do not agree on what they saw.
+
+== Q8B61 | word | Not Him
+If He is everywhere, what could you point to and say that is not Him?
+> Nothing. => WG ;; say=I say God is everywhere, so there is nothing I could point to that is not Him.
+> Something. => WG ;; say=I say God is everywhere, and some things are not Him.
+
+== Q8B62 | word | Go and check
+Could anyone from here go and check?
+> No. => WG ;; say=I say God is in a place and time I could point to, and nobody here can go and check.
+> Yes. => WG ;; say=I say God is in a place and time I could point to, and someone here could go and check.
+
+== Q8B63 | after | What you keep
+Then what are you keeping when you keep it?
+> The habit. => ZS2 ;; say=What I keep is the habit.
+> The people. => ZS2 ;; say=What I keep is the people.
+> A hope it is true. => M5ZS1S
+# closed
+
+== Q8B64 | felt | Who named it
+Then who gave the feeling its name?
+> My church. => HUB ;; say=The feeling came with no name, and my church gave it the name God.
+> My parents. => HUB ;; say=The feeling came with no name, and my parents gave it the name God.
+> God. => Q8B65
+# closed
+
+== Q8B65 | felt | Which name
+Which name did He give, and in what language?
+> I don't know. => HUB ;; say=I say God gave the feeling its name, and I don't know which name or what language.
+> The name in my own language. => HUB ;; say=I say God gave the feeling the name my own language uses for Him.
+
+== Q8C1 | book | Spelled full or short
+If the Talmud says its own scribes were no longer sure which words were spelled full and which short (Kiddushin 30a), what did they copy?
+> The best copy they had. => Q8C2
+> I can't say. => BEND ;; say=My own Talmud says its scribes were unsure of some spellings, and I say my book was kept letter for letter.
+
+== Q8C2 | book | Two Torahs
+If the Samaritan Torah differs from yours in thousands of places, and they say theirs came down unbroken, which was kept letter for letter?
+> Mine. => Q8C3
+> I can't say. => BEND ;; say=Two peoples keep a Torah of Moses that differ in thousands of places, and I can't say which was kept letter for letter.
+
+== Q8C3 | book | What shows yours
+What shows yours was kept that the Samaritans cannot say of theirs, other than your own people's word?
+> Nothing else. => BEND ;; say=I say my Torah was kept letter for letter on my people's word, and the Samaritans say the same of theirs on their people's word.
+> The oldest copies. => QP2
+
+== Q8C4 | book | Found again
+When a priest said he found the lost book of the law (2 Kings 22:8), how could anyone check it against what Moses wrote?
+> They couldn't. => BEND ;; say=My chain runs through a book a priest said he found, and nobody then could check it against the first one.
+> A prophetess said it was true. => BEND ;; say=At the point my book was found again, the chain rests on one priest and one prophetess.
+$ 2 Kings 22:8 | verse
+
+== Q8C5 | book | Inside the verse
+How would you tell an inner meaning that is in the verse from one you bring to it?
+> I can't. => BG3 ;; say=I can't tell an inner meaning that is in my book from one I bring to it.
+> The Imams' reading. => U0
+> My clean heart sees it. => Q8C6
+# closed
+
+== Q8C6 | book | What checks the two
+If your heart is checked by the book, and the inside of the book is read by your heart, what checks the two of them?
+> Nothing outside them. => BG3 ;; say=My heart is checked by my book, my book's inside is read by my heart, and nothing outside the two checks either.
+> God. => AM1
+
+== Q8C7 | other | Pointing
+Can you point to one of them, the way you point to a tree?
+> Yes. A river, a hill, a hearth. => Q8C8
+> No. I meet them. I do not point. => HUB ;; say=I say I meet the gods, and nobody could point to one.
+> I don't know. => HUB ;; say=I don't know if anyone could point to one of the gods I honor.
+# closed
+
+== Q8C8 | other | Next to you
+When you point at the river and say she is there, what does a person next to you see that is not the river?
+> Only the river. => HUB ;; say=I point at a river and say a goddess is there, and a person next to me sees only the river.
+> Nothing, but a trained person would feel her. => Q8C9
+> I can't say. => HUB ;; say=I can't say what a person next to me would see of the goddess besides the river.
+# closed
+
+== Q8C9 | other | Another faith
+Could a person trained in another faith feel a different god in that same river?
+> Yes. => HUB ;; say=A person trained in another faith could feel a different god in the same river.
+> No. => Q8C10
+
+== Q8C10 | other | How you know
+How do you know that?
+> I just know. => GJK1 ;; ret=HUB
+> I can't say. => HUB ;; say=I can't say how I know no one else would feel a different god in my river.
+
+== Q8C11 | felt | Other faiths
+Do people of other faiths also see the sick get up and people shake on the floor after they pray?
+> Yes. => Q8C12
+> No. => Q8C13
+$ Mark 16:17 | verse
+
+== Q8C12 | felt | Which God
+What in the sign itself shows which God sent it?
+> Nothing in the sign. => HUB ;; say=Signs follow other faiths too, and nothing in a sign shows which God sent it.
+> The name it was done in. => P8PS1 ;; ret=HUB
+
+== Q8C13 | felt | Another healer
+Have you watched a healer of another faith at work?
+> No. => HUB ;; say=I say no signs follow other faiths, and I have never watched a healer of another faith at work.
+> Yes, and nothing happened. => P8PS1 ;; ret=HUB
+
+== Q8C14 | rose | Which one
+Which one, and where did he write it?
+@input f1py | He is
+> Done. => Q8C15
+> I can't name him. => F2 ;; say=I say one of the five hundred wrote his own account, and I can't name him.
+
+== Q8C15 | rose | Five hundred or twelve
+Does Paul count that man among the five hundred, or among the twelve he lists before them (1 Corinthians 15:5)?
+> Among the twelve. => F2 ;; say=The eyewitness writers I named are in Paul's list of the twelve, and none of the five hundred left his own account.
+> Among the five hundred. => F2 ;; say=I say the man I named was one of the five hundred, and Paul lists the twelve apart from them.
+> I don't know. => F2 ;; say=I don't know whether the eyewitness I named was one of the five hundred.
+> Neither. It is Paul. He says he saw him last of all (1 Corinthians 15:8). => Q9C5
+# closed
+$ 1 Corinthians 15:5 | verse
+
+== Q8C16 | maker | Made
+When you say the maker made the world, what does made mean with no hands, no stuff and no time?
+> What people do when they make things, but with no limits. => Q8C17
+> I can't say. => HUB ;; say=I say a maker made the world, and I can't say what made means there.
+
+== Q8C17 | maker | A bigger person
+Is a maker with no hands, no stuff and no time a bigger person making a thing, or something you can't picture?
+> A bigger person. => HUB ;; say=The maker I mean is a person making a thing with every limit taken away.
+> Something I can't picture. => W5C
+
+== Q8C18 | word | What a person is
+Where did you learn what a person is, if not from people who are each a separate someone?
+> From people. => Q8C19
+> From God. => WG ;; say=I learned what a person is from God.
+
+== Q8C19 | word | Three in one
+When you say three persons and one God, is any part of what person means there something you learned from someone other than people?
+> No. I learned what a person is from people. => Q8C20
+> Yes. From God. => HUB ;; say=I say I learned what a person is, in three persons and one God, from God and not from people.
+
+== Q8C20 | word | Picture or sentence
+When you put three and one and person together, do you get a picture of something, or a sentence you can say?
+> A sentence I can say. => WG ;; say=I say God is three persons and one God, and it gives me a sentence and no picture.
+> Something I know and can't picture. => W5C
+> A mystery. => GBW1 ;; ret=WG
+# closed
+
+== Q8C21 | objection | Where it leads
+If a question leads you to doubt and the answer to it is true, is the question from the devil?
+> Yes. => BACK ;; say=A question that leads me to doubt is from the devil even when the answer is true.
+> No. => Q8C22
+
+== Q8C22 | objection | Somewhere false
+Which of these questions led you somewhere false?
+> I can't name one. => BACK ;; say=I say these questions are the devil talking, and I can't name one that led me somewhere false.
+> The one I am on. => BACK ;; say=I say the question I was on led me somewhere false.
+
+== Q8C23 | faith | A man who keeps the rules
+Does a man who keeps every rule for his wife's sake, and thinks God is a story, believe in God?
+> No. => HUB ;; say=Acting as if God is there is believing, and a man who keeps the rules and thinks God is a story does not believe.
+> Yes. => HUB ;; say=A man who keeps every rule and thinks God is a story believes in God.
+
+== Q8C24 | book | Before 1870
+Before 1870, could a Catholic in good standing say the Pope alone could not settle a question of faith?
+> Yes. => Q8C25 ;; say=Before 1870 a Catholic in good standing could say the Pope alone could not settle a question of faith.
+> No. => Q8C25 ;; say=I say before 1870 no Catholic in good standing could say the Pope alone could not settle a question of faith.
+> I don't know. => Q8C25 ;; say=I don't know if a Catholic in good standing could say before 1870 that the Pope alone could not settle a question of faith.
+# closed
+
+== Q8C25 | book | Who settled it
+If an 1870 council voted that the Pope can settle such questions alone, who settled the question of the Pope's own power?
+> The Pope and his council. => Q8C26
+> The Spirit, through them. => Q8C27
+
+== Q8C26 | book | Ruling on himself
+If a judge ruled on how much power that same judge has, would you trust the ruling in any other court?
+> No. => HUB ;; say=The question of the Pope's power was settled by the Pope's own council, and I would not trust that kind of ruling in any other court.
+> Yes. => HUB ;; say=I would trust a judge to rule on his own power in any court.
+
+== Q8C27 | book | Led by the Spirit
+How would a council led by the Spirit look different from a council that voted for its own leader's power?
+> I can't say. => HUB ;; say=I can't tell a council led by the Spirit from a council that voted for its leader's power.
+> It would be right. => HUB ;; say=I tell a council led by the Spirit from any other by whether it got the answer right.
+
+== Q8C28 | maker | A lamp on a chain
+When a lamp hangs from a chain, did you learn that the chain must hang from something by looking at chains, or by thinking?
+> By looking. Every chain I have seen hangs from something. => Q8C29
+> By thinking. => P6PN5 ;; say=I know a chain must hang from something by thinking, and not by looking at chains.
+
+== Q8C29 | maker | Hung from nothing
+Has any chain you have seen hung from something that hangs from nothing at all?
+> No. => WG ;; say=Every chain I have seen hangs from something that is held up itself, and I say the world's chain hangs from something held by nothing.
+> I have not seen it. I know it must. => P6PN5 ;; say=I have never seen a chain that hangs from nothing, and I say the world's chain does.
+
+== Q8C30 | trust | Grew or turned
+If free choice of religion was an error in 1864 and a right in 1965, did your Church's teaching grow or turn around?
+> It grew. => Q8C31
+> It turned around. => HUB ;; say=My Church turned around on whether people are free to choose their religion.
+
+== Q8C31 | trust | Turning around
+What would turning around look like, that this does not?
+> I can't say. => HUB ;; say=I say my Church's teaching on religious freedom grew, and I can't say what turning around would look like.
+> One is about God and one is about the state. => Q8C32
+
+== Q8C32 | trust | The state
+Did Popes before 1965 teach that the state may stop other religions from worshiping in public?
+> Yes. => HUB ;; say=Popes before 1965 taught that the state may stop other religions from worshiping in public, and my Church now teaches that it may not.
+> I don't know. => HUB ;; say=I say my Church's teaching on freedom only grew, and I don't know what it taught about the state before 1965.
+
+== Q8C33 | prayer | Lourdes
+Of the many millions of sick people who have gone to Lourdes since 1858, how many does your own Church count as healed by a miracle?
+> About seventy. => Q8C34
+> I don't know. => Q8C34 ;; say=I don't know how many of the millions who went to Lourdes sick my Church counts as healed.
+
+== Q8C34 | prayer | Seventy of millions
+If about seventy of many millions got well, how is that different from a place that heals no one, where a few always get well?
+> I can't say. => HUB ;; say=About seventy of the many millions who went to Lourdes sick got well, and I can't say how that differs from a place that heals no one.
+> Theirs were sudden and complete. => Q8C35
+
+== Q8C35 | prayer | A lost limb
+Was any one of those cures a lost arm or leg that grew back?
+> No. => HUB ;; say=None of the cures my Church counts at Lourdes was a lost arm or leg growing back.
+> I don't know. => HUB ;; say=I don't know if any Lourdes cure was a lost arm or leg growing back.
+
+== Q8C36 | book | A deeper reading
+Has any deeper reading ever told people a fact about the world before they found it?
+> No. It was seen there after. => Q8C37 ;; say=I say each age reads my book deeper, and every deeper reading came after people learned the thing.
+> Yes. => BG6
+
+== Q8C37 | book | Could not fit
+Is there anything people could learn that no reading of your book could fit?
+> No. => HUB ;; say=I say nothing people could ever learn would fail to fit some reading of my book.
+> Yes. => Q8C38
+
+== Q8C38 | book | What would it be
+What would it be?
+@input wouldtake | It would be
+> Done. => HUB ;; say=I say my book could not fit "{wouldtake}", if people learned it.
+> I can't name it. => HUB ;; say=I say something people could learn would not fit my book, and I can't name it.
+
+== Q8C40 | trust | What he sees
+How do you know what he sees, when he says he sees his own God?
+> I don't. => HUB ;; say=I don't know what a man of another religion sees when he looks inward and says he sees his own God.
+> He sees the One and names it wrong. => W6K4 ;; say=I say a man of another religion who looks inward sees the One and names it wrong.
+
+== Q8C41 | other | Both at once
+If one belief says the dead hear us and the opposite belief says nobody hears us, can both be true at once?
+> Yes. => KW00 ;; say=I say the dead can hear us and not hear us at once.
+> No. => KW00 ;; say=I said two opposite beliefs are both true, and I say the dead either hear us or do not.
+> I don't know. => KW00 ;; say=I said two opposite beliefs are both true, and I don't know how.
+# closed
+
+== Q8C42 | after | Happened or wanted
+How do you tell a thing that happened for you from a thing you wanted to happen?
+> I just know. => ZS1 ;; say=I tell what happened to me from what I wanted by just knowing.
+> I can't always. => ZS1 ;; say=I can't always tell what happened to me from what I wanted to happen.
+> By how it feels. => Q8C43
+# closed
+
+== Q8C43 | after | Wanted feels
+Does a thing you wanted to happen feel different when it comes?
+> Yes. => ZS1 ;; say=I say a thing I wanted feels different when it comes, and I can't say how.
+> No. => ZS1 ;; say=A thing I wanted feels the same as a thing that just happened.
+
+== Q8C44 | prayer | Heard or not
+If the god did not know until you asked, how can you tell one who did not hear from one who heard and did nothing?
+> By what happens after. => Q8C45
+> I can't. => E1 ;; say=I can't tell a god who did not hear me from a god who heard me and did nothing.
+> I don't know. => E1 ;; say=I don't know how to tell a god who did not hear me from one who heard and did nothing.
+# closed
+
+== Q8C45 | prayer | Luck after prayer
+If good luck after a prayer means the god heard, and bad luck means he had a reason, what would mean he did not hear?
+> Nothing. => E1 ;; say=Nothing that could happen after my prayer would mean the god did not hear it.
+> I can name something. => Q8C46
+
+== Q8C46 | prayer | Name it
+What would it be?
+@input hearno | It would mean the god did not hear if
+> Done. => Q8C47
+> I can't name it. => E1 ;; say=I said something could show the god did not hear, and I can't name it.
+
+== Q8C47 | prayer | Has it happened
+Has that ever happened to you, and did you still pray?
+> Yes. => E1 ;; say=What I said would show the god did not hear has happened to me, and I still pray.
+> No. => E1 ;; say=What I said would show the god did not hear has never happened to me.
+
+== Q8C48 | live | A cure
+Does a sick man's need for a cure make a cure?
+> No. => Q8C49
+> Yes. => HUB ;; say=A sick man's need for a cure makes a cure.
+
+== Q8C49 | live | How needing shows it
+How does needing it show that it is real?
+> It doesn't. => HUB ;; say=I said needing God for my way of life shows He is there, and I say needing something doesn't show it is real.
+> A need this strong must point to something. => Q8C50
+> Every hunger has something real that feeds it. => Q8C50
+# closed
+
+== Q8C50 | live | Other needs
+Does longing to fly, or to never grow old, show that people can?
+> No. => HUB ;; say=I said needing God for my way of life shows He is real, and I say needing to fly or to never grow old doesn't.
+> Yes. => HUB ;; say=People can fly and never grow old, because they long to.
+
+== Q8C51 | raised | How good
+If the reasons are His own, how do you know they are good reasons?
+> I trust Him. => C3 ;; say=God chose me and passed over others for reasons of His own, and I say they are good because I trust Him.
+> I don't know that they are. => C3 ;; say=God chose me and passed over others for reasons of His own, and I don't know that they are good.
+> He told me. => Q8C52
+# closed
+
+== Q8C52 | raised | Where He told you
+Where did He tell you?
+> In my book. => C3 ;; say=God chose me and passed over others for reasons of His own, and I say they are good because He told me in my book.
+> In my heart. => C3 ;; say=God chose me and passed over others for reasons of His own, and I say they are good because He told me in my heart.
+> Through my {leader}. => C3 ;; say=God chose me and passed over others for reasons of His own, and I say they are good because He told me through my {leader}.
+# closed
+
+== Q8D1 | felt | Apart from feelings
+How did you find out your book is true, apart from feelings that match it?
+> I can't say. => Q6B24 ;; say=I can't say how I know my book is true apart from feelings that match it.
+> Other reasons. => B0
+
+== Q8D2 | word | To be
+What does "to be is what He is" tell you about Him that "He is here" does not?
+> That He could not fail to be. => P6PN1 ;; say=I say to be is what God is, so He could not fail to be.
+> Nothing I can name. => WG ;; say=I say to be is what God is, and I can't say what that tells me beyond that He is.
+> That He gives being to everything else. => W7
+# closed
+
+== Q8D3 | felt | New hearts
+Do born again believers who say the Spirit told them the opposite of what He told you have new hearts too?
+> Yes. => AEND ;; say=Believers with new hearts say the Spirit told them opposite things.
+> No. => Q8D4 ;; say=I say only believers who agree with me have new hearts.
+
+== Q8D4 | felt | An old heart
+How would a believer with an old heart, who thinks he has a new one, find out?
+> He couldn't. => AEND ;; say=A believer who only thinks he has a new heart could never find out, and neither could I.
+> The Bible would show him. => SH3
+
+== Q8D5 | prayer | A sickbed
+If a healing is God's doing and a death is His plan, what could happen at a sickbed that you would not put down to God?
+> Nothing. => HUB ;; say=Whatever happens at a sickbed, I put it down to God.
+> A healing from another god. => Q8D6
+
+== Q8D6 | prayer | Another god's healing
+How would that healing look different from one of yours?
+> It wouldn't. => HUB ;; say=A healing from another god would look the same as one from mine.
+> I can't say. => HUB ;; say=I can't say how a healing from another god would look different from one of mine.
+
+== Q8D7 | rose | Others who joined
+Did enemies who joined other religions also say they saw a light, an angel, or a dream?
+> Yes. => HUB ;; say=Enemies who joined other religions also said they saw something, and I count only mine.
+> No. => Q8D8
+
+== Q8D8 | rose | Their story
+Have you read how people who fought another religion and then joined it tell their story?
+> No. => HUB ;; say=I say enemies who joined other religions saw nothing, and I have not read how they tell it.
+> Yes. => HUB ;; say=I have read how enemies who joined other religions tell it, and I say none of them saw anything.
+
+== Q8D9 | felt | The crowd
+When you call out a pain to a full church and one person stands, how many others in that crowd had a pain like it?
+> I don't know. => Q8D11 ;; say=When I call out a pain and one person stands, I don't know how many others in the crowd had one like it.
+> None. => Q8D10
+> Only the one who stood. => Q8D10
+# closed
+
+== Q8D10 | felt | Asking the crowd
+Did you ask everyone in the crowd?
+> No. => Q8D11 ;; say=I say nobody else in the crowd had that pain, and I never asked them.
+> Yes. => Q8D11
+
+== Q8D11 | felt | Nobody stood
+How many times did you call something out and nobody stood?
+> Many. => AM1 ;; say=Many times I called something out and nobody stood.
+> Never. => AM1 ;; say=I say nobody ever failed to stand when I called something out.
+> I don't count those. => AM1 ;; say=I count the times someone stood and not the times nobody did.
+# closed
+
+== Q8D12 | trust | Grace
+In 1607 the Pope let two orders of your Church keep opposite views on how grace works, so what settled it?
+> Nothing yet. => Q8D13 ;; say=My Church has left a fight over how grace works unsettled since 1607.
+> The Pope. He let both stand. => Q8D13
+
+== Q8D13 | trust | Four hundred years
+If a fight inside your Church can stay open for four hundred years, how did anyone in it know which side God was on?
+> They didn't. => Q8D14 ;; say=A fight inside my Church has stayed open for four hundred years, and nobody in it could know which side God was on.
+> The Church will settle it when the time comes. => Q8D14 ;; say=I say my Church settles disputes, and it has left one open for four hundred years.
+
+== Q8D14 | trust | The saints
+Were saints your Church honors wrong when they argued against its 1854 teaching that Mary was free of sin from her conception?
+> Yes. => HUB ;; say=Saints my Church honors taught against what it later declared, and they were wrong.
+> It was not settled yet, so they were free. => HUB ;; say=My Church let saints teach both sides for centuries, and I say it settles disputes.
+
+== Q8D15 | maker | Told apart
+If the comparison is made of words from this world, what in it tells God apart from a very great thing in this world?
+> Nothing in the words. => D3 ;; say=My comparison for God is made of words from this world, and nothing in it tells Him from a very great thing in the world.
+> That He gives everything its being. => W7
+
+== Q8D16 | word | Which world
+If one of the two worlds can't be, how did you find out which one, from inside a world that is here?
+> By thinking it through. => P6PN5
+> I can't say. => WG ;; say=I say a world with nothing behind it can't be, and I can't say how I found that out from inside this one.
+
+== Q8D17 | felt | Three years before
+Had a Pope declared those very words to the whole Church about three years before she said she heard them?
+> Yes. => Q8D18 ;; say=A Pope declared those very words to the whole Church about three years before she said she heard them.
+> I don't know. => Q8D18
+
+== Q8D18 | felt | In church
+Could a girl in a French parish have heard them in church in those three years?
+> Yes. => AEND ;; say=The words I say a girl was given by the Lady had been declared to the whole Church three years before.
+> No. => AEND ;; say=I say a girl in a French parish could not have heard words the whole Church had been given three years before.
+
+== Q8D19 | book | Told or saw
+Did those first writers see Christ give the Church that say, or were they told it by others in the Church?
+> They were told. => BEND ;; say=The first writers I name for the Church's say were told it by others in the Church.
+> Some knew the apostles. => Q8D20
+
+== Q8D20 | book | The bishop of Rome
+Did any writer who knew an apostle write that the bishop of Rome would rule the whole Church?
+> No. => BEND ;; say=No writer who knew an apostle wrote that the bishop of Rome would rule the whole Church.
+> Yes. => BEND ;; say=I say a writer who knew an apostle wrote that the bishop of Rome would rule the whole Church.
+> I don't know. => BEND ;; say=I don't know of a writer who knew an apostle and said the bishop of Rome would rule the whole Church.
+# closed
+
+== Q8D21 | objection | Who reads it
+Who today can read the inner meaning of a verse and not be wrong?
+> The Imam, and he is hidden. => GAU1
+> Any heart that is clean. => Q8D22
+> My teachers. => GAU1
+# closed
+
+== Q8D22 | objection | Two clean hearts
+When two clean hearts read the same verse two ways, which inside is the real one?
+> I can't say. => BACK ;; say=Clean hearts read the same verse two ways, and I can't say which inside is the real one.
+> Mine. => BACK ;; say=Two clean hearts read the same verse two ways, and I say the inside I read is the real one.
+> Both. => M5W6K6
+# closed
+
+== Q8D23 | trust | The first leaders
+Did the first leaders of your religion keep slaves?
+> Yes. => Q8D24
+> No. => HUB ;; say=I say the first leaders of my religion kept no slaves.
+> I don't know. => HUB ;; say=I say my religion's teaching never changed, and I don't know whether its first leaders kept slaves.
+# closed
+
+== Q8D24 | trust | Today
+If the teaching has never changed, may a believer keep a slave today?
+> Yes. => HUB ;; say=I say my religion's teaching never changed, and a believer may keep a slave today.
+> No. => HUB ;; say=I say my religion's teaching never changed, and its first leaders kept slaves that no believer may keep today.
+
+== Q8D25 | raised | Others who tested
+Do people raised in other religions also say they tested theirs by reason and kept it?
+> Yes. => Q8D26 ;; say=People in other religions say they tested their faith by reason and kept it, as I say I did.
+> No. => Q8D26 ;; say=I say only people in my religion test their faith by reason.
+
+== Q8D26 | raised | How many move
+Of everyone who tests their faith that way, how many end up in a religion other than the one they were raised in?
+> Few. => C3 ;; say=I say I tested my faith by my own reason, and nearly everyone who tests it that way keeps the one they were raised in.
+> I don't know. => C3 ;; say=I say I tested my faith by reason, and I don't know if testing that way ever moves anyone.
+
+== Q8D27 | word | What it says
+If it tells one person the universe is loving and another that God punishes, what is it saying?
+> Different things to each. => WR ;; say=I say the same signs tell one person there is a loving universe and another a punishing God.
+> The same thing. People mishear. => Q8D28
+> I don't know. => WR ;; say=I don't know what the signs say, since they say opposite things to different people.
+# closed
+
+== Q8D28 | word | Who misheard
+Who decides which person misheard?
+> I do. => WR ;; say=I decide who misheard the signs.
+> Nobody can. => WR ;; say=Nobody can decide who misheard the signs.
+
+== Q8D29 | prayer | A right offering
+If a wrong offering or a wrong god explains every no, what would a right offering and a right god look like that luck would not?
+> It would look the same. => HUB ;; say=If a wrong offering or a wrong god explains every no, a right one would look no different from luck.
+> A right one would work every time. => E2 ;; say=I say a right offering to the right god works every time.
+> I don't know. => HUB ;; say=I don't know how a right offering would look different from luck.
+# closed
+
+== Q8D30 | other | Which is wrong
+When what they came back sure of clashes with what you came back sure of, which of the two do you say is wrong?
+> Neither. => Q8D31
+> One of us. => KEND ;; say=Where what they saw clashes with what I saw, I say one of us is wrong.
+> I can't say. => KEND ;; say=I can't say which of us is wrong where what we saw clashes.
+# closed
+
+== Q8D31 | other | Both right
+How can two clashing things both be right?
+> I can't say. => KEND ;; say=I say two things that clash are both right, and I can't say how.
+> Each is true for the one who met it. => KEND ;; say=I say two clashing things are both right because each is true for the one who met it.
+
+== Q8D32 | why | Only one
+If you are right that there are many gods, is the one who says only one wrong about anything?
+> Yes. About the others. => Q8D33 ;; say=I say a believer who says only one god is wrong that there are no others.
+> No. => Q8D34 ;; say=I say a believer who says only one god is not wrong, and I say there are many gods.
+
+== Q8D33 | why | So sure
+How did he come to be so sure there are no others, if he met the same kind of god you did?
+> I can't say. => HUB ;; say=I can't say how he came to be sure there are no other gods when he met the same kind of god I did.
+> He was taught it. => HUB ;; say=I say he was taught that there are no other gods, and I say I met mine.
+
+== Q8D34 | why | One and many
+How can there be only one and many at once?
+> I can't say. => HUB ;; say=I say there is one god and many gods, and I can't say how.
+> It is a mystery. => M5OMY1
+
+== Q8D35 | prayer | Why ask
+Then why does asking matter?
+> It doesn't. => E1 ;; say=I say asking does not matter, because God finds another way.
+> It does. => E1 ;; say=I say asking matters, and I can't say what it changes.
+
+== Q8E1 | word | A body in a place
+Is there a person like that you could go and meet today?
+> No. => WG ;; say=I say God is a person with a body in a place, and nobody can go and meet Him.
+> Only in visions, like the first one. => GPR1 ;; ret=WG
+> After I die. => GDI1 ;; ret=WG
+# closed
+
+== Q8E2 | word | Lightning
+When people learned what makes lightning, where did the god who threw it go?
+> He was never there. => WR ;; say=People once put lightning down to a god, and he was never there, and I put what doctors can't explain down to God.
+> He still throws it. => WR ;; say=I say a god still throws the lightning, even though people know what makes it.
+
+== Q8E3 | book | Joining
+Do people in your church pray about another faith's book, get a yes, and leave?
+> Yes. => BEND ;; say=People of other faiths pray about my book and join us, and people of my faith pray about other books and leave.
+> No. => BEND ;; say=I say nobody in my church has ever prayed about another book, got a yes, and left.
+
+== M5ZH4 | after | Answered too
+Could a person with a made up god say he felt God answer him, the way you do?
+> Yes. => END ;; say=Someone with a made up god could say God answered him, the same as my lines say.
+> No. => END ;; say=I say nobody who prays to a made up god has ever felt answered.

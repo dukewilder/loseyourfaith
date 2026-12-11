@@ -1,0 +1,435 @@
+% Lanes for the believer who wins by agreeing. Each easy admission is followed one step, until agreeing costs something.
+
+== M5CH1 | faith | Choosing
+Can you choose, right now, to believe in a god someone made up this morning, and mean it?
+> No. => M5CH2
+> Yes. => M5CH1B
+
+== M5CH1B | faith | Tonight
+Then will you pray to that god tonight?
+> No. => M5CH2 ;; say=I say I can choose to believe in a god made up this morning, and I won't pray to it.
+> Yes. => HUB ;; say=I will pray tonight to a god someone made up this morning, because I chose to believe in it.
+
+== M5CH2 | faith | How you chose
+If you can't choose to believe in a made up god, how did you choose to believe in God?
+> I didn't. It came to me. => HUB ;; say=I can't choose to believe something, and my belief in God came to me without a choice.
+> I chose to act as if He is there. => M5CH3
+> I can't say. => HUB ;; say=I can't choose to believe in a made up god, and I can't say how I came to believe in God.
+# closed
+
+== M5CH3 | faith | Acting as if
+Is acting as if God is there the same as believing He is?
+> No. => HUB ;; say=I act as if God is there, and that is not the same as believing He is.
+> Yes. => Q8C23 ;; say=Acting as if God is there is the same as believing He is.
+
+== M5CHZ | after | Choosing
+Can you choose, right now, to believe in a god someone made up this morning, and mean it?
+> No. => M5CHZ2
+> Yes. => ZS2 ;; say=I say I can choose to believe in a god someone made up this morning.
+
+== M5CHZ2 | after | How you chose
+Then how did you choose to believe in God?
+> I didn't. It came to me. => ZS2 ;; say=I can't choose to believe something, and my belief in God came to me without a choice.
+> I can't say. => ZS2 ;; say=I can't choose to believe in a made up god, and I can't say how I came to believe in God.
+
+== M5OMY1 | objection | Mystery
+Is there any pair of clashing answers about God that you would call nonsense, and not mystery?
+> Yes. => M5OMY2
+> No. => M5OMY3
+
+== M5OMY2 | objection | Telling them apart
+What tells nonsense from mystery, when both say two things that can't both be true?
+> I can't say. => BACK ;; say=I can't tell a mystery about God from nonsense.
+> Whether my religion teaches it. => BACK ;; say=A clash is a mystery when my religion teaches it and nonsense when another religion does.
+> I just know. => BACK ;; say=I tell mystery from nonsense because I just know.
+> A mystery never says two things that clash. It is one in one way and three in another. => Q8A20
+# closed
+
+== M5OMY3 | objection | A stranger's god
+If a stranger told you his god is round and square at once, would you call that a mystery?
+> Yes. => BACK ;; say=A god that is round and square at once is a mystery, not nonsense.
+> No. => BACK ;; say=I call a clash in a stranger's god nonsense, and a clash in mine a mystery.
+
+== M5ZH1 | after | A made up god
+Could a person say every line you saved while knowing their god was only made up?
+> Yes. => M5ZH2 ;; say=Someone who knew their god was made up could say every line I saved.
+> No. => M5ZH3
+
+== M5ZH2 | after | What yours have
+Then what do your lines have that theirs would not?
+> Nothing. => END ;; say=My lines have nothing that the same lines about a made up god would not have.
+> They are about the real God. => END ;; say=My lines and the lines of someone with a made up god are the same, and I say mine are about the real God.
+> I can't say. => END ;; say=I can't say what my lines have that the same lines about a made up god would lack.
+# closed
+
+== M5ZH3 | after | Which line
+Which of your lines could they not say?
+> I can't point to one. => END ;; say=I say someone with a made up god could not say my lines, and I can't point to one.
+> The ones about God answering me. => M5ZH4
+> The ones about things anyone can check in history. => Q9C33
+# closed
+
+== M5WG2 | word | You yourself
+Would anything be missing that you yourself could tell?
+> No. => M5WG3
+> Yes. God. => WT0
+
+== M5WG3 | word | Still saying it
+If everything you mean by God were gone and you could not tell, would you go on saying God is there?
+> Yes. => WR ;; say=If everything I mean by God were gone, I would go on saying God is there.
+> No. => WR ;; say=I would stop saying God is there if everything I mean by God were gone, though I could not tell it was gone.
+
+== M5WT0B | word | Could you tell
+Could you tell?
+> No. => M5WT0C
+> Yes. => WT1
+
+== M5WT0C | word | Just as happy
+If He were missing and you could not tell, would you be just as happy?
+> Yes. => WR ;; say=If God were missing, I could not tell, and I would be just as happy.
+> No. => WR ;; say=If God were missing I could never tell, and I say I would be less happy.
+
+== M5WQ4 | after | Standing on nothing
+If none of those lines is your reason, could a belief in anything at all stand the same way?
+> Yes. => Z0 ;; say=A belief in anything at all could stand on what my belief stands on.
+> No. => M5WQ5
+
+== M5WQ5 | after | What makes it yours
+What makes yours different, if none of those lines is the reason?
+> I can't say. => Z0 ;; say=I can't say what makes my belief different from a belief in anything at all.
+> God holds it up. => Z0 ;; say=I say God holds my belief up, and I could not name another reason.
+> I have met the gods in my rites for years. => Q8B56 ;; show=pag
+# closed
+
+== M5ZW2 | after | Doing in your week
+Then what is your belief in God doing in your week?
+> Nothing. => Z1 ;; say=My belief in God does nothing in my week that would not happen without it.
+> Making it deeper. => M5ZW3
+
+== M5ZW3 | after | Just as deep
+Would your week be just as deep if you were wrong?
+> Yes. => Z1 ;; say=My week would be just as deep if I were wrong about God.
+> No. => Z1 ;; say=Nothing in my week would change if I were wrong about God, and I say it would be less deep.
+
+== M5Z1J | after | In you
+Then what is the difference, in you, between believing in God and believing in nothing?
+> None. => ZS1 ;; say=Believing in God and believing in nothing would be the same in me.
+> Love. => M5Z1K
+> I can't say. => ZS1 ;; say=I can't say how believing in God differs, in me, from believing in nothing.
+# closed
+
+== M5Z1K | after | A made up god
+Could someone love a god that people made up, never knowing it, as much as you love yours?
+> Yes. => ZS1 ;; say=Someone could love a made up god without knowing it, as much as I love mine.
+> No. => ZS1 ;; say=I say nobody who loved a made up god without knowing it could love it as much as I love mine.
+
+== M5Z1I | after | Finding out
+If strong faith holds up false religions too, and nothing could count against yours, how would you find out if yours is false?
+> I couldn't. => ZS1 ;; say=If my faith were false, I could never find out.
+> God would show me. => ZS1 ;; say=I say God would show me if my faith were false, and I said nothing could count against it.
+
+== M5ZS1S | after | Sure or hope
+Is what you believe about God something you are sure of, or something you hope?
+> Something I hope. => M5ZS1T
+> Something I am sure of. => ZS2 ;; say=I am sure of God, and I am more sure of the sun.
+> Something I choose. => M5CHZ
+# closed
+
+== M5ZS1T | after | What you tell children
+Do you tell children that God is there, or that you hope He is?
+> That He is there. => ZS2 ;; say=I only hope God is there, and I tell children He is.
+> That I hope He is. => ZS2 ;; say=I only hope God is there, and that is what I tell children.
+
+== M5HR2 | why | Why you believe
+Then were those reasons ever why you believe?
+> No. => M5HR3
+> Yes. => W0 ;; say=My reasons are why I believe.
+> Yes, and I would still believe without them. => W0 ;; say=My reasons are why I believe, and I would still believe without them.
+# closed
+
+== M5HR3 | why | What is
+Then what is?
+> I choose to. => M5CH1
+> God holds me. => M5HR4
+> I can't say. => W0 ;; say=My reasons were never why I believe, and I can't say what is.
+> The covenant my fathers made binds me. => Q8B25 ;; show=jew
+# closed
+
+== M5HR4 | why | Held
+How could you tell God holding you from a habit holding you?
+> I can't. => W0 ;; say=I can't tell God holding me from a habit holding me.
+> I just know. => W0 ;; say=I tell God holding me from a habit holding me because I just know.
+> By what my life has turned into over many years. => P8KD1 ;; say=I tell God holding me from a habit holding me by what my life has turned into over many years.
+# closed
+
+== M5XB4B | why | Fine for God
+What makes it fine to take "both are right" about God, when you won't take it about your body?
+> Nothing about God can be checked. => M5XB4C
+> God is a mystery. => HUB ;; say=I won't take "both are right" about my body, and I take it about God because He is a mystery.
+> It isn't fine. => XB1 ;; say=I would not take "both are right" from two doctors, and I won't take it about God.
+# closed
+
+== M5XB4C | why | Nobody can check
+Then do you say both are right about something nobody can check?
+> Yes. => HUB ;; say=I say both religions are right about God, and nobody can check either one.
+> No. => XB2
+
+== M5XBU1 | why | The point they clash
+When {clash}, which view sees God right?
+> Mine. => XB2
+> Neither fully. => M5XBU2
+> Both. => XB4
+>? They see one truth two ways. => XB5
+# closed
+
+== M5XBU2 | why | Wrong on that point
+Then on that point, could your faith be the one that is wrong?
+> Yes. => M5XBU3
+> No. => XB2
+
+== M5XBU3 | why | Worship anyway
+Do you still pray and worship as your faith teaches on that point?
+> Yes. => HUB ;; say=My faith could be wrong where my religion and another clash, and I still worship as it teaches.
+> No. => HUB ;; say=I no longer worship as my faith teaches where my religion and another clash.
+
+== M5W6K5 | word | A son or none
+When one person meets a God who has a son, and another meets a God who has none, did the same God tell them both?
+> Yes. => M5W6K6
+> One heard Him wrong. => W6K4
+
+== M5W6K6 | word | Something false
+Then did He tell one of them something false?
+> Yes. => WG ;; say=The God I meet tells some people false things about Himself.
+> No. => WG ;; say=I say God told one person He has a son and another He has none, and neither was false.
+
+== M5W6KH | word | Honey
+Can a stranger taste the same honey and tell you it is sweet?
+> Yes. => M5W6KH2
+> No. => WG ;; say=Nobody else can taste the honey I tasted.
+
+== M5W6KH2 | word | The same God
+Can a stranger taste the God you tasted and tell you what He is like, the same as you?
+> No. => W6K3 ;; say=Anyone can taste my honey and agree with me, and nobody can taste my God and agree.
+> Yes. => W6K3
+
+== M5W3N | word | What is left
+If He is none of the things from this world that you make bigger, what is left when you think of Him?
+> Nothing I can say. => M5W3P
+> A feeling. => W6C
+# closed
+
+== M5W3P | word | What you pray to
+When you pray, do you pray to the bigger things from this world, or to what is left, which you can't say?
+> The bigger things. => W4 ;; say=I pray to things from this world made bigger, and I say God is none of them.
+> What is left. => W4 ;; say=I pray to something I can't say anything about.
+> I can't tell. => W4 ;; say=I can't tell whether I pray to bigger things from this world or to nothing I can say.
+# closed
+
+== M5Z6Z4 | word | A zog
+If a man prayed daily to a zog and could tell you nothing about it, does he pray to something, or to a sound?
+> To a sound. => M5Z6Z5
+> To something. => M5Z6Z6
+
+== M5Z6Z5 | word | Yours and the zog
+What can you say about your God that he could not say about his zog?
+> Nothing. => WG ;; say=Everything I can say about my God, someone could say about a zog.
+> That He is real. => WG ;; say=I can say my God is real, and someone could say that about a zog.
+> He made the world and hears me. => WG ;; say=I say my God made the world and hears me, and someone could say the same about a zog.
+# closed
+
+== M5Z6Z6 | word | Something
+What is the something, if he can't say anything about it?
+> I can't say. => WG ;; say=Someone praying to a zog prays to something, and I can't say what.
+> Something real. => WG ;; say=A zog nobody can say anything about is something real.
+
+== M5WN4 | word | Real or none
+If real adds nothing you can say, could you tell a real God from no God at all?
+> No. => WG ;; say=I say God is real, and I could not tell a real God from no God at all.
+> Yes. I would feel it. => GJK1 ;; ret=WG
+
+== M5XK2 | faith | The same joy
+If a man whose faith is in something false feels the same joy and depth you feel, what does your faith have that his lacks?
+> Nothing I can name. => M5XK3 ;; say=A man whose faith is in something false can feel all the joy and depth I feel.
+> Mine is in the true God. => M5XK4
+
+== M5XK3 | faith | Just as gladly
+Would you leap just as gladly if yours were the false one?
+> Yes. => HUB ;; say=I would leap just as gladly into a false faith.
+> No. => HUB ;; say=I say I would not leap as gladly if mine were false, and I leap before I know whether it is.
+
+== M5XK4 | faith | How you know
+How would you know yours is in the true God, when his feels the same from inside?
+> I can't. => HUB ;; say=My faith feels the same as faith in something false, and I can't tell which mine is.
+> God would show me. => HUB ;; say=I say God would show me if my faith were false, and false faith feels the same from inside.
+
+== M5XM3 | faith | Who hears
+If people made it up, who hears you when you pray?
+> Nobody. I would pray anyway. => HUB ;; say=I would pray to a God that people made up, knowing nobody hears me.
+> God, still. => M5XM4
+
+== M5XM4 | faith | A made up God
+Can a God that people made up hear anyone?
+> No. => HUB ;; say=I would keep praying to a God that people made up, and a made up God hears nobody.
+> Yes. => HUB ;; say=A God that people made up can hear prayers.
+
+== M5NM2C | need | A reason to believe
+Then what is your reason to believe it, apart from wanting it?
+> I choose to believe. => M5CH1
+> I have other reasons. => HUB ;; say=I say comfort is only a reason to want God, and I have other reasons I have not named.
+> I don't have one. => NM2H ;; say=I want God for comfort, and I have no other reason to believe He is there.
+> I just know. => GJK1 ;; ret=HUB
+# closed
+
+== M5OVL1 | objection | Love
+When you say someone loves you, is there a person a stranger could meet?
+> Yes. => M5OVL2
+> No. => BACK ;; say=I say love is real, and there is no person a stranger could meet who loves me.
+
+== M5OVL2 | objection | Like which
+Is God like the love, a thing in you, or like the person, someone a stranger could meet?
+> Like the love, a thing in me. => BACK ;; say=I say God is like love, a thing in me and not a person anyone could meet.
+> Like the person. => M5OVL3
+> Neither. => BACK ;; say=God is neither like love nor like a person, and I can't say what He is like.
+# closed
+
+== M5OVL3 | objection | Meeting Him
+Can a stranger meet Him the way he meets the person who loves you?
+> No. => BACK ;; say=God is like a person no stranger can ever meet.
+> Yes. => BACK ;; say=I say a stranger can meet God the way he meets a person.
+
+== M5X7B | faith | Never finding out
+Then if your religion were false, would you be just as happy, and never find out?
+> Yes. => HUB ;; say=If my religion were false, I would be just as happy and never find out.
+> No. => HUB ;; say=My faith would feel the same if my religion were false, and I say I would be less happy.
+
+== M5X6B | faith | The false kind
+Then could yours be the false kind?
+> Yes. => X7 ;; say=Nobody can tell real faith from false faith, and mine could be the false kind.
+> No. => HUB ;; say=Nobody can tell real faith from false faith, and I say mine can't be the false kind.
+
+== M5X2B | faith | A scale
+Would you weigh a child's medicine on a scale that could only be checked against itself?
+> No. => M5X2C
+> Yes. => HUB ;; say=I would weigh a child's medicine on a scale that can only check itself.
+
+== M5X2C | faith | The one thing
+What makes your faith the one thing you trust that way?
+> It is about God, not medicine. => HUB ;; say=I trust my faith in a way I would never trust a scale for medicine, because it is about God.
+> I can't say. => HUB ;; say=I can't say why my faith is the one thing I trust to check itself.
+
+== M5NV3 | need | A pen pal
+If a girl loved a pen pal for years and he turned out to be made up, was her love a reason he was real?
+> No. => M5NV4
+> Yes. => HUB ;; say=Loving someone makes him real, even a pen pal who was made up.
+
+== M5NV4 | need | Loving first
+Then what does loving God first tell you about whether He is real?
+> Nothing. => HUB ;; say=I love God first, and I say that tells me nothing about whether He is real.
+> I can't say. => HUB ;; say=I can't say what loving God first tells me about whether He is real.
+> It helps me see that He is real. => HUB ;; say=I say loving God first helps me see that He is real, and I said a girl's love for a pen pal did not make him real.
+# closed
+
+== M5XL1 | faith | A surgeon
+Would you leap past reason to pick a surgeon for your child?
+> No. => M5XL2
+> Yes. => HUB ;; say=I would pick my child's surgeon by a leap past reason.
+
+== M5XL2 | faith | The one place
+What makes God the one place where leaping past reason is good?
+> God is beyond reason. => GRL1 ;; ret=HUB
+> I can't say. => HUB ;; say=I can't say why God is the one place I leap past reason.
+
+== M5S0N | why | A child's word
+If a child had a reason he could not put in words for why his made up word is holy, would you call his word holy?
+> No. => M5S0P
+> Yes. => HUB ;; say=A child's made up word is holy if he has a reason he can't put in words.
+
+== M5S0P | why | Your reason and his
+What makes your reason you can't put in words different from his?
+> I can't say. => HUB ;; say=I can't say how my reason I can't put in words differs from a child's.
+> Mine is about God. => HUB ;; say=My reason I can't put in words is about God, and so is a child's.
+
+== M5W0P | word | Holy or empty
+When a person says a word and can't say what he means by it, how do you tell a holy word from an empty one?
+> I can't. => W4 ;; say=I can't say what I mean by God, and I can't tell a holy word from an empty one.
+> A holy word feels holy. => W4 ;; say=I tell a holy word from an empty one by how it feels.
+
+== M5W5P2 | word | Hates you
+Then is it wrong to say God hates you?
+> Yes. => M5W5P3
+> No. => W6 ;; say=It is not wrong to say God hates me.
+
+== M5W5P3 | word | What makes it wrong
+What makes that wrong, when nothing said about Him is wrong?
+> I can't say. => W6 ;; say=I say nothing said of God is wrong, and I say it is wrong to say He hates me.
+> It is a mystery. => W6 ;; say=Nothing said of God is wrong, and saying He hates me is wrong, and I call that a mystery.
+
+== M5WS3C | word | When the choosing happens
+When someone with no before and no after chooses, when does the choosing happen?
+> I can't say. => WS4 ;; say=I say someone with no time can choose, and I can't say when the choosing happens.
+> It is a mystery. => WS4 ;; say=I say someone with no time can choose, and I call the when of it a mystery.
+
+== M5OM5 | objection | Mystery on demand
+If His ways are a mystery, how do you know His rules about money, sex, and food?
+> My holy book. => M5OM5B
+> I don't. => BACK ;; say=God's ways are a mystery, and I don't know how I know His rules about money, sex, and food.
+> Some of His ways are clear. => M5OM5B
+# closed
+
+== M5OM5B | objection | Clear when you need it
+Why are His ways a mystery when the question is hard, and clear when you need a rule?
+> I can't say. => BACK ;; say=God is a mystery when the question is hard and clear when I need a rule, and I can't say why.
+> That is how He chose to speak. => BACK ;; say=God is a mystery when the question is hard and clear when I need a rule, and I say that is how He chose to speak.
+
+== M5AS6C | felt | Who added love
+If people added the details, did people add that God is love?
+> Yes. => M5AS6D
+> No. God showed me that. => M5AS6E
+
+== M5AS6D | felt | What is left
+With every detail people added taken away, what is left that you pray to?
+> A feeling. => AEND ;; say=With what people added taken away, what I pray to is a feeling.
+> I can't say. => AEND ;; say=With what people added taken away, I can't say what I pray to.
+
+== M5AS6E | felt | How He showed you
+How did He show you, other than by the feeling?
+> Only by the feeling. => AEND ;; say=God showed me He is love only by a feeling.
+> Through my holy book. => B0
+
+== M5AS9C | felt | A crowd
+When a crowd in a stadium, or at a march for a cause you dislike, feels lifted and at one with something greater, is that God?
+> No. => M5AS9D
+> Yes. => AEND ;; say=A crowd that feels lifted and at one with something greater, in a stadium or at a march for a cause I dislike, is feeling God.
+
+== M5AS9D | felt | Telling them apart
+How do you tell your feeling of God from theirs, when both feel the same from inside?
+> I can't. => AEND ;; say=I can't tell my feeling of God from the lift a crowd feels together.
+> By what each leads to. => P8KD1 ;; say=I tell my feeling of God from a crowd's lift by what each leads to, not by the feeling.
+
+== M5BL5 | book | Something new
+When did the God you hear in the Bible last tell you something you did not already think was good?
+> Never. => BEND ;; say=The God I hear in the Bible never tells me anything I did not already think was good.
+> He has. => M5BL6
+
+== M5BL6 | book | Kept or set aside
+Did you keep that part, or set it aside as the words of men?
+> I set it aside. => BEND ;; say=When the God of the Bible tells me something I don't think is good, I call it the words of men.
+> I kept it. => BEND ;; say=I kept a part of the Bible that I did not think was good.
+
+== M5OLG2 | objection | Heard and not heard
+Then are your prayers heard and not heard at once?
+> Yes. => M5OLG3
+> No. They are heard. => BACK ;; say=I say God is real and not real at once, and I say my prayers are heard and not unheard.
+
+== M5OLG3 | objection | True and false
+Then is your faith true and false at once?
+> Yes. => BACK ;; say=My faith is true and false at once.
+> No. => BACK ;; say=God can be real and not real at once, and my faith can't be true and false at once.
+
+== M5WL5 | word | Your God made it
+Then did your God make the world?
+> Yes. => WL2 ;; say=My God made the world, and I said the one who made the world and sees everything is not mine.
+> No. => Q1A9 ;; say=I say my God did not make the world, and I never said who did.
+> I don't know. => Q1A9 ;; say=I don't know if my God made the world.
+# closed
+

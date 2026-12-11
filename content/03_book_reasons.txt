@@ -1,0 +1,794 @@
+== B0 | book | Which book
+Which book?
+@seen BEND
+> The Bible. => B1
+> The Quran. => BG1 ;; set bk=the Quran
+> The Book of Mormon. => BG1 ;; set bk=the Book of Mormon
+> The Torah, or the Hebrew Bible. => BG1 ;; set bk=the Torah
+> The Vedas, the Gita, or another Hindu book. => BG1 ;; set bk=your holy book
+> The Bible, put into my language by my own teachers. => P9JW3 ;; show=jw
+>? Another. => BG1 ;; set bk=your book
+# closed
+
+== B1 | book | How you know
+How do you know the Bible is from God?
+~ What else shows that the Bible is from God?
+> It says it is. => BC1 ;; set b1=1 ;; hide=b1
+> Its prophecies came true. => BP1 ;; set b2=1 ;; hide=b2
+> It has no mistakes. => BE1 ;; set b3=1 ;; hide=b3
+> It teaches what is good. => BM1 ;; set b4=1 ;; hide=b4
+> My church says so. => BH1 ;; set b5=1 ;; hide=b5
+> I feel it when I read. => BB1 ;; set b6=1 ;; hide=b6
+> I don't. => BEND ;; say=I don't know that the Bible is from God.
+>? Another reason. => BG3 ;; set bk=the Bible
+
+== BC1 | book | It says so
+[[m:book]]
+> No. => BC2
+> Yes. => BC3
+
+== BC2 | book | Saying so
+If a book saying it is from God doesn't make it so, how do you know yours is?
+~ How do you know your book is from God, if saying so proves nothing?
+> Because it says so. => BC4
+> For another reason. => BG3 ;; say=A book saying it is from God does not make it so.
+
+== BC4 | book | Only yours
+If saying so did not make that other book true, does it make only yours true?
+> No. Saying so proves nothing. => BG3 ;; say=I said my holy book is true because it says so. Then I said a book saying so proves nothing.
+> Yes. Only mine. => Q6C20 ;; say=I say my book saying so makes it true and another book saying so does not.
+
+== BC3 | book | Then theirs is true
+When {rbook} says yours is wrong, is yours false?
+> No. => BG3 ;; say=I say my book is not false, even though another book says it is.
+> Yes. => BEND ;; say=My holy book is false.
+
+== BP1 | book | A prophecy
+Which prophet said he would be called a Nazarene, as Matthew 2:23 says the prophets did?
+> I don't know. => BP2
+> Isaiah, or one of the others. => BP2
+> None. It isn't there. => BP3
+> It is a play on a Hebrew word in Isaiah. => BP1B
+> He says prophets, plural. He sums up what many said. => Q6A36
+> Matthew is not my book. Mine has other prophecies. => Q8B31 ;; show=jew
+# closed
+$ Matthew 2:23 | verse
+
+== BP2 | book | It isn't there
+Will you check whether any book of the Old Testament has that line?
+> I'll check. => BP3
+> I don't need to. => BP4
+
+== BP3 | book | The others
+If one fulfilled prophecy points to a line that isn't there, how many of the others have you checked yourself?
+> None. => B1 ;; say=I have checked none of the other prophecies myself.
+> Some. => BP5
+
+== BP4 | book | Why not check
+Why not?
+> I trust the book. => BC1 ;; say=I won't check my book, because I trust my book.
+> I'm afraid to. => B1 ;; say=I'm afraid to check my own holy book.
+> I will, later. => B1 ;; say=I have not checked the prophecy yet.
+# closed
+
+== BP5 | book | Your best one
+Which prophecy do you trust most?
+@input proph | The one I trust most is
+> Done. => BP6
+> I can't name one. => B1 ;; say=I say the prophecies came true, and I can't name one I trust.
+
+== BP6 | book | Who told you
+Who told you that what you wrote, "{proph}", was written before the thing happened?
+> My church. => BH1
+> The Bible itself. => BC1 ;; say=I know the prophecy is old because the book says so.
+> Scholars. => BP7
+# closed
+$ Wikipedia, Great Isaiah Scroll | checked
+
+== BP7 | book | The other side
+Have you read what scholars outside your religion say about when it was written?
+> No. => B1 ;; say=I have not read what scholars outside my religion say about when it was written.
+> Yes. => BP8
+
+== BE1 | book | Two fathers
+Which is right about Joseph's father, Matthew 1:16, which says Jacob, or Luke 3:23, which says Heli?
+> Matthew. => BE2
+> Luke. => BE2
+> Both are right. => BE3
+> I would have to look it up. => BE6
+> Matthew and Luke are not my book. => Q8B29 ;; show=jew
+# closed
+$ Matthew 1:16; Luke 3:23 | verse
+
+== BE2 | book | A wrong line
+If one of them is wrong, can a book with a wrong line in it come from a God who makes no mistakes?
+> No. => BE5 ;; say=The Bible has a wrong line in it, so it did not all come from a perfect God.
+> Yes. => BE5 ;; say=The Bible has a wrong line in it, and I still say all of it came from a perfect God.
+
+== BE3 | book | Both right
+How can both verses name Joseph's father, when one says Jacob and the other says Heli?
+> One list is Mary's family. => BE4
+>? I don't know. => B1 ;; say=The Bible gives Joseph two fathers, and I can't explain it.
+
+== BE4 | book | What Luke says
+Does Luke 3:23 say anywhere that the list is Mary's?
+> No. Luke doesn't say that. => BE4B
+> Yes. => BE6
+$ Luke 3:23 | verse
+
+== BE4B | book | The fix
+Would you accept a fix like that, made to fit two lists together, for a mistake in {rbook}?
+> No. => B1 ;; say=I would not accept a fix like that for a mistake in {rbook}.
+> Yes. => Q10A5 ;; say=I would accept a fix {rbook} never gives to make two of its lists fit.
+
+== BE5 | book | Sorting the lines
+If some lines are wrong, how do you tell the right ones from the wrong ones?
+> I use my own judgment. => BEND ;; say=I say the Bible is from God, and I use my own judgment to decide which parts of it are true.
+> My teachers tell me. => U0
+> I can't. => BEND ;; say=I can't tell which parts of the Bible are true.
+# closed
+
+== BE6 | book | Both lists
+If Matthew and Luke give different fathers for Joseph, can both lists be true as written?
+> Yes. => B1 ;; say=Matthew and Luke give Joseph different fathers, and I say both lists are true as written.
+> No. => BE2
+$ Matthew 1:16, Luke 3:23 | verse
+
+== BE7 | book | Why not
+Why not?
+> It wouldn't change my mind. => BEND ;; say=Reading that part would not change my mind.
+> I'm afraid of what I'd find. => BEND ;; say=I am afraid of what I would find in that part.
+> I haven't made time. => BEND ;; say=I believe my book, and I have not made time to read the part about owning people.
+# closed
+
+== BM1 | book | Slaves
+Is it good that Leviticus 25:44-46 lets you buy slaves from other nations and keep them for life?
+> No. => BM2
+> Yes. => BM5
+> That was for another time. => BM3
+> Good by what standard? Without God nothing is wrong. => P6EV3
+# closed
+$ Leviticus 25:44-46 | verse
+
+== BM2 | book | How you knew
+How do you know owning people is wrong, when the book allows it?
+~ How do you know owning people is wrong, when the book allows it?
+> I just know it's wrong. => BEND ;; say=I just know that owning people is wrong, though my book allows it.
+> Jesus changed it. => BM4 ;; set bm4=1 ;; hide=bm4
+> I can't say how I knew. => BEND ;; say=I know owning people is wrong, and I can't say how I know when my book allows it.
+> By reason and conscience, which God gave. => BE10 ;; say=I know owning people is wrong by my own reason, and my book allowed it.
+# closed
+
+== BM3 | book | Another time
+Was owning people right back then?
+> No. => BM2
+> Yes. => BM5
+
+== BM4 | book | The New Testament
+Does the New Testament, which tells slaves to obey their masters (Ephesians 6:5), ever tell masters to set them free?
+> No. => BM2
+> I think so. => BM4B
+> It tells them both to treat each other as brothers. => Q4D5
+$ Ephesians 6:5 | verse
+# closed
+
+== BM4B | book | Which verse
+Which verse?
+> I don't know. => BEND ;; say=I say the Bible ends slavery somewhere, and I can't say where.
+> Philemon, or 1 Timothy. => BM4C
+> I'll look. => BEND ;; say=I will look for the verse that tells masters to set slaves free.
+# closed
+
+== BM4C | book | Do not own people
+Besides Paul asking Philemon to take one runaway back as a brother, does any verse say "do not own people"?
+> No. => BM2 ;; say=No verse in the Bible says "do not own people."
+> I'll look. => BEND ;; say=I can't name a verse that says "do not own people."
+> Yes. 1 Timothy 1:10 condemns slave traders. => Q1A3
+$ Philemon 15-16 | verse
+# closed
+
+== BM5 | book | If it were you
+Would it be good if it were done to you and your children?
+> No. => BM2
+> Yes. => BEND ;; say=It would be good if someone bought me and my children and kept us for life.
+
+== BH1 | book | The church
+How does your church know the book is from God?
+> From the book. => BH2 ;; say=I say my church knows the book is from God because the book says so.
+> God guides the church. => BH3
+> Christ founded the Church and gave it His say. => BH5
+> Early church councils chose the books. => BH7
+> It keeps what was handed down from the apostles. => TR1
+>? I don't know. => BEND ;; say=I trust my church about the Bible, and I don't know how my church knows.
+
+== BH2 | book | And the book
+And how do you know the book is true?
+> My church says so. => BH4 ;; say=I say my book is true because my church says so.
+> Another reason. => B1
+> I read them first as plain history, like any old book. => Q6A62
+# closed
+
+== BH4 | book | Where it starts
+If your church and your book stand on each other, have you checked either one without leaning on the other?
+> No. => BEND ;; say=I have not checked my church or my book without leaning on the other.
+> I take both on faith. => X0 ;; wall=nothing ;; say=My church and my book stand on each other, and I take both on faith.
+> Yes. I checked the book for myself. => Q4D3
+# closed
+
+== BH3 | book | Guided
+How do you know God guides it?
+> The church says so. => BH4
+> The book says so. => BH2
+> I feel it. => AM1 ;; wall=felt
+> The Church settles it. Christ left it for that. => Q8B32 ;; show=cath
+> The Church settles disputes, even the one about who settles them. => Q8C24 ;; show=cath
+# closed
+
+== BG1 | book | Any holy book
+Does {bk} say that it is the truth?
+@seen BEND
+> Yes. => BG2
+> No. => BG3
+
+== BG2 | book | The others say it too
+Are all the other holy books that say the same about themselves true?
+> No. => BG3 ;; say=Other holy books say they are the truth too, and I say they are not all true.
+> Yes. => XB1 ;; say=I say all the other holy books that say they are the truth are true.
+> Other paths reach God. They do not all say theirs is the only one. => XB1 ;; say=My holy book says it is the truth, and I say other paths reach the same God.
+> He sent the first one. People changed it. => Q6A74
+> Their books say mine is His words. Mine says nothing of theirs. => Q8A3 ;; show=jew ;; say=I say the other books vouch for mine, and mine says nothing of theirs.
+# closed
+
+== BG3 | book | What shows it
+Then what shows that your book is true?
+~ What else shows that it is true?
+> Nobody could write a book like it. => BG4 ;; set g1=1 ;; hide=g1
+> It has no mistakes. => BG5 ;; set g2=1 ;; hide=g2
+> It knew things before science did. => BG6 ;; set g3=1 ;; hide=g3
+> I feel it when I read. => AM1 ;; wall=felt ;; set g4=1 ;; hide=g4
+> Nothing I can name. => BEND ;; say=I can't name what shows my holy book is from God.
+> No person wrote it. It was heard. => BGV1 ;; set g14=1 ;; hide=g14 ;; show=hin
+> It is the living Guru. => GG1 ;; show=sik
+> Its inner meaning opens to a clean heart, and the Imams carry it. => Q8C5 ;; set g15=1 ;; hide=g15 ;; show=isl
+> A farm boy with little schooling dictated it in weeks. => Q9A40 ;; show=lds ;; set g16=1 ;; hide=g16
+> Krishna said it himself to a man, and a named sage wrote it down. => Q9B10 ;; set g16=1 ;; hide=g16 ;; show=hin
+>? Something else. => Q6A37 ;; set g0=1 ;; hide=g0
+$ Wikipedia, Guru Granth Sahib | checked
+
+== BG4 | book | Who judges
+Had the people who judged that it can't be matched already made up their minds before they judged?
+> Yes. => BG3 ;; say=The people who say no one could write my book already believe it.
+> Anyone can see it. => BG4B
+> No one today has written a book like it. => Q6D19
+>? No. Its enemies judged it. => BG4P
+
+== BG4P | book | The poets
+Do we know what those opponents said from their own writings, or from writers who believed in the book?
+> From writers who believed. => BG3 ;; say=I know its opponents could not match my book from writers who believed in it.
+> From their own writings. => BG4P2
+
+== BG4P2 | book | Read them
+Have you read them?
+> No. => BG3 ;; say=I say its opponents' own writings admit they could not match my book, and I have not read them.
+> Yes. => BG3
+
+== BG4B | book | Reading theirs
+Have you read {rbook} to compare?
+> No. => BG3 ;; say=I say anyone can see my book is unmatched, and I have not read {rbook} to compare.
+> Yes. => BG4C
+
+== BG4C | book | Their readers
+Do the {rpeople} who read your book see what you see in it?
+> No. => BG3 ;; say=The {rpeople} who read my book don't see in it what I see.
+> Some do. => BG3 ;; say=Some of the {rpeople} who read my book see what I see, and the rest do not.
+
+== BG5 | book | Looking for mistakes
+Have you ever gone looking for a mistake in it?
+> No. => BG3 ;; say=I say my book has no mistakes, and I never looked for one.
+> Yes, and I found none. => BG5B
+
+== BG5B | book | The critics
+Did you read the people who say they found some?
+> No. => BG3 ;; say=I looked for mistakes in my book without reading anyone who found some.
+> Yes. => Q6D48 ;; say=I read the people who say they found mistakes in my book, and I say it has none because I found none.
+
+== BG6 | book | Science first
+Did anyone learn that science from the book before scientists found it?
+> No. People saw it there afterward. => BG3 ;; say=I say my book knew science before scientists did, and nobody found that science in it until scientists had found it first.
+> Yes. => BG6B
+
+== BG6B | book | Who
+Who, and what did they discover from it?
+> I can't name anyone. => BG3 ;; say=I can't name one discovery that came out of my holy book.
+> I've heard there are cases. => BG3 ;; say=I have heard there are cases where my holy book led to discoveries.
+> Yes. I can name one. => Q9B19
+# closed
+
+== BG7 | book | The same for theirs
+Whatever your reason is, could a believer in {rfaith} give it for {rbook}?
+> Yes. => BG3 ;; say=What I say for my holy book, others can say for theirs.
+> No. => S0
+
+== BEND | book | Still a good reason
+[[said]]
+
+Is your holy book still a good reason to believe?
+@seen HUB
+> No. => HUB ;; say=My holy book is not a good reason to believe.
+> Yes. => BE9
+> I'm not sure. => HUB ;; say=I'm not sure my holy book is a good reason to believe.
+# closed
+
+== BE9 | book | What makes it good
+After those answers, what makes it a good reason?
+> I can't say. I still believe it. => X0 ;; wall=nothing ;; say=I can't say why my holy book is a good reason, and I still count it as one.
+> It is one voice, with tradition and reason. => BE10
+> Let me try another answer. => B0
+> God decides what good is, so I cannot be wrong about it. => Q1A1 ;; say=I say whatever God does is good because He does it.
+> It is God's word and I do not need another reason. => HUB ;; say=I say my holy book is a good reason because it is God's word, and I need no other reason.
+# closed
+
+== BE10 | book | Which wins
+When the book and your own reason disagree, which wins?
+> My reason. => HUB ;; say=When my holy book and my own reason disagree, my reason wins.
+> The book. => X0 ;; wall=nothing ;; say=When my reason and my holy book disagree, I follow the book against my reason.
+> My religion's teachers. I follow them over both. => BHC1 ;; say=When my holy book and my own reason disagree, I follow my religion's teachers.
+> Neither. I weigh them together. => BE11
+> They never clash. When they seem to, one was misread. => Q6C15
+# closed
+
+== BE11 | book | The last word
+When you have weighed them and they still disagree, who has the last word?
+> I do. => HUB ;; say=When my holy book and my own reason disagree, I have the last word.
+> The book. => Q6A72 ;; say=When my reason and my holy book disagree, I follow the book against my reason.
+> My teachers. => BHC1 ;; say=When my holy book and my own reason disagree, my teachers have the last word.
+# closed
+
+== C0 | raised | Born somewhere else
+If you had been born {rplace}, what would you most likely believe today?
+> Their religion. => C1
+> I would still have found mine. => C2
+> Their religion. My prophet said parents turn a child from the true way. => P6FT1 ;; show=isl
+> My religion would call me a righteous gentile, and that is fine. => P8RG1 ;; show=jew
+> I was raised in another faith and left it. => V0 ;; show=pag
+> My deeds in earlier lives put me here, and theirs put them there. => Q9A10 ;; show=hin ;; say=I say my deeds in earlier lives put me in my family, and theirs put them in theirs.
+>? I don't know. => C1
+$ Sahih Muslim 2658 | verse
+
+== C1 | raised | Just as sure
+If you held their religion, would you be as sure of it as you are of yours now?
+> Yes. => C3 ;; say=Born somewhere else, I would be just as sure of a different religion.
+> No. => C1B
+>? I'm not that sure of mine. => C3 ;; say=I am not that sure of my own religion.
+
+== C1B | raised | Less sure
+Are {rpeople} less sure than you are?
+> No. They are just as sure. => C3 ;; say=Believers in other religions are as sure as I am.
+> Yes. => C1C
+
+== C1C | raised | They die for it
+What makes you say they are less sure, when some of them die for it?
+> Nothing. => C3 ;; say=I have no reason to say believers in other religions are less sure than I am.
+> I just think so. => C3 ;; say=I say believers in other religions are less sure than I am, for no reason I can name.
+
+== C2 | raised | The exception
+If most people keep their parents' religion, what would make you one who didn't?
+> God would have reached me. => C2B
+> I'm more honest than they are. => C2C
+> Nothing. I'd be like them. => C1
+> My faith forbids taking belief from parents. I tested it by my own reason. => Q8D25
+# closed
+
+== C2B | raised | The rest of them
+Why doesn't He reach the rest of them?
+> They refuse Him. => C2G
+>? I don't know. => C3 ;; say=God would reach me anywhere, and He doesn't reach most people, and I don't know why.
+
+== C2G | raised | Refusing
+Do the people in that country who never heard of your God get a fair chance?
+> Yes. => C3 ;; say=I say people in other countries who never heard of my God still get a fair chance.
+> No. => C3 ;; say=I say people who never heard of my God do not get a fair chance.
+> I don't know. => C3 ;; say=I don't know if people who never heard of my God get a fair chance.
+# closed
+
+== C2C | raised | A whole country
+Are most people in that country less honest than you?
+> Yes. => C3 ;; say=Most people in whole countries are less honest than I am.
+> No. => C1
+
+== C3 | raised | What birth tells you
+Does the place you were born tell you which religion is true?
+~ Does the place you were born tell you which religion is true?
+> No. => C5
+> Yes. => C4
+> Each land meets the gods of its own land. => P8PG2 ;; show=pag
+# closed
+
+== C5 | raised | Besides birth
+Then besides where you were born, what tells you yours is the true one?
+> Nothing yet. => HUB ;; say=Apart from where I was born, I have nothing yet that tells me my religion is the true one.
+> Other reasons. => S0 ;; say=I gave how I was raised as a reason to believe, and I say something other than how I was raised tells me my religion is true.
+
+== C4 | raised | True for them
+Then is {rfaith} true for the people born there?
+> No. => C5 ;; say=I said the place a person is born tells which religion is true, and I said {rfaith} is not true for the people born there.
+> Yes. => XB1
+
+== D0 | maker | Who made the maker
+If the world needs something behind it, what is behind God?
+> Nobody. God was always there. => D1
+> God is outside time. He needs no maker. => D5
+> God is the one thing that has to exist. => D8
+> He is no first push. He holds everything up right now. => D9
+> The world never began. God runs it. => D1V
+> Nothing. God is not a thing that needs a ground. God is the ground. => Q6A23
+>? I don't know. => D3 ;; say=I don't know where the maker came from.
+
+== D1 | maker | Not made
+If something can exist without being made, why can't the universe be that thing?
+> It can't. Everything needs a maker. => D1B
+> It could be. => D3 ;; say=The universe could exist without a maker, the same as God.
+> The universe had a start. God did not. => D2
+# closed
+
+== D1B | maker | Everything
+Everything? Then who made God?
+> Nobody. => D1C
+> I don't know. => D3 ;; say=Everything needs a maker, and I don't know who made God.
+
+== D1C | maker | Take one back
+Which do you take back, that everything needs a maker or that God has none?
+> Not everything needs one. => D3 ;; say=I said everything needs a maker. Then I said not everything does.
+> God had a maker. => D3 ;; say=I say God had a maker.
+
+== D2 | maker | No start
+How do you know God had no start?
+> My holy book says so. => B0 ;; wall=read ;; say=I know God had no start because my book says so.
+> He just didn't. => D3 ;; say=God had no start because He just didn't.
+> I don't. => D3 ;; say=I don't know that God had no start.
+# closed
+
+== D3 | maker | Whose God
+If something did make the universe, does that tell you it was your God, and not the God of the {rpeople}?
+> No. => HUB ;; say=The world tells me there is a God, and a maker of the world doesn't tell me whose God it is.
+> Yes. => D4
+> No. The {rpeople} and I worship the same maker. => Q6B1
+> No. The maker gets me a God. The risen Jesus tells me which. => Q8C16 ;; show=xn
+>? I never said it was anyone's God. Only a maker. => D3D ;; set d3m=1 ;; hide=d3m
+
+== D4 | maker | How
+How does it tell you that?
+> My holy book says. => B0 ;; wall=read ;; say=I know the maker is my God because my book says so.
+> I feel it. => A0 ;; wall=felt ;; say=I know the maker is my God because I feel it.
+> I can't say. => HUB ;; say=I say the maker is my God, and I can't say how I know.
+> God is one and nothing is like Him. => Q2B6 ;; say=I say God is one and nothing is like Him.
+# closed
+
+== E0 | prayer | A yes
+When you pray for something and get it, what does that show?
+> That God answered. => EC1
+> Nothing. It might have happened anyway. => HUB ;; say=I said prayers get answered, and what I pray for might have happened anyway.
+> Someone was healed. => EH1
+> I saw a miracle. => EM0
+> I get signs. => AR2
+> My biggest prayer was not answered. => E1
+> I pray most when I'm scared. => PS1
+> Miracles ended long ago. I rely on the Bible. => Q4D7 ;; say=I say miracles ended long ago.
+> Tens of thousands saw the sun move at Fatima. => Q8A27 ;; show=cath
+> Every year the holy fire comes down at Jerusalem before thousands. => Q9A1 ;; show=apos
+> A saint's body did not decay, or an icon gave off oil. => Q9A4 ;; show=apos
+>? I don't pray to get things. I pray to be near God. => EN1
+
+== E1 | prayer | A no
+When you pray and don't get it, what does that show?
+> He said no, or wait. => E2
+> That nobody answered. => HUB ;; say=When I don't get what I pray for, nobody answered.
+> Too little faith, or sin in the way. => E1F
+> I don't know. => HUB ;; say=When I pray and don't get what I ask for, I don't know what that shows.
+> The offering was wrong, or I asked the wrong god. => Q8D29
+> My own karma stood in the way. Krishna does not cancel karma. => Q9A13 ;; show=hin
+>? It always comes in the end. I trust prayer fully. => EER1
+
+== E2 | prayer | Any result
+If a yes means God and a no has a reason too, could anything happen that would mean nobody is there?
+> No. => E3 ;; say=Nothing that could happen would mean nobody is hearing my prayers.
+> Yes. => E2B
+
+== E2B | prayer | Name it
+What would it be?
+@input presult | It would mean nobody is there if
+> Done. => E2C
+> I can't name it. => E3 ;; say=I say something could show that nobody hears my prayers, and I can't name it.
+> Nothing I prayed for came, for years. => E2C ;; set presult=nothing I prayed for came, for years
+> I stopped feeling Him for a long time. => E2C ;; set presult=I stopped feeling Him for a long time
+# closed
+
+== E2C | prayer | Has it happened
+Has what you said, "{presult}", ever happened to you?
+> Yes. => E3 ;; say=The thing I said would mean nobody hears my prayers has happened to me.
+> No. => P8TS1 ;; ret=E3
+
+== E3 | prayer | His prayer
+[[m:prayer]]
+> No. => E4
+> Yes. => Q8A46
+
+== E4 | prayer | Then what
+Then what happened?
+> It would have happened anyway. => E5
+> The devil did it to fool him. => E5B
+> I don't know. => HUB ;; say=A man in another religion prayed and got what he asked for. I say his God did not do it, and I can't say what did.
+# closed
+
+== E5 | prayer | And yours
+If a prayer of yours was ever answered, how do you know it would not have happened anyway?
+> I don't. => HUB ;; say=Any prayer of mine that was answered might have happened anyway.
+> Mine were too exact. => E6
+
+== E5B | prayer | The devil answers
+If the devil answers prayers too and it looks the same, how do you know who answered yours?
+> I don't. => HUB ;; say=The devil answers prayers too, and I can't tell who answered any prayer of mine.
+> God answered mine. => E6
+
+== E6 | prayer | What you can show
+If a believer in {rfaith} says that about his prayers, what can you show that he can't?
+> Nothing. => HUB ;; say=I can show nothing about my prayers that a rival believer can't show about his.
+> A miracle. => EM0
+
+== E7 | prayer | Their miracle
+[[m:witness]]
+> No. => E8
+> Yes. => XB1
+$ The Testimony of the Eight Witnesses, Book of Mormon; the Hindu milk miracle, 21 September 1995 | checked
+# closed
+
+== E8 | prayer | Why not
+Why not?
+> People get things wrong, or lie. => E9
+> It's from a false religion. => E9B ;; say=I say a report is false because it comes from a false religion.
+
+== E9 | prayer | And your miracle
+Could that be true of the miracle you saw, or were told about?
+> Yes. => HUB ;; say=People get miracles wrong, and that could be true of mine.
+> No. => E9B
+
+== E9B | prayer | The true one
+How do you know your religion is the true one?
+> By its miracles. => E9C
+> For another reason. => Q1A6
+
+== E9C | prayer | The circle
+And how do you know its miracles are the real ones?
+> Because my religion is true. => HUB ;; say=My religion is true because of its miracles, and its miracles are real because my religion is true.
+> People saw them. => E7C2
+> I don't know. => HUB ;; say=I say my religion is true because of its miracles, and I don't know that its miracles are real.
+# closed
+
+== E7C2 | prayer | People saw theirs
+Do the miracles people say they saw in {rfaith} make {rfaith} true?
+> No. => HUB ;; say=People seeing a miracle does not make a religion true. I said people saw mine.
+> Yes. => XB1
+
+== F0 | rose | How you know
+How do you know Jesus rose from the dead?
+> The Bible says so. => F1
+> People saw him. => F1B
+> I feel that he lives. => AM1 ;; wall=felt
+> He rose as a spirit. God took his body away. => P9JW1 ;; show=jw
+# closed
+$ Wikipedia, Empty tomb | checked
+
+== F1 | rose | The Bible on this
+How do you know the Bible is right that Jesus rose from the dead?
+> There were witnesses. => F1B
+> It is God's word. => B1 ;; wall=read ;; say=I say the Bible is right that Jesus rose because it is God's word.
+> Scholars have laid out the evidence. => FA1
+# closed
+
+== F1B | rose | The witnesses
+How do you know there were witnesses?
+> The Bible says so. => F2
+> Other writers of that time say so. => F1C
+$ 1 Corinthians 15:3-8 | verse
+
+== F1C | rose | Which writer
+Which writer outside the Bible says he saw Jesus alive after the cross?
+> I don't know. => F2 ;; say=I can't name one writer outside the Bible who saw Jesus alive again.
+> None did. => F2 ;; say=No writer outside the Bible says in his own name that he saw Jesus alive again.
+> The Bible is many writers, bound together later. => P9MW1
+>? Everyone who saw him became a follower. => F1D
+$ Gospel of Peter claims a first-person account under Peter's name | checked
+# closed
+
+== F2 | rose | Their witnesses
+[[m:witnessf]]
+> No. => F3
+> Yes. => XB1
+
+== F3 | rose | Why not
+Why not?
+> Witnesses can lie or be wrong. => F4
+> Their religion is false. => F3B
+> Mine never took it back, even when it cost them their lives. => Q6A29
+> Eleven is too few, and they were family and friends. Mine were thousands. => Q6D52 ;; hide=lds
+> Eleven is too few. Mine were five hundred (1 Corinthians 15:6). => F1P ;; show=xn ;; set f3e=1 ;; hide=f3e
+> Mine had names and signed. Theirs were a crowd. => Q9B18 ;; show=lds
+> Mine kept to what they saw even when it cost them their lives. => Q9B28 ;; show=xn
+> Mine stood by it all their lives, even after they left. => Q2B9 ;; say=I say my witnesses stood by what they saw all their lives, even after they left. ;; show=lds
+
+== F3B | rose | False how
+How do you know it's false, if it has witnesses?
+> Witnesses aren't enough. => F4
+> Mine is the true one. => E9B ;; say=I say those witnesses are false because their religion is false, and I say mine is true.
+
+== F4 | rose | Yours too
+If witnesses can lie or be wrong, does that go for the witnesses in your book too?
+> Yes. => Q9C9 ;; say=Witnesses can lie or be wrong, and that goes for the ones in my book.
+> No. => F5
+
+== F5 | rose | What makes yours different
+What makes yours different?
+> They died for it. => F6
+> There were more of them. => F7
+> I don't know. => HUB ;; say=I said my book's witnesses are different, and I don't know what makes them different.
+> The first report is within a few years, and two enemies of it changed sides. => Q2B10 ;; say=I say the first report of my witnesses is within a few years, and two enemies of it changed sides.
+# closed
+
+== F6 | rose | Dying for it
+Do people ever die for things that are false?
+> Yes. => F6C
+> No. => F6B
+
+== F6B | rose | Heaven's Gate
+Was it true that a spaceship would take the thirty-nine people of the Heaven's Gate group, who died sure of it in 1997?
+> No. => F6C
+> Yes. => HUB ;; say=The Heaven's Gate spaceship was real.
+$ Heaven's Gate, Rancho Santa Fe, California, March 1997 | checked
+
+== F6C | rose | What dying shows
+Then what does dying for a belief show?
+> That the person believed it. => HUB ;; say=I pointed to people dying for my belief, and I say dying for a belief only shows the person believed it.
+> That they saw him. Nobody dies for what he knows is a lie. => F8 ;; show=xn
+> That it was true. => F6D ;; say=Dying for a belief shows that it is true.
+# closed
+
+== F6D | rose | Their dead
+Do the people who have died for {rfaith} make {rfaith} true?
+> No. => HUB ;; say=People died for a religion I call false, and I said dying for a belief shows it is true.
+> Yes. => XB1
+
+== F7 | rose | More witnesses
+Are millions of Hindus who say they saw statues drink milk in 1995 more witnesses than yours?
+> Yes. => F7B
+> Numbers don't matter. => HUB ;; say=I said my witnesses count because there were more. Then I said numbers don't matter.
+> No. Mine are more. => F7C
+> Numbers with no chance to plot together. => Q6A30
+$ The Hindu milk miracle, 21 September 1995 | checked
+# closed
+
+== F7C | rose | The count
+Who counted yours?
+> My holy book gives the number. => HUB ;; say=I say my witnesses outnumber millions, and the only count I have is in my own holy book.
+> I don't know. => HUB ;; say=I say my witnesses outnumber millions, and I don't know who counted them.
+
+== F7B | rose | The statues
+Then do you believe the statues drank?
+> No. => HUB ;; say=I do not believe the statues drank, though millions said they saw it.
+> Yes. => XB1
+
+== N0 | need | Which is it
+Which is it?
+~ Which else?
+> I'm afraid of hell. => FH1
+> I hope for heaven. => NH1
+> It gives me comfort and meaning. => NM1
+> Without God, there is no right and wrong. => NR1
+> It makes life better, for me and my family. => NB1
+> I will see someone I love again. => GR1
+> People would be worse without it. => NS1
+> Better safe than sorry. => OP1
+> I love God, with no reward in mind. => NV1
+> Fear was my only reason. => HUB ;; say=My only reason was fear.
+> I hope to be free of rebirth. => NK1
+> I keep asking to be saved, just in case. => SP1 ;; show=xn
+> I hope to merge with God. => SU1 ;; show=sik
+>? Something else. => S0
+
+== NM1 | need | Wanting
+Is wanting something to be true a reason to say it is true?
+> No. => NM2
+> Yes. => NM1B
+
+== NM1B | need | A sick man
+Does a sick man's wanting to be well make him well?
+> No. => NM2
+> Yes. => HUB ;; say=Wanting to be well makes a sick man well.
+
+== NM2 | need | Believe or want
+Then is this a reason to believe it, or only a reason to want it?
+> Only to want it. => M5NM2C
+> To believe it. => NM3
+
+== NM2H | need | Made up comfort
+Would a belief that people made up comfort you just as much?
+> Yes. => HUB ;; say=A belief that people made up would comfort me just as much.
+> No. => HUB ;; say=I have no reason to believe apart from wanting it, and I say a belief people made up would comfort me less.
+
+== NM3 | need | How wanting shows it
+How does wanting it show that it's real?
+> It doesn't. => HUB ;; say=I said wanting God to be real is a reason to believe, and I say wanting doesn't show He is.
+> A wish this strong must point to something. => NM4
+
+== NM4 | need | Other wishes
+Does longing to fly, or to never grow old, show that people can?
+> No. => HUB ;; say=I said a strong wish for God shows He is real, and I say a strong wish to fly or never grow old doesn't.
+> Yes. => HUB ;; say=People can fly and never grow old, because they long to.
+
+== NR1 | need | Without Him
+If you stopped believing tomorrow, would you start to hurt people?
+> No. => NR2
+> Yes. => NR4
+
+== NR2 | need | What stops you
+Then what stops you?
+> I care about people. => HUB ;; say=I said without God there is no right and wrong, and I say without God I still would not hurt people.
+> I don't want to. => HUB ;; say=I said without God there is no right and wrong, and I say without God I still would not hurt people.
+> God does. => NR3
+# closed
+
+== NR3 | need | You or Him
+If you would not do it without Him, is it God stopping you, or you?
+> Me. => HUB ;; say=I said God keeps me from hurting people. Then I said I am the one who stops me.
+> God changed my heart. Now I want to do right. => NR5
+
+== NR4 | need | The one you love
+If you stopped believing tonight, would you hurt the person you love most tomorrow?
+> No. => HUB ;; say=I said I would hurt people without God. Then I said I would not hurt the person I love most.
+> Yes. => HUB ;; say=Without my belief, I would hurt the person I love most.
+
+== X0 | faith | Can faith mislead
+Can faith lead a person to believe something false?
+~ Can faith lead a person to believe something false?
+> Yes. => X1
+> No. => X3
+> Faith is trust, like trusting a friend. => XT1
+> Faith leaps past reason on purpose. => M5XL1
+>? Faith is a way of life. It makes no claim. => L2 ;; wall=live
+
+== X1 | faith | And you
+How do you know yours didn't?
+> I have faith that it didn't. => X2
+> I don't. => HUB ;; say=Faith can lead people to false beliefs, and I don't know that mine didn't.
+> I have reasons. => Q6D55 ;; say=I have reasons to say my faith did not lead me wrong.
+> It is basic. I know it the way I know other people have minds. => XP1
+> I don't. Not knowing is what makes it faith. => XK1
+> It is a promise I keep, like a marriage. => XM1
+# closed
+
+== X2 | faith | Faith checking faith
+If you check your faith with your faith, can it be wrong about that too?
+> Yes. => M5X2B ;; say=My faith could be wrong, and I check it with my faith.
+> No. => HUB ;; say=I say my faith cannot be wrong, and I check it with my faith.
+>? Every final test tests itself. Reason does too. => Q6A54
+
+== X3 | faith | Their faith
+Does the faith of {rpeople} make {rfaith} true?
+> No. => X4
+> Yes. => XB1
+
+== X4 | faith | Led wrong
+If their faith led them wrong, can faith lead a person to believe something false?
+> Yes. => X1
+> Only their kind of faith. => X5
+
+== X5 | faith | Your kind
+How is your kind different?
+> Mine is real faith. => X6
+> I don't know. => HUB ;; say=I can't say how my faith differs from the faith of people I say are wrong.
+
+== X6 | faith | Telling them apart
+How would anyone tell your real faith from theirs, when they say theirs is real too?
+> By faith. => X2 ;; say=I tell real faith from false faith by faith.
+> Nobody could. => M5X6B ;; say=Nobody can tell real faith from false faith.
+# closed
+

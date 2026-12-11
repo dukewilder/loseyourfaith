@@ -1,0 +1,483 @@
+% Edits from the confirmation round.
+
+== Q9A1 | prayer | The closed chamber
+Is the fire first lit inside a small closed chamber the crowd cannot see into?
+> Yes. => Q9A2
+> No. => Q9A3
+> I don't know. => Q9A3
+# closed
+
+== Q9A2 | prayer | What the crowd sees
+Then what does the crowd see, a fire coming down or candles lit one from another?
+> Candles lit one from another. => HUB ;; say=I say the holy fire comes down, and what the crowd sees is candles lit one from another.
+> A fire coming down. => Q9A3
+
+== Q9A3 | prayer | Checked first
+Has anyone from outside your faith stood in that place before the fire and checked every lamp and every candle?
+> No. => HUB ;; say=I say the holy fire comes down every year, and nobody outside my faith has checked the place first.
+> I don't know. => HUB ;; say=I say the holy fire comes down every year, and I don't know that anyone outside my faith has checked the place first.
+
+== Q9A4 | prayer | Tested by others
+Has a person with no faith, and no priest beside him, been allowed to take the body or the oil away and test it?
+> No. => Q9A5
+> Yes. => Q9A6
+
+== Q9A5 | prayer | Ordinary bodies
+In the same dry places, did the bodies of ordinary people who were never called saints also fail to decay?
+> Some did. => HUB ;; say=I say a saint's body not decaying shows God, and some ordinary bodies in the same places did not decay either.
+> I don't know. => HUB ;; say=I say a saint's body not decaying shows God, and I don't know whether ordinary bodies in the same places also did not decay.
+
+== Q9A6 | prayer | What the test found
+What did a test of the body or the oil find?
+> Nothing that set it apart from the ordinary. => HUB ;; say=I say a saint's body or an icon's oil is from God, and a test found nothing that sets it apart.
+> I can't say. => HUB ;; say=I say a saint's body or an icon's oil is from God, and I can't say what a test found.
+
+== Q9A10 | raised | Earlier life
+Do you remember the earlier life that put you here?
+> No. => Q9A11
+> Yes. => Q9A12
+
+== Q9A11 | raised | Paid for a deed
+Is a family of birth a fair payment for a deed nobody remembers?
+> No. => C1 ;; say=I say where I was born pays me for a deed I can't remember, and I don't call that fair.
+> Yes. => C1 ;; say=I say it is fair to be paid for a deed nobody remembers.
+
+== Q9A12 | raised | Who could check
+Who could check what you remember, from outside your own mind?
+> Nobody. => C1 ;; say=I say I remember the life that put me here, and nobody outside my mind could check it.
+> Someone who lived in that place. => K3
+
+== Q9A13 | prayer | Karma or Krishna
+If a no is my karma and a yes is Krishna, what could a prayer do to show karma had no part?
+> Nothing. => HUB ;; say=I say a no can be my karma and a yes can be Krishna, and nothing a prayer did could show it was not karma.
+> I can name it. => Q8B19
+
+== Q9A14 | objection | Who made the law
+Who made the law, and who checks that it counts what a person did, and not what a person was born as?
+> Nobody checks. => BACK ;; say=I say karma is a law, and nobody checks that it counts what a person did.
+> Krishna made it. => Q9A15
+
+== Q9A15 | objection | Could He change it
+Then could He change it, and if He could, why does a child still pay?
+> I don't know. => BACK ;; say=I say Krishna made the law of karma and could change it, and I don't know why a child still pays.
+> He would not change it. => BACK ;; say=I say Krishna made the law of karma and would not change it, and a child still pays.
+
+== Q8B19B | felt | Has it happened
+Has the thing you named ever happened after an offering?
+> Yes. => AEND ;; say=What I said would mean the god did not take my offering has happened, and I still say he took it.
+> No. => AEND ;; say=What I said would mean the god did not take my offering has never happened.
+> I don't know. => AEND ;; say=I don't know if what I said would mean the god did not take my offering has ever happened.
+# closed
+
+== Q9A16 | felt | Guru and teachers
+Do your guru and your teachers have any way to check it except to ask people who already believe?
+> No. => AEND ;; say=I check my feeling with my guru and my teachers, and they can only check it by asking believers.
+> Yes. => AX
+
+== QP5 | book | A pattern of chanting
+Who checks that the pattern was never broken, other than priests who learned it from the same pattern?
+> Nobody outside. => BEND ;; say=I say my book was kept by a pattern of chanting, and nobody outside the priests checks it.
+> The written copies. => QP2
+
+== Q9A20 | felt | A warm feeling
+What does a warm feeling tell a believer in another religion, and what does mine tell me?
+> The same thing. => AX ;; say=I say a warm feeling in a believer of another religion tells him what mine tells me.
+> Mine tells me the truth about the book. => Q9A21
+
+== Q9A21 | felt | Which one is true
+How do you know which warm feeling tells the truth about its book?
+> I can't tell. => AEND ;; say=I can't tell which warm feeling tells the truth about its book.
+> My book says so. => AEND ;; say=I know my warm feeling tells the truth about my book only because my book says so.
+
+== Q9A30 | objection | What the test was for
+Then what was the test for?
+> Nothing. => BACK ;; say=I named a test, it came out against me, and I believe anyway.
+> I don't know. => BACK ;; say=I named a test, and I don't know what it was for.
+
+== Q9A40 | book | How you know
+How do you know how much schooling he had and how fast he dictated it?
+> My book says so. => BG3 ;; say=I know the man who brought my book had little schooling because my book says so.
+> My teachers say so. => BG3 ;; say=I know the man who brought my book had little schooling because my teachers say so.
+> People who followed him said so. => BG3 ;; say=I know the man who brought my book had little schooling because his followers said so.
+# closed
+
+== Q9A50 | trust | Prophet or man
+How do you tell the day a leader speaks as a prophet from the day he speaks as a man?
+> I can't tell until later. => HUB ;; say=I can't tell the day a leader speaks as a prophet from the day he speaks as a man until later.
+> The Spirit tells me. => HUB ;; say=I say the Spirit tells me when a leader speaks as a prophet, and I can't say how I check.
+> My church decides. => HUB ;; say=I say my church decides when a leader speaks as a prophet, and only my church checks that.
+# closed
+
+== Q9A60 | word | Joined and changed
+How could someone watching tell a person joined to God from a person who only believes he is?
+> They could not. => M5WN4 ;; say=I say a person can be joined to God and changed, and nobody watching could tell that from a person who only believes it.
+> By how his life changes. => P8KD1
+
+== Q9A70 | objection | What the dead feel
+How do you know what the dead feel?
+> The holy fathers taught it. => Q9A71
+> I don't. => BACK ;; say=I say hell is God's love felt as pain, and I don't know what the dead feel.
+
+== Q9A71 | objection | Other Christians
+Did other Christians read the same fathers and the same book and teach a hell that God sends people to?
+> Yes. => BACK ;; say=I say hell is God's love felt as pain, and other Christians who read the same book teach a hell God sends people to.
+> No. => BACK ;; say=I say all Christians who read the same book teach hell as I do.
+
+== Q9B1 | after | Who tested the Church
+Who tested the Church when it said so?
+> Nobody. => ZS1 ;; say=I say nobody tested the Church when it said so.
+> God did. => ZS1 ;; say=I say God tested the Church.
+
+== Q9B2 | word | Which books
+Who decided which books are in the Bible, and what did they use to decide?
+> The Church did, and it was guided by God. => Q6B21 ;; say=I say the Church decided which books are God's words, and I say it was guided by God.
+> The Church did, using what it could check. => Q6B21 ;; say=I say the Church decided which books are God's words using what it could check.
+> I don't know. => W1 ;; say=I don't know who decided which books are God's words.
+# closed
+
+== Q9B3 | word | Other saints
+Do the saints of other religions write that they saw their God, and do their pages clash with yours?
+> Yes, they clash. => Q9B4
+> No, they all describe the same One. => P6WA1
+
+== Q9B4 | word | Which saints
+Then which saints do you believe, and who told you which?
+> My Church told me. => GAU1 ;; ret=WG
+> I can't say. => WG ;; say=I say my saints saw God and wrote it down, and I can't say why I believe them and not the saints of other religions.
+
+== Q9B8 | start | God or people
+Is what you wrote about God, or about people?
+> About people. => H0 ;; say=I say my humility has loosened what I hold about people, and it has never loosened what I hold about God.
+> About God. => Q9B9
+
+== Q9B9 | start | Only people
+If humility loosened that, why has it loosened nothing about whether God is real?
+> I can't say. => H0 ;; say=I say my humility loosened what I hold about God, and I can't say why it loosened nothing about whether God is real.
+> It only loosens what I can spare. => H0 ;; say=I say my humility loosens only what I can spare.
+
+== Q9B5 | start | Could not answer
+Was there anything in what they wrote that you could not answer?
+> No. => Q9B6
+> Yes. => Q9B7
+
+== Q9B6 | start | Who checked
+Who checked your answers, someone who agrees with you or someone who left?
+> Someone who agrees with me. => H0 ;; say=I read what people who left wrote, and only people who agree with me checked my answers.
+> Someone who left. => H0 ;; say=I read what people who left wrote, and one of them checked my answers.
+
+== Q9B7 | start | What you did
+What did you do with what you could not answer?
+> I put it aside. => H0 ;; say=There is something people who left wrote that I could not answer, and I put it aside.
+> I changed what I hold. => H0 ;; say=I read what people who left wrote, and it changed something I hold.
+
+== Q9B10 | book | The sage
+How do you know the sage wrote down every word as Krishna said it?
+> My teachers say so. => U0
+> I don't know. => BEND ;; say=I say a named sage wrote down what Krishna said, and I don't know that he wrote every word as it was said.
+> Krishna kept it exact. => Q9B11
+# closed
+
+== Q9B11 | book | Kept exact
+How do you know Krishna kept it exact, other than the book saying so?
+> I don't. => BEND ;; say=I say Krishna kept the book exact, and I know it only because the book says so.
+> My teachers say so. => U0
+
+== Q9B12 | after | Why Krishna
+Then why do you bow to Krishna and not to the God of {rfaith}?
+> I was born to it. => C0 ;; say=I bow to Krishna because I was born to it.
+> He chose me. => Q9B13 ;; say=I say Krishna chose me and not {rpeople}.
+> I bow to both. => Q9B14
+# closed
+
+== Q9B13 | after | Who chose
+How do you know it was He who chose, and not your own family?
+> I can't say. => WQ1 ;; say=I say Krishna chose me, and I can't tell that from my family choosing for me.
+> I just know. => GJK1 ;; ret=WQ1
+
+== Q9B14 | after | Both
+Do you bow in a house of worship of {rfaith}, or only say that you do?
+> Only say. => WQ1 ;; say=I say I bow to both, and I only bow to Krishna.
+> I bow there too. => WQ1 ;; say=I say I bow to Krishna and to the God of {rfaith}, and I bow in their house of worship too.
+
+== Q9B15 | felt | Have you asked
+Have you asked a believer in {rfaith}?
+> Yes. => AX ;; say=I say a believer in {rfaith} does not say about what he feels what I say about mine, and I asked one.
+> No. => AX ;; say=I say a believer in {rfaith} does not say about what he feels what I say about mine, and I have never asked one.
+> I don't know. => AX ;; say=I don't know if a believer in {rfaith} says about what he feels what I say about mine.
+# closed
+
+== Q9B16 | objection | Have you asked
+Have you asked a believer in {rfaith} if a test came out his way?
+> Yes. => Q10A20 ;; say=I asked a believer in another religion if a test came out his way, and he said it did not.
+> No. => BACK ;; say=I say a test came out my way and not his, and I have never asked a believer in another religion.
+> I don't know. => BACK ;; say=I don't know if a believer in another religion says a test came out his way.
+# closed
+
+== Q9B17 | rose | Have you asked
+Have you asked anyone who left a group about the story they used to hold?
+> Yes. => HUB ;; say=I say people do not keep to a false story after they leave the group, and I asked some who left.
+> No. => HUB ;; say=I say people do not keep to a false story after they leave the group, and I have never asked one who left.
+> I don't know. => HUB ;; say=I don't know if people keep to a false story after they leave the group.
+# closed
+
+== Q9B18 | rose | The crowd
+Can anyone check who the crowd was?
+> No. => Q2B9 ;; say=I say my witnesses signed their names, and nobody can check who the other crowd was.
+> Yes. => Q2B9 ;; say=I say anyone can check who the crowd was.
+
+== Q9B19 | book | Who found it
+Did anyone who was not already in your religion find it, and did they say it matched?
+> No. => BG3 ;; say=I name something in my book that was later found, and nobody outside my religion said it matched.
+> Yes. => Q9B20
+> I don't know. => BG3 ;; say=I name something in my book that was later found, and I don't know if anyone outside my religion said it matched.
+# closed
+
+== Q9B20 | book | Places not found
+Did the same book also name places nobody has found?
+> Yes. => BG3 ;; say=My book names places that were found and places that nobody found.
+> No. => BG3 ;; say=I say every place my book names has been found.
+> I don't know. => BG3 ;; say=I don't know if all the places my book names were found.
+# closed
+
+== Q9B21 | after | What counts
+Then what is it about your being sure that makes it count, if their being sure does not?
+> Nothing. => ZS2 ;; say=I say being sure doesn't make it true, and nothing about my being sure makes it count.
+> My religion is the true one. => ZS2 ;; say=I say my being sure counts only because my religion is the true one.
+> I don't know. => ZS2 ;; say=I don't know what makes my being sure count when theirs does not.
+# closed
+
+== Q9B22 | word | Cleared away
+When every picture is cleared away, how do you tell meeting Him from meeting an empty mind?
+> I can't. => WG ;; say=I clear away every picture of God, and I can't tell meeting Him from meeting an empty mind.
+> By what it does to me. => W6K3
+> My elder tells me. => GAU1 ;; ret=WG
+# closed
+
+== Q9B23 | felt | How God tells
+How does God tell you and the other person which of you is right, so that both of you can hear it?
+> He doesn't tell us now. => HUB ;; say=I say God judges between my feeling and another person's opposite feeling, and He does not tell either of us now.
+> He tells me. => GJK1 ;; ret=HUB
+> At the end. => GDI1 ;; ret=HUB
+# closed
+
+== Q9B24 | objection | Only imagined
+What would a person who only imagines being joined to Him say differently?
+> Nothing. => BACK ;; say=I say I am joined to God in prayer, and a person who only imagines it would say the same.
+> I don't know. => BACK ;; say=I say I am joined to God in prayer, and I don't know what a person who only imagines it would say differently.
+
+== Q9B25 | word | How many cures
+Of everyone who has gone to Lourdes, how many cures has the Church named a miracle, and how many people went?
+> A few out of millions. => Q9B26 ;; say=I say the Church has named only a few cures out of millions who went.
+> I don't know. => Q9B26 ;; say=I don't know how many cures the Church named out of everyone who went.
+
+== Q9B26 | word | Another shrine
+When the same kind of cure happens at a shrine of another faith, does the checking by doctors show that faith is true?
+> No. => WR ;; say=I say doctors checking a cure does not show which faith is true.
+> Yes. => Q9B27
+
+== Q9B27 | word | Join them
+Then would the cure at that shrine be a reason for you to join that faith?
+> No. => WR ;; say=I say a checked cure at another shrine is no reason for me to change my faith.
+> Yes. => WR ;; say=I say a checked cure at another shrine is a reason for me to change my faith.
+
+== Q9B28 | rose | At a cost
+Do people ever keep to a story that is false when it costs them their lives?
+> Yes. => HUB ;; say=My witnesses kept to what they saw at the cost of their lives, and I say people keep to false stories at that cost too.
+> No. => Q2B10 ;; say=I say no one keeps to a false story when it costs them their lives.
+> I don't know. => HUB ;; say=I don't know if people keep to false stories when it costs them their lives.
+# closed
+
+== Q9C1 | start | The center
+What could a doubt ever take away from the center of your faith?
+> Nothing could. => Q9C2 ;; say=I say doubt is part of my faith, and no doubt could ever touch the center of it.
+> I can name something. => Q8B55
+
+== Q9C2 | start | Why the edges
+If no doubt could touch the center, does the doubt you allow at the edges test the center, or keep it untested?
+> To keep it from being tested. => H0 ;; say=I allow doubt at the edges of my faith so the center never has to face one.
+> To test it. => H0 ;; say=I say my doubt tests the center of my faith, and I say no doubt could ever touch it.
+> I don't know. => H0 ;; say=I allow doubt at the edges of my faith, and I don't know what it does for the center.
+# closed
+
+== Q9C3 | objection | Others who checked
+Did other people check the same thing just as hard and stay outside?
+> Yes. => Q9C4
+> No. Everyone who checks comes in. => BACK ;; say=I say everyone who checks my answer comes to believe.
+
+== Q9C4 | objection | What decided it
+If careful people check the same thing and land on both sides, what decided it for the ones who came in?
+> Something in them, not in the thing they checked. => BACK ;; say=People who checked my answer landed on both sides, and what decided it was in them.
+> God opened their eyes. => BACK ;; say=I say God opened the eyes of the ones who came in, so the checking did not decide it.
+> I don't know. => BACK ;; say=Careful people checked my answer and landed on both sides, and I don't know what decided it.
+# closed
+
+== Q9C5 | rose | Light or man
+On the road, did Paul see a man he could touch, or a light and a voice (Acts 9:3 to 4)?
+> A light and a voice. => Q9C6 ;; say=Paul saw a light and heard a voice on the road, not a man he could touch.
+> He saw the risen man. => Q9C6
+
+== Q9C6 | rose | Men beside him
+Did the men on the road with him see anyone (Acts 9:7)?
+> No. They saw no one. => Q9C7 ;; say=The one eyewitness who wrote in his own name met a light and a voice, and the men beside him saw no one.
+> I don't know. => Q9C7 ;; say=I don't know whether the men on the road with Paul saw anyone.
+
+== Q9C7 | rose | Another man's light
+When a man of another religion sees a light and hears a voice the men beside him miss, does that show his God was there?
+> No. => F2 ;; say=A light and a voice that nobody beside him saw would not show me another religion's God was there.
+> Yes. => XB1
+
+== Q9C8 | rose | Said or saw
+Does an early report of what people said they saw tell you what they saw, or what they said?
+> What they said. => F4 ;; say=My earliest report tells me what people said they saw, and not what they saw.
+> What they saw. => F5
+
+== Q9C9 | rose | Found wrong
+Which of the witnesses in your book have you weighed and found wrong?
+> None. => Q9C10 ;; say=I say the witnesses in my book can be wrong, and I have never found one wrong.
+> Some, on small things. => Q9C10 ;; say=I have found witnesses in my book wrong on small things.
+
+== Q9C10 | rose | Weighed against
+What do you weigh them against that is not another witness from the same book?
+> Nothing. => HUB ;; say=I weigh the witnesses in my book only against other witnesses in the same book.
+> Writers outside it. => F1C ;; set q9w=1 ;; hide=q9w
+> Its writers were many, not one witness. => P9MW1
+# closed
+
+== Q9C11 | objection | The magnet
+When you reason from a nail jumping to a magnet, what do you know about the magnet that you have not seen magnets do?
+> Nothing. => Q9C12
+> Something more. => BACK ;; say=I say I know more about a magnet than I have seen magnets do, and I can't say what.
+
+== Q9C12 | objection | From a rising
+When you reason from a man rising to God, what do you know about God that you have not seen people or things do?
+> Nothing I can name. => BACK ;; say=When I reason from the rising to God, all I know of the cause is what I have seen people and things do.
+> That He is outside everything. => Q9C13
+
+== Q9C13 | objection | Showed or already
+Did the rising show you that, or was it in your idea of God before you looked at the rising?
+> It was in my idea already. => BACK ;; say=The part of God that is outside everything was in my idea before I looked at the rising.
+> The rising showed it. => W5 ;; say=I say a man getting up showed me something outside everything.
+
+== Q9C14 | rose | The magnet
+When you reason from a nail jumping to a magnet, what do you know about the magnet that you have not seen magnets do?
+> Nothing. => Q9C15
+> Something more. => HUB ;; say=I say I know more about a magnet than I have seen magnets do, and I can't say what.
+
+== Q9C15 | rose | From a rising
+When you reason from a man rising to God, what do you know about God that you have not seen people or things do?
+> Nothing I can name. => HUB ;; say=When I reason from the rising to God, all I know of the cause is what I have seen people and things do.
+> That He is outside everything. => Q9C16
+
+== Q9C16 | rose | Showed or already
+Did the rising show you that, or was it in your idea of God before you looked at the rising?
+> It was in my idea already. => HUB ;; say=The part of God that is outside everything was in my idea before I looked at the rising.
+> The rising showed it. => WR ;; say=I say a man getting up showed me something outside everything.
+
+== Q9C17 | word | In his death
+When a good man dies for others, what could anyone see in his death that shows God's love and not a good man's love?
+> Nothing anyone could see. => WG ;; say=In the death I point to as God's love, nothing anyone could see shows more than a man's love.
+> That he rose after. => Q8B23
+> That he was God. => Q9C18
+# closed
+
+== Q9C18 | word | How you know
+How do you know the man who died was God, other than from what his followers wrote?
+> I don't. => WG ;; say=I say God died for me, and I know the man was God only from what his followers wrote.
+> He rose. => Q8B23
+
+== Q9C19 | word | Elijah
+In your own book, did Elijah raise a dead boy (1 Kings 17:22), and was Elijah God?
+> He did, and he was not God. => Q9C20
+> I don't know. => WG ;; say=I say what Jesus did showed God, and I don't know what the prophets in my book did.
+
+== Q9C20 | word | What showed God
+Then what did people see Jesus do that showed God and not one more prophet?
+> He forgave sins. => Q9C21
+> He rose from the dead. => Q8B23
+> I can't say. => WG ;; say=I say Jesus was God, and I can't name one thing people saw him do that a prophet in my book did not.
+# closed
+
+== Q9C21 | word | Forgiven
+When a man says your sins are forgiven, what can anyone see happen?
+> Nothing anyone can see. => WG ;; say=What showed God in the hungry man was a man saying sins were forgiven, and nobody can see that happen.
+> He healed a man to show it (Mark 2:10 to 11). => P8IN3
+
+== Q9C22 | word | What believers made
+What in the book or the church could anyone see that believers could not have made?
+> Nothing. => WR ;; say=I say my book and church would be gone without God, and nothing in them is a thing believers could not have made.
+> The empty tomb. => Q9C23
+
+== Q9C23 | word | Empty tomb
+Can more than one cause leave a tomb empty?
+> Yes. => WR ;; say=An empty tomb can be left by more than one cause.
+> No. Only God. => Q8B23
+
+== Q9C24 | word | Hearing taken apart
+If you take away the ears, the sound, and the time it takes to hear, what is left of hearing that you can say?
+> Knowing what was said. => Q9C25
+> Nothing I can name. => WG ;; say=When I take the ears, the sound and the time out of hearing, nothing is left that I can name.
+
+== Q9C25 | word | Met or taken apart
+Is knowing what was said, with no ears, no sound and no time, something you have met, or hearing with its parts taken out?
+> Hearing with its parts taken out. => WG ;; say=When I say God hears, I mean hearing with the ears, the sound and the time taken out.
+> Something I know and can't picture. => W5C
+
+== Q9C26 | objection | Telling Spirits apart
+If only people who already have the Spirit can see it, how could someone without it tell your Spirit from a false one?
+> He couldn't, until he believed. => Q9C27
+> The Spirit would show him. => Q9C28
+
+== Q9C27 | objection | The same said
+Do the teachers of {rpeople} say the same, that only a heart God has opened can see their book is true?
+> Yes. => BACK ;; say=I say only those with the Spirit can see my faith is true, and {rpeople} say only an opened heart can see theirs.
+> I don't know. => BACK ;; say=I say only those with the Spirit can see my faith is true, and I don't know whether other religions say the same.
+
+== Q9C28 | objection | Before the Spirit
+Before the Spirit shows him, what could he use to tell your Spirit from another religion's?
+> Nothing. => BACK ;; say=Before he has the Spirit, a man has nothing to tell my Spirit from a false one.
+> I can't say. => BACK ;; say=I say the Spirit would show him, and I can't say what he could use before it did.
+
+== Q9C29 | objection | Said of you
+Do {rpeople} say the same of you, that you know the truth and push it down?
+> Yes. => Q9C30
+> I don't know. => BACK ;; say=I say unbelievers know God and push it down, and I don't know if {rpeople} say the same of me.
+
+== Q9C30 | objection | Showing it
+If each of you says the other knows and pushes it down, how could either of you show it?
+> Neither could. => BACK ;; say=I say unbelievers know God and push it down, {rpeople} say the same of me, and neither of us could show it.
+> I know I am not pushing anything down. => BACK ;; say=I say unbelievers push down what they know and can't see it, and I say I would see it in me.
+
+== Q9C31 | book | A ghost story
+If a ghost story gets every street in its town right, do the ghosts become more likely?
+> No. => B1 ;; say=A writer who gets the places right gives me no reason to trust him on the wonders.
+> Yes, a little. => Q9C32
+
+== Q9C32 | book | Their right places
+Where {rbook} names real places and real peoples, do its wonders become more likely too?
+> No. => B1 ;; say=Real places in {rbook} do not make its wonders more likely, and I say real places in my book make mine likely.
+> Yes. => XB1
+
+== Q9C33 | after | Real places
+Could a person whose god was made up still point to real places and real deaths in his book?
+> Yes. => END ;; say=Someone with a made up god could point to real places and real deaths in his book, the same as my book does.
+> No. => END ;; say=I say no made up religion has a real place or a real death in its book.
+
+== Q9C34 | why | What shows God
+Which thing in your pile that historians agree on shows God, rather than a man who died?
+> None of those things shows God. => WR ;; say=Everything in my pile that historians agree on shows a man who died, and nothing they agree on shows God.
+> That his followers saw him alive. => Q9C35
+
+== Q9C35 | why | Said or saw
+Do historians agree that they saw him, or that they said they did?
+> That they said they did. => WR ;; say=Historians agree my witnesses said they saw him, and that is all they agree on.
+> That they saw him. => FA3
+
+== Q9C36 | objection | Job answered
+When God answered Job, did He answer what Job asked, or ask him where he was when the world was made (Job 38:4)?
+> He asked where Job was. => Q9C37
+> He answered what Job asked. => BACK ;; say=I say God answered the question Job asked.
+
+== Q9C37 | objection | Who are you
+If the answer to a hard question is who are you to ask, does that answer the question?
+> No. => BACK ;; say=God's answer to Job did not answer what Job asked.
+> Yes. => BACK ;; say=I say who are you to ask answers a hard question.

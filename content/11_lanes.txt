@@ -1,0 +1,573 @@
+% Lanes added in the fifth pass, one for each kind of believer whose own ground was never asked about.
+
+== SP1 | need | Saved again
+If the first time you asked to be saved worked, what were the other times for?
+> In case it didn't work. => SP2 ;; say=I asked to be saved again in case God did not hear me the first time.
+> To feel sure again. => SP2 ;; say=I ask to be saved again to feel sure.
+> I don't know. => SP2 ;; say=I keep asking to be saved, and I don't know what the first time did.
+# closed
+
+== SP2 | need | From the inside
+Can you tell, from the inside, a time it worked from a time it didn't?
+> No. => FH1 ;; say=I can't tell a prayer to be saved that worked from one that didn't.
+> Yes. => SP3
+
+== SP3 | need | Then why again
+Then why say it again?
+> I can't tell after all. => FH1 ;; say=I can't tell a prayer to be saved that worked from one that didn't.
+> To be safe. => FH1 ;; say=I know my prayer to be saved worked, and I say it again to be safe.
+
+== TG1 | felt | Tongues
+When you speak in tongues, do you know what the words mean?
+> No. The Spirit knows. => TG2 ;; say=I speak words I don't understand, and I say the Spirit knows what they mean.
+> Someone gives the meaning. => TG3
+> I understand them. => Q8B22
+# closed
+
+== TG2 | felt | Learned sounds
+How would you tell tongues from the Spirit from sounds a person can learn to make?
+> I can't. => AEND ;; say=I can't tell tongues from the Spirit from sounds a person can learn to make.
+> By how it feels. => AM1 ;; wall=felt ;; say=I tell tongues from the Spirit by how they feel.
+> Someone heard his own language in it, one I never learned (Acts 2:6). => AB8
+# closed
+
+== TG3 | felt | Two who hear
+When two people give the meaning of the same tongue, do they give the same meaning?
+> I don't know. => AEND ;; say=I say tongues have a meaning, and I have never checked that two people hear the same one.
+> Yes. => TG4
+> No. => AEND ;; say=I say tongues have a meaning, and two people can give different meanings to the same tongue.
+# closed
+
+== TG4 | felt | Tested
+Has anyone tested that, with neither one hearing the other first?
+> No. => AEND ;; say=I say two people give the same meaning to a tongue, and nobody has tested it.
+> I don't know. => AEND ;; say=I say two people give the same meaning to a tongue, and I don't know that anyone tested it.
+> Yes. => TG5
+# closed
+
+== TG5 | felt | Where to read it
+Where can a stranger read that test?
+> I don't know. => AEND ;; say=I say a test showed tongues carry one meaning, and I don't know where anyone can read it.
+> Nowhere. => AEND ;; say=I say a test showed tongues carry one meaning, and nobody can read it.
+
+== VJ1 | felt | You saw Him
+When you saw Jesus, how did you check that the sight came from outside your own mind?
+> I didn't need to. => VJ2 ;; say=I did not check whether my sight of Jesus came from outside my own mind.
+> It was too real to be my mind. => VJ3
+> The Spirit told me. => AM1 ;; wall=felt
+> I can't check it. => VJ2 ;; say=I can't check that my sight of Jesus came from outside my own mind.
+# closed
+
+== VJ3 | felt | Too real
+While you are in a dream, does it feel too real to be your mind?
+> Yes. => VJ2 ;; say=Dreams feel too real to be my mind while I am in them.
+> No. => VJ2 ;; say=I say nothing my mind makes could feel as real as what I saw.
+
+== VJ2 | felt | They saw theirs
+When a Muslim sees the Prophet and a Hindu sees Krishna just as clearly, what do you have that they lack?
+> Nothing. => AEND ;; say=I have nothing that people in other religions lack when they see their holy ones.
+> Theirs come from the devil. => AB5 ;; say=I say their sights come from the devil and mine came from God, and they look the same.
+> Mine is the true one. => XB2 ;; say=My sight is true and theirs are false, and I can't tell them apart.
+# closed
+
+== SH1 | felt | Where you feel it
+When the Spirit tells you something, where do you feel it?
+> In my heart. => SH2
+> In my mind, as a thought. => SH2
+> I don't feel it. I follow the Bible. => SH4
+> In my spirit, which is not my heart or my mind (Romans 8:16). => Q8B20
+# closed
+
+== SH2 | felt | Your own heart
+If the heart is deceitful above all things, as Jeremiah 17:9 says, how do you tell the Spirit from your own heart?
+> The Bible tells me. => SH3 ;; hide=lds
+> I just know. => GJK1 ;; ret=AEND
+> I can't. => AEND ;; say=I can't tell the Spirit from my own heart.
+> God gave me a new heart, so it does not fool me. => Q8D3
+> My book says I will know by the power of the Holy Ghost. => Q4D3 ;; show=lds
+# closed
+$ Jeremiah 17:9 | verse
+
+== SH3 | felt | Who reads the verse
+Who tells you which way to read the verse that settles it?
+> The Spirit. => AEND ;; say=I check the Spirit with the Bible, and I read the Bible with the Spirit.
+> My pastor. => U0 ;; hide=lds ;; wall=trust ;; say=My pastor tells me how to read the verses that test the Spirit.
+> I read it myself. => AEND ;; say=I tell the Spirit from my own heart by my own reading of the Bible, and I am the one who reads it.
+> My bishop. => AEND ;; show=lds ;; say=My bishop tells me how to read the verses that test the Spirit.
+# closed
+
+== SH4 | felt | Who reads it
+Who decides what the Bible means?
+> The Spirit. => AEND ;; say=I follow the Bible, and I say the Spirit tells me what it means.
+> My pastor. => U0 ;; hide=lds ;; wall=trust ;; say=I follow the Bible, and my pastor tells me what it means.
+> I do. => AEND ;; say=I follow the Bible, and I decide what it means.
+> It is plain. => BS1
+> My bishop. => AEND ;; show=lds ;; say=I follow my scriptures, and my bishop tells me what they mean.
+# closed
+
+== FA1 | rose | Who wrote it
+Who wrote the books that gave you that evidence?
+> Christians. => FA2
+> Historians of every kind. => FA3
+> I don't know. => HUB ;; say=I trust the evidence for the rising, and I don't know who wrote it.
+# closed
+
+== FA2 | rose | Someone outside
+Have you read one book on it by someone who did not already believe?
+> No. => HUB ;; say=Every book I trust on the rising was written by someone who already believed.
+> Yes. => FA3
+
+== FA3 | rose | Outside the faith
+Do the historians who did not already believe say he rose?
+> No. => HUB ;; say=I say Jesus rose, and historians who did not already believe do not say so.
+> Some do. => FA4
+> I don't know. => HUB ;; say=I say Jesus rose, and I don't know of a historian outside the faith who says so.
+> No, because a historian's way of checking can't say God did anything. => P6FA1
+# closed
+
+== FA4 | rose | Came to believe
+Did they say it as historians, or after they came to believe?
+> After they came to believe. => HUB ;; say=I say Jesus rose, and the historians who say so came to believe first.
+> I don't know. => HUB ;; say=I say some historians outside the faith say he rose, and I don't know if they said it before or after they came to believe.
+
+== FTN1 | maker | Just right for what
+Are the settings just right for life like ours, or for any life at all?
+> Life like ours. => FTN3 ;; say=I say the settings of the world are just right for life like ours.
+> Any life at all. => FTN3
+> I don't know. => FTN3
+# closed
+
+== FTN3 | maker | Could they differ
+How do you know the settings could have been any different at all?
+> I don't. => FTN4 ;; say=I don't know that the settings of the world could have been different.
+> They just could. => FTN4 ;; say=I say the settings of the world could have been different, and nobody has seen them different.
+
+== FTN4 | maker | Not picked
+If the settings were picked so life could happen, what would a world look like whose settings were not picked?
+> I can't picture one. => D3 ;; say=I can't picture a world whose settings were not picked, so I can't tell ours from one.
+> A world with no life in it. => FTN5
+
+== FTN5 | maker | Who would ask
+In a world with no life in it, would anyone be there to ask why?
+> No. => D3 ;; say=Only a world with life in it has anyone in it to ask why it fits life.
+> Yes. => D3 ;; say=Someone would be there to ask why a world with no life in it has no life.
+> No. But if fifty shooters all missed me, I would still ask why. => Q6B6
+# closed
+
+== DD1 | maker | Stepped back
+Is a maker who has never acted, spoken, or answered any different from no maker at all?
+> No. => WG ;; say=A maker who never acts, speaks, or answers is no different from no maker at all.
+> Yes. It started the world. => DD2
+> I don't know. => WG ;; say=I don't know how a maker who never acts differs from no maker at all.
+# closed
+
+== DD2 | maker | A started world
+What could anyone see in a world that was started that is missing in a world that just began?
+> Nothing. => WG ;; say=Nothing could tell a world that was started from one that just began.
+> That it began at all. => D2D
+
+== NX1 | word | By likeness
+When your words fit God only by likeness, and not the way they fit people, how much of them is left?
+> Something. I can't say how much. => NX2
+> Nothing I can say. => W4 ;; say=What my words say of God by likeness is nothing I can say.
+> What my teachers teach. => GAU1 ;; ret=WG
+> The meaning, without the limits. => Q6D5
+# closed
+
+== NX2 | word | An empty word
+How would you tell that something from an empty word?
+> I can't. => W4 ;; say=I say my words fit God by likeness, and I can't tell that from an empty word.
+> My teachers say so. => GAU1 ;; ret=WG
+> I just know. => GJK1 ;; ret=W4
+> An empty word rules nothing out. Good rules out cruel. => Q6C17
+# closed
+
+== TR1 | book | The first Church
+Who told the first Church what it knew about God?
+> The apostles. => TR2
+> Christ. => TR2
+> The Spirit. => TR3
+# closed
+
+== TR2 | book | How they knew
+How did they know it came from God, and not from their own hearts?
+> They saw Christ risen. => F1 ;; wall=history
+> The Spirit showed them. => TR3
+> I don't know. => BEND ;; say=I trust a chain of teachers, and I don't know how the first ones knew.
+# closed
+
+== TR3 | book | Their feelings
+How did they tell the Spirit from their own feelings?
+> I don't know. => BEND ;; say=I don't know how the first Christians told the Spirit from their own feelings.
+> The Church says they could. => BEND ;; say=I know the first Church could tell the Spirit from feelings because the Church says so.
+
+== SN1 | book | How many were there
+How many people does the book say stood there, and who wrote that number down?
+> The book gives the number, and the book wrote it. => BG8B ;; say=The number of people who saw it comes from the book that says they saw it.
+> I don't know. => BG8B ;; say=I say a whole nation saw it, and I don't know who counted them.
+
+== QP1 | book | Letter for letter
+How do you know your book was kept letter for letter, from the first day to now?
+> My teachers say so. => U0 ;; wall=trust ;; say=I know my book was kept letter for letter because my teachers say so.
+> The book says God guards it. => Q6A48 ;; say=I know my book was kept because the book says God guards it.
+> The oldest copies match ours. => QP2
+> I don't know. => BEND ;; say=I don't know that my book was kept letter for letter.
+> Many have known it by heart in every age, starting with the first followers. => Q6A45 ;; show=isl
+> Our scribes count every letter. One wrong letter makes a scroll unfit. => Q8C1 ;; show=jew
+> Priests learn each word by a fixed pattern of chanting, and they have for thousands of years. => QP5 ;; show=hin
+# closed
+$ Quran memorization sources, early huffaz were a limited number of companions | checked
+
+== QP2 | book | The oldest copies
+Do the oldest copies come from the first day, or from years after?
+> From years after. => QP3
+> From the first day. => QP4
+> I don't know. => BEND ;; say=I don't know how old the oldest copies of my book are.
+# closed
+
+== QP3 | book | The years between
+What happened to the words in the years before the oldest copy?
+> I don't know. => BEND ;; say=I say my book was kept letter for letter, and I don't know what happened before the oldest copy.
+> People kept them by heart. => BG9 ;; say=My book was kept by heart before anyone wrote down the copies we have.
+> Scribes copied them from the scroll Moses wrote. => Q8C4 ;; show=jew
+# closed
+
+== QP4 | book | Who saw it
+Who has seen a copy from the first day?
+> Nobody I can name. => BEND ;; say=I say a copy from the first day exists, and I can't name anyone who has seen it.
+> Scholars. => BEND ;; say=I say scholars have seen a copy of my book from the first day.
+
+== QR1 | book | How you know
+How do you know he could not read or write?
+> My book says so. => BG11 ;; say=I know he could not read because my book says so.
+> My teachers say so. => BG11 ;; say=I know he could not read because my teachers say so.
+> People who followed him said so. => BG11 ;; say=I know he could not read because his own followers said so.
+# closed
+
+== JD1 | trust | A year for the end
+Did your leaders ever name a year for the end, and then the year passed?
+> Yes. => JD2 ;; say=My leaders named a year for the end, and it passed.
+> No. => JD4
+> I don't know. => HUB ;; say=I don't know if my leaders ever named a year for the end that passed.
+# closed
+
+== JD2 | trust | That kind of prophet
+Would you call a prophet true if the year he named for the end came and went?
+> No. => JD3
+> Yes. => HUB ;; say=I say my leaders named a year for the end that passed, and a prophet whose year passes can still be true.
+
+== JD3 | trust | Your own rule
+Do you hold your own leaders to that rule?
+> Yes. => HUB ;; say=A prophet whose year passes is false, and my leaders named a year that passed.
+> No. => HUB ;; say=I do not hold my leaders to the rule I hold other prophets to.
+$ Wikipedia, Jehovah's Witnesses beliefs | checked
+
+== JD4 | trust | The old teaching
+If the understanding grew, was the old one wrong?
+> Yes. => HUB ;; say=My religion's leaders taught something wrong before their understanding grew.
+> No. It was less complete. => HUB ;; say=I say my leaders' old teaching was not wrong, only less complete.
+> It only unfolded, and nothing in it turned around. => Q8C30 ;; show=cath
+# closed
+
+== RW1 | start | Why not read them
+Why haven't you read them?
+> It would be a test from the devil. => H0 ;; say=I don't read what people who left my religion say, because I call it a test from the devil.
+> I was told not to. => H0 ;; say=I don't read what people who left my religion say, because I was told not to.
+> They lie. => RW2
+> I never thought to. => H0 ;; say=I never thought to read anyone who left my religion.
+# closed
+
+== RW2 | start | How you know they lie
+How do you know they lie, if you haven't read them?
+> I was told. => H0 ;; say=I say people who left my religion lie, and I know it only because I was told.
+> I don't. => H0 ;; say=I say people who left my religion lie, and I haven't read them.
+
+== RW3 | start | Whose words
+Did you read the words the critics wrote, or your own teachers' account of them?
+> The words they wrote. => Q9B5 ;; set readout=1
+> My teachers' account. => H0 ;; say=I have read only my own teachers' account of what their critics say.
+
+== GT1 | why | The Gita
+When Krishna tells Arjuna to give up all duties and come to him alone (Gita 18:66), do other ways still reach God?
+> Yes. => GT2
+> Only his way. => XB2 ;; say=Only the way of Krishna reaches God.
+> I don't know. => HUB ;; say=I say all paths reach God, and I don't know what to make of Krishna telling Arjuna to come to him alone.
+> Yes. The me he speaks of is the awareness in everyone. => Q6C28
+# closed
+$ Bhagavad Gita 18:66 | verse
+
+== GT2 | why | Only for Arjuna
+Who decides which of Krishna's words are for everyone and which were only for Arjuna?
+> I do. => HUB ;; say=I decide which of Krishna's words are for everyone.
+> My guru. => U0 ;; wall=trust ;; say=My guru decides which of Krishna's words are for everyone.
+> I don't know. => HUB ;; say=I don't know who decides which of Krishna's words are for everyone.
+# closed
+
+== KR1 | other | Who gets it
+If no self passes from one life to the next, who gets the reward or the payment?
+> Nobody. A stream goes on. => KW2C ;; say=I say no self passes from one life to the next, and the karma still goes on.
+> The next one in the stream. => KW2C ;; say=I say no self passes on, and the next one in the stream gets the karma.
+> I don't know. => KEND ;; say=I say no self passes on, and I don't know who gets the karma.
+# closed
+
+== BU1 | other | Woke up
+How do you know the Buddha woke up, and didn't just feel sure he had?
+> He said so, and my teachers say so. => K1 ;; say=I know the Buddha woke up because he and my teachers say so.
+> I found the same by sitting. => BU2
+> I don't know. => KEND ;; say=I don't know that the Buddha woke up.
+# closed
+
+== BU2 | other | What sitting shows
+Did sitting show you rebirth, or only that things change?
+> Only that things change. => KEND ;; say=I say sitting showed me what the Buddha found, and it has shown me only that things change.
+> Rebirth too. => K4
+
+== SU1 | need | Merging
+When you have merged with God, who is left to know it?
+> Nobody. => HUB ;; say=When I merge with God, nobody is left to know it.
+> I am, joined to God. => SU2
+> I don't know. => HUB ;; say=I hope to merge with God, and I don't know who is left to know it.
+# closed
+
+== SU2 | need | Still there
+If you are still there to know it, have you merged?
+> No. => HUB ;; say=If I am still there to know it, I have not merged with God.
+> Yes. => HUB ;; say=I can merge with God and still be there apart from Him.
+
+== GG1 | book | Book and statue
+If you bow to the book and feel God near, and a Hindu bows to a statue and feels the same, what is different?
+> The book holds the Gurus' words. The statue holds none. => GG2
+> I bow to the teaching, not the paper. => GG3
+> I don't know. => BEND ;; say=I can't say how bowing to a book differs from bowing to a statue.
+# closed
+
+== GG2 | book | Whose words
+How do you know the words came from God, and not from the men who wrote them down?
+> The book says so. => BC2 ;; say=I know the book's words came from God because the book says so.
+> I don't. => BEND ;; say=I don't know that the book's words came from God.
+
+== GG3 | book | What he bows to
+Does the Hindu bow to what the statue stands for, and not to the stone?
+> Yes. => Q10A21 ;; say=The Hindu bows to what the statue stands for, as I bow to what the book teaches.
+> No. => BEND ;; say=I say I know what is in a Hindu's mind when he bows.
+
+== KM1 | other | Thinking it in
+When you picture a thing hard enough and it comes, and someone else pictures as hard and it never comes, whose thinking was wrong?
+> Theirs. They didn't believe enough. => KM2 ;; say=When someone pictures a thing as hard as I do and it never comes, I say they didn't believe enough.
+> Nobody's. The timing was off. => KM2 ;; say=When a thing pictured hard never comes, I say the timing was off.
+> I don't know. => KEND ;; say=I don't know why picturing works for one person and not for another.
+> It changes how I act. It doesn't change the world. => P8MA1
+# closed
+
+== KM2 | other | What could show it
+If it comes the thinking worked, and if it doesn't the person or the timing failed, what could ever show the thinking does nothing?
+> Nothing could. => KEND ;; say=Nothing could ever show that thinking a thing into being does nothing.
+> I can't name it. => KEND ;; say=I can't name anything that would show that thinking things into being does nothing.
+> Trying hard and never getting it. => KM3
+# closed
+
+== KM3 | other | When that happens
+When someone tries hard and never gets it, what do you say?
+> That they didn't believe enough. => KEND ;; say=When thinking a thing into being fails, I say the person did not believe enough.
+> That the thinking did nothing. => KEND ;; say=I say thinking a thing into being works, and trying hard and never getting it shows it does nothing.
+
+== KH1 | other | Energy and crystals
+Has a crystal or an energy healer ever fixed something a doctor measured before and after?
+> Yes. => KH2
+> No. => KEND ;; say=I hold to energy healing and crystals, and none has fixed anything a doctor measured for me.
+> I never checked. => KEND ;; say=I never checked whether crystals or energy healing work.
+# closed
+
+== KH2 | other | Something else there
+Was there also a doctor, a medicine, or time to heal on its own?
+> Yes. => KEND ;; say=When energy healing worked for me, a doctor, a medicine, or time was there too.
+> No. => KH3
+
+== KH3 | other | A fake one
+Did anyone compare it with a fake healing that looked the same?
+> No. => KEND ;; say=Nobody compared my energy healing with a fake one.
+> I don't know. => KEND ;; say=I don't know that anyone compared energy healing with a fake one.
+> Yes. => KH4
+# closed
+
+== KH4 | other | Where to read it
+Where can a stranger read that test?
+> I don't know. => KEND ;; say=I say energy healing beat a fake one in a test, and I don't know where anyone can read it.
+> I can name it. => KEND
+
+== GA1 | live | What it adds
+What does the word God add to the words "what is highest in us"?
+> Nothing. => WG ;; say=The word God adds nothing to what is highest in us.
+> Awe, and a history. => GA2
+> I can't say. => WG ;; say=I can't say what the word God adds to what is highest in us.
+# closed
+
+== GA2 | live | Without the word
+Could you keep the awe and the history without the word God?
+> Yes. => WG ;; say=I could keep the awe and the history without the word God.
+> No. => GA3
+
+== GA3 | live | Someone hears
+When you pray "God hears us," do you mean someone hears?
+> Yes. => W2P ;; say=I say God is what is highest in us, and when I pray I mean someone hears.
+> No. They are old words. => GA4
+
+== GA4 | live | Said aloud
+Then who are the words for, when you say them aloud with a crowd?
+> The people with me. => WG ;; say=I say the prayer words for the people with me, not to God.
+> My parents and theirs. => WG ;; say=I say the prayer words because my family always did.
+> I don't know. => WG ;; say=I say prayer words aloud, and I don't know who they are for.
+> They are spoken toward God, as symbols. => Q6D73
+# closed
+
+== LS1 | live | The stories
+Which of your religion's stories happened as told?
+> None of them. => LS2
+> Some of them. => LS3
+> All of them. => L7
+# closed
+
+== LS2 | live | The God in them
+If none happened as told, what is the God in them?
+> A character in the stories. => WG ;; say=The God of my religion is a character in its stories.
+> Something real behind the stories. => W6 ;; say=Something real stands behind stories that did not happen.
+> I don't know. => WG ;; say=None of my religion's stories happened as told, and I don't know what the God in them is.
+# closed
+
+== LS3 | live | Who decides
+Who decides which ones happened?
+> I do. => WG ;; say=I decide which stories of my religion happened.
+> Scholars. => WG ;; say=Scholars decide which stories of my religion happened, and I take their word.
+> My {leader}. => U0 ;; wall=trust ;; say=My {leader} decides which stories of my religion happened.
+# closed
+
+== ZW1 | after | If you are wrong
+If you are wrong about God, what changes in your week?
+> Nothing. => M5ZW2
+> I would pray less. => Z1 ;; say=If I am wrong about God, I would pray less.
+> A great deal. => Z1
+# closed
+
+== RS1 | live | The rules you skip
+If your religion speaks for God, how do you know which of its rules you can skip?
+> I decide. => RS2 ;; say=I decide which of my church's rules count.
+> Some rules are only men's rules. => RS2
+> I don't know. => HUB ;; say=I skip some of my church's rules, and I don't know how I choose.
+# closed
+
+== RS2 | live | Who speaks for God
+If you decide which rules come from God, who is speaking for God?
+> I am. => HUB ;; say=When I pick which of my church's rules come from God, I am the one speaking for God.
+> The church, on the rest. => Q8A50
+
+== PS1 | prayer | When you are scared
+When you pray because you are scared, does the fear tell you whether anyone hears?
+> No. => PS2 ;; say=Being scared doesn't tell me whether anyone hears my prayers.
+> Yes. => PS2 ;; say=Being scared tells me someone hears my prayers.
+
+== PS2 | prayer | Who it is for
+If you pray when you are scared and not when you are calm, who is the prayer for?
+> For me. => HUB ;; say=I pray when I am scared, and the prayer is for me.
+> For God. => HUB ;; say=I pray to God only when I am scared, and I say the prayer is for Him.
+> I pray when I'm calm too. => HUB
+# closed
+
+== FLN1 | start | The flinch
+When you flinch at a small thing you were taught was a sin, what do you fear will happen?
+> Nothing. It's a habit. => FLN2 ;; say=I flinch at small things I was taught were sins, and I expect nothing to happen.
+> That God will punish me. => FLN3
+# closed
+
+== FLN2 | start | Who taught it
+If nothing will happen, who taught your body to flinch?
+> The people who raised me. => T_EX ;; say=The people who raised me taught my body to flinch at small sins.
+> My church. => T_EX ;; say=My church taught my body to flinch.
+
+== FLN3 | start | Still there
+Do you still hold that the God who would punish you is there?
+> No. => FLN2 ;; say=I fear punishment from a God I don't hold is there.
+> I don't know. => H0 ;; say=I don't know if the God I fear is there.
+> Yes. => H0
+# closed
+
+== FAM1 | start | Apart forever
+Who first told you a family could be split apart forever?
+> My church. => FAM2 ;; say=My church first told me a family could be split apart forever.
+> My parents. => FAM2 ;; say=My parents first told me a family could be split apart forever.
+
+== FAM2 | start | Where forever comes from
+If you no longer hold what that church teaches, where does the forever in your fear come from?
+> From that church still. => T_EX ;; say=I fear being split from my family forever because of a teaching I no longer hold.
+> I don't know. => T_EX ;; say=I don't know where the forever in my fear comes from.
+
+== PU1 | live | From the pulpit
+When you preach, do you mean the words?
+> Some of them. => PU2
+> No. => PU3 ;; say=I preach words I don't mean.
+> Only while I say them. => PU2 ;; say=I mean the words I preach only while I say them.
+# closed
+
+== PU2 | live | Without the pay
+Which of the words would you still say if your pay did not depend on them?
+> Very few. => PU3 ;; say=I would say very few of the words I preach if my pay did not depend on them.
+> All of them. => PU3 ;; say=I would preach every word with no pay, and I stopped believing them.
+> I don't know. => PU3 ;; say=I don't know which words I would preach without the pay.
+# closed
+
+== PU3 | live | What you hand over
+What do you hand over to keep the job?
+> What I believe. => WR ;; say=I hand over what I believe to keep my job.
+> Honest talk at home. => WR ;; say=I hand over honest talk at home to keep my job.
+> Nothing yet. => WR
+# closed
+
+== GR1 | need | Where they are
+How do you know where someone you lost is now?
+> My faith tells me. => GR2
+> I felt them near. => GR3
+> I don't know. I hope. => NG1 ;; say=I hope to see someone I lost again, and I don't know where they are.
+# closed
+
+== GR2 | need | Other parents
+Do parents in other religions know where their lost children are the same way?
+> Yes. => NG1 ;; say=Parents in other religions know where their lost children are the same way I do.
+> No. => NG1 ;; say=I know where someone I lost is in a way parents in other religions don't.
+
+== GR3 | need | Near them too
+When a parent in another religion feels their child near, is that child there too?
+> Yes. => NG1 ;; say=Parents in every religion feel their lost children near, and the children are there.
+> I don't know. => NG1 ;; say=I don't know if someone I lost is near when I feel it.
+
+== WQ1 | after | A reason
+Which of your lines is a reason to believe?
+@pick WQ2
+> None of them. => M5WQ4 ;; say=None of the lines I saved is my reason to believe.
+
+== WQ2 | after | Their reason too
+Would that line be just as good a reason for the {rpeople} to believe in {rfaith}?
+> Yes. => Z0 ;; say=My best line would be just as good a reason to believe in {rfaith}.
+> No. => WQ3
+> It is a reason for a God. It picks no religion. => Q6B8 ;; hide=nr
+> It is a reason for something more. It picks no one belief. => Z0 ;; show=nr ;; say=My best line is a reason for something more, and it would be just as good a reason for any belief at all.
+# closed
+
+== WQ3 | after | Only yours
+What makes that line a reason for you and not for them?
+> I can't say. => Z0 ;; say=I can't say what makes my best line a reason for me and not for them.
+> It is true for me. => Z0 ;; say=My best line is a reason for me because it is true for me.
+> My religion is the true one. => Z0 ;; say=My best line counts only because my religion is the true one.
+> What was checked is different. Mine is a death anyone can read about. => Q8B11
+# closed
+
+== W6S | word | What exists
+What are you saying exists, in your own words?
+@input w6x | I am saying that
+> Done. => W6S2
+> I can't say. => WG ;; say=I say God exists, and I can't say what I am saying exists.
+
+== W6S2 | word | Those words
+Did you learn the words in "{w6x}" from things in this world?
+> Yes. => WG ;; say=Every word I have for what exists when I say God exists comes from this world.
+> No. => W3E
+> I don't know. => WG ;; say=I don't know where I learned the words I use for what God is.
+# closed
