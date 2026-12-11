@@ -537,16 +537,22 @@ def main():
         os.makedirs(pub, exist_ok=True)
         with open(os.path.join(pub, "tree.json"), "w", encoding="utf-8") as f:
             f.write(page_tree + "\n")
-        art = html.replace("<!--__HEAD__-->", site_pack.head_artifact())
+        art = html.replace("<!--__HEAD__-->", site_pack.head_artifact() + '<meta name="lyf-emb" content="txt">')
         for d in (OUT, pub):
             with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
                 f.write(art)
         site_pack.write_site(ROOT, html.replace("/*__TREE__*/null", page_tree.replace("</", "<\\/")), fonts)
         import shutil
+        import base64
         for d in (os.path.join(ROOT, "site", "m"), os.path.join(pub, "m"), os.path.join(OUT, "m")):
+            if os.path.isdir(d): shutil.rmtree(d)
             os.makedirs(d, exist_ok=True)
-            for fn in ("vocab.txt", "emb.bin", "NOTICE.txt"):
+            for fn in ("vocab.txt", "NOTICE.txt"):
                 shutil.copyfile(os.path.join(ROOT, "model", fn), os.path.join(d, fn))
+            if d.startswith(pub):
+                open(os.path.join(d, "emb.txt"), "w").write(base64.b64encode(open(os.path.join(ROOT, "model", "emb.bin"), "rb").read()).decode())
+            else:
+                shutil.copyfile(os.path.join(ROOT, "model", "emb.bin"), os.path.join(d, "emb.bin"))
 
     with open(os.path.join(OUT, "audit.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(errors + [""] + lint_out) + "\n")

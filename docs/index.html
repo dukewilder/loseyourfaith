@@ -2857,7 +2857,9 @@ function boot(){
   const waiting = [];
   function loadEmb(){
     if (embState || typeof makeEmbedder === 'undefined') return; embState = 1;
-    Promise.all([fetch('m/vocab.txt').then(r => { if (!r.ok) throw 0; return r.text(); }), fetch('m/emb.bin').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })])
+    const txt = !!document.querySelector('meta[name="lyf-emb"]');
+    const fromTxt = () => fetch('m/emb.txt').then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => { const bin = atob(t.trim()), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; });
+    Promise.all([fetch('m/vocab.txt').then(r => { if (!r.ok) throw 0; return r.text(); }), txt ? fromTxt() : fetch('m/emb.bin').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(() => fetch('m/emb.txt').then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => { const bin = atob(t.trim()), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; }))])
       .then(x => { match.use(makeEmbedder(x[0], x[1])); embState = 2; waiting.splice(0).forEach(f => f()); })
       .catch(() => { embState = -1; waiting.splice(0).forEach(f => f()); });
   }
