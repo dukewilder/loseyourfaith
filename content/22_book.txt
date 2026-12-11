@@ -31,7 +31,7 @@ $ Drouin, Kaiser and Miller, "Phantom vibrations among undergraduates," Computer
 Then does being awake show that your feeling of God came from outside your mind?
 > No. => AEND ;; say=Being awake doesn't show that my feeling of God came from outside my mind.
 > Yes. => AEND ;; say=Being awake shows that my feeling of God came from outside me, and awake I have felt things that were never there.
-> Then nobody can trust anything they feel. => PB1
+> Then nobody can trust anything they feel. => PB1 ;; set pb1=1 ;; hide=pb1
 # closed
 
 == FRE1 | objection | Free under hell

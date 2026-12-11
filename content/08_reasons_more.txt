@@ -787,8 +787,8 @@ If you say only a maker, what could you see in a world with a maker that is miss
 > Nothing. => HUB ;; say=Nothing I could ever see is different between a world with my maker and a world with none.
 > The world is here. => D3D2
 > The laws and constants are set just right. => FTN1
-> There is a plan or a purpose. => OER1
-> Your test can't pass its own test. => P6CK1
+> There is a plan or a purpose. => OER1 ;; set ox9=1 ;; hide=ox9
+> Your test can't pass its own test. => P6CK1 ;; set ox10=1 ;; hide=ox10
 # closed
 
 == D3D2 | maker | Both are here
@@ -1219,7 +1219,7 @@ Do you love Him because He is real, or do you hold that He is real because you l
 > Because He is real. => NV2
 > I love Him first. => M5NV3 ;; say=I love God first, and that is why I say He is real.
 > Love is how a person knows God. => Q6D68 ;; say=I say love is how a person knows God.
-> I love Him freely. There is no threat in it. => FRE1
+> I love Him freely. There is no threat in it. => FRE1 ;; set fre=1 ;; hide=fre
 # closed
 
 == NV2 | need | How you know

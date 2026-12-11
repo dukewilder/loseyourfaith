@@ -102,10 +102,10 @@ Do you want to answer the way a believer would, or go straight to what the word 
 == T_EX | start | The fear stayed
 What are you still afraid of?
 ~ What else are you afraid of?
-> Hell. => FH1
-> That I was wrong to stop. => TXW1
-> My family or my friends finding out. => OS8
-> The law, or being hurt, where I live. => OS6
+> Hell. => FH1 ;; set ox0=1 ;; hide=ox0
+> That I was wrong to stop. => TXW1 ;; set ox1=1 ;; hide=ox1
+> My family or my friends finding out. => OS8 ;; set ox2=1 ;; hide=ox2
+> The law, or being hurt, where I live. => OS6 ;; set ox3=1 ;; hide=ox3
 > Small things. Coffee, swearing, skipping church. => FLN1
 > Being cut off from my family forever. => FAM1
 >? Nothing else. I want to look at the reasons I had. => H0

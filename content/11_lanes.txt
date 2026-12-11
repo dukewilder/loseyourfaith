@@ -9,13 +9,13 @@ If the first time you asked to be saved worked, what were the other times for?
 
 == SP2 | need | From the inside
 Can you tell, from the inside, a time it worked from a time it didn't?
-> No. => FH1 ;; say=I can't tell a prayer to be saved that worked from one that didn't.
+> No. => FH1 ;; say=I can't tell a prayer to be saved that worked from one that didn't. ;; set ox11=1 ;; hide=ox11
 > Yes. => SP3
 
 == SP3 | need | Then why again
 Then why say it again?
-> I can't tell after all. => FH1 ;; say=I can't tell a prayer to be saved that worked from one that didn't.
-> To be safe. => FH1 ;; say=I know my prayer to be saved worked, and I say it again to be safe.
+> I can't tell after all. => FH1 ;; say=I can't tell a prayer to be saved that worked from one that didn't. ;; ret=HUB
+> To be safe. => FH1 ;; say=I know my prayer to be saved worked, and I say it again to be safe. ;; ret=HUB
 
 == TG1 | felt | Tongues
 When you speak in tongues, do you know what the words mean?

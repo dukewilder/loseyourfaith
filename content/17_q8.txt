@@ -1083,7 +1083,7 @@ How did he come to be so sure there are no others, if he met the same kind of go
 == Q8D34 | why | One and many
 How can there be only one and many at once?
 > I can't say. => HUB ;; say=I say there is one god and many gods, and I can't say how.
-> It is a mystery. => M5OMY1
+> It is a mystery. => M5OMY1 ;; set ox14=1 ;; hide=ox14
 
 == Q8D35 | prayer | Why ask
 Then why does asking matter?

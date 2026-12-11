@@ -45,7 +45,7 @@ Without the name, what is left that is only yours?
 Who told you the story?
 > My holy book, or my people. => W1 ;; say=What makes my God mine is a story I was told.
 > God did. => Q6A52
-> Every fact of history is a story I was told. => P8HI1
+> Every fact of history is a story I was told. => P8HI1 ;; set ox6=1 ;; hide=ox6
 # closed
 
 == W1 | word | Where the words came from
@@ -941,7 +941,7 @@ If {rbel} answered these same questions about his own beliefs the way you did, w
 Then do your answers give you a reason to believe what you believe, and not what they believe?
 > No. => WQ1 ;; say=My answers give me no reason to believe what I believe over what they believe.
 > Yes. => WR3
-> Every god anyone meets is real. => P8PG3 ;; show=pag
+> Every god anyone meets is real. => P8PG3 ;; show=pag ;; set ox7=1 ;; hide=ox7
 > No. All paths reach Him, so I need no reason. => Q9B12 ;; show=hin ;; say=My answers give me no reason to believe what I believe over what they believe, and I say all paths reach Krishna.
 # closed
 
@@ -1088,7 +1088,7 @@ Have you ever said "I don't believe this" out loud?
 == Z3B | after | What happened
 What happened when you said it?
 > Nothing. => Z5 ;; say=I said out loud that I don't believe, and nothing happened.
-> I felt afraid of hell. => FH1
+> I felt afraid of hell. => FH1 ;; set ox8=1 ;; hide=ox8
 > I felt lighter. => Z5 ;; say=I said out loud that I don't believe, and I felt lighter.
 > I felt afraid of what people would do. => Z5 ;; say=I said out loud that I don't believe, and I felt afraid of what people would do.
 # closed
