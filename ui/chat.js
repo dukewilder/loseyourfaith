@@ -1,0 +1,219 @@
+/* Reads a typed answer and moves the conversation on. Pure logic: no page, no storage. */
+function makeChat(core, match, HIDECAT){
+  const SURE = 1.0, GAP = 0.9;
+  const label = (S, o) => core.fill(S, o.t);
+  const bare = t => String(t).replace(/[.!?]+$/, '');
+  const hideObj = S => o => !!(HIDECAT[o.cat] && !S.vars[HIDECAT[o.cat]]);
+  function logQ(S){
+    const n = core.N[S.cur];
+    const e = {k: 'q', id: S.cur, b: core.expand(S, n)};
+    if (n.chips) e.chips = n.chips.items.slice();
+    if (n.pick) e.pick = core.opts(S).filter(o => o.raw).map(o => o.t);
+    if ((n.src || []).length) e.src = n.src.map(s => s.s);
+    S.log.push(e);
+  }
+  function lastQ(S){ for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'q') return S.log[i]; return null; }
+  function asked(S){ const q = lastQ(S); if (!q) return ''; const ps = q.b.filter(b => b.k === 'p'); return ps.length ? ps[ps.length - 1].t : core.N[S.cur].title; }
+  function leftQ(S){ const q = asked(S); S.vars.leftq = q.length > 140 ? q.slice(0, 130).replace(/\s+\S*$/, '') + '…' : q; }
+  function mark(S){ S.logn = S.log.length; }
+  function kept(S, from){ for (let i = from; i < S.said.length; i++) S.log.push({k: 'kept', t: S.said[i]}); }
+  function heal(S){ const q = lastQ(S); if (!q || q.id !== S.cur || S.log[S.log.length - 1].k === 'a') logQ(S); }
+  function take(S, o, text, read){
+    const n0 = S.said.length, rd = read === undefined ? bare(label(S, o)) : read;
+    if (o.to === 'SKIP') leftQ(S);
+    mark(S);
+    if (core.choose(S, o) === false) return 'need';
+    if (!S.log){ S.log = []; if (!S.hist) S.hist = []; logQ(S); return 'clear'; }
+    S.clar = null;
+    S.log.push({k: 'a', t: text, read: rd, how: 'take'});
+    kept(S, n0);
+    const n = core.N[S.cur];
+    if (o.e && n.input && text && !String(S.inputs[n.input.key] || '').trim()){
+      const need = n.opts.find(x => x.need === n.input.key);
+      if (need){ S.inputs[n.input.key] = text.slice(0, 400); const k0 = S.said.length; core.choose(S, need); kept(S, k0); }
+    }
+    logQ(S);
+    if (!sameBag(text, label(S, o))) chainStart(S, text, 0);
+    return 'take';
+  }
+  function sameBag(a, b){ const x = match.bag(match.clean(a)), y = match.bag(b); if (x.size !== y.size) return false; let ok = true; x.forEach(w => { if (!y.has(w)) ok = false; }); return ok; }
+  /* In the opening questions one answer can settle the next question too: "I'm a Catholic" says Christian and Catholic. */
+  function chainStart(S, text, depth){
+    const n = core.N[S.cur]; if (depth > 2 || !n || n.sec !== 'start' || n.input || n.chips || n.pick) return;
+    const opts = core.opts(S).filter(o => !o.raw);
+    const r = match.rank(text, opts, o => label(S, o));
+    const a = r.local[0], b = r.local[1] || {s: 0};
+    const strong = a && (a.al || a.inl) && !a.pol && a.s >= 2.5 && a.s - b.s >= 1.5;
+    if (!strong) return;
+    const o = a.o, n0 = S.said.length, prevQ = S.log.pop();
+    mark(S); S.logn = S.logn;
+    if (core.choose(S, o) === false){ S.log.push(prevQ); return; }
+    const ans = [...S.log].reverse().find(x => x.k === 'a'); if (ans) ans.read = (ans.read ? ans.read + ', ' : '') + bare(label(S, o));
+    kept(S, n0); logQ(S); if (!sameBag(text, label(S, o))) chainStart(S, text, depth + 1);
+  }
+  function object(S, to, text, read){
+    const n0 = S.said.length;
+    if (to === 'OWN2') S.inputs.ownans = text.slice(0, 400);
+    leftQ(S); mark(S); core.object(S, to); S.clar = null;
+    S.log.push({k: 'a', t: text, read: read, how: to === 'OWN2' ? 'own' : 'object'}); kept(S, n0); logQ(S);
+    return to === 'OWN2' ? 'own' : 'object';
+  }
+  function skip(S, text, read, say){ take(S, {t: read, to: 'SKIP', say: say}, text, read); return 'skip'; }
+  function clarify(S, text, cands){
+    mark(S); core.push(S);
+    S.log.push({k: 'a', t: text, read: null, how: 'clar'});
+    S.clar = {text: text, c: cands};
+    const ts = cands.map(c => '“' + bare(c.t) + '”');
+    S.log.push({k: 'c', t: 'Do you mean ' + (ts.length > 1 ? ts.slice(0, -1).join(', ') + ' or ' + ts[ts.length - 1] : ts[0]) + '?'});
+    return 'clarify';
+  }
+  const ORD = {'1': 0, one: 0, first: 0, 'the first': 0, '2': 1, two: 1, second: 1, 'the second': 1, '3': 2, three: 2, third: 2, 'the third': 2, '4': 3, four: 3, fourth: 3, 'the fourth': 3, '5': 4, five: 4, fifth: 4, last: -1, 'the last': -1};
+  function ordinal(text, len){ const t = text.toLowerCase().replace(/[.!?"']/g, '').replace(/ one$/, '').trim(); if (!(t in ORD)) return -2; const i = ORD[t]; return i < 0 ? len - 1 : (i < len ? i : -2); }
+  const NEITHER = /^(neither|none|none of (them|those|these)|not (any|one) of (them|those|these)|something else|other|another one|nope,? neither|no,? neither)\b/i;
+  function inClar(S, text){
+    const n = core.N[S.cur], cl = S.clar;
+    const list = cl.c.map(x => x.obj ? {t: x.t, obj: x.obj, cat: x.cat} : (x.raw ? {t: x.t, raw: true, i: -1} : Object.assign({}, n.opts[x.i], {t: x.t, i: x.i})));
+    let pick = null; const k = ordinal(text, list.length);
+    if (k >= 0) pick = list[k];
+    else if (!NEITHER.test(text.trim())){
+      const r = match.rank(text, list, x => x.t);
+      const a = r.local[0], b = r.local[1] || {s: 0};
+      if (r.exact) pick = r.exact; else if (a && a.s >= 0.5 && a.s - b.s >= 0.3) pick = a.o;
+    }
+    const orig = cl.text;
+    if (pick){
+      if (pick.obj) return object(S, pick.obj, orig, bare(pick.t));
+      if (pick.raw){ const ro = core.opts(S).find(o => o.raw && o.t === pick.t); if (ro) return take(S, ro, orig, bare(ro.t)); }
+      const real = n.opts[pick.i];
+      if (real) return take(S, real, orig);
+    }
+    S.clar = null;
+    if (n.sec === 'start' || !core.N.OWN2){
+      const opts = core.opts(S).filter(o => !o.raw), other = opts.find(o => o.e);
+      if (other) return take(S, other, orig);
+      if (cl.tries){ const top = match.rank(orig, opts, o => label(S, o), hideObj(S)).local[0]; if (top) return take(S, top.o, orig); }
+      const r = clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)}))); S.clar.tries = (cl.tries || 0) + 1; S.clar.text = orig; return r;
+    }
+    return object(S, 'OWN2', orig, null);
+  }
+  function inInput(S, n, text){
+    const need = n.opts.find(o => o.need === n.input.key);
+    const alts = core.opts(S).filter(o => o !== need && !o.raw);
+    const r = match.rank(text, alts, o => label(S, o), hideObj(S));
+    if (r.exact) return take(S, r.exact, text);
+    const a = r.local[0], b = r.local[1] || {s: 0}, g = r.global[0];
+    if (a && a.s >= 1.6 && a.s - b.s >= GAP) return take(S, a.o, text);
+    if (g && g.s >= 1.0 && g.o.cat === 'About these questions' && !(a && a.s >= SURE)) return object(S, g.o.to, text, bare(g.o.t));
+    S.inputs[n.input.key] = text.slice(0, 400);
+    return take(S, need, text, null);
+  }
+  function chipHit(item, text){
+    const ib = match.bag(item), tb = match.bag(text); let all = ib.size > 0; ib.forEach(w => { if (!tb.has(w)) all = false; });
+    if (all) return true;
+    return text.split(/,|;|\band\b|\bor\b|\//i).some(part => part.trim() && match.close(part, item) >= 0.72);
+  }
+  function inChips(S, n, text){
+    const done = n.opts.find(o => o.empty) || n.opts[0];
+    const none = n.opts.find(o => o !== done && o.to === done.empty);
+    if (none && /^(none|nothing|no(ne)? of (them|these|those)|none fit|none of these fit|neither)\b/i.test(text.trim())) return take(S, none, text);
+    let got = n.chips.items.filter(it => chipHit(it, text));
+    if (!got.length) got = text.split(/,|;|\band\b|\//i).map(x => x.trim().replace(/[.!?]+$/, '')).filter(x => x && x.length <= 40).slice(0, 8);
+    S.chips[n.chips.key] = got;
+    return take(S, done, text, got.join(', '));
+  }
+  function inPick(S, n, text){
+    const raw = core.opts(S).filter(o => o.raw), rest = core.opts(S).filter(o => !o.raw);
+    const k = ordinal(text, raw.length);
+    if (k >= 0) return take(S, raw[k], text, bare(raw[k].t));
+    const r = match.rank(text, raw.concat(rest), o => o.t);
+    const a = r.local[0], b = r.local[1] || {s: 0};
+    if (r.exact) return take(S, r.exact, text);
+    if (a && a.s >= 0.8 && a.s - b.s >= 0.4) return take(S, a.o, text, bare(a.o.t));
+    return clarify(S, text, r.local.slice(0, 3).map(x => x.o.raw ? {i: -1, t: x.o.t, raw: 1} : {i: n.opts.indexOf(x.o), t: x.o.t}));
+  }
+  function inEnd(S, text){
+    mark(S); core.push(S);
+    const line = 'Asked "' + asked(S) + '", I said "' + text.slice(0, 400) + '"';
+    S.log.push({k: 'a', t: text, read: null, how: 'end'});
+    if (S.said.indexOf(line) < 0){ S.said.push(line); S.log.push({k: 'kept', t: line}); }
+    return 'end';
+  }
+  const NUMW = {zero: 0, none: 0, ten: 10, twenty: 20, thirty: 30, forty: 40, fifty: 50, half: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100, five: 5, fifteen: 15, twentyfive: 25, 'fifty fifty': 50};
+  function typedNumber(text){
+    const t = text.toLowerCase().replace(/-/g, ' ');
+    const m = t.match(/(\d{1,3})(\.\d+)?\s*(%|percent|out of (100|a hundred)|\/ ?100)?/);
+    if (m) return Math.min(100, Number(m[1]));
+    if (/fifty ?fifty|50 ?\/ ?50|coin ?flip/.test(t)) return 50;
+    let v = 0, hit = false; t.split(/\s+/).forEach(w => { if (w in NUMW){ v += NUMW[w]; hit = true; } });
+    return hit ? Math.min(100, v) : null;
+  }
+  function byNumber(S, text, opts){
+    const vals = opts.map(o => { const m = label(S, o).match(/^(?:about )?(less than |under |more than |over )?(\d{1,3})\b/i); if (!m) return null; let v = Number(m[2]); if (/less|under/i.test(m[1] || '')) v -= 15; if (/more|over/i.test(m[1] || '')) v += 15; return {o, v}; }).filter(Boolean);
+    if (vals.length < 2) return null;
+    let n = typedNumber(text); if (n === null) return null; if (/less than|under|below|lower than/i.test(text)) n -= 15; if (/more than|over|above|at least/i.test(text)) n += 5;
+    let best = null; vals.forEach(x => { if (!best || Math.abs(x.v - n) < Math.abs(best.v - n)) best = x; });
+    return best.o;
+  }
+  function reasonHit(S, text){
+    const H = core.N.H0; if (!H || S.cur === 'H0') return null;
+    const pool = H.opts.filter(o => o.wall && (!o.show || S.vars[o.show]) && !(o.hide && S.vars[o.hide]));
+    const r = match.rank(text, pool, o => label(S, o));
+    const a = r.local[0], b = r.local[1] || {s: 0};
+    if (!a || a.s < 2.0 || a.s - b.s < 0.4) return null;
+    if (S.lane && bare(label(S, a.o)).indexOf(S.lane.what) === 0) return null;
+    return a.o;
+  }
+  const UNDO = /^(undo|go back|back|wait,? go back|take (that|it) back)[.!]?$/i;
+  const HUH = /^(what\??|huh\??|what do you mean\??|i don'?t understand( the question)?[.?]?|i don'?t get it[.?]?|what\?+|\?+|explain[.?]?|meaning\??|options\??|what are (the|my) options\??|choices\??|give me (the )?(options|choices)[.?]?)$/i;
+  const FILLER = /^(lol+|lmao+|haha+|hah|ha|ok+|okay|k+|cool|nice|wow|hmm+|um+|uh+|interesting|good question|great question|idc|meh|sure whatever|whatever|\.+|!+|[^a-z0-9]+)$/i;
+  const PASS = /^(skip|pass|next|skip (it|this|this one|that)|i pass|next question|i won'?t answer( that| this)?|no comment|i'?d rather not say|rather not say)[.!]?$/i;
+  function answer(S, text){
+    text = String(text).replace(/\s+/g, ' ').trim(); if (!text) return 'empty';
+    const n = core.N[S.cur], ct = match.clean(text);
+    if (UNDO.test(ct)){
+      if (S.stack.length && !S.clar){ mark(S); core.ret(S); S.log.push({k: 'a', t: text, read: 'Back to the question I left', how: 'ret'}); logQ(S); return 'ret'; }
+      return 'undo';
+    }
+    if (n.flags.indexOf('terminal') >= 0) return inEnd(S, text);
+    if (S.clar) return inClar(S, text);
+    if (n.input) return inInput(S, n, text);
+    if (n.chips) return inChips(S, n, text);
+    if (n.pick) return inPick(S, n, text);
+    const opts = core.opts(S).filter(o => !o.raw);
+    if (HUH.test(ct) || FILLER.test(ct)) return clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)})));
+    if (PASS.test(ct) && n.sec !== 'start') return skip(S, text, 'I won’t answer this one', 'Asked "{leftq}", I passed.');
+    const r = match.rank(text, opts, o => label(S, o), hideObj(S));
+    if (r.exact) return take(S, r.exact, text);
+    if (r.twins) return clarify(S, text, r.twins.map(o => ({i: n.opts.indexOf(o), t: label(S, o)})));
+    const num = byNumber(S, text, opts); if (num) return take(S, num, text);
+    const a = r.local[0], b = r.local[1] || {s: 0}, g = r.global[0];
+    const sure = a && a.s >= SURE && a.s - b.s >= GAP;
+    if (g && g.strong && g.s >= 0.8 && (!sure || (g.alias && a.s < 2.5 && !a.pol && !a.al))) return object(S, g.o.to, text, bare(g.o.t));
+    if (sure) return take(S, a.o, text);
+    if (r.unk && n.sec !== 'start') return skip(S, text, 'I don’t know enough to answer it', 'Asked "{leftq}", I didn’t know enough to answer.');
+    const other = opts.find(o => o.e && /^(another|something else|some other|somewhere else)/i.test(o.t));
+    if (other && (!a || a.s < 0.6) && !g) return take(S, other, text, 'Something else');
+    const c = [];
+    r.local.forEach(x => { if (c.length < 3 && (x.s > 0.3 || c.length < 2)) c.push({i: n.opts.indexOf(x.o), t: label(S, x.o)}); });
+    if (g) c.push({obj: g.o.to, t: g.o.t, cat: g.o.cat});
+    else { const rh = reasonHit(S, text); if (rh) c.push({obj: rh.to, t: label(S, rh)}); }
+    return clarify(S, text, c);
+  }
+  function undo(S){
+    if (!S.hist.length) return S;
+    const l = S.log; const P = core.undo(S); P.log = l.slice(0, P.logn || 0); if (!P.log.length) logQ(P); heal(P); return P;
+  }
+  function fix(S){
+    let a = null; for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ a = S.log[i]; break; }
+    if (!a) return S;
+    const P = undo(S), n = core.N[P.cur];
+    if (P.clar || n.input || n.chips || n.pick || n.flags.indexOf('terminal') >= 0) return P;
+    const opts = core.opts(P).filter(o => !o.raw);
+    const r = match.rank(a.t, opts, o => label(P, o), hideObj(P));
+    const c = r.local.filter(x => bare(label(P, x.o)) !== a.read).slice(0, 3).map(x => ({i: n.opts.indexOf(x.o), t: label(P, x.o)}));
+    if (c.length) clarify(P, a.t, c);
+    return P;
+  }
+  return {answer, undo, fix, logQ, heal, object, lastQ, asked};
+}
+if (typeof module !== 'undefined') module.exports = makeChat;

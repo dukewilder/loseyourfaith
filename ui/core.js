@@ -4,7 +4,7 @@ function makeCore(tree, meta){
   const LIMIT = {};
   const ENTRY = {}; (N.H0 ? N.H0.opts : []).forEach(o => { if (o.wall) ENTRY[o.to] = o.wall; });
   function fresh(){ return {cur:'T0', vars:{fam:'other', rfaith:'another religion', rpeople:'people of other religions', rplace:'somewhere else, to parents of another religion', rbook:"another religion's holy book", certline:'after starting without giving a number', house:'a place of worship', leader:'teacher', leaders:'teachers', clash:'Christians say Jesus is God and Muslims say he is not', abr:'the Bible says God told Abraham to kill his son (Genesis 22)', whyq:'What is your biggest reason for believing', certq:'God is real', rbel:'a believer in another religion', feeldet:'your holy book, your prophet, or heaven', feeldet2:'my holy book, my prophet, or heaven', taughtby:'the people who taught you to believe', leftq:'that question', lanewhat:'that reason'}, inputs:{}, chips:{}, said:[], walls:{}, stack:[], seen:{}, gate:false, hist:[]}; }
-  function snap(S){ const h = S.hist; S.hist = undefined; const s = JSON.stringify(S); S.hist = h; return s; }
+  function snap(S){ const h = S.hist, l = S.log; S.hist = undefined; S.log = undefined; const s = JSON.stringify(S); S.hist = h; S.log = l; return s; }
   function push(S){ S.hist.push(snap(S)); if (S.hist.length > 120) S.hist.shift(); }
   function opts(S){
     const n = N[S.cur];

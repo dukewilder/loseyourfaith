@@ -21,7 +21,7 @@ Whose God is the one who made the world and sees everything?
 > Not mine. => M5WL5
 > The one I was taught. => WL2 ;; say=The God I describe is the one I was taught.
 > None of these. I meant love, light, or energy. => P8WL1
-> None of these. I only said what I tapped. => W1 ;; say=I said what I tapped about God, and I did not say He made the world or sees everything.
+> None of these. I only said the words I chose. => W1 ;; say=I said the words I chose about God, and I did not say He made the world or sees everything.
 # closed
 % A lineup with the names removed.
 
@@ -49,8 +49,8 @@ Who told you the story?
 # closed
 
 == W1 | word | Where the words came from
-Where did you learn what the words you tapped mean?
-> From people and things I have seen. => W2 ;; say=I learned the words I tapped for God from people and things I have seen.
+Where did you learn what the words you chose mean?
+> From people and things I have seen. => W2 ;; say=I learned the words I chose for God from people and things I have seen.
 > From my holy book. => W1B
 > From God. => W1C
 > From this world, and every word for God points past it. => P6SY1

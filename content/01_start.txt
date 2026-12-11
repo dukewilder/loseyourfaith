@@ -1,10 +1,10 @@
 == T0 | start | Start
 Do you believe in God?
-> Yes. => T_REL ;; also=jesus, lord, savior, saviour, christ, allah, christian, muslim, jewish, catholic, believer, i believe, of course
+> Yes. => T_REL ;; also=jesus, lord, savior, saviour, christ, allah, christian, muslim, jewish, catholic, believer, i believe, of course, with all my heart, with all my soul, wholeheartedly, more than anything, he is real, god is real, he exists, god exists
 > I believe in something. I can't say what. => T_CERT ;; set certq=there is something ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong ;; set taughtby=the people closest to you ;; also=higher power, something greater, spiritual, spirituality, something out there, not religious, spiritual but not religious
 > I keep my religion's ways. I don't know if it's true. => T_REL ;; set whyq=What is your biggest reason for keeping it ;; also=practice, observe, cultural, culturally, traditions, for my family
 > No God. I hold to karma, rebirth, fate, or the stars. => K00 ;; set certline=after starting out with no God and holding to something else ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong ;; set taughtby=the people closest to you ;; also=karma, rebirth, reincarnation, fate, astrology, stars, buddhist, buddhism
-> I used to. I stopped, and the fear stayed. => TX_REL ;; set certline=after starting out not believing and still afraid ;; set whyq=What was your biggest reason for believing ;; also=used to, deconverted, left the church, lost my faith, still afraid, still scared, the fear
+> I used to. I stopped, and the fear stayed. => TX_REL ;; set certline=after starting out not believing and still afraid ;; set whyq=What was your biggest reason for believing ;; also=used to, deconverted, left the church, lost my faith, still afraid, still scared, the fear, not anymore, no longer, i stopped, i left, i quit, i walked away, ex christian, ex muslim, ex mormon, former christian, former muslim, recovering
 > I don't know. => T_NON ;; set certline=after starting out not knowing ;; set whyq=What reason for believing do you hear most ;; also=agnostic, unsure, not sure, no idea, undecided, questioning
 > No. => T_NON ;; set certline=after starting out not believing ;; set whyq=What reason for believing do you hear most ;; also=atheist, don't believe, do not believe
 > Yes. A maker who started it all and does not act. => H0 ;; set certline=after starting out believing in a maker who does not act ;; set whyq=What is your biggest reason for believing ;; say=I believe in a maker who started the world and does not act. ;; also=deist, deism, watchmaker, clockmaker, doesn't intervene, does not intervene, started it
@@ -16,32 +16,32 @@ Do you believe in God?
 
 == T_REL | start | Religion
 Which religion were you raised in, or hold now?
-> Christian. => T_XN
-> Muslim. => T_CERT ;; set isl=1 ;; set fam=muslim ;; set rfaith=Christianity ;; set rpeople=Christians ;; set rplace=in Texas, to Christian parents ;; set rbook=the Bible ;; set house=the mosque ;; set leader=imam ;; set leaders=imams ;; set abr=the Quran says Ibrahim was told in a dream to sacrifice his son (37:102)
-> Jewish. => T_CERT ;; set jew=1 ;; set fam=jewish ;; set house=synagogue ;; set leader=rabbi ;; set leaders=rabbis ;; set clash=Jews say the law of Moses stands forever and Muslims say the Quran took its place ;; set rfaith=Hinduism ;; set rpeople=Hindus ;; set rplace=in India, to Hindu parents ;; set rbook=the Vedas
-> Hindu. => T_CERT ;; set hin=1 ;; set fam=hindu ;; set house=the temple ;; set leader=guru ;; set leaders=gurus ;; set clash=many Hindus bow to images of God and Muslims call that a great sin ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran
-> Sikh. => T_CERT ;; set sik=1 ;; set house=the gurdwara ;; set leaders=teachers ;; set clash=Muslims say Muhammad was God's last prophet and Sikhs follow ten Gurus who came after him ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran
-> Buddhist. => K00 ;; set bud=1 ;; set certline=after starting out with no God and holding to the Buddha's way ;; set house=the temple ;; set leaders=teachers ;; set clash=Buddhists say no God made the world and Muslims say one did
-> Another religion. => T_OTH
->? None of these. => T_CERT ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong
+> Christian. => T_XN ;; also=catholic, protestant, baptist, orthodox christian, evangelical, methodist, lutheran, presbyterian, pentecostal, anglican, episcopal, episcopalian, mormon, latter-day, lds, jehovah, adventist, nondenominational, non-denominational, born again, church of christ, assemblies of god, reformed, calvinist, coptic, christianity, jesus
+> Muslim. => T_CERT ;; set isl=1 ;; set fam=muslim ;; set rfaith=Christianity ;; set rpeople=Christians ;; set rplace=in Texas, to Christian parents ;; set rbook=the Bible ;; set house=the mosque ;; set leader=imam ;; set leaders=imams ;; set abr=the Quran says Ibrahim was told in a dream to sacrifice his son (37:102) ;; also=islam, sunni, shia, shiite, sufi, ahmadi, muslims, quran, allah
+> Jewish. => T_CERT ;; set jew=1 ;; set fam=jewish ;; set house=synagogue ;; set leader=rabbi ;; set leaders=rabbis ;; set clash=Jews say the law of Moses stands forever and Muslims say the Quran took its place ;; set rfaith=Hinduism ;; set rpeople=Hindus ;; set rplace=in India, to Hindu parents ;; set rbook=the Vedas ;; also=jew, judaism, orthodox jew, reform judaism, conservative judaism, hasidic, haredi, torah
+> Hindu. => T_CERT ;; set hin=1 ;; set fam=hindu ;; set house=the temple ;; set leader=guru ;; set leaders=gurus ;; set clash=many Hindus bow to images of God and Muslims call that a great sin ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; also=hinduism, vaishnava, vaishnav, shaiva, iskcon, hare krishna, krishna, sanatan, sanatana dharma
+> Sikh. => T_CERT ;; set sik=1 ;; set house=the gurdwara ;; set leaders=teachers ;; set clash=Muslims say Muhammad was God's last prophet and Sikhs follow ten Gurus who came after him ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; also=sikhism, guru nanak, khalsa
+> Buddhist. => K00 ;; set bud=1 ;; set certline=after starting out with no God and holding to the Buddha's way ;; set house=the temple ;; set leaders=teachers ;; set clash=Buddhists say no God made the world and Muslims say one did ;; also=buddhism, zen, theravada, mahayana, tibetan, buddha
+> Another religion. => T_OTH ;; also=bahai, baha'i, jain, jainism, pagan, wiccan, wicca, shinto, taoist, taoism, zoroastrian, druze, yazidi, rastafari, unitarian, satanist, satanism
+>? None of them. => T_CERT ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong
 # closed
 % The answer sets which rival religion the later questions use, so a reader is never shown their own.
 
 == T_XN | start | Which church
 Which kind of Christian?
-> Baptist, Evangelical, Pentecostal, or Adventist. => T_CERT ;; set evan=1 ;; set fam=christian ;; set xn=1 ;; set house=church ;; set leader=pastor ;; set leaders=pastors ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; set trin=1
-> Catholic. => T_CERT ;; set cath=1 ;; set fam=christian ;; set xn=1 ;; set house=church ;; set leader=priest ;; set leaders=priests ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; set apos=1 ;; set trin=1
-> Orthodox Christian. => T_CERT ;; set orth=1 ;; set fam=christian ;; set xn=1 ;; set house=church ;; set leader=priest ;; set leaders=priests ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; set apos=1 ;; set trin=1
-> Methodist, Lutheran, Presbyterian, Episcopal. => T_CERT ;; set main=1 ;; set fam=christian ;; set xn=1 ;; set house=church ;; set leader=pastor ;; set leaders=pastors ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; set trin=1
-> Latter-day Saint (Mormon). => T_CERT ;; set lds=1 ;; set fam=mormon ;; set xn=1 ;; set house=church ;; set leader=bishop ;; set leaders=church leaders ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran
-> Jehovah's Witness. => T_CERT ;; set jw=1 ;; set fam=jw ;; set xn=1 ;; set house=the Kingdom Hall ;; set leader=elder ;; set leaders=elders ;; set clash=Witnesses say Muhammad was no prophet and Muslims say he was God's last one ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran
+> Baptist, Evangelical, Pentecostal, or Adventist. => T_CERT ;; set evan=1 ;; set fam=christian ;; set xn=1 ;; set house=church ;; set leader=pastor ;; set leaders=pastors ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; set trin=1 ;; also=baptist, southern baptist, evangelical, pentecostal, adventist, seventh day, charismatic, assemblies of god, nondenominational, non-denominational, born again, church of christ, bible church
+> Catholic. => T_CERT ;; set cath=1 ;; set fam=christian ;; set xn=1 ;; set house=church ;; set leader=priest ;; set leaders=priests ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; set apos=1 ;; set trin=1 ;; also=roman catholic, catholicism, latin mass, pope
+> Orthodox Christian. => T_CERT ;; set orth=1 ;; set fam=christian ;; set xn=1 ;; set house=church ;; set leader=priest ;; set leaders=priests ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; set apos=1 ;; set trin=1 ;; also=orthodox, eastern orthodox, greek orthodox, russian orthodox, coptic, antiochian
+> Methodist, Lutheran, Presbyterian, Episcopal. => T_CERT ;; set main=1 ;; set fam=christian ;; set xn=1 ;; set house=church ;; set leader=pastor ;; set leaders=pastors ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; set trin=1 ;; also=methodist, lutheran, presbyterian, episcopal, episcopalian, anglican, church of england, reformed, calvinist, united church, mainline
+> Latter-day Saint (Mormon). => T_CERT ;; set lds=1 ;; set fam=mormon ;; set xn=1 ;; set house=church ;; set leader=bishop ;; set leaders=church leaders ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; also=mormon, lds, latter-day, latter day saint, church of jesus christ of latter-day saints
+> Jehovah's Witness. => T_CERT ;; set jw=1 ;; set fam=jw ;; set xn=1 ;; set house=the Kingdom Hall ;; set leader=elder ;; set leaders=elders ;; set clash=Witnesses say Muhammad was no prophet and Muslims say he was God's last one ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; also=jehovah, jehovah's witness, witnesses, jw, kingdom hall
 >? Just Christian. => T_CERT ;; set evan=1 ;; set fam=christian ;; set xn=1 ;; set house=church ;; set leader=pastor ;; set leaders=pastors ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; set trin=1
 
 == T_OTH | start | Which religion
 Which one?
-> Bahá'í. => T_CERT ;; set bah=1 ;; set house=the center ;; set leaders=teachers ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; set clash=Bahá'ís say God sent Bahá'u'lláh after Muhammad and Muslims say Muhammad was the last prophet
-> Jain. => K00 ;; set jain=1 ;; set certline=after starting out with no maker God and holding to the Jain way ;; set house=the temple ;; set leaders=teachers ;; set clash=Jains say no God made the world and Muslims say one did
-> Pagan, Wiccan, or many gods. => T_CERT ;; set pag=1 ;; set house=a sacred place ;; set leaders=elders ;; set rfaith=Christianity ;; set rpeople=Christians ;; set rplace=in Texas, to Christian parents ;; set rbook=the Bible ;; set clash=pagans say there are many gods and Christians say there is one ;; set certq=the gods are real ;; set whyq=What is your biggest reason for honoring the gods ;; set taughtby=the people who share your path
+> Bahá'í. => T_CERT ;; set bah=1 ;; set house=the center ;; set leaders=teachers ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; set clash=Bahá'ís say God sent Bahá'u'lláh after Muhammad and Muslims say Muhammad was the last prophet ;; also=bahai, baha'i, bahaullah
+> Jain. => K00 ;; set jain=1 ;; set certline=after starting out with no maker God and holding to the Jain way ;; set house=the temple ;; set leaders=teachers ;; set clash=Jains say no God made the world and Muslims say one did ;; also=jainism, jains, mahavira
+> Pagan, Wiccan, or many gods. => T_CERT ;; set pag=1 ;; set house=a sacred place ;; set leaders=elders ;; set rfaith=Christianity ;; set rpeople=Christians ;; set rplace=in Texas, to Christian parents ;; set rbook=the Bible ;; set clash=pagans say there are many gods and Christians say there is one ;; set certq=the gods are real ;; set whyq=What is your biggest reason for honoring the gods ;; set taughtby=the people who share your path ;; also=pagan, paganism, wicca, wiccan, heathen, norse, druid, polytheist, many gods, witch
 >? Another. => T_CERT
 
 == TX_REL | start | The one you left
@@ -52,13 +52,13 @@ Which religion did you leave?
 
 == T_CERT | start | How sure
 How sure are you that {certq}?
-> 100 out of 100. => TW1 ;; set certline=after starting at 100 out of 100
-> About 90. => TW1 ;; set certline=after starting at about 90 out of 100
-> About 75. => TW1 ;; set certline=after starting at about 75 out of 100
-> About 50. => TW1 ;; set certline=after starting at about 50 out of 100
-> Less than 50. => TW1 ;; set certline=after starting at less than 50 out of 100
-> I can't doubt it. It isn't a number. => TW1 ;; set certline=after saying you could not doubt it ;; say=I say I can't doubt that God is real.
->? I won't put a number on it. => TW1 ;; set certline=after starting out refusing to put a number on it
+> 100 out of 100. => TW1 ;; set certline=after starting at 100 out of 100 ;; also=completely sure, totally sure, absolutely sure, 100 percent, certain, no doubt at all, fully sure
+> About 90. => TW1 ;; set certline=after starting at about 90 out of 100 ;; also=very sure, really sure, almost certain, nearly certain, pretty much certain
+> About 75. => TW1 ;; set certline=after starting at about 75 out of 100 ;; also=pretty sure, fairly sure, mostly sure, quite sure, reasonably sure
+> About 50. => TW1 ;; set certline=after starting at about 50 out of 100 ;; also=fifty fifty, 50 50, half sure, on the fence, either way, coin flip
+> Less than 50. => TW1 ;; set certline=after starting at less than 50 out of 100 ;; also=not very sure, doubtful, not that sure, a little, slightly, barely
+> I can't doubt it. It isn't a number. => TW1 ;; set certline=after saying you could not doubt it ;; say=I say I can't doubt that God is real. ;; also=can't doubt, cannot doubt, beyond doubt, not a number, isn't a number, faith isn't a number
+>? I won't put a number on it. => TW1 ;; set certline=after starting out refusing to put a number on it ;; also=won't put a number, won't give a number, no number, refuse to say, rather not say
 % The number comes back at the end, next to the reader's own answers.
 
 == TW1 | start | The rule about doubt
@@ -116,13 +116,13 @@ What are you still afraid of?
 {whyq}?
 ~ What other reason is there? || What else makes you believe? || Is there any other reason you believe? || What other reason do you have?
 > That reason still holds for me. => LHD1 ;; show=laneback
-> I have felt God. => A0 ;; wall=felt ;; also=felt, feel, holy spirit, presence, experience, experienced, touched me, heard god, heard his voice, spoke to me, sensed, chills, born again
+> I have felt God. => A0 ;; wall=felt ;; also=felt, feel, holy spirit, presence, experience, experienced, touched me, heard god, heard his voice, spoke to me, sensed, chills, born again, speaks to me, speak to me, talks to me, god speaks, testifies, holy ghost, presence of god, burning in the bosom, burning in my chest
 > My holy book says so. => B0 ;; wall=read ;; also=bible, quran, koran, torah, scripture, word of god, gospel, it is written, the book says
 > I was raised to believe. => C0 ;; wall=taught ;; also=grew up, raised, parents, family, childhood, born into, my mom, my dad, my mother, my father, sunday school, brought up
 > People I trust say so. My teachers, my leaders, a prophet. => U00 ;; wall=trust ;; also=pastor, priest, imam, rabbi, elders, mentor, my church, people i trust, my teachers
-> The world needs a maker. => D00 ;; wall=figured ;; also=creation, created, creator, design, designed, designer, fine tuning, fine tuned, first cause, big bang, something from nothing, complexity, complex, dna, laws of physics, accident, by chance, random chance, had a beginning, someone made
-> Prayers get answered. Miracles happen. => E0 ;; wall=happened ;; also=prayer, prayed, answered, miracle, healed, healing, cancer, cured, recovered, a sign
-> Jesus rose from the dead. => F0 ;; wall=history ;; show=xn ;; also=resurrection, rose, risen, empty tomb, 500, appeared, apostles, disciples, died for, martyrs
+> The world needs a maker. => D00 ;; wall=figured ;; also=creation, created, creator, design, designed, designer, fine tuning, fine tuned, first cause, big bang, something from nothing, complexity, complex, dna, laws of physics, accident, by chance, random chance, had a beginning, someone made, come from nothing, out of nothing, from nothing, uncaused, everything has a cause, needs a cause, had a cause, kalam, cosmological, contingency, contingent, necessary being, fine-tuning, teleological, irreducible complexity, intelligent design, code needs a coder
+> Prayers get answered. Miracles happen. => E0 ;; wall=happened ;; also=prayer, prayed, answered, miracle, healed, healing, cancer, cured, recovered, a sign, fatima, lourdes, apparition, apparitions, sun danced, miracle of the sun
+> Jesus rose from the dead. => F0 ;; wall=history ;; show=xn ;; also=resurrection, rose, risen, empty tomb, 500, appeared, apostles, disciples, died for, martyrs, tomb was empty, the tomb, tomb, he is risen, he rose
 > History proves it. => HS0 ;; wall=past ;; also=history, historical, historians, evidence, the jews survived
 > It is good for me. Comfort, meaning, right and wrong. => N0 ;; wall=need ;; also=meaning, purpose, comfort, hope, peace, happy, morality, moral, right and wrong, good and evil, values, without god, nihilism, makes me better, changed my life
 > It is how I live. I don't claim to know. => L0 ;; wall=live ;; also=way of life, how i live, practice, tradition, culture

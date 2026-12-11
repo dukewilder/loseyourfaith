@@ -124,6 +124,7 @@ If the sun itself had moved, would everyone in daylight across Europe and Africa
 Did anyone far outside that region see the sun move that day?
 > No. => HUB ;; say=I say the sun moved, and nobody far outside one small region saw it move.
 > I don't know. => HUB ;; say=I say the sun moved at Fatima, and I don't know that anyone far away saw it.
+$ Wikipedia, Miracle of the Sun | checked
 
 == Q8A29 | rose | A crowd waiting
 If the crowd had been told the date and hour for months, did anyone in it see nothing at all?
@@ -730,7 +731,7 @@ If a question leads you to doubt and the answer to it is true, is the question f
 > No. => Q8C22
 
 == Q8C22 | objection | Somewhere false
-Which of these questions led you somewhere false?
+Which question here led you somewhere false?
 > I can't name one. => BACK ;; say=I say these questions are the devil talking, and I can't name one that led me somewhere false.
 > The one I am on. => BACK ;; say=I say the question I was on led me somewhere false.
 
@@ -790,6 +791,7 @@ Did Popes before 1965 teach that the state may stop other religions from worship
 Of the many millions of sick people who have gone to Lourdes since 1858, how many does your own Church count as healed by a miracle?
 > About seventy. => Q8C34
 > I don't know. => Q8C34 ;; say=I don't know how many of the millions who went to Lourdes sick my Church counts as healed.
+$ OSV News, New miracle confirmed from Lourdes sanctuary, April 2025 (72 recognized cures) | checked
 
 == Q8C34 | prayer | Seventy of millions
 If about seventy of many millions got well, how is that different from a place that heals no one, where a few always get well?

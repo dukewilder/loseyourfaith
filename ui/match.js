@@ -4,7 +4,7 @@ function makeMatch(tree, meta){
     'have has had can could would should will shall may might must just only also then than too very really more most some any all each every ' +
     'one ones thing things way much many such into out up down over under again still yet if because since while though although whether even ' +
     'like get got go goes going make made say says said tell told lot kind sort bit well oh ok okay yes yeah yep no nope nah not never ' +
-    'think thought guess mean means meant s t d m ll re ve').split(' '));
+    'think thought guess mean means meant s t d m ll re ve sure surely probably definitely certainly absolutely totally honestly really').split(' '));
   const IRR = {felt:'feel', feeling:'feel', feelings:'feel', sensed:'feel', saw:'see', seen:'see', rose:'rise', risen:'rise', 
     resurrection:'rise', resurrected:'rise', died:'die', dying:'die', dead:'die', death:'die', knew:'know', known:'know', taught:'teach',
     teaching:'teach', teachings:'teach', bible:'bible', biblical:'bible', scripture:'bible', scriptures:'bible', koran:'quran',
@@ -20,8 +20,10 @@ function makeMatch(tree, meta){
     biased:'bias', unfair:'bias', loaded:'leading', rigged:'rig', mysterious:'mystery', mysteries:'mystery', ineffable:'beyond',
     transcendent:'beyond', scientists:'science', scientific:'science', scientist:'science'};
   function toks(s){
-    return String(s).toLowerCase().replace(/[‘’]/g, "'").replace(/can't|cannot/g, 'can not').replace(/won't/g, 'will not')
-      .replace(/n't\b/g, ' not').replace(/'(s|re|ve|ll|d|m)\b/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean);
+    return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[‘’`]/g, "'").replace(/can't|cannot/g, 'can not').replace(/won't/g, 'will not').replace(/\bain't\b/g, 'is not')
+      .replace(/'nt\b/g, ' not').replace(/n't\b/g, ' not').replace(/\bi'm\b/g, 'i am').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'ll\b/g, ' will').replace(/'d\b/g, ' would')
+      .replace(/\b(it|that|there|he|she|what|who|where|here|this)'s\b/g, '$1 is').replace(/'s\b/g, '').replace(/([a-z])'([a-z])/g, '$1$2').replace(/\bim\b/g, 'i am').replace(/\bdont\b/g, 'do not').replace(/\bdoesnt\b/g, 'does not').replace(/\bdidnt\b/g, 'did not').replace(/\bisnt\b/g, 'is not').replace(/\bwasnt\b/g, 'was not').replace(/\bcant\b/g, 'can not').replace(/\bwont\b/g, 'will not').replace(/\bwouldnt\b/g, 'would not').replace(/\bcouldnt\b/g, 'could not').replace(/\bu\b/g, 'you').replace(/\bur\b/g, 'your').replace(/\by\b/g, 'yes').replace(/\bn\b/g, 'no')
+      .replace(/[^a-z0-9 ]+/g, ' ').replace(/\bholy (spirit|ghost)\b/g, 'holyspirit').split(/\s+/).filter(Boolean);
   }
   function stem(w){
     if (IRR[w]) return IRR[w];
@@ -32,45 +34,141 @@ function makeMatch(tree, meta){
     if (w.length > 3 && /e$/.test(w)) w = w.slice(0, -1);
     return w;
   }
-  function bag(s){ const b = new Set(); toks(s).forEach(w => { if (!STOP.has(w)) b.add(stem(w)); }); return b; }
+  function bag(s){ const b = new Set(); toks(s).forEach(w => { if (!STOP.has(w)) b.add(stem(w)); }); if (b.has('bible') || b.has('quran') || b.has('torah') || b.has('veda') || b.has('gita')){ b.add('holy'); b.add('book'); } return b; }
   const DF = {}; let D = 0;
   const count = s => { D++; bag(s).forEach(w => { DF[w] = (DF[w] || 0) + 1; }); };
   tree.forEach(n => n.opts.forEach(o => count(o.t)));
   meta.objections.forEach(o => count(o.t + ' ' + (o.also || '')));
   const idf = w => Math.log((D + 1) / ((DF[w] || 0) + 1));
   function overlap(a, b){ let s = 0, hits = 0; a.forEach(w => { if (b.has(w)){ s += idf(w); hits++; } }); return {s, hits}; }
+  const HEDGE = /^ (ugh|duh|bruh|dude|lol|lmao|oh|ah|eh|meh|look|listen|seriously|wow|omg|man|well well|i would say|i d say|i guess|i suppose|i think|i believe|i feel like|probably|maybe|perhaps|honestly|well|um+|uh+|hmm+|ok|okay|so|actually|personally|to be honest|i mean|in my opinion|imo|tbh|definitely|absolutely|surely|certainly|of course|obviously|clearly|yeah|yes|no|nope|nah)\b ?/;
+  function unhedge(s){ let t = ' ' + toks(s).join(' ') + ' ', prev; const used = []; do { prev = t; const m = t.match(HEDGE); if (m && t.length > m[0].length + 1){ used.push(m[1]); t = ' ' + t.slice(m[0].length).trim() + ' '; } } while (t !== prev && used.length < 4); return {rest: t, used}; }
+  const DK = /^ (i do not know|do not know|dont know|i am not sure|not sure|unsure|no idea|no clue|idk|dunno|i can not say|can not say|hard to say|never heard|i have never heard|i know nothing|know nothing|not familiar|i am not familiar|who knows|beats me|i can not tell|can not tell|unclear|undecided|i have no idea|agnostic|i am agnostic|i really do not know|honestly i do not know) /;
+  const MIX = /^ (maybe|perhaps|possibly|it depends|depends|both|neither|sort of|kind of|somewhat|partly|sometimes|in a way|in some ways|yes and no|yes or no|50 50|fifty fifty|it is complicated|complicated|not exactly|more or less|a little|a bit) /;
+  const NOS = /^ (no|nope|nah|not really|not at all|not a chance|no chance|no way|not likely|hardly|not one bit|i doubt it|i do not think so|i do not think|i do not believe so|of course not|course not|absolutely not|certainly not|definitely not|obviously not|surely not|never|never ever) /;
+  const YESS = /^ (yes|yeah|yep|yup|ya|yea|sure|for sure|sure thing|surely|of course|absolutely|definitely|certainly|correct|true|right|indeed|affirmative|obviously|clearly|totally|agreed|i agree|uh huh|true enough|always|probably|usually|mostly|often|generally|i think so|i guess so|i suppose so|i believe so|guess so|very much|i would say so) /;
+  const YAUX = /^ (i do|i did|i would|i will|i can|i have|i am|it does|it did|it is|it was|it would|it can|it could|they do|they did|they are|they can|they would|they could|that is|there is|there are|he does|he did|he is|he can|he would|she does|she is|we do|we can|we are|you can|you do|you are)( so| too| indeed| yes| always| of course)? $/;
+  const NAUX = /^ (i do not|i did not|i would not|i will not|i can not|i have not|i am not|it does not|it did not|it is not|it was not|it would not|it can not|it could not|they do not|they did not|they are not|they can not|they would not|that is not|there is not|there are not|he does not|he did not|he is not|he can not|she is not|we do not|we can not|you can not|you do not)( really| at all| anymore| either| no)? $/;
+  const NONE3 = /^ (nothing|nobody|none|no one|not one|nothing at all|none at all|nobody at all) $/;
   function polarity(s){
-    const t = ' ' + toks(s).join(' ') + ' ', head = ' ' + toks(s).slice(0, 6).join(' ') + ' ';
-    if (/^ (i do not know|do not know|dont know|i am not sure|not sure|unsure|no idea|no clue|idk|dunno|maybe|perhaps|possibly|hard to say|i can not say|can not say|it depends|depends|both|neither|sort of|kind of|somewhat|partly|i am agnostic|agnostic|never heard|i have never heard|i know nothing|know nothing|not familiar|i am not familiar) /.test(t)) return 'unk';
-    if (/^ (no|nope|nah|not really|never|of course not|absolutely not|certainly not|definitely not|i do not|i did not|i would not|i can not|i have not|i am not|it does not|it did not|it is not|it was not|they do not|they did not|they are not|that is not|there is not|nothing|nobody|none|i am an atheist|atheist) /.test(t)) return 'no';
-    if (/^ (yes|yeah|yep|yup|ya|sure|of course|absolutely|definitely|certainly|correct|true|right|i do|i did|i would|i can|i have|i am|it does|it did|it is|it was|they do|they did|they are|that is|there is|always|probably|i think so) /.test(t)) return 'yes';
+    const raw = ' ' + toks(s).join(' ') + ' ', head = ' ' + toks(s).slice(0, 6).join(' ') + ' ';
+    const rs = String(s).trim();
+    if (/^ (yes and no|yes or no|no and yes|both yes and no) /.test(raw)) return 'mix';
+    if (/^ i (guess|suppose|think|believe) not /.test(raw)) return 'no';
+    if (DK.test(raw)) return 'unk';
+    if (MIX.test(raw)) return 'mix';
+    const u = unhedge(s), t = u.rest, m = t.trim() ? t.trim().split(' ').length : 0;
+    const pw = u.used.find(w => /^(yes|yeah|no|nope|nah)$/.test(w));
+    if (pw && !DK.test(t) && !MIX.test(t)) return /^(yes|yeah)$/.test(pw) ? 'yes' : 'no';
+    if (!m){ const last = u.used[u.used.length - 1] || ''; if (/^(maybe|perhaps)$/.test(last)) return 'mix'; return last ? 'yes' : ''; }
+    if (t.trim() === 'so') return 'yes';
+    if (t.trim() === 'not') return 'no';
+    if (DK.test(t)) return 'unk';
+    if (MIX.test(t)) return 'mix';
+    const punct = /^[^a-z]*[a-z' ]{1,22}?\s*[,.!;:]/i.test(rs) && rs.split(/[,.!;:]/)[0].trim().split(/\s+/).length <= 3;
+    if (NOS.test(t) && (m <= 4 || punct)) return 'no';
+    if (YESS.test(t) && (m <= 3 || punct)) return 'yes';
+    if (NAUX.test(t) || NONE3.test(t)) return 'no';
+    if (YAUX.test(t)) return 'yes';
+    const w = toks(s); if (w.length <= 5){ if (w.indexOf('yes') >= 0 && w.indexOf('no') < 0) return 'yes'; if ((w.indexOf('no') >= 0 || w.indexOf('nope') >= 0) && w.indexOf('yes') < 0) return 'no'; }
     if (/ (do not know|dont know|no idea|no clue|never heard|know nothing|not familiar|unfamiliar|not sure|agnostic|undecided) /.test(head)) return 'unk';
     return '';
+  }
+  const NONEG = /^(nothing|none|nobody|no one|neither|not one|not any)\b/;
+  const AUX = new Set('i you he she it we they do does did is am are was were the a an my your his her their its to of in on'.split(' '));
+  function prefixHit(text, lt){
+    const u = unhedge(text).rest.trim().split(' ').filter(Boolean), l = toks(lt);
+    if (!u.length || !l.length) return false;
+    const ul = u.join(' '), ll = l.join(' ');
+    if (NONEG.test(ul) && NONEG.test(ll)) return true;
+    if (/^(never|always|both|everything|everyone|nowhere|sometimes|once)$/.test(u[0]) && u[0] === l[0]) return true;
+    let k = Math.min(2, l.length);
+    if (k === 2 && AUX.has(l[0]) && AUX.has(l[1])) k = Math.min(4, l.length);
+    if (k < 4 && k === l.length && AUX.has(l[0]) && l.length > 1) k = l.length;
+    if (k === 1 && AUX.has(l[0])) return false;
+    if (u.length < k) return false;
+    for (let i = 0; i < k; i++) if (u[i] !== l[i]) return false;
+    return true;
   }
   function optPol(label){
     const t = ' ' + toks(label).join(' ') + ' ';
     if (/^ (i do not know|i am not sure|not sure|i can not say|i can not tell|i would have to)/.test(t)) return 'unk';
-    if (/^ no /.test(t) || /^ (never|nothing|nobody|none) /.test(t)) return 'no';
+    if (/^ no /.test(t)) return 'no';
     if (/^ yes /.test(t)) return 'yes';
     return '';
   }
+  const NEG = / (not|never|nothing|none|nobody|neither|nor|no|without) /;
+  function neg(x){ return NEG.test(' ' + toks(x).join(' ') + ' '); }
+  function dl(a, b){
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    const d = []; for (let i = 0; i <= a.length; i++){ d[i] = [i]; } for (let j = 0; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++){
+      const c = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[a.length][b.length];
+  }
+  function fuzzy(tb, lb){ let s = 0; tb.forEach(w => { if (lb.has(w) || w.length < 4) return; let best = null; lb.forEach(u => { if (u.length < 4) return; const k = dl(w, u); if (k <= (Math.min(w.length, u.length) >= 7 ? 2 : 1) && (!best || k < best.k)) best = {u, k}; }); if (best) s += idf(best.u) * 0.85; }); return s; }
   const seq = x => ' ' + toks(x).map(stem).join(' ') + ' ';
   const same = (a, b) => toks(a).join(' ') === toks(b).join(' ');
   const G = meta.objections.map(o => ({o, L: bag(o.t), A: String(o.also || '').split(',').map(x => x.trim()).filter(Boolean).map(seq)}));
   const wsum = b => { let s = 0; b.forEach(w => { s += idf(w); }); return s; };
   let EMB = null;
   function use(e){ EMB = e; }
+  const VOC = {};
+  const addV = t => String(t).toLowerCase().replace(/[^a-z ]+/g, ' ').split(/\s+/).forEach(w => { if (w.length >= 4){ (VOC[w[0]] || (VOC[w[0]] = new Set())).add(w); } });
+  tree.forEach(n => n.opts.forEach(o => { addV(o.t); if (o.also) addV(o.also); }));
+  meta.objections.forEach(o => { addV(o.t); if (o.also) addV(o.also); });
+  ['bible','quran','torah','islam','jesus','christ','christian','muslim','jewish','catholic','mormon','hindu','buddhist','prayer','miracle','resurrection','heaven','prophet','scripture','religion','believe','faith','church','spirit','feeling','evidence','argument','arguments','because','something','nothing','everything','experience','universe','creator','science'].forEach(addV);
+  const fixCache = new Map();
+  function correct(text){
+    if (!EMB || !EMB.has) return text;
+    return String(text).replace(/[A-Za-z]{4,}/g, w => {
+      const lw = w.toLowerCase();
+      if (EMB.has(lw) || STOP.has(lw)) return w;
+      if (fixCache.has(lw)) return fixCache.get(lw);
+      let best = null; const lim = lw.length >= 9 ? 2 : 1;
+      [lw[0], lw[1]].forEach(c => (VOC[c] || []).forEach(v => { if (Math.abs(v.length - lw.length) > lim) return; const k = dl(lw, v); if (k <= lim && (!best || k < best.k)) best = {v, k}; }));
+      const out = best ? best.v : w; if (fixCache.size > 2000) fixCache.clear(); fixCache.set(lw, out); return out;
+    });
+  }
+  const FILL = /^(next|next question|moving on|stupid question|dumb question|silly question|ridiculous question|lol|lmao|haha+|ugh|duh|come on|seriously|obviously|whatever|ffs|smh|jeez|geez|bruh|dude|are you serious|are you kidding( me)?|wow|cmon|c mon|good grief|omg|yawn|boring|this is dumb|this is stupid|pfft|meh|that is my answer|end of story|period|done|easy|simple|duh obviously|next please)$/;
+  function clean(text){
+    const raw = String(text).trim(), parts = raw.split(/[.!?;]+/).map(x => x.trim()).filter(Boolean);
+    if (parts.length < 2) return raw;
+    const keep = parts.filter(p => !FILL.test(toks(p).join(' ')));
+    if (!keep.length || keep.length === parts.length) return raw;
+    return keep.join('. ');
+  }
   function rank(text, opts, label, hidden){
-    const tb = bag(text), pol = polarity(text), ts = seq(text), tv = EMB ? EMB.embed(text) : null;
+    text = clean(correct(text));
+    const tb = bag(text), pol = polarity(text), ts = seq(text), tneg = neg(text);
+    const pure = bag(unhedge(text).rest).size === 0;
+    if (pure && pol){ tb.clear(); }
+    const tv = EMB && !(pure && pol) ? EMB.embed(text) : null;
     const local = opts.map((o, i) => {
       const lt = label(o), lb = bag(lt), ov = overlap(tb, lb), op = optPol(lt);
-      let s = ov.s / Math.sqrt(lb.size + 2);
+      let s = (ov.s + fuzzy(tb, lb)) / Math.sqrt(lb.size + 2);
       if (pol && op === pol) s += 3;
-      if (tv && lb.size >= 2) s += 3 * Math.max(0, EMB.cos(tv, EMB.embed(lt)) - 0.2);
-      if (o.also && String(o.also).split(',').some(a => a.trim() && ts.indexOf(seq(a)) >= 0)) s += 2.5;
-      return {o, s, i, exact: same(text, lt), pol: op};
+      if (prefixHit(text, lt)) s += 3.5;
+      const bare = /^(yes|no|i don't know|i do not know|i can't say|i'm not sure|not sure)\.?$/i.test(String(lt).trim());
+      if (bare && pol && op === pol && pure) s += 1.2;
+      const al = !!(o.also && String(o.also).split(',').some(a => a.trim() && ts.indexOf(seq(a)) >= 0));
+      const lab0 = bag(String(lt).split(/[.!?](\s|$)/)[0]); let inl = lab0.size > 0 && !op; lab0.forEach(w => { if (!tb.has(w)) inl = false; });
+      if (!bare && !al && neg(lt) !== tneg && !(op && op === pol)) s -= 0.8;
+      if (tv && !bare) s += 3 * Math.max(0, EMB.cos(tv, EMB.embed(lt)) - 0.2);
+      if (op && op === pol && !bare){
+        const extra = String(lt).replace(/^\s*(yes|no)[.,!]?\s*/i, ''), rest = unhedge(text).rest.trim();
+        if (extra && rest){ const eb = bag(extra), rb = bag(rest), ov2 = overlap(rb, eb).hits; const c2 = EMB ? EMB.cos(EMB.embed(rest), EMB.embed(extra)) : 0; if (!ov2 && c2 < 0.35) s -= 1.2; }
+      }
+      if (al) s += 2.5;
+      const aex = !!(o.also && String(o.also).split(',').some(a => a.trim() && seq(a) === ts));
+      return {o, s, i, exact: same(text, lt) || aex, pol: op, al, inl};
     });
     const exact = local.find(x => x.exact);
+    const rest = unhedge(text).rest.trim();
+    const twins = rest ? local.filter(x => toks(String(label(x.o)).split(/[.!?](\s|$)/)[0]).join(' ') === rest).map(x => x.o) : [];
     local.sort((a, b) => (b.s - a.s) || (a.i - b.i));
     const global = G.map(g => {
       const o = g.o;
@@ -80,17 +178,19 @@ function makeMatch(tree, meta){
       if (tv){
         const c = EMB.cos(tv, EMB.embed(o.t));
         let s = c + (cov ? 0.2 : 0);
-        if (alias) s = Math.max(s + 0.35, 0.8 + c / 2);
-        return s >= 0.72 ? {o, s} : null;
+        if (alias) s = Math.max(s + 0.35, 0.85 + Math.max(0, c) / 2);
+        return s >= 0.72 ? {o, s, strong: alias || cov || c >= 0.86, alias} : null;
       }
       return alias || cov ? {o, s: (alias ? 1 : 0) + (cov ? 0.5 : 0)} : null;
     }).filter(Boolean).sort((a, b) => b.s - a.s);
     const top = global.length ? global[0].s : 0;
     const keep = global.filter((x, i) => i < 2 && x.s >= top - 0.15);
     const unk = pol === 'unk' && !local.some(x => x.pol === 'unk');
-    return {local, global: keep, exact: exact ? exact.o : null, hit: local.some(x => x.s >= 0.75) || keep.length > 0, unk};
+    const mix = pol === 'mix';
+    return {local, global: keep, exact: exact ? exact.o : null, hit: local.some(x => x.s >= 0.75) || keep.length > 0, unk, mix, twins: twins.length >= 2 ? twins : null};
   }
-  return {rank, polarity, bag, use};
+  function close(a, b){ if (!EMB) return 0; return EMB.cos(EMB.embed(a), EMB.embed(b)); }
+  return {rank, polarity, bag, use, close, clean: t => clean(correct(t))};
 }
 if (typeof module !== 'undefined') module.exports = makeMatch;
 
@@ -129,6 +229,6 @@ function makeEmbedder(vocabText, buf){
     const r = k && norm > 0 ? v : null; if (cache.size > 4000) cache.clear(); cache.set(key, r); return r;
   }
   function cos(a, b){ if (!a || !b) return 0; let s = 0; for (let j = 0; j < a.length; j++) s += a[j] * b[j]; return s; }
-  return {embed, cos};
+  return {embed, cos, has: w => ix.has(w)};
 }
 if (typeof module !== 'undefined') module.exports.makeEmbedder = makeEmbedder;

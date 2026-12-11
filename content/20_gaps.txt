@@ -66,9 +66,11 @@ What part of the true answer would the one asking change?
 > None. The answer is the same. => BACK ;; say=The true answer to a question is the same whoever asks it.
 
 == OWM1 | objection | Your words
-Was there an answer you would have given that wasn't there?
-> Yes. => OWN1
-> No. The wording was off. => OWM2
+Which question here pushed you toward an answer you didn't want to give?
+> I can point to one. => OWN1
+> None. The wording was off. => OWM2
+> All of them. => OWM3
+# closed
 
 == OWM2 | objection | Better words
 Would your own words be the same answer said better, or a different answer?
@@ -104,9 +106,9 @@ What was it?
 > I can't put it in words. => BACK ;; say=I remember the answer to this question, and I can't put it in words.
 
 == OHB3 | objection | Does it fit
-Is "{heard}" one of the answers on the screen you left?
-> Yes. => BACK ;; say=The answer I heard before is "{heard}", and I can pick it here.
-> No. => BACK ;; say=The answer I heard before is "{heard}", and it isn't one of the answers to the question I left.
+Does "{heard}" answer the question you left?
+> Yes. => BACK ;; say=The answer I heard before is "{heard}", and I can give it to the question I left.
+> No. => BACK ;; say=The answer I heard before is "{heard}", and it doesn't answer the question I left.
 
 == OSV1 | objection | How it survived
 Did your faith survive harder questions because you answered them, or because you kept believing anyway?
@@ -236,9 +238,9 @@ If no question can touch your faith, can any answer you give here hurt it?
 > Yes. => BACK ;; say=I said no question can test faith, and my answers here can hurt mine.
 
 == SIM1 | objection | Too simple
-Which question had a true answer too deep for any of its choices?
+Which question here has a true answer too deep to put in words?
 > I can point to one. => OWN1
-> None. => BACK ;; say=I called these questions too simple, and none of them had an answer too deep for its choices.
+> None. => BACK ;; say=I called these questions too simple, and none of them has an answer too deep to put in words.
 
 == SKP1 | objection | This one
 Is there an answer here you don't want to give, or no answer you could give?
@@ -264,8 +266,8 @@ What does yours have that his doesn't?
 > I can't put it in words. => BACK ;; say=I say my belief has something his doesn't, and I can't put it in words.
 
 == MCQ1 | objection | What the choices left out
-What answer did the choices leave out?
-@input ownans | The answer they left out is
+What is your answer, in your own words?
+@input ownans | My answer is
 > Done. => OWN2
 > I can't put it in words. => OWN1N
 > It is beyond any words. => GBW1
@@ -288,3 +290,34 @@ What stops him?
 @input lanestop | What stops him is
 > Done. => HUB ;; say=I say "{lanewhat}" still holds because "{lanehold}", and a believer in {rfaith} can't say the same because "{lanestop}".
 > I don't know. => HUB ;; say=I say "{lanewhat}" still holds because "{lanehold}", and I don't know what stops a believer in {rfaith} from saying the same.
+
+== DUM1 | objection | Easy then
+If the question is stupid, what is the easy answer to it?
+@input ownans | The easy answer is
+> Done. => OWN2
+> There is no answer. The question makes no sense. => DUM2
+# closed
+
+== DUM2 | objection | Makes no sense
+Which word in the question makes no sense?
+@input dumword | The word that makes no sense is
+> Done. => DUM3
+> I can't point to one. => SKIP ;; say=I called the question "{leftq}" senseless, and I can't point to a word in it that makes no sense.
+# closed
+
+== DUM3 | objection | That word
+Do you use the word "{dumword}" yourself when you talk about God?
+> Yes. => SKIP ;; say=I said "{dumword}" makes no sense in "{leftq}", and I use the word myself when I talk about God.
+> No. => SKIP ;; say=I said "{dumword}" makes no sense in "{leftq}", and I never use it when I talk about God.
+
+== OWM3 | objection | All of them
+If every question pushed you, which answer of yours would you take back?
+@pick OWM4
+> None of them. => BACK ;; say=I said every question pushed me, and I would take back none of my answers.
+
+== OWM4 | objection | Take it back
+What would you say in its place?
+@input owmnew | In its place I would say
+> Done. => BACK ;; say=I would take back "{picked}" and say "{owmnew}" in its place.
+> Nothing. I would keep it. => BACK ;; say=I said every question pushed me, and I would keep the answer I chose.
+# closed

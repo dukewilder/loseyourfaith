@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Lose Your Faith</title>
 <meta name="description" content="Believers who answer these questions honestly come out the other side with their faith weakened. Can you finish with yours intact?">
 <meta name="theme-color" content="#000000">
@@ -15,7 +15,7 @@
 </style>
 </head>
 <body class="first">
-<a class="skip" href="#q">Skip to the question</a>
+<a class="skip" href="#say">Skip to the answer box</a>
 <header id="top">
   <h1 id="mark">Lose Your Faith</h1>
   <button id="tally" type="button" hidden></button>
@@ -26,22 +26,22 @@
     <p class="t" aria-hidden="true"><span>Lose</span><span>Your</span><span>Faith</span></p>
     <p class="dare">Can you answer honestly and keep your faith intact?</p>
   </div>
-  <article id="screen">
-    <h2 id="q">Do you believe in God?</h2>
+  <section id="log" aria-live="polite" aria-relevant="additions">
     <noscript><!--__INTRO__--></noscript>
-  </article>
+  </section>
+  <form id="dock" aria-label="Your answer" autocomplete="off"><div class="in">
+    <button id="b-undo" class="undo" type="button" disabled aria-label="Undo my last answer" title="Undo my last answer">Undo</button>
+    <textarea id="say" rows="1" maxlength="400" placeholder="Type your answer" aria-label="Your answer" enterkeyhint="send" autocapitalize="sentences" spellcheck="true"></textarea>
+    <button id="send" class="send" type="submit" aria-label="Send">Send</button>
+  </div></form>
   <footer id="whisper">
+    <button id="b-how" class="wl" type="button">How it reads you</button>
+    <button id="b-object" class="wl" type="button">Objections</button>
     <button id="b-sources" class="wl" type="button">Sources</button>
     <button id="b-clear" class="wl" type="button">Clear my answers</button>
-    <button id="b-map" class="wl" type="button" hidden>Map</button>
-    <span id="keys">Keys 1 to 9 pick an answer</span>
     <span id="priv">Your answers never leave this device</span>
   </footer>
 </main>
-<nav id="dock" aria-label="Controls"><div class="in">
-  <button id="b-back" class="door" type="button" disabled>Back</button>
-  <button id="b-object" class="door hot" type="button">I object</button>
-</div></nav>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-h" hidden><div class="in">
   <div class="bar"><h2 id="sheet-h"></h2><button id="sheet-x" class="door x" type="button">Close</button></div>
   <div id="sheet-b"></div>

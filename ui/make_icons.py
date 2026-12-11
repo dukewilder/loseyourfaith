@@ -15,14 +15,15 @@ html,body{margin:0;width:1200px;height:630px;background:#000;color:#fff;font-fam
 #w{position:absolute;left:0;top:0;display:flex;align-items:center;gap:46px;transform-origin:0 0}
 .t{margin:0;font-size:200px;line-height:.84;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}
 .t span{display:block}
-.r{width:max-content}
+.r{width:max-content;display:flex;flex-direction:column;align-items:flex-start}
 .q{margin:0 0 30px;font-size:52px;line-height:1.08;white-space:nowrap}
-.o{border:2px solid rgba(255,255,255,.92);padding:24px 26px 22px;font-size:36px;line-height:1.1;margin:0 0 20px;white-space:nowrap}
-.o:last-child{margin-bottom:0}
-.o.on{background:#fff;color:#000}
+.a{align-self:flex-end;border:2px solid rgba(255,255,255,.92);padding:20px 26px 18px;font-size:38px;line-height:1.1;margin:6px 0 12px;white-space:nowrap}
+.rd{align-self:flex-end;margin:0 0 40px;font-size:21px;letter-spacing:.18em;color:rgba(255,255,255,.62);white-space:nowrap}
+.rd i{letter-spacing:0;font-size:25px}
+.in{align-self:stretch;border:2px solid #fff;padding:22px 26px 20px;font-size:34px;font-style:italic;line-height:1.1;color:rgba(255,255,255,.55);white-space:nowrap;min-width:560px}
 </style></head><body>
 <div id="w"><p class="t"><span>Lose</span><span>Your</span><span>Faith</span></p>
-<div class="r"><p class="q">Do you believe in God?</p><p class="o on">Yes.</p><p class="o">I believe in something.</p><p class="o">I don’t know.</p><p class="o">No.</p></div></div>
+<div class="r"><p class="q">Do you believe in God?</p><p class="a">With all my heart.</p><p class="rd">READ AS <i>“Yes”</i></p><p class="in">Type your answer</p></div></div>
 <script>
 const w=document.getElementById("w"),L=44,R=44,T=34,B=92;
 const r=w.getBoundingClientRect(),k=Math.min((1200-L-R)/r.width,(630-T-B)/r.height);

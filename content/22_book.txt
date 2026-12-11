@@ -181,3 +181,144 @@ Did the rabbis who read the servant as the Messiah take him to be Jesus?
 > Yes. => BACK ;; say=I say the rabbis who saw the Messiah in Isaiah 53 took him to be Jesus.
 > I don't know. => BACK ;; say=I lean on rabbis who saw the Messiah in Isaiah 53, and I don't know whether they took him to be Jesus.
 # closed
+
+== OLT1 | objection | The old law
+Did God give the laws in the Old Testament?
+> Yes. => OLT2
+> No. Men wrote them. => OLT3
+> I don't know. => BACK ;; say=I set the Old Testament aside, and I don't know whether God gave its laws.
+# closed
+
+== OLT2 | objection | Good then
+When God gave those laws, were they good?
+> Yes. => BACK ;; say=I say the laws God gave in the Old Testament were good when He gave them.
+> No. => BACK ;; say=I say God gave laws in the Old Testament that were not good.
+> They were good for that time. => OLT4
+# closed
+
+== OLT3 | objection | Men wrote them
+If men wrote laws and said God commanded them, how do you know which other parts men wrote?
+> I don't. => BACK ;; say=I say men wrote some of the Bible's laws in God's name, and I can't tell which other parts men wrote.
+> The New Testament is different. => BACK ;; say=I say men wrote some of the Bible's laws in God's name, and I trust the New Testament not to have the same problem.
+
+== OLT4 | objection | Good for then
+Does what is good change with the times?
+> Yes. => BACK ;; say=I say what is good changes with the times.
+> No. => BACK ;; say=I say what is good never changes, and I say God's old laws were good only for their time.
+
+== SNI1 | objection | Sinai
+Outside the Torah, does any record from that time say that a nation of millions stood at Sinai?
+> No. => SNI2
+> Yes. => SNI3
+> I don't know. => SNI2 ;; say=I lean on the story of Sinai, and I don't know of any record of it outside the Torah.
+# closed
+$ Wikipedia, Sources and parallels of the Exodus, historical consensus | checked
+
+== SNI2 | objection | Passed down
+If a people taught their children for a thousand years that their whole nation once saw a miracle, would the teaching show that it happened?
+> No. => BACK ;; say=A people teaching its children that the whole nation once saw a miracle doesn't show that it happened.
+> Yes. => SNI4
+
+== SNI3 | objection | Which record
+Which record?
+@input kzrec | The record is
+> Done. => BACK ;; say=I say a record from outside the Torah, "{kzrec}", tells of a nation at Sinai.
+> I can't name one. => BACK ;; say=I say there is a record of Sinai outside the Torah, and I can't name it.
+# closed
+
+== SNI4 | objection | Other peoples
+Do other peoples teach their children that their whole nation once saw a god act?
+> Yes. => BACK ;; say=Other peoples teach their children that their nation saw a god act, and I say such teaching shows it happened.
+> No. => BACK ;; say=I say no other people teaches its children that its whole nation once saw a god act.
+> I don't know. => BACK ;; say=I say such teaching shows a miracle happened, and I don't know if other peoples teach the same about their gods.
+# closed
+
+== SCI1 | objection | Science in the book
+Did anyone read that science out of the verse before scientists found it?
+> No. => SCI2
+> Yes. => SCI3
+> I don't know. => SCI2 ;; say=I say my holy book holds science, and I don't know whether anyone read it there before scientists found it.
+# closed
+
+== SCI2 | objection | After the fact
+If a verse is read as science only after scientists find the science, did the verse tell anyone anything?
+> No. => BACK ;; say=A verse read as science only after the science is found told nobody anything.
+> Yes. => BACK ;; say=I say a verse told people something, though nobody read it that way until scientists had found it.
+
+== SCI3 | objection | Who found it
+Who read it there first, and when?
+@input scifirst | It was read there first by
+> Done. => BACK ;; say=I say "{scifirst}" read the science in my holy book before scientists found it.
+> I can't say. => BACK ;; say=I say someone read the science in my holy book before scientists found it, and I can't say who.
+# closed
+
+== ILL1 | objection | A book from an untaught man
+Mormons say Joseph Smith, a young man with very little formal education, dictated the Book of Mormon in about three months. Does that show it came from God?
+> No. => ILL2
+> Yes. => BACK ;; say=I say the Book of Mormon came from God because Joseph Smith had little schooling and dictated it fast.
+> I don't know. => BACK ;; say=I lean on a prophet who had no schooling, and I don't know whether the same points to the Book of Mormon.
+# closed
+$ The Church of Jesus Christ of Latter-day Saints, Gospel Topics Essays, Book of Mormon Translation | checked
+
+== ILL2 | objection | Mine too
+Then does it show it about your own holy book?
+> No. => BACK ;; say=A book from a man without schooling doesn't show that it came from God, mine included.
+> Yes. Mine is different. => BACK ;; say=A book from an untaught man shows it came from God when the book is mine, and not when it is the Book of Mormon.
+
+== LOS1 | objection | Losing it
+Which of your own lines moved you most?
+@pick LOS2
+> None of them. Something else did. => LOS3
+
+== LOS2 | objection | That line
+Would you say that line out loud to {taughtby}?
+> Yes. => BACK ;; say=I would say out loud the line that moved me most.
+> No. => BACK ;; say=The line that moved me most is one I would not say out loud to {taughtby}.
+
+== LOS3 | objection | Something else
+If none of your lines did it, what did?
+@input losx | What moved me was
+> Done. => BACK ;; say=What moved me was "{losx}".
+> I can't say. => BACK ;; say=Something moved me, and I can't say what.
+# closed
+
+== FAT1 | objection | The sun at Fatima
+If the sun itself had moved at Fatima in 1917, would everyone in daylight across Europe and Africa have seen it?
+> Yes. => FAT2
+> God showed it only there. => FAT3
+> I don't know. => BACK ;; say=I don't know if everyone in daylight across Europe and Africa would have seen the sun move.
+# closed
+$ Wikipedia, Miracle of the Sun | checked
+
+== FAT2 | objection | Far away
+Did anyone far outside that region see the sun move that day?
+> No. => BACK ;; say=I say the sun moved at Fatima, and nobody far outside one small region saw it move.
+> I don't know. => BACK ;; say=I say the sun moved at Fatima, and I don't know that anyone far away saw it.
+> Yes. => BACK ;; say=I say people far outside the region saw the sun move at Fatima.
+# closed
+
+== FAT3 | objection | Shown only there
+If God showed it only to the crowd that came to see a sign, did the sun move, or did the crowd see something?
+> The crowd saw something. => BACK ;; say=The sun did not move at Fatima. The crowd that came for a sign saw something.
+> The sun moved. => BACK ;; say=I say the sun moved at Fatima, and only the crowd that came for a sign saw it.
+
+== LRD1 | objection | Lourdes
+Of the many millions of sick people who have gone to Lourdes since 1858, how many does the Catholic Church count as healed by a miracle?
+> About seventy. => LRD2
+> I don't know. => LRD2 ;; say=I don't know how many of the millions who went to Lourdes sick the Church counts as healed.
+> Thousands. => LRD2 ;; say=I say the Church counts thousands of miracle cures at Lourdes.
+# closed
+$ OSV News, New miracle confirmed from Lourdes sanctuary, April 2025 (72 recognized cures) | checked
+
+== LRD2 | objection | Seventy of millions
+If about seventy of many millions got well, how is that different from a place that heals no one, where a few always get well?
+> I can't say. => BACK ;; say=About seventy of the many millions who went to Lourdes sick got well, and I can't say how that differs from a place that heals no one.
+> Theirs were sudden and complete. => LRD3
+
+== LRD3 | objection | Sudden and complete
+Do some sick people who never went to Lourdes also get well suddenly and completely?
+> Yes. => BACK ;; say=Sick people who never went to Lourdes also get well suddenly and completely, and I count the Lourdes cures as miracles.
+> No. => BACK ;; say=I say nobody who never went to Lourdes gets well suddenly and completely.
+> I don't know. => BACK ;; say=I count the Lourdes cures as miracles, and I don't know whether people who never went there get well the same way.
+# closed
+$ Wikipedia, Spontaneous remission | checked
