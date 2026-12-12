@@ -261,7 +261,7 @@ Then what shows that your book is true?
 > No person wrote it. It was heard. => BGV1 ;; set g14=1 ;; hide=g14 ;; show=hin ;; also=apaurusheya, apauruseya, apaurushey, no human wrote it, no human wrote them, no human author, not written by humans, not written by any human, not man made, not human made, nobody wrote it, no one wrote it, nobody wrote them, no one wrote them, authorless, it has no author, they have no author, no author, the vedas are eternal, they are eternal, it is eternal, shruti, sruti, heard by the rishis, the rishis heard, revealed to the rishis, the sages heard, seers heard
 > It is the living Guru. => GG1 ;; show=sik
 > Its inner meaning opens to a clean heart, and the Imams carry it. => Q8C5 ;; set g15=1 ;; hide=g15 ;; show=isl
-> A farm boy with little schooling dictated it in weeks. => Q9A40 ;; show=lds ;; set g16=1 ;; hide=g16
+> A farm boy with little schooling dictated it in weeks. => Q9A40 ;; show=lds ;; set g16=1 ;; hide=g16 ;; also=translated by the gift and power of god, gift and power of god, translated it, he translated it, joseph smith translated it, seer stone, urim and thummim, dictated, he dictated it, no schooling, unschooled, uneducated farm boy, farm boy
 > Krishna said it himself to a man, and a named sage wrote it down. => Q9B10 ;; set g16=1 ;; hide=g16 ;; show=hin
 >? Something else. => Q6A37 ;; set g0=1 ;; hide=g0
 $ Wikipedia, Guru Granth Sahib | checked

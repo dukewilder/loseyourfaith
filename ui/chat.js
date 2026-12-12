@@ -394,7 +394,8 @@ function makeChat(core, match, HIDECAT){
         return take(S, {t: 'That reason still holds for me.', to: 'LHD1', set: {lanewhat: what}}, text, 'That reason still holds for me');
       }
     }
-    if (g && g.strong && g.s >= 0.8 && (!sure || (g.alias && a.s < 2.5 && !a.pol && !a.al) || (g.aliasLen >= 2 && g.aliasLen > ((a && a.alLen) || 0) && !(a && (a.jac >= 0.6 || a.pre || (a.pol && /^\s*(yes|yeah|yep|yup|no|nope|nah)\s*([,.!;:]|$)/i.test(ct) && (g.aliasCov || 0) < 0.6) || (a.al && (a.alCov >= (g.aliasCov || 0) || (a.s >= 3.2 && a.s - b.s >= 2 && (g.aliasCov || 0) < 0.8)))))))) { S.objSure = !!(g.alias && (g.aliasLen || 0) >= 2 && ((g.aliasCov || 0) >= 0.4 || (g.aliasSum || 0) >= 0.45 || S.fromClar)); delete S.fromClar; return object(S, g.o.to, text, bare(g.o.t)); }
+    if (g && g.strong && g.s >= 0.8 && (!sure || (g.alias && a.s < 2.5 && !a.pol && !a.al) || (g.aliasLen >= 2 && g.aliasLen > ((a && a.alLen) || 0) && !(a && (a.jac >= 0.6 || a.pre || (a.pol && /^\s*(yes|yeah|yep|yup|no|nope|nah)\s*([,.!;:]|$)/i.test(ct) && (g.aliasCov || 0) < 0.6) || (a.al && (a.alCov >= (g.aliasCov || 0) || (a.s >= 3.2 && a.s - b.s >= 2 && (g.aliasCov || 0) < 0.8)))))))) { /* a reply that plainly raises an objection, and answers the question itself weakly or not at all, is that objection: no need for the model */
+ S.objSure = !!(g.alias && ((g.aliasLen || 0) >= 2 && ((g.aliasCov || 0) >= 0.4 || (g.aliasSum || 0) >= 0.45 || S.fromClar) || g.s >= 1.05 && (!a || a.s < 2.0))); delete S.fromClar; return object(S, g.o.to, text, bare(g.o.t)); }
     if (r.mix && !opts.some(o => /^(yes|no)\b/i.test(label(S, o)))) return clarify(S, text, r.local.slice(0, 4).map(x => ({i: n.opts.indexOf(x.o), t: label(S, x.o)})));
     if (sure) return take(S, a.o, text);
     if (r.unk && r.pure && n.sec !== 'start') return skip(S, text, 'I don’t know enough to answer it', 'Asked "{leftq}", I didn’t know enough to answer.');
@@ -494,8 +495,8 @@ function makeChat(core, match, HIDECAT){
           const rr = clarify(S, text, list); S.clar.noread = true; return rr;
         }
       }
-      /* a plain Yes or No that would be saved as the reader's line, read from a longer reply with no yes or no in it: ask instead */
-      if (pick.o && pick.o.say && /^(yes|no)\.?$/i.test(String(pick.t).trim()) && match.bag(text).size >= 4 && !match.polarity(text)){
+      /* a plain Yes or No read from a longer reply with no yes or no in it is a guess: ask instead */
+      if (pick.o && /^(yes|no)\.?$/i.test(String(pick.t).trim()) && match.bag(text).size >= 4 && !match.polarity(text)){
         const al2 = [pick.o.also, pick.o.only].filter(Boolean).join(',').split(',').map(x => x.trim().toLowerCase()).filter(x => x.length > 2), said2 = ' ' + String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ') + ' ';
         if (!al2.some(x => said2.indexOf(' ' + x + ' ') >= 0)) return asking(S, text);
       }
