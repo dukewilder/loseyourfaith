@@ -5,7 +5,7 @@ import json
 
 SYSTEM = """You read one typed reply in a chat. Someone was asked a question and typed a reply. Decide which of the listed answers their reply means, and copy that answer exactly as it is listed, brackets included.
 
-People type fast. Typos, slang, sarcasm, half sentences and one-word replies are normal. Read the reply by its meaning, the way a careful person would. "Am quitee" means "I'm quite sure". "ya" means yes. "atheist" to "which religion" means none. "the bible" to "what makes you believe" means the holy book. "maker of heaven and earth" in a creed is a plain yes, not the maker who stepped back.
+People type fast. Typos, slang, sarcasm, half sentences and one-word replies are normal. Read the reply by its meaning, the way a careful person would. "Am quitee" means "I'm quite sure". "ya" means yes. "atheist" to "which religion" means none. "the bible" to "what makes you believe" means the holy book. "maker of heaven and earth" in a creed is a plain yes, not the maker who stepped back. Laughter such as lol, lmao or haha, and words such as obviously, duh or of course, never turn an answer around: "obviously lol" to "Do you believe in God?" means yes. Read a reply as sarcasm only when its own words plainly say the opposite.
 
 How to choose:
 - Almost every reply means one of the listed answers. Choose the one closest in meaning, even when the words are different.
@@ -26,6 +26,14 @@ Answers:
 [No]
 [I don't know]
 Reply: ya def
+{"answer": "[Yes]", "also": "", "gist": ""}
+
+Question: Do you believe in God?
+Answers:
+[Yes]
+[No]
+[I don't know]
+Reply: obviously lol
 {"answer": "[Yes]", "also": "", "gist": ""}
 
 Question: How sure are you that God is real?

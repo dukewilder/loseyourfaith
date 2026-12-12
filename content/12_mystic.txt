@@ -99,6 +99,7 @@ What makes yours different, if none of those lines is the reason?
 > I can't say. => Z0 ;; say=I can't say what makes my belief different from a belief in anything at all.
 > God holds it up. => Z0 ;; say=I say God holds my belief up, and I could not name another reason.
 > I have met the gods in my rites for years. => Q8B56 ;; show=pag
+> It is true. => Z0 ;; say=I say what makes my belief different is that it is true, and I can't point to what shows it. ;; only=it's true, it is true, its true, it's real, it is real, its real, mine is true, mine is real, because it's true, because it is true, because it's real, the truth, it's the truth, it's just true
 # closed
 
 == M5ZW2 | after | Doing in your week

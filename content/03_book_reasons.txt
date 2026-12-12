@@ -689,7 +689,7 @@ Which is it?
 > I'm afraid of hell. => FH1 ;; set ox4=1 ;; hide=ox4
 > I hope for heaven. => NH1
 > It gives me comfort and meaning. => NM1
-> Without God, there is no right and wrong. => NR1
+> Without God, there is no right and wrong. => NR1 ;; only=morality, morals, objective morality, objective morals, moral law, moral compass, ethics
 > It makes life better, for me and my family. => NB1
 > I will see someone I love again. => GR1
 > People would be worse without it. => NS1 ;; also=society would collapse, the world would be worse, people would be worse, chaos, anarchy, crime would go up, society needs it

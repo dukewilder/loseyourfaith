@@ -16,8 +16,8 @@ Then what do you mean by God?
 
 == WL1 | word | Whose God
 Whose God is the one who made the world and sees everything?
-> Mine. => WL2
-> It fits several religions. => W1 ;; say=The God I described fits several religions.
+> Mine. => WL2 ;; only=jesus, jesus christ, christ, the christian god, the god of the bible, the bible god, our god, my god, the lord, god almighty, yahweh, jehovah, allah, krishna, waheguru, the true god, the real god
+> It fits several religions. => W1 ;; say=The God I described fits several religions. ;; also=the god of abraham, god of abraham, abrahamic god, the abrahamic god, the same god for all, everyone's god
 > Not mine. => M5WL5
 > The one I was taught. => WL2 ;; say=The God I describe is the one I was taught.
 > None of these. I meant love, light, or energy. => P8WL1

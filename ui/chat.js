@@ -216,8 +216,16 @@ function makeChat(core, match, HIDECAT){
   const FILLER = /^(lol+|lmao+|haha+|hah|ha|ok+|okay|k+|cool|nice|wow|hmm+|um+|uh+|interesting|good question|great question|idc|meh|sure whatever|whatever|\.+|!+|[^a-z0-9]+)$/i;
   const IDENT = /^(i am|i'm|im) (a |an )?(christian|catholic|protestant|baptist|methodist|lutheran|presbyterian|pentecostal|evangelical|orthodox|mormon|lds|jehovah'?s witness|muslim|sunni|shia|jew|jewish|hindu|sikh|buddhist|jain|wiccan|pagan|satanist|deist|pantheist|atheist|agnostic|believer|pastor|priest|minister|imam|rabbi|monk|nun|deacon|elder|missionary)[.!]?$/i;
   const PASS = /^(skip|pass|next|skip (it|this|this one|that)|i pass|next question|i won'?t answer( that| this)?|no comment|i'?d rather not say|rather not say)[.!]?$/i;
+  /* someone saying they want to end their life is not giving an answer: point to help, then the same question again */
+  const CRISIS = /\b(kill(ing)? my ?self|kms|end(ing)? my (own )?life|take my (own )?life|end it all|(?<!(don'?t|do not|never|not) )(want(ed)?|wanna|going) to die|wish i (was|were) dead|better off dead|don'?t want to (live|be alive|exist)( anymore)?|no reason to (live|go on)|suicidal|(commit|committing|thinking (about|of)|considering) suicide|hurt(ing)? my ?self|self[- ]?harm(ing)?|cut(ting)? my ?self)\b/i;
+  function care(S, text){
+    mark(S); core.push(S); S.clar = null;
+    S.log.push({k: 'a', t: text, read: null, how: 'care'}); S.log.push({k: 'care'}); logQ(S);
+    return 'care';
+  }
   function answer(S, raw){
     const shown = String(raw).replace(/\s+/g, ' ').trim(); if (!shown) return 'empty';
+    if (CRISIS.test(shown)) return care(S, shown);
     const text = shown.replace(/🙏/g, ' amen ').replace(/👍|✅|💯|✔️|☑️|✝️?|☦️?|☪️?|🕉️?|✡️?|🛐|📿/g, ' yes ').replace(/👎|❌|🚫/g, ' no ').replace(/🤷(\u200d[\u2640\u2642]\ufe0f?)?/g, " I don't know ").replace(/\s+/g, ' ').trim() || shown;
     const r = answer0(S, text);
     if (text !== shown) for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ if (S.log[i].t === text) S.log[i].t = shown; break; }
@@ -275,6 +283,10 @@ function makeChat(core, match, HIDECAT){
     const shaky = !!a && !a.exact && !(r.pure && a.pol) && (
       (a.al && nw >= 5 && (a.alCov || 0) < 0.3 && !(a.jac >= 0.5 || a.pre)) ||
       (!a.al && !(a.pol && r.pol) && a.s < 1.6 && nw >= 4 && !(a.jac >= 0.5 || a.pre)) ||
+      /* one shared word in a long reply ("I don't want to die" and "rose from the dead") is not a reading */
+      (!a.al && !a.exact && nw >= 4 && a.jac < 0.2 && a.s < 3.5 && !a.pre) ||
+      /* a reply that says not or never, read by its other words onto an answer that says neither */
+      (!a.exact && !a.pol && match.neg(ct) && !match.neg(label(S, a.o))) ||
       (nw >= 4 && (() => { const m = ct.match(/\b(but|though|although|except|anymore|used to|no longer)\b/i); return !!m && label(S, a.o).toLowerCase().indexOf(m[1].toLowerCase()) < 0; })()));
     const sure = a && a.s >= SURE && a.s - b.s >= GAP && !shaky;
     /* At the reasons question, a reason already talked through gets asked about again, not filed as something new. */

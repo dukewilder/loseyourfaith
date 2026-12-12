@@ -152,7 +152,10 @@ function makeMatch(tree, meta){
     for (let k = 0; k < 2; k++){ const ci = raw.lastIndexOf(','); if (ci <= 0) break; const tail = toks(raw.slice(ci + 1)).join(' '); if (tail && (TAILF.test(tail) || FILL.test(tail))) raw = raw.slice(0, ci).trim(); else break; }
     return raw;
   }
+  /* laughter around an answer is not part of it: "obviously lol" is "obviously" */
+  const LAUGH = /^\s*((lol+|lmao+|lmfao|rofl|haha+|hehe+|xd)\b[\s,.!]*)+|([\s,.!]*\b(lol+|lmao+|lmfao|rofl|haha+|hehe+|xd))+[\s.!]*$/gi;
   function clean(text){
+    const t0 = String(text), t1 = t0.replace(LAUGH, '').trim(); text = t1 || t0;
     const raw = stripTail(text).replace(SWEAR, ''), parts = raw.split(/[.!?;]+/).map(x => x.trim()).filter(Boolean);
     if (parts.length < 2) return raw;
     const keep = parts.filter(p => !FILL.test(toks(p).join(' ')));
