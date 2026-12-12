@@ -438,8 +438,8 @@ function makeChat(core, match, HIDECAT){
     }
     if (pick){
       /* the model chose an answer that shares nothing with the reply and would be saved as their line: confirm it first */
-      if (pick.o && (pick.o.say || pick.o.e) && !/^(yes|no)\b/i.test(String(pick.t))){
-        const rb = match.bag(text), lb = match.bag(label(S, pick.o)); let hit = 0; lb.forEach(w => { if (rb.has(w)) hit++; });
+      if (pick.o && (pick.o.say || pick.o.e) && !/^(yes|no)\.?$/i.test(String(pick.t).trim()) && match.bag(text).size >= 2){
+        const rb = match.bag(text), lb = match.bag(String(label(S, pick.o)).replace(/^\s*(yes|no)\b[,.!]*/i, '')); let hit = 0; lb.forEach(w => { if (rb.has(w)) hit++; });
         const said = ' ' + String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ') + ' ', al = [pick.o.also, pick.o.only].filter(Boolean).join(',').split(',').map(x => x.trim().toLowerCase()).filter(x => x.length > 2);
         if (!hit && !al.some(x => said.indexOf(' ' + x + ' ') >= 0)){
           /* a catch-all for an unrelated reply: show the answers this question takes, instead of asking about the catch-all */
