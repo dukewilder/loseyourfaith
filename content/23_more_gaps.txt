@@ -105,3 +105,12 @@ Was the story of that king written down by anyone who lived when he did?
 
 ++ K0
 > Nothing else. => KEND ;; again ;; only=no, nope, nah, nothing, nothing else, that's it, that's all, thats it, thats all, none, no more, not really, no other, nothing more, can't think of any, i can't think of any, can't think of anything else, i can't think of anything else
+
+== ODEF1 | objection | What the word means
+Every question here uses the word God the way you use it. When you say God, what do you mean?
+> The God of my religion. => BACK ;; say=When I say God, I mean the God of my religion.
+> A maker who started everything. => BACK ;; say=When I say God, I mean a maker who started everything.
+> Something beyond words. => BACK ;; say=When I say God, I mean something beyond words.
+> I'm not sure what I mean. => BACK ;; say=I'm not sure what I mean when I say God.
+> I want to look at the word itself. => W0
+# closed

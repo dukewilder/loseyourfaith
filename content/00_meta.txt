@@ -139,6 +139,7 @@ Millions saw God at Sinai. => SNI1 ;; also=sinai, mount sinai, kuzari, national 
 Disagreeing doesn't mean nobody is right. => P6RF1 ;; also=disagree, disagreement, disagreeing, someone is right, one of them is right, people disagree
 Religions are ten words for one water. => P6WA1 ;; also=all religions, same god, all the same, many paths, many names, all paths, all lead to god, different names
 Answers that clash are what mystery looks like. => M5OMY1 ;; also=paradox, paradoxes, both true, contradiction is a mystery, tension
+What do you mean by God? => ODEF1 ;; also=define god, define god first, what do you mean by god, what do you mean god, what do you mean by the word god, whose god, what is god, what is your definition of god, define your terms, depends what you mean by god, depends on what you mean by god, depends on your definition of god
 You can't prove there is no God. => OB1 ;; also=prove there is no god, prove god doesn't exist, prove god does not exist, prove he doesn't exist, disprove, disproved, burden of proof, prove a negative, absence of evidence, prove he isn't, prove he isn't real, prove god isn't real, prove he is not real, can you prove he isn't, prove me wrong, prove it isn't true, prove there isn't
 God works in mysterious ways. => OM1 ;; also=mysterious ways, mysterious, works in mysterious, his ways
 God hides so that faith stays free. => OH1 ;; also=hidden, hides, hiddenness, show himself, reveal himself, appear to everyone, why doesn't god show

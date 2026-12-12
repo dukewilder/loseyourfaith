@@ -82,6 +82,7 @@ function makeMatch(tree, meta){
   }
   const NONEG = /^(nothing|none|nobody|no one|neither|not one|not any)\b/;
   const AUX = new Set('i you he she it we they do does did is am are was were the a an my your his her their its to of in on'.split(' '));
+  const FUNCW = new Set('that this these those it its there the a an is are was were be been i you we they he she what which who of to in on for and or so as at by with from my your our their his her me us them'.split(' '));
   function prefixHit(text, lt){
     const u = unhedge(text).rest.trim().split(' ').filter(Boolean), l = toks(lt);
     if (!u.length || !l.length) return false;
@@ -93,6 +94,8 @@ function makeMatch(tree, meta){
     else if (k === 2 && AUX.has(l[0])) k = Math.min(3, l.length);
     if (k < 4 && k === l.length && AUX.has(l[0]) && l.length > 1) k = l.length;
     if (k === 1 && AUX.has(l[0])) return false;
+    /* "that is a ..." shares only small words with "That is a detail": the opening must reach a word that carries meaning */
+    while (k < l.length && k < 5 && l.slice(0, k).every(w => FUNCW.has(w))) k++;
     if (u.length < k) return false;
     for (let i = 0; i < k; i++) if (u[i] !== l[i]) return false;
     return true;
