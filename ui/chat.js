@@ -14,6 +14,15 @@ function makeChat(core, match, HIDECAT){
     if (n.flags.indexOf('hints') >= 0 || (vis.length >= 7 && !n.input)) { e.hints = vis.map(o => bare(label(S, o))); e.hl = n.id === 'H0' ? 'reasons' : 'answers'; }
     S.log.push(e);
   }
+  /* "What does that mean?" at a yes-or-no question: the question again, after what the reader said that it asks about */
+  function explain(S, text){
+    let prev = null, seenQ = false;
+    for (let i = S.log.length - 1; i >= 0; i--){ const e = S.log[i]; if (e.k === 'q' && !e.hidden){ if (seenQ) break; seenQ = true; continue; } if (seenQ && e.k === 'a' && e.read && e.how !== 'carry'){ prev = e.read; break; } }
+    mark(S); core.push(S); S.clar = null;
+    S.log.push({k: 'a', t: text, read: null, how: 'huh'}); logQ(S);
+    if (prev){ const q = S.log[S.log.length - 1]; q.b = [{k: 'p', t: 'You said “' + String(prev).replace(/[.!?]+$/, '') + '.”'}].concat(q.b); }
+    return 'explain';
+  }
   function lastQ(S){ for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'q') return S.log[i]; return null; }
   function asked(S){ const q = lastQ(S); if (!q) return ''; const ps = q.b.filter(b => b.k === 'p'); return ps.length ? ps[ps.length - 1].t : core.N[S.cur].title; }
   function leftQ(S){ const q = asked(S); S.vars.leftq = q.length > 140 ? q.slice(0, 130).replace(/\s+\S*$/, '') + '…' : q; }
@@ -327,6 +336,7 @@ function makeChat(core, match, HIDECAT){
       if (r0.exact) return take(S, r0.exact, text);
       if (a0 && a0.al && a0.s >= 2.5 && a0.s - b0.s >= 1.5) return take(S, a0.o, text);
     }
+    if (HUH.test(ct) && !/^(i already answered|you already asked)/i.test(ct) && opts.every(o => /^(yes|no|i don'?t know|i'?m not sure|not sure|maybe)\b/i.test(String(label(S, o)).trim()))) return explain(S, text);
     if (HUH.test(ct) || FILLER.test(ct) || ident || gib){
       const rr = clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)})));
       /* nothing in "lol", "huh?" or "..." for a reader to read: ask, without the model */
