@@ -545,6 +545,17 @@ function makeChat(core, match, HIDECAT){
   const ownFull = S => !!(S.own && S.own.n >= OWN_MAX);
   /* help, start over and undo still work while the model is asking its own questions */
   function ownSpecial(S, text){ const ct = match.clean(text); if (HELP.test(ct)) return 'help'; if (RESTART.test(ct)) return 'restart'; if (UNDO.test(ct) || DIDNT.test(ct)) return 'undo'; return null; }
-  return {answer, undo, fix, logQ, heal, object, lastQ, asked, readable, context, applyRead, asking, improv, ownBack, ownFull, ownSpecial};
+  /* replies the matcher reads alone even when the trained model reads everything else: an answer typed word for word,
+     a number, a bare yes or no, or a command. Anything a person actually wrote goes to the model. */
+  function plainReply(S, text){
+    const nrm = x => String(x).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(), t = nrm(text);
+    if (!t) return true;
+    if (ownSpecial(S, text)) return true;
+    if (/^\d{1,3}( out of 100| percent)?$/.test(t)) return true;
+    if (core.opts(S).some(o => !o.raw && nrm(label(S, o)) === t)) return true;
+    if (t.split(' ').length <= 2 && /^(yes|yeah|yep|yup|ya|yes yes|no|nope|nah|no no|yes sir|no sir|of course|definitely|absolutely|not really|i dont know|idk|dunno)$/.test(t)) return true;
+    return false;
+  }
+  return {answer, undo, fix, logQ, heal, object, lastQ, asked, readable, context, applyRead, asking, improv, ownBack, ownFull, ownSpecial, plainReply};
 }
 if (typeof module !== 'undefined') module.exports = makeChat;

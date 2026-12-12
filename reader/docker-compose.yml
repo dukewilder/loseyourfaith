@@ -17,6 +17,8 @@ services:
     environment:
       - OLLAMA_URL=http://ollama:11434
       - MODEL=${MODEL:-qwen2.5:7b-instruct}
+      - API=${API:-3}
+      - ALWAYS=${ALWAYS:-1}
       - ALLOW_ORIGINS=https://loseyourfaith.com,https://www.loseyourfaith.com
     ports: [ "127.0.0.1:8080:8080" ]
     read_only: true

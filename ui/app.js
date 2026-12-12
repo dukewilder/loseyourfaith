@@ -47,7 +47,7 @@ function boot(){
   const timed = (url, opt, ms) => { const c = typeof AbortController !== 'undefined' ? new AbortController() : null; const t = setTimeout(() => c && c.abort(), ms); return fetch(url, Object.assign({}, opt, c ? {signal: c.signal} : {})).finally(() => clearTimeout(t)); };
   function checkReader(){
     if (!READER || framed) return;
-    timed(READER + '/health', {mode: 'cors'}, 5000).then(r => r.ok ? r.json() : null).then(j => { if (j && j.ok){ reader.ok = true; reader.v = Number(j.api) || 1; } }).catch(() => {});
+    timed(READER + '/health', {mode: 'cors'}, 5000).then(r => r.ok ? r.json() : null).then(j => { if (j && j.ok){ reader.ok = true; reader.v = Number(j.api) || 1; reader.always = !!j.always; } }).catch(() => {});
   }
   function turnModel(body){
     return timed(READER + '/turn', {method: 'POST', mode: 'cors', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}, 20000)
@@ -110,7 +110,9 @@ function boot(){
       const guess = unsure(trial, r0) && !named(trial, r0) && !((r0 === 'object' || r0 === 'own') && trial.objSure), n = core.N[S.cur] || {};
       /* a guess is never acted on: without a reading from the model, the reader is asked which they meant */
       const fallback = waited => { if (guess && r0 !== 'clarify' && !((r0 === 'object' || r0 === 'own') && trial.objSure) && !n.input && !n.chips && !n.pick) return finish(S, chat.asking(S, text), waited); delete trial.objSure; finish(trial, r0, waited); };
-      if (!guess) return finish(trial, r0);
+      /* with the trained questioner, every reply that says something is read by the model; the matcher's reading stands only if the model can't answer */
+      const always = reader.ok && reader.v >= 4 && reader.always && chat.readable(S) && !S.clar && !chat.plainReply(S, text);
+      if (!guess && !always) return finish(trial, r0);
       if (!reader.ok || !chat.readable(S)) return fallback(false);
       const ctx = chat.context(S, text);
       thinking(text);
