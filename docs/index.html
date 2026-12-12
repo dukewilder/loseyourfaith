@@ -367,7 +367,6 @@ textarea.field{min-height:5.6rem;resize:vertical;margin:0 0 .9rem}
           <button id="send" class="send" type="submit" aria-label="Send" title="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
         </div>
       </div>
-      <p id="priv">Your answers never leave this device</p>
     </form>
   </main>
   <aside id="ledger" aria-label="Your own words">
@@ -3078,7 +3077,7 @@ function boot(){
   const timed = (url, opt, ms) => { const c = typeof AbortController !== 'undefined' ? new AbortController() : null; const t = setTimeout(() => c && c.abort(), ms); return fetch(url, Object.assign({}, opt, c ? {signal: c.signal} : {})).finally(() => clearTimeout(t)); };
   function checkReader(){
     if (!READER || framed) return;
-    timed(READER + '/health', {mode: 'cors'}, 5000).then(r => r.ok ? r.json() : null).then(j => { if (j && j.ok){ reader.ok = true; $('priv').textContent = 'Answers are read on our own server and never stored'; } }).catch(() => {});
+    timed(READER + '/health', {mode: 'cors'}, 5000).then(r => r.ok ? r.json() : null).then(j => { if (j && j.ok){ reader.ok = true; } }).catch(() => {});
   }
   function readModel(body){
     return timed(READER + '/read', {method: 'POST', mode: 'cors', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}, 15000)

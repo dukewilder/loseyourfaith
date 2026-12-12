@@ -47,7 +47,7 @@ function boot(){
   const timed = (url, opt, ms) => { const c = typeof AbortController !== 'undefined' ? new AbortController() : null; const t = setTimeout(() => c && c.abort(), ms); return fetch(url, Object.assign({}, opt, c ? {signal: c.signal} : {})).finally(() => clearTimeout(t)); };
   function checkReader(){
     if (!READER || framed) return;
-    timed(READER + '/health', {mode: 'cors'}, 5000).then(r => r.ok ? r.json() : null).then(j => { if (j && j.ok){ reader.ok = true; $('priv').textContent = 'Answers are read on our own server and never stored'; } }).catch(() => {});
+    timed(READER + '/health', {mode: 'cors'}, 5000).then(r => r.ok ? r.json() : null).then(j => { if (j && j.ok){ reader.ok = true; } }).catch(() => {});
   }
   function readModel(body){
     return timed(READER + '/read', {method: 'POST', mode: 'cors', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}, 15000)
