@@ -1020,7 +1020,7 @@ What do you call it when God heals some people and leaves others unhealed?
 # closed
 
 ++ F0
-> Many historians agree on the facts. The tomb was empty. => FM1 ;; also=empty tomb, historical evidence, minimal facts, historians
+> Many historians agree on the facts. The tomb was empty. => FM1 ;; also=empty tomb, historical evidence, minimal facts, historians, historical sources, history, the historical record, historical record, historical documents, ancient sources, roman sources, outside sources, non-christian sources, secular sources, historical accounts, the records, records, historical facts, the history
 > He rose. I can't say what became of the body. => FL1
 > Jesus said he was God. No liar or madman taught like him. => FT1 ;; show=trin ;; also=liar lunatic or lord, liar lunatic lord, lord liar or lunatic, trilemma, he claimed to be god, he said he was god, claimed to be god
 

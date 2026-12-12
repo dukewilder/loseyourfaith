@@ -85,15 +85,18 @@ function boot(){
       save(); render(true, waited);
     };
     const go = () => {
-      if (!reader.ok || !chat.readable(S)) return finish(S, chat.answer(S, text));
       /* the matcher answers first, on a copy; the model is asked only when the matcher is unsure */
       const trial = JSON.parse(JSON.stringify(S)), r0 = chat.answer(trial, text);
-      if (!unsure(trial, r0) || named(trial, r0)) return finish(trial, r0);
+      const guess = unsure(trial, r0) && !named(trial, r0), n = core.N[S.cur] || {};
+      /* a guess is never acted on: without a reading from the model, the reader is asked which they meant */
+      const fallback = waited => { if (guess && r0 !== 'clarify' && !(r0 === 'object' && trial.objSure) && !n.input && !n.chips && !n.pick) return finish(S, chat.asking(S, text), waited); delete trial.objSure; finish(trial, r0, waited); };
+      if (!guess) return finish(trial, r0);
+      if (!reader.ok || !chat.readable(S)) return fallback(false);
       const ctx = chat.context(S, text);
       thinking(text);
       readModel({q: ctx.q, answers: ctx.answers.map(x => reader.v >= 3 ? {t: x.t, like: x.like} : x.t), objections: ctx.objs.map(x => reader.v >= 3 ? {t: x.t, like: x.like} : x.t), reply: text, prev: ctx.prev})
-        .then(res => { const r = chat.applyRead(S, text, ctx, res); if (r == null) finish(trial, r0, true); else finish(S, r, true); })
-        .catch(() => finish(trial, r0, true));
+        .then(res => { const r = chat.applyRead(S, text, ctx, res); if (r == null) fallback(true); else finish(S, r, true); })
+        .catch(() => fallback(true));
     };
     if (embState === 2 || embState === -1) go(); else { loadEmb(); $('dock').classList.add('busy'); whenRead(() => { $('dock').classList.remove('busy'); go(); }); }
   }

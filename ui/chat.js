@@ -210,9 +210,11 @@ function makeChat(core, match, HIDECAT){
     return a.o;
   }
   const UNDO = /^(undo|go back|back|wait,? go back|take (that|it) back)[.!]?$/i;
+  /* a protest about the last reading takes it back, the same as Undo */
+  const DIDNT = /^(no,? )?(i (didn'?t|did not|never) (say|mean|write|type) (that|this|it)|that'?s not what i (said|meant|wrote)|that is not what i (said|meant)|not what i (said|meant)|you (misread|misunderstood|got) (me|that|it)( wrong)?|you got it wrong|that'?s not me|those aren'?t my words|that isn'?t what i said|i didn'?t mean that)[.!]*$/i;
   const HELP = /^(help|help me|how does this work\??|how do i (use|answer) this\??|instructions|what do i do\??|what am i supposed to (do|say|type)\??|who (made|built|wrote|runs) (this|you|this site)\??|who are you\??|what are you\??|what is this( site| thing| place)?\??|what's this\??|(is this|are you)( a| an)? (bot|ai|robot|chatbot|chatgpt|computer|program|machine|real person|human|person)\??|what is the point( of this)?\??|what's the point( of this)?\??)[.!]?$/i;
   const RESTART = /^(start over|restart|reset|begin again|start again|clear( my answers| everything)?|new game)[.!]?$/i;
-  const HUH = /^(i already answered (that|this)|you already asked (that|this)|(can you )?repeat( the question)?\??|say (that|it) again\??|again\??|what was the question\??|what\??|huh\??|what do you mean\??|i don'?t understand( the question)?[.?]?|i don'?t get it[.?]?|what\?+|\?+|explain[.?]?|meaning\??|options\??|what are (the|my) options\??|choices\??|give me (the )?(options|choices)[.?]?)$/i;
+  const HUH = /^(i already answered (that|this)|you already asked (that|this)|(can you )?repeat( the question)?\??|say (that|it) again\??|again\??|what was the question\??|what\??|huh\??|what do you mean\??|what does (that|this|it) mean\??|what('?s| is) that( mean)?\??|what are you asking\??|what is (this|the) question( asking)?\??|can you explain( that| this)?\??|explain (that|this|please)[.?]?|i'?m confused[.?]?|confused[.?]?|that makes no sense[.?]?|what are you talking about\??|i don'?t understand( the question)?[.?]?|i don'?t get it[.?]?|what\?+|\?+|explain[.?]?|meaning\??|options\??|what are (the|my) options\??|choices\??|give me (the )?(options|choices)[.?]?)$/i;
   const FILLER = /^(lol+|lmao+|haha+|hah|ha|ok+|okay|k+|cool|nice|wow|hmm+|um+|uh+|interesting|good question|great question|idc|meh|sure whatever|whatever|\.+|!+|[^a-z0-9]+)$/i;
   const IDENT = /^(i am|i'm|im) (a |an )?(christian|catholic|protestant|baptist|methodist|lutheran|presbyterian|pentecostal|evangelical|orthodox|mormon|lds|jehovah'?s witness|muslim|sunni|shia|jew|jewish|hindu|sikh|buddhist|jain|wiccan|pagan|satanist|deist|pantheist|atheist|agnostic|believer|pastor|priest|minister|imam|rabbi|monk|nun|deacon|elder|missionary)[.!]?$/i;
   const PASS = /^(skip|pass|next|skip (it|this|this one|that)|i pass|next question|i won'?t answer( that| this)?|no comment|i'?d rather not say|rather not say)[.!]?$/i;
@@ -229,6 +231,7 @@ function makeChat(core, match, HIDECAT){
   }
   function answer(S, raw){
     const shown = String(raw).replace(/\s+/g, ' ').trim(); if (!shown) return 'empty';
+    delete S.objSure;
     /* a short reply that is only that gets the help message and the same question; a longer story still gets read, with the help message after it */
     if (CRISIS.test(shown) && shown.split(/\s+/).length < 9) return care(S, shown);
     const text = shown.replace(/🙏/g, ' amen ').replace(/👍|✅|💯|✔️|☑️|✝️?|☦️?|☪️?|🕉️?|✡️?|🛐|📿/g, ' yes ').replace(/👎|❌|🚫/g, ' no ').replace(/🤷(\u200d[\u2640\u2642]\ufe0f?)?/g, " I don't know ").replace(/\s+/g, ' ').trim() || shown;
@@ -251,8 +254,12 @@ function makeChat(core, match, HIDECAT){
       if (S.stack.length && !S.clar){ mark(S); core.ret(S); S.log.push({k: 'a', t: text, read: 'Back to the question I left', how: 'ret'}); logQ(S); return 'ret'; }
       return 'undo';
     }
+    if (DIDNT.test(ct) && S.hist.length) return 'undo';
     if (n.flags.indexOf('terminal') >= 0) return inEnd(S, text);
     if (S.clar) return inClar(S, text);
+    if (HUH.test(ct) && (n.input || n.chips || n.pick)){
+      const os = core.opts(S).filter(o => !o.raw), rr = clarify(S, text, os.map(o => ({i: n.opts.indexOf(o), t: label(S, o)}))); S.clar.noread = true; return rr;
+    }
     if (n.input) return inInput(S, n, text);
     if (n.chips) return inChips(S, n, text);
     if (n.pick) return inPick(S, n, text);
@@ -304,7 +311,7 @@ function makeChat(core, match, HIDECAT){
         return take(S, {t: 'That reason still holds for me.', to: 'LHD1', set: {lanewhat: what}}, text, 'That reason still holds for me');
       }
     }
-    if (g && g.strong && g.s >= 0.8 && (!sure || (g.alias && a.s < 2.5 && !a.pol && !a.al) || (g.aliasLen >= 2 && g.aliasLen > ((a && a.alLen) || 0) && !(a && (a.jac >= 0.6 || a.pre || (a.pol && /^\s*(yes|yeah|yep|yup|no|nope|nah)\s*([,.!;:]|$)/i.test(ct) && (g.aliasCov || 0) < 0.6) || (a.al && (a.alCov >= (g.aliasCov || 0) || (a.s >= 3.2 && a.s - b.s >= 2 && (g.aliasCov || 0) < 0.8)))))))) return object(S, g.o.to, text, bare(g.o.t));
+    if (g && g.strong && g.s >= 0.8 && (!sure || (g.alias && a.s < 2.5 && !a.pol && !a.al) || (g.aliasLen >= 2 && g.aliasLen > ((a && a.alLen) || 0) && !(a && (a.jac >= 0.6 || a.pre || (a.pol && /^\s*(yes|yeah|yep|yup|no|nope|nah)\s*([,.!;:]|$)/i.test(ct) && (g.aliasCov || 0) < 0.6) || (a.al && (a.alCov >= (g.aliasCov || 0) || (a.s >= 3.2 && a.s - b.s >= 2 && (g.aliasCov || 0) < 0.8)))))))) { S.objSure = !!(g.alias && (g.aliasLen || 0) >= 2 && (g.aliasCov || 0) >= 0.4); return object(S, g.o.to, text, bare(g.o.t)); }
     if (r.mix && !opts.some(o => /^(yes|no)\b/i.test(label(S, o)))) return clarify(S, text, r.local.slice(0, 4).map(x => ({i: n.opts.indexOf(x.o), t: label(S, x.o)})));
     if (sure) return take(S, a.o, text);
     if (r.unk && r.pure && n.sec !== 'start') return skip(S, text, 'I don’t know enough to answer it', 'Asked "{leftq}", I didn’t know enough to answer.');
@@ -358,6 +365,14 @@ function makeChat(core, match, HIDECAT){
     if (qs.length > 1 && as.length){ const pq = qs[qs.length - 2], pb = pq.b.filter(b => b.k === 'p'); prev = {q: pb.length ? pb[pb.length - 1].t : '', a: as[as.length - 1].t}; }
     return {q: asked(S), answers, objs, prev};
   }
+  /* when the reading is only a guess and nothing better is available: ask, with the likeliest readings to tap */
+  function asking(S, text){
+    const n = core.N[S.cur], opts = core.opts(S).filter(o => !o.raw);
+    const r = match.rank(text, opts, o => label(S, o), hideObj(S));
+    const c = r.local.slice(0, 3).filter((x, j) => j < 2 || x.s > 0.3).map(x => ({i: n.opts.indexOf(x.o), t: label(S, x.o)}));
+    const g = r.global[0]; if (g && g.s >= 0.8) c.push({obj: g.o.to, t: g.o.t, cat: g.o.cat});
+    const rr = clarify(S, text, c.length ? c : opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)}))); S.clar.noread = true; return rr;
+  }
   function applyRead(S, text, ctx, res){ const out = applyRead0(S, text, ctx, res); if (out != null) careAfter(S, text); return out; }
   function applyRead0(S, text, ctx, res){
     const n = core.N[S.cur], all = ctx.answers.concat(ctx.objs), pick = res.pick ? all[res.pick - 1] : null;
@@ -375,6 +390,6 @@ function makeChat(core, match, HIDECAT){
     if (res.gist && n.sec !== 'start' && core.N.OWN2) return object(S, 'OWN2', text, null, res.gist);
     return null;
   }
-  return {answer, undo, fix, logQ, heal, object, lastQ, asked, readable, context, applyRead};
+  return {answer, undo, fix, logQ, heal, object, lastQ, asked, readable, context, applyRead, asking};
 }
 if (typeof module !== 'undefined') module.exports = makeChat;
