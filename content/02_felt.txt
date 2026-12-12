@@ -39,6 +39,8 @@ Does a feeling of being moved ever come from music and a crowd, in a place that 
 How do you know yours was a different kind of feeling?
 > I don't. => AM1 ;; say=I can't tell what I felt at worship from what music and a crowd do to anyone.
 > It felt holy. => AM1 ;; say=I say mine was a different kind of feeling because it felt holy.
+> I was focused on God, not the music. => AM1 ;; say=I say mine was a different kind of feeling because I was focused on God, not on the music. ;; also=focused on god, focused on him, focused on jesus, it was about god, about god not the music, not just hype, not hype, not the music, not about the music, i was worshipping god, worshipping him, my heart was on god
+>? Something else. => AM1
 
 == A1D | felt | Asking for it
 Were you hoping or asking to feel something?

@@ -373,9 +373,11 @@ function makeChat(core, match, HIDECAT){
     let answers, objs = [];
     /* example wordings for the model: the ones the reply itself uses come first */
     const said = ' ' + String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
+    /* to keep the model's reading fast, only the likeliest answers carry general examples; any answer whose wordings the reply uses carries those */
+    const near = new Set(match.rank(text, core.opts(S).filter(o => !o.raw), o => label(S, o), hideObj(S)).local.slice(0, 5).map(x => x.o));
     const like = o => { const all = [o && o.also, o && o.only].filter(Boolean).join(',').split(',').map(x => x.trim()).filter(Boolean);
       const hit = all.filter(x => x.length > 2 && said.indexOf(' ' + x.toLowerCase() + ' ') >= 0).sort((a, b) => b.length - a.length);
-      return [...new Set(hit.slice(0, 3).concat(all.slice(0, 5)))].slice(0, 6); };
+      return [...new Set(hit.slice(0, 3).concat(near.has(o) ? all.slice(0, 3) : []))].slice(0, 5); };
     if (S.clar) answers = S.clar.c.map(c => ({c, t: bare(c.t), like: c.i != null && core.N[S.cur].opts[c.i] ? like(core.N[S.cur].opts[c.i]) : []}));
     else {
       answers = opts.map(o => ({o, t: bare(label(S, o)), like: like(o)}));
@@ -404,6 +406,12 @@ function makeChat(core, match, HIDECAT){
       return null;
     }
     if (pick){
+      /* the model chose an answer that shares nothing with the reply and would be saved as their line: confirm it first */
+      if (pick.o && pick.o.say && !/^(yes|no)\b/i.test(String(pick.t))){
+        const rb = match.bag(text), lb = match.bag(label(S, pick.o)); let hit = 0; lb.forEach(w => { if (rb.has(w)) hit++; });
+        const said = ' ' + String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ') + ' ', al = [pick.o.also, pick.o.only].filter(Boolean).join(',').split(',').map(x => x.trim().toLowerCase()).filter(x => x.length > 2);
+        if (!hit && !al.some(x => said.indexOf(' ' + x + ' ') >= 0)){ const rr = clarify(S, text, [{i: n.opts.indexOf(pick.o), t: label(S, pick.o)}]); S.clar.noread = true; return rr; }
+      }
       if (pick.o) return take(S, pick.o, text);
       return object(S, pick.to, text, pick.t);
     }
