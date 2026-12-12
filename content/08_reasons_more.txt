@@ -246,8 +246,8 @@ On slavery, on women, on science, do they teach today what was taught on the fir
 
 == BG8 | book | A whole nation
 How do you know a whole nation saw it?
-> The book says so. => SN1
-> Our people have always said so. => BG8C
+> The book says so. => SN1 ;; also=the torah says so, it says so, it's written, it is written, the book says, scripture says
+> Our people have always said so. => BG8C ;; also=handed down, passed down, parent to child, parents to children, father to son, generation to generation, every generation, the tradition, our tradition, mesorah, mesora, national memory, the nation remembers, our parents told us, unbroken tradition, oral tradition, kuzari, the kuzari
 
 == BG8B | book | The book vouching
 If the book vouches for the book, would you accept that from {rbook}?
@@ -258,7 +258,7 @@ If the book vouches for the book, would you accept that from {rbook}?
 Did a god lead the whole Aztec people to the place where they built their city, as they said?
 > No. => BG3 ;; say=A whole people can hand down a story that never happened.
 > Yes. => XB1
-> No. But a whole nation can't be fooled about its own parents. => BG8D
+> No. But a whole nation can't be fooled about its own parents. => BG8D ;; also=can't fake, cannot fake, can't invent, cannot invent, couldn't invent, can't make it up, couldn't make it up, can't fool a whole nation, a whole nation can't be fooled, they would have known, a nation would know, the kuzari argument, kuzari, mass revelation, a nation's memory
 > A whole people still keeps the feast for it every year. => P8SN1
 # closed
 $ The Mexica migration from Aztlan, Codex Boturini | checked

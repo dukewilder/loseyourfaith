@@ -47,10 +47,14 @@ function makeChat(core, match, HIDECAT){
     const n = core.N[S.cur];
     /* "Something else" carries the reader's own words into the box that asks for them, unless those words say nothing ("maybe", "ok") */
     const src0 = String(fill || text || '').trim();
-    if (o.e && n.input && src0 && match.bag(src0).size >= 1 && !/^(yes|yeah|no|nope|maybe|perhaps|ok|okay|sure|idk|i don'?t know|lol|hmm+|what|huh)[.!?]*$/i.test(src0) && !String(S.inputs[n.input.key] || '').trim()){
+    /* "I have another reason" with the reason already in the reply: the reason goes in the box, so it isn't asked for twice */
+    const lb = match.bag(label(S, o)); let rest = 0; match.bag(src0).forEach(w => { if (!lb.has(w)) rest++; });
+    const gate = !o.e && /\breasons?\b/i.test(String(o.t)) && rest >= 2;
+    if ((o.e || gate) && n.input && src0 && match.bag(src0).size >= 1 && !/^(yes|yeah|no|nope|maybe|perhaps|ok|okay|sure|idk|i don'?t know|lol|hmm+|what|huh)[.!?]*$/i.test(src0) && !String(S.inputs[n.input.key] || '').trim()){
       const need = n.opts.find(x => x.need === n.input.key);
       /* one turn, one Undo: the step that fills the box is not a separate step to undo */
-      if (need){ S.inputs[n.input.key] = src0.slice(0, 400); const k0 = S.said.length, h0 = S.hist.length; core.choose(S, need); if (S.hist.length > h0) S.hist.pop(); kept(S, k0); }
+      const said0 = gate ? src0.replace(/^\s*((because|cause|cuz|since|well)\b[,:]?\s*|(i have |i've got |i got )?(another|a different|an other|other) reason( is)?\s*[:,.-]?\s*|(my|the) reason is\s*[:,]?\s*)+/i, '') || src0 : src0;
+      if (need){ S.inputs[n.input.key] = said0.slice(0, 400); const k0 = S.said.length, h0 = S.hist.length; core.choose(S, need); if (S.hist.length > h0) S.hist.pop(); kept(S, k0); }
     }
     logQ(S);
     if (!sameBag(text, label(S, o))) chainStart(S, text, 0);
@@ -156,7 +160,9 @@ function makeChat(core, match, HIDECAT){
     const r = match.rank(text, alts, o => label(S, o), hideObj(S));
     if (r.exact) return take(S, r.exact, text);
     /* an objection already being answered here is not raised again over its own question */
-    const a = r.local[0], b = r.local[1] || {s: 0}, g = r.global.filter(x => x.o.to !== S.cur)[0];
+    /* an objection that leads where one of this question's own answers leads is that answer, read in place */
+    const here = new Set(core.opts(S).map(o => o.to));
+    const a = r.local[0], b = r.local[1] || {s: 0}, g = r.global.filter(x => x.o.to !== S.cur && !here.has(x.o.to))[0];
     if (a && a.s >= 1.6 && a.s - b.s >= GAP) return take(S, a.o, text);
     if (g && g.s >= 1.0 && g.o.cat === 'About these questions' && !(a && a.s >= SURE)) return object(S, g.o.to, text, bare(g.o.t));
     /* the box already starts the sentence ("It still holds because"): don't repeat its last word ("because it is true") */
@@ -352,7 +358,9 @@ function makeChat(core, match, HIDECAT){
     if (r.twins) return clarify(S, text, r.twins.map(o => ({i: n.opts.indexOf(o), t: label(S, o)})));
     const num = byNumber(S, text, opts); if (num) return take(S, num, text);
     /* an objection already being answered here is not raised again over its own question */
-    const a = r.local[0], b = r.local[1] || {s: 0}, g = r.global.filter(x => x.o.to !== S.cur)[0];
+    /* an objection that leads where one of this question's own answers leads is that answer, read in place */
+    const here = new Set(core.opts(S).map(o => o.to));
+    const a = r.local[0], b = r.local[1] || {s: 0}, g = r.global.filter(x => x.o.to !== S.cur && !here.has(x.o.to))[0];
     /* Long or hedged answers that the matcher only half covers are left to the model (or a question back). */
     const nw = ct.trim().split(/\s+/).length;
     const shaky = !!a && !a.exact && !(r.pure && a.pol) && (
@@ -440,7 +448,7 @@ function makeChat(core, match, HIDECAT){
     const n = core.N[S.cur], opts = core.opts(S).filter(o => !o.raw);
     const r = match.rank(text, opts, o => label(S, o), hideObj(S));
     const c = r.local.slice(0, 3).filter((x, j) => j < 2 || x.s > 0.3).map(x => ({i: n.opts.indexOf(x.o), t: label(S, x.o)}));
-    const g = r.global[0]; if (g && g.s >= 0.8) c.push({obj: g.o.to, t: g.o.t, cat: g.o.cat});
+    const here = new Set(core.opts(S).map(o => o.to)), g = r.global.filter(x => x.o.to !== S.cur && !here.has(x.o.to))[0]; if (g && g.s >= 0.8) c.push({obj: g.o.to, t: g.o.t, cat: g.o.cat});
     const rr = clarify(S, text, c.length ? c : opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)}))); S.clar.noread = true; return rr;
   }
   function applyRead(S, text, ctx, res){ return applyRead0(S, text, ctx, res); }
@@ -453,7 +461,9 @@ function makeChat(core, match, HIDECAT){
     }
     if (pick){
       /* the model chose an answer that shares nothing with the reply and would be saved as their line: confirm it first */
-      if (pick.o && (pick.o.say || pick.o.e) && !/^(yes|no)\.?$/i.test(String(pick.t).trim()) && match.bag(text).size >= 2){
+      /* a longer reply that shares nothing with the answer the model chose is checked too: it may be about something else */
+      const offTopic = pick.o && !pick.o.say && !pick.o.e && match.bag(text).size >= 4 && !match.polarity(text);
+      if (pick.o && (pick.o.say || pick.o.e || offTopic) && !/^(yes|no)\.?$/i.test(String(pick.t).trim()) && match.bag(text).size >= 2){
         const rb = match.bag(text), lb = match.bag(String(label(S, pick.o)).replace(/^\s*(yes|no)\b[,.!]*/i, '')); let hit = 0; lb.forEach(w => { if (rb.has(w)) hit++; });
         const said = ' ' + String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ') + ' ', al = [pick.o.also, pick.o.only].filter(Boolean).join(',').split(',').map(x => x.trim().toLowerCase()).filter(x => x.length > 2);
         /* "For another reason" with a reason in the reply is the reply's own meaning, and so is an answer whose next question the reply already answers */
@@ -464,6 +474,11 @@ function makeChat(core, match, HIDECAT){
           const list = pick.o.e ? core.opts(S).filter(o => !o.raw).map(o => ({i: n.opts.indexOf(o), t: label(S, o)})) : [{i: n.opts.indexOf(pick.o), t: label(S, pick.o)}];
           const rr = clarify(S, text, list); S.clar.noread = true; return rr;
         }
+      }
+      /* a plain Yes or No that would be saved as the reader's line, read from a longer reply with no yes or no in it: ask instead */
+      if (pick.o && pick.o.say && /^(yes|no)\.?$/i.test(String(pick.t).trim()) && match.bag(text).size >= 4 && !match.polarity(text)){
+        const al2 = [pick.o.also, pick.o.only].filter(Boolean).join(',').split(',').map(x => x.trim().toLowerCase()).filter(x => x.length > 2), said2 = ' ' + String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ') + ' ';
+        if (!al2.some(x => said2.indexOf(' ' + x + ' ') >= 0)) return asking(S, text);
       }
       if (pick.o){ const before = S.cur, rr = take(S, pick.o, text); if (rr === 'take' && S.cur !== before && !S.clar) carry(S, text, before); return rr; }
       return object(S, pick.to, text, pick.t);

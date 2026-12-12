@@ -177,9 +177,9 @@ Then do you say both are right about something nobody can check?
 
 == M5XBU1 | why | The point they clash
 When {clash}, which view sees God right?
-> Mine. => XB2
-> Neither fully. => M5XBU2
-> Both. => XB4
+> Mine. => XB2 ;; also=mine, ours, my view, our view, my religion, my faith, my side, our side, my religion's view, the one i follow, what i believe, my religion does, we do, we are right, mine is right, ours is right
+> Neither fully. => M5XBU2 ;; also=neither, neither one, neither fully, each gets part, each has part, part of the truth, both partly, partly both, no one fully, nobody fully
+> Both. => XB4 ;; also=both, both of them, both views, both are right, they both do, each is right
 >? They see one truth two ways. => XB5
 # closed
 

@@ -56,9 +56,12 @@ function boot(){
   function unsure(T, r){
     if (r === 'clarify' || r === 'object' || r === 'own') return true;
     if (r !== 'take') return false;
-    const n = core.N[S.cur], a = [...T.log].reverse().find(e => e.k === 'a');
+    const n = core.N[S.cur], a = [...T.log].reverse().find(e => e.k === 'a' && e.how !== 'carry');
     if (a && a.how === 'picked') return false;  /* chosen from the readings offered: the reader's own choice, not a guess */
-    return !!(a && (a.read === 'Something else' || n.opts.some(o => o.e && core.fill(S, o.t).replace(/[.!?]+$/, '') === a.read)));
+    const e = a && n.opts.find(o => o.e && core.fill(S, o.t).replace(/[.!?]+$/, '') === a.read);
+    /* a catch-all the reply names in so many words ("that's between me and God") is the reader's answer, not a guess */
+    if (e){ const said = ' ' + String(a.t).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ') + ' '; if ([e.also, e.only].filter(Boolean).join(',').split(',').map(x => x.trim().toLowerCase()).some(x => x.split(' ').length >= 2 && said.indexOf(' ' + x + ' ') >= 0)) return false; }
+    return !!(a && (a.read === 'Something else' || e));
   }
   function named(T, r){ return r === 'clarify' && !!T.clar && (T.clar.named || T.clar.noread); }
   /* while the model reads: the reply shows at once, with the typing dots under it */

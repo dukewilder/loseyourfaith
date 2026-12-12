@@ -5,13 +5,14 @@ Which book?
 @auto isl | The Quran.
 @auto jew | The Torah, or the Hebrew Bible.
 @auto hin | The Vedas, the Gita, or another Hindu book.
+@auto sik | The Guru Granth Sahib.
 > The Bible. => B1
 > The Quran. => BG1 ;; set bk=the Quran
 > The Book of Mormon. => BG1 ;; set bk=the Book of Mormon
 > The Torah, or the Hebrew Bible. => BG1 ;; set bk=the Torah ;; also=tanakh, tanach, the tanakh, hebrew bible, old testament, five books of moses, pentateuch
 > The Vedas, the Gita, or another Hindu book. => BG1 ;; set bk=your holy book
 > The Bible, put into my language by my own teachers. => P9JW3 ;; show=jw
->? Another. => BG1 ;; set bk=your book ;; also=guru granth sahib, granth sahib, adi granth, gurbani, the guru granth
+>? Another. => BG1 ;; set bk=your book
 # closed
 
 == B1 | book | How you know

@@ -165,3 +165,9 @@ How do you know the first ones heard it, other than from the chain that came aft
 > The words are too perfect for a person. => BG4 ;; set g1=1 ;; also=too perfect, too perfect for a person, no person could, no human could, too deep, too profound, the sanskrit is perfect, the meter is perfect, the chanting is perfect
 > My teacher has seen it for himself. => U0 ;; wall=trust ;; also=my guru, guru, my guru told me, my guru says, he is realized, realized, self realized, enlightened, my teacher, my swami, swami, he has seen it, he saw it himself
 # closed
+
+++ B0
+> The Guru Granth Sahib. => BG1 ;; set bk=the Guru Granth Sahib ;; also=guru granth sahib, granth sahib, the granth, adi granth, gurbani, the guru granth, sggs, guru granth
+
+++ H0
+> The Church teaches it, as the apostles handed it down. => U0 ;; wall=trust ;; show=apos ;; say=I say the people who told me were the Church Christ founded. ;; also=the church, the church teaches, the church says, the church teaches it, holy tradition, sacred tradition, the tradition of the church, the church fathers, the fathers, the holy fathers, apostolic succession, the apostles handed it down, handed down from the apostles, the magisterium, the councils, the creed, the orthodox church, the catholic church, the one true church, the church christ founded, the holy church

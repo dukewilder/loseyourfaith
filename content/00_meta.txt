@@ -97,6 +97,7 @@ You left out the strongest reasons. => SLM1 ;; also=strongest, best arguments, b
 I don't have time for this. => OTM1 ;; also=no time, too long, takes too long, busy, don't have time
 My objection isn't on this list. => OR1
 # About how I know
+My church is guided by God. It can't be wrong. => BHC1 ;; also=guided by the holy spirit, guided by the spirit, the holy spirit guides, the spirit guides the church, the holy spirit guides the church, gates of hell, the gates of hell will not prevail, the gates of hell shall not prevail, gates of hell will not prevail, pillar and ground of the truth, pillar of truth, protected from error, can't err, cannot err, infallible church, the church is infallible, the pope is infallible, papal infallibility, god protects the church, god protects them, god guides them, guided by god, christ promised, christ protects the church, the church can't be wrong, the church cannot be wrong, the church can't err
 I was an atheist, and I came to it on my own. => VC1 ;; also=used to be an atheist, former atheist, ex atheist, ex-atheist, was an atheist, was agnostic, on my own, came to faith, became a christian, became a believer, born again, found god, found jesus
 I converted as an adult. => VC1 ;; also=convert, converted, conversion, as an adult
 Faith is a gift. You can't argue it away. => OGF1 ;; also=gift, grace, gift of faith, gift from god, argue it away
