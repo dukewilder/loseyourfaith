@@ -5,7 +5,7 @@ What did you feel or experience?
 > My life changed. => AC1 ;; also=changed my life, life changed, got saved, saved me, transformed, new person, turned my life around, born again, set me free, i quit drinking, i got sober, my life turned around, i got clean, he changed my life
 > My body shook or burned, or I spoke in unknown words. => AB1 ;; also=shaking, shook, trembling, crying, wept, slain in the spirit, fell down, body shook, burned, i was slain in the spirit, i fell down
 > A dream or a vision. => AD1 ;; also=dream, vision, dreamed, dreamt, i had a dream about jesus, a dream, a vision, i dreamed
-> I almost died and saw the other side. => AN1 ;; also=near death, almost died, died, operating table, flatlined, saw heaven, saw the light, other side, nde, near death experience, i died, died and came back, clinically dead, the other side, i flatlined, i died and came back
+> I almost died and saw the other side. => AN1 ;; also=near death, almost died, operating table, flatlined, saw heaven, saw the light, other side, nde, near death experience, i died, died and came back, clinically dead, the other side, i flatlined, i died and came back
 > I talk to God every day, and He answers. => AR1 ;; also=talk to god, talk to him, pray every day, conversation, he answers me, answers me, i pray daily and he answers, he answers me every day
 > I speak in tongues. => TG1 ;; show=xn ;; also=tongues, speaking in tongues, prayer language
 > I saw Jesus, wide awake. => VJ1 ;; show=xn ;; also=saw jesus, jesus appeared, standing in my room, appeared to me

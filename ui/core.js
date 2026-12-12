@@ -15,6 +15,8 @@ function makeCore(tree, meta){
       if (o.show && !S.vars[o.show]) return false;
       if (o.hide && S.vars[o.hide]) return false;
       if (o.again && !S.seen[n.id]) return false;
+      /* on a "what else" question, an answer already given there is not offered again, so nobody can go round in a circle */
+      if (n.alt && n.alt.length && n.id !== 'H0' && n.opts.length >= 4 && !o.e && !o.again && S.used && (S.used[n.id] || []).indexOf(o.t) >= 0 && !/^(yes|no)\b/i.test(o.t)) return false;
       return true;
     }));
   }
@@ -22,6 +24,8 @@ function makeCore(tree, meta){
     S.seen[S.cur] = (S.seen[S.cur] || 0) + 1;
     for (let k = 0; k < 4 && N[id] && N[id].seen && S.seen[id]; k++) id = N[id].seen === 'HUB' ? 'H0' : N[id].seen;
     if (id === 'H0' && S.cur !== 'H0' && S.lane && S.said.length > S.lane.start) S.vars.laneback = '1';
+    /* once the reader has said those are all their reasons, the reasons question doesn't come back */
+    if (id === 'H0' && S.vars.rdone && N.W0) id = S.seen.W0 ? (N.WR ? 'WR' : id) : 'W0';
     S.cur = id;
     /* a question whose answer is already known from who the reader said they are ("Which book?" for a Catholic) is answered for them */
     if (N[id].auto && !S.seen[id]){
@@ -39,6 +43,7 @@ function makeCore(tree, meta){
     if (o.to === 'CLEAR'){ const f = fresh(); Object.keys(S).forEach(k => { delete S[k]; }); Object.assign(S, f); return true; }
     const first = t => t.split(/[.!?] /)[0].replace(/[.!?]+$/, '');
     if (S.cur === 'H0'){ S.vars.laneback = ''; S.lane = o.wall ? {what: first(o.t), start: S.said.length} : null; if (S.lane) S.vars.lanewhat = S.lane.what; }
+    S.used = S.used || {}; (S.used[S.cur] = S.used[S.cur] || []).push(o.t);
     if (o.set) Object.keys(o.set).forEach(k => { S.vars[k] = o.set[k]; });
     if (o.say){ let line = fill(S, o.say); line = line.charAt(0).toUpperCase() + line.slice(1); if (S.said.indexOf(line) < 0) S.said.push(line); }
     if (o.wall){ S.walls[o.wall] = true; S.vars.walked = '1'; }
@@ -56,7 +61,8 @@ function makeCore(tree, meta){
     enter(S, to);
     return true;
   }
-  function object(S, to){ push(S); S.stack.push(S.cur); enter(S, to); }
+  /* a detour into an objection doesn't count as having answered the question left behind, so it comes back in its first wording */
+  function object(S, to){ push(S); const from = S.cur; S.stack.push(from); enter(S, to); if (S.seen[from]) S.seen[from]--; }
   function ret(S){ if (!S.stack.length) return; push(S); enter(S, S.stack.pop()); }
   function undo(S){
     const h = S.hist.pop(); if (!h) return S;

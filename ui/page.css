@@ -279,6 +279,3 @@ textarea.field{min-height:5.6rem;resize:vertical;margin:0 0 .9rem}
   .stream .w{opacity:1;filter:none}
 }
 @media print{#dock,#top,#menu,#ledger{display:none}}
-.m.q.care .lead{color:var(--bone)}
-.m.q.care .lead:last-child{margin-bottom:0;color:var(--dim)}
-.m.q.care a{color:inherit;text-decoration:underline;text-underline-offset:.18em}

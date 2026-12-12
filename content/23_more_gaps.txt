@@ -114,3 +114,21 @@ Every question here uses the word God the way you use it. When you say God, what
 > I'm not sure what I mean. => BACK ;; say=I'm not sure what I mean when I say God.
 > I want to look at the word itself. => W0
 # closed
+
+== ODR1 | objection | The rule about doubt
+Does a rule against doubt like that keep people in true religions only, or in false ones too?
+> In false ones too. => BACK ;; say=My religion has a rule against doubt, and that rule keeps people in false religions too. ;; also=both, all religions, any religion, all of them, every religion, false ones too, false too, all faiths, any faith, every faith
+> Only in true ones. => ODR2 ;; also=only true ones, true ones only, only the true one, only the true religion, just the true one, only mine, only in mine, just mine, only true, only in true, only the true faith
+
+== ODR2 | objection | How the rule knows
+How would the rule know which kind of religion it is in?
+> It wouldn't. => BACK ;; say=I said the rule against doubt is only in true religions, and it can't tell a true religion from a false one.
+> Mine comes from God. Theirs doesn't. => ODR3 ;; say=I say the rule against doubt is right in my religion because mine comes from God.
+
+== ODR3 | objection | Finding out
+If they say that about theirs too, how do you find out who is right without asking questions?
+> You can't. You have to ask. => BACK ;; say=I said mine comes from God, and I can't find out which religion is right without asking questions.
+> I just know. => BACK ;; say=I say I just know my religion is the one that comes from God.
+> I asked, and mine held up. => BACK ;; say=I say I asked, and mine held up.
+# closed
+

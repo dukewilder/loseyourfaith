@@ -57,6 +57,7 @@ function boot(){
     if (r === 'clarify' || r === 'object' || r === 'own') return true;
     if (r !== 'take') return false;
     const n = core.N[S.cur], a = [...T.log].reverse().find(e => e.k === 'a');
+    if (a && a.how === 'picked') return false;  /* chosen from the readings offered: the reader's own choice, not a guess */
     return !!(a && (a.read === 'Something else' || n.opts.some(o => o.e && core.fill(S, o.t).replace(/[.!?]+$/, '') === a.read)));
   }
   function named(T, r){ return r === 'clarify' && !!T.clar && (T.clar.named || T.clar.noread); }
@@ -163,15 +164,6 @@ function boot(){
       return box;
     }
     if (e.k === 'a'){ const box = el('div', 'm a'); box.appendChild(el('p', 't', e.t)); return box; }
-    if (e.k === 'care'){
-      const box = el('div', 'm q care');
-      box.appendChild(el('p', 'lead', 'If you are thinking about ending your life, please talk to someone now.'));
-      const p = el('p', 'lead'); p.appendChild(document.createTextNode('In the US, call or text 988. Anywhere else, '));
-      const a = el('a', null, 'findahelpline.com'); a.href = 'https://findahelpline.com'; a.target = '_blank'; a.rel = 'noopener'; p.appendChild(a);
-      p.appendChild(document.createTextNode(' lists free lines in your country.')); box.appendChild(p);
-      box.appendChild(el('p', 'lead', 'The questions will be here when you come back.'));
-      return box;
-    }
     if (e.k === 'kept'){
       const box = el('div', 'm kept'), h = el('p', 'h', 'In your own words');
       box.appendChild(h); box.appendChild(el('span', 't', typo(e.t)));

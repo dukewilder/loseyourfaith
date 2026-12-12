@@ -45,9 +45,12 @@ function makeChat(core, match, HIDECAT){
     S.log.push({k: 'a', t: text, read: rd, how: 'take', src: fill || text});
     kept(S, n0);
     const n = core.N[S.cur];
-    if (o.e && n.input && (fill || text) && !String(S.inputs[n.input.key] || '').trim()){
+    /* "Something else" carries the reader's own words into the box that asks for them, unless those words say nothing ("maybe", "ok") */
+    const src0 = String(fill || text || '').trim();
+    if (o.e && n.input && src0 && match.bag(src0).size >= 1 && !/^(yes|yeah|no|nope|maybe|perhaps|ok|okay|sure|idk|i don'?t know|lol|hmm+|what|huh)[.!?]*$/i.test(src0) && !String(S.inputs[n.input.key] || '').trim()){
       const need = n.opts.find(x => x.need === n.input.key);
-      if (need){ S.inputs[n.input.key] = (fill || text).slice(0, 400); const k0 = S.said.length; core.choose(S, need); kept(S, k0); }
+      /* one turn, one Undo: the step that fills the box is not a separate step to undo */
+      if (need){ S.inputs[n.input.key] = src0.slice(0, 400); const k0 = S.said.length, h0 = S.hist.length; core.choose(S, need); if (S.hist.length > h0) S.hist.pop(); kept(S, k0); }
     }
     logQ(S);
     if (!sameBag(text, label(S, o))) chainStart(S, text, 0);
@@ -117,7 +120,7 @@ function makeChat(core, match, HIDECAT){
       if (pick.obj) return object(S, pick.obj, text, bare(pick.t), orig);
       if (pick.raw){ const ro = core.opts(S).find(o => o.raw && o.t === pick.t); if (ro) return take(S, ro, text, bare(ro.t), orig); }
       const real = n.opts[pick.i];
-      if (real) return take(S, real, text, undefined, orig);
+      if (real){ const rr = take(S, real, text, undefined, orig); for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ S.log[i].how = 'picked'; break; } return rr; }
     }
     /* "yes", "ok" or "lol" to a list of readings says nothing new: the same readings again, not a guess and not "your own words" */
     const said = match.clean(text);
@@ -227,17 +230,6 @@ function makeChat(core, match, HIDECAT){
   const FILLER = /^(lol+|lmao+|haha+|hah|ha|ok+|okay|k+|cool|nice|wow|hmm+|um+|uh+|interesting|good question|great question|idc|meh|sure whatever|whatever|\.+|!+|[^a-z0-9]+)$/i;
   const IDENT = /^(i am|i'm|im) (a |an )?(christian|catholic|protestant|baptist|methodist|lutheran|presbyterian|pentecostal|evangelical|orthodox|mormon|lds|jehovah'?s witness|muslim|sunni|shia|jew|jewish|hindu|sikh|buddhist|jain|wiccan|pagan|satanist|deist|pantheist|atheist|agnostic|believer|pastor|priest|minister|imam|rabbi|monk|nun|deacon|elder|missionary)[.!]?$/i;
   const PASS = /^(skip|pass|next|skip (it|this|this one|that)|i pass|next question|i won'?t answer( that| this)?|no comment|i'?d rather not say|rather not say)[.!]?$/i;
-  /* someone saying they want to end their life is not giving an answer: point to help, then the same question again */
-  const CRISIS = /\b(kill(ing)? my ?self|kms|end(ing)? my (own )?life|take my (own )?life|end it all|(?<!(don'?t|do not|never|not) )(want(ed)?|wanna|going) to die|wish i (was|were) dead|better off dead|don'?t want to (live|be alive|exist)( anymore)?|no reason to (live|go on)|suicidal|(commit|committing|thinking (about|of)|considering) suicide|hurt(ing)? my ?self|self[- ]?harm(ing)?|cut(ting)? my ?self)\b/i;
-  function careAfter(S, text){
-    if (!CRISIS.test(text)) return;
-    for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ if (!(S.log[i + 1] && S.log[i + 1].k === 'care')) S.log.splice(i + 1, 0, {k: 'care'}); break; }
-  }
-  function care(S, text){
-    mark(S); core.push(S); S.clar = null;
-    S.log.push({k: 'a', t: text, read: null, how: 'care'}); S.log.push({k: 'care'}); logQ(S);
-    return 'care';
-  }
   /* a religion said in passing ("raised catholic") is kept, so later questions name the right book and people, even on paths that never asked */
   const RAISED = /\b(raised|brought up|grew up|born and raised|born|was|i'?m|i am|used to be)\b(?:\s+\w+){0,3}?\s+(catholic|christian|baptist|methodist|lutheran|presbyterian|pentecostal|evangelical|adventist|orthodox|mormon|lds|jehovah'?s witness|muslim|jewish|hindu|sikh)\b/i;
   function volunteer(S, text){
@@ -268,13 +260,10 @@ function makeChat(core, match, HIDECAT){
     const shown = String(raw).replace(/\s+/g, ' ').trim(); if (!shown) return 'empty';
     delete S.objSure;
     volunteer(S, shown);
-    /* a short reply that is only that gets the help message and the same question; a longer story still gets read, with the help message after it */
-    if (CRISIS.test(shown) && shown.split(/\s+/).length < 9) return care(S, shown);
     const text = shown.replace(/🙏/g, ' amen ').replace(/👍|✅|💯|✔️|☑️|✝️?|☦️?|☪️?|🕉️?|✡️?|🛐|📿/g, ' yes ').replace(/👎|❌|🚫/g, ' no ').replace(/🤷(\u200d[\u2640\u2642]\ufe0f?)?/g, " I don't know ").replace(/\s+/g, ' ').trim() || shown;
     const before = S.cur, r = answer0(S, text);
     if (text !== shown) for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ if (S.log[i].t === text) S.log[i].t = shown; break; }
-    if (r === 'take' && S.cur !== before && !S.clar && !CRISIS.test(shown)) carry(S, text, before);
-    careAfter(S, shown);
+    if (r === 'take' && S.cur !== before && !S.clar) carry(S, text, before);
     return r;
   }
   function answer0(S, text){
@@ -355,6 +344,8 @@ function makeChat(core, match, HIDECAT){
     const shaky = !!a && !a.exact && !(r.pure && a.pol) && (
       (a.al && nw >= 5 && (a.alCov || 0) < 0.3 && !(a.jac >= 0.5 || a.pre)) ||
       (!a.al && !(a.pol && r.pol) && a.s < 1.6 && nw >= 4 && !(a.jac >= 0.5 || a.pre)) ||
+      /* a single shared word, with other words in the reply that the answer never uses ("I want to die" and "rose from the dead"), is not a reading */
+      (!a.al && !a.exact && !(a.pol && r.pol) && !a.pre && a.s < 3.5 && (() => { const rb = match.bag(text), lb = match.bag(label(S, a.o)); let h = 0; rb.forEach(w => { if (lb.has(w)) h++; }); return h === 1 && rb.size >= 2; })()) ||
       /* one shared word in a long reply ("I don't want to die" and "rose from the dead") is not a reading */
       (!a.al && !a.exact && nw >= 4 && a.jac < 0.2 && a.s < 3.5 && !a.pre) ||
       /* a reply that says not or never, read by its other words onto an answer that says neither */
@@ -438,7 +429,7 @@ function makeChat(core, match, HIDECAT){
     const g = r.global[0]; if (g && g.s >= 0.8) c.push({obj: g.o.to, t: g.o.t, cat: g.o.cat});
     const rr = clarify(S, text, c.length ? c : opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)}))); S.clar.noread = true; return rr;
   }
-  function applyRead(S, text, ctx, res){ const out = applyRead0(S, text, ctx, res); if (out != null) careAfter(S, text); return out; }
+  function applyRead(S, text, ctx, res){ return applyRead0(S, text, ctx, res); }
   function applyRead0(S, text, ctx, res){
     const n = core.N[S.cur], all = ctx.answers.concat(ctx.objs), pick = res.pick ? all[res.pick - 1] : null;
     const relabel = r => { for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ S.log[i].t = text; break; } return r; };
