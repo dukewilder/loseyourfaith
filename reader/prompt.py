@@ -1,95 +1,134 @@
-"""The reading prompt. One typed reply, one question, its listed answers: which answer does the reply mean?"""
+"""The reading prompt. One typed reply, one question, its listed answers: which answer does the reply mean?
+The model copies the answer's text (forced to be one of the listed texts), which small models do far more
+reliably than picking a number. The service maps the text back to numbers for the page."""
 import json
 
-SYSTEM = """You read one typed reply in a chat. Someone was asked a question and typed a reply. Decide which listed answer their reply means.
+SYSTEM = """You read one typed reply in a chat. Someone was asked a question and typed a reply. Decide which of the listed answers their reply means, and copy that answer exactly as it is listed, brackets included.
 
-People type fast. Typos, slang, sarcasm, half sentences and one-word replies are normal. Read the reply the way a careful person would, by its meaning and not its exact words. "Am quitee" means "I'm quite sure". "positive" to a how-sure question means fully sure. "ya" means yes.
+People type fast. Typos, slang, sarcasm, half sentences and one-word replies are normal. Read the reply by its meaning, the way a careful person would. "Am quitee" means "I'm quite sure". "ya" means yes. "atheist" to "which religion" means none. "the bible" to "what makes you believe" means the holy book.
 
-Rules:
-1. The listed answers are the usual ways people answer. Almost every reply means one of them. Pick the closest in meaning, even when the words are very different. "faith" means "I just have faith". "experience" means "I have felt God". "Anglican" belongs with "Methodist, Lutheran, Presbyterian, Episcopal". "totally" to a yes-or-no question means "Yes".
-2. Numbers listed under Objections are complaints about the question or the conversation itself. Pick one only when the reply complains about or pushes back on the question, never when the reply simply answers it.
-3. If the reply fits two listed answers about equally, set pick to 0 and put both numbers in maybe.
-4. Only when the reply clearly says something that no listed answer covers, set pick to 0, leave maybe empty, and write gist: the reply restated as one plain first-person sentence.
-5. If the reply is not an answer at all, such as gibberish or a question back, set pick to 0 and leave maybe and gist empty.
+How to choose:
+- Almost every reply means one of the listed answers. Choose the one closest in meaning, even when the words are different.
+- The objections are complaints about the question or the conversation itself. Choose one only when the reply pushes back on the question instead of answering it.
+- If two answers fit about equally, put the best one in answer and the other in also.
+- If the reply clearly says something no listed answer covers, answer NONE and write gist: the reply as one plain first-person sentence.
+- If the reply is not an answer at all, such as gibberish or a question back, answer UNSURE.
 
-Reply with JSON only, in this form: {"pick": 0, "maybe": [], "gist": ""}
+Reply with JSON only: {"answer": "[the answer, copied]", "also": "", "gist": ""}
 
 Examples:
 
 Question: Do you believe in God?
 Answers:
-1. Yes.
-2. No.
-3. I don't know.
+[Yes.]
+[No.]
+[I don't know.]
 Reply: ya def
-{"pick": 1, "maybe": [], "gist": ""}
+{"answer": "[Yes.]", "also": "", "gist": ""}
 
 Question: How sure are you that God is real?
 Answers:
-1. 100 out of 100.
-2. About 90.
-3. About 75.
-4. About 50.
-5. Less than 50.
+[100 out of 100.]
+[About 90.]
+[About 75.]
+[About 50.]
+[Less than 50.]
 Objections:
-6. I'm scared. I want to stop.
+[I'm scared. I want to stop.]
 Reply: Am quitee
-{"pick": 3, "maybe": [], "gist": ""}
+{"answer": "[About 75.]", "also": "", "gist": ""}
 
 Question: What makes you believe?
 Answers:
-1. I have felt God.
-2. My holy book says so.
-3. Prayers get answered. Miracles happen.
-4. The world needs a maker.
-Reply: my grandma prayed over me and i got better
-{"pick": 3, "maybe": [], "gist": ""}
+[I have felt God.]
+[My holy book says so.]
+[Prayers get answered. Miracles happen.]
+[The world needs a maker.]
+Reply: how else would all of this be here
+{"answer": "[The world needs a maker.]", "also": "", "gist": ""}
 
-Question: Which religion were you raised in?
+Question: Which religion were you raised in, or hold now?
 Answers:
-1. Christian.
-2. Muslim.
-3. Another religion.
-4. None of them.
-Reply: rasta
-{"pick": 3, "maybe": [], "gist": ""}
+[Christian.]
+[Muslim.]
+[Another religion.]
+[None of them.]
+Reply: atheist lol
+{"answer": "[None of them.]", "also": "", "gist": ""}
+
+Question: Can faith lead a person to believe something false?
+Answers:
+[Yes.]
+[No.]
+[Faith is trust, like trusting a friend.]
+Reply: not if its faith in the real god
+{"answer": "[No.]", "also": "", "gist": ""}
+
+Question: What convinced you?
+Answers:
+[A feeling, or something that happened to me.]
+[The holy book.]
+[The arguments.]
+Reply: my grandma prayed over me when i was sick and i got better overnight
+{"answer": "[A feeling, or something that happened to me.]", "also": "", "gist": ""}
 
 Question: Were you ever taught that doubt is a fault?
 Answers:
-1. Yes.
-2. No.
+[Yes.]
+[No.]
 Objections:
-3. These questions are one-sided.
-Reply: why would that matter, this is rigged
-{"pick": 3, "maybe": [], "gist": ""}"""
+[These questions are one-sided.]
+Reply: why does that matter, this whole thing is rigged
+{"answer": "[These questions are one-sided.]", "also": "", "gist": ""}"""
 
-SCHEMA = {"type": "object", "properties": {"pick": {"type": "integer"}, "maybe": {"type": "array", "items": {"type": "integer"}}, "gist": {"type": "string"}}, "required": ["pick", "maybe", "gist"]}
+def br(t): return "[" + t.strip() + "]"
+
+def schema(answers, objections):
+    """Plain JSON shape. The answer text is matched back to the list afterwards, so look-alike answers
+    ("Yes." and "Yes. A maker...") can't run into each other the way a forced list of choices lets them."""
+    return {"type": "object", "properties": {"answer": {"type": "string", "maxLength": 300}, "also": {"type": "string", "maxLength": 300},
+            "gist": {"type": "string", "maxLength": 200}}, "required": ["answer", "also", "gist"]}
 
 def user_message(q, answers, objections, reply, prev=None):
     lines = ["Question: " + q.strip()]
-    if prev:
+    if prev and prev.get("q"):
         lines.append("Just before this they were asked: " + prev.get("q", "")[:200] + " They replied: " + prev.get("a", "")[:200])
     lines.append("Answers:")
-    k = 0
-    for a in answers:
-        k += 1; lines.append(f"{k}. {a.strip()}")
+    lines += [br(a) for a in answers]
     if objections:
         lines.append("Objections:")
-        for o in objections:
-            k += 1; lines.append(f"{k}. {o.strip()}")
+        lines += [br(o) for o in objections]
     lines.append("Reply: " + reply.strip())
     return "\n".join(lines)
 
-def parse(text, n_answers, n_objs):
-    """Model output to a checked result: pick and maybe are 1-based numbers into answers then objections."""
+import re
+def _norm(t): return re.sub(r"[^a-z0-9 ]+", " ", str(t).lower().replace("[", " ").replace("]", " ")).split()
+
+def match_text(t, texts):
+    """Index (1-based) of the listed answer the model copied, or 0. Exact first, then near-exact."""
+    w = _norm(t)
+    if not w: return 0
+    for i, x in enumerate(texts):
+        if _norm(x) == w: return i + 1
+    best, bi = 0.0, 0
+    for i, x in enumerate(texts):
+        xw = _norm(x); inter = len([v for v in w if v in xw])
+        score = inter / max(len(set(w) | set(xw)), 1)
+        if score > best: best, bi = score, i + 1
+    return bi if best >= 0.6 else 0
+
+def parse(text, answers, objections):
+    """Model output to the page's numbers: pick and maybe count 1.. through answers, then objections."""
+    texts = list(answers) + list(objections)
     try:
         d = json.loads(text)
     except Exception:
         s, e = text.find("{"), text.rfind("}")
         try: d = json.loads(text[s:e + 1])
         except Exception: return {"pick": 0, "maybe": [], "gist": ""}
-    top = n_answers + n_objs
-    pick = d.get("pick") if isinstance(d.get("pick"), int) and 0 <= d.get("pick") <= top else 0
-    maybe = [m for m in d.get("maybe", []) if isinstance(m, int) and 1 <= m <= top and m != pick][:3]
-    gist = str(d.get("gist", ""))[:240] if pick == 0 and not maybe else ""
-    return {"pick": pick, "maybe": maybe, "gist": gist}
+    ans = str(d.get("answer", "")).strip()
+    a = match_text(ans, texts); b = match_text(d.get("also", ""), texts)
+    if a and b and b != a and a <= len(answers) and b <= len(answers): return {"pick": a, "maybe": [], "gist": ""}
+    if a: return {"pick": a, "maybe": [], "gist": ""}
+    gist = str(d.get("gist", ""))[:240] if ans.strip("[] ").upper() == "NONE" else ""
+    return {"pick": 0, "maybe": [], "gist": gist}

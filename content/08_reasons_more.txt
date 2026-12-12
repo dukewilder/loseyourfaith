@@ -382,7 +382,7 @@ What convinced you?
 > The evidence that Jesus rose. => F0 ;; wall=history ;; show=xn
 > A prayer that was answered, or a miracle. => E0 ;; wall=happened
 > The people. They were kind, and their lives were good. => V1
-> My life was falling apart, and it held me. => V2
+> My life was falling apart, and it held me. => V2 ;; also=rock bottom, hit rock bottom, at my lowest, falling apart, addiction, recovery, sober, it saved me, saved my life, depression
 >? Something else. => S0
 
 == V1 | raised | Kind people

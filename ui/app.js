@@ -57,7 +57,7 @@ function boot(){
     if (r === 'clarify' || r === 'object' || r === 'own') return true;
     if (r !== 'take') return false;
     const n = core.N[S.cur], a = [...T.log].reverse().find(e => e.k === 'a');
-    return !!(a && n.opts.some(o => o.e && core.fill(S, o.t).replace(/[.!?]+$/, '') === a.read));
+    return !!(a && (a.read === 'Something else' || n.opts.some(o => o.e && core.fill(S, o.t).replace(/[.!?]+$/, '') === a.read)));
   }
   /* while the model reads: the reply shows at once, with the typing dots under it */
   function thinking(text){

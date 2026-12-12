@@ -5,7 +5,7 @@ GET  /health -> {"ok": true, "model": str}
 Nothing that is posted is written to disk or to the log."""
 import json, os, time, threading, urllib.request
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
-from prompt import SYSTEM, SCHEMA, user_message, parse
+import prompt as P
 
 OLLAMA = os.environ.get("OLLAMA_URL", "http://ollama:11434")
 MODEL = os.environ.get("MODEL", "qwen2.5:7b-instruct")
@@ -14,10 +14,25 @@ PER_MIN = int(os.environ.get("PER_IP_PER_MIN", "40"))
 MAX_WAIT = int(os.environ.get("MAX_QUEUE", "6"))
 hits, lock, busy = {}, threading.Lock(), [0]
 
-def ask_model(msg):
-    body = {"model": MODEL, "stream": False, "format": SCHEMA, "keep_alive": "24h",
-            "options": {"temperature": 0, "num_predict": 80, "num_ctx": 2048},
-            "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": msg}]}
+REMOTE = os.environ.get("REMOTE_PROMPT", "https://raw.githubusercontent.com/dukewilder/loseyourfaith/main/reader/prompt.json")
+live = {"system": P.SYSTEM, "version": "built-in"}
+
+def refresh():
+    """Pick up prompt wording changes from the repo, so the prompt can improve without a rebuild. Text only: no code is fetched."""
+    while True:
+        try:
+            with urllib.request.urlopen(REMOTE, timeout=20) as r:
+                d = json.loads(r.read())
+            if isinstance(d.get("system"), str) and 200 < len(d["system"]) < 30000:
+                live["system"], live["version"] = d["system"], str(d.get("version", "remote"))
+        except Exception:
+            pass
+        time.sleep(600)
+
+def ask_model(msg, answers=(), objections=()):
+    body = {"model": MODEL, "stream": False, "format": P.schema(answers, objections), "keep_alive": "24h",
+            "options": {"temperature": 0, "num_predict": 160, "num_ctx": 4096},
+            "messages": [{"role": "system", "content": live["system"]}, {"role": "user", "content": msg}]}
     req = urllib.request.Request(OLLAMA + "/api/chat", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=25) as r:
         return json.loads(r.read())["message"]["content"]
@@ -46,7 +61,7 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Methods", "POST, GET"); self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.send_header("Access-Control-Max-Age", "86400"); self.end_headers()
     def do_GET(self):
-        if self.path.startswith("/health"): return self.out(200, {"ok": True, "model": MODEL})
+        if self.path.startswith("/health"): return self.out(200, {"ok": True, "model": MODEL, "prompt": live["version"]})
         self.out(404, {"error": "not found"})
     def do_POST(self):
         if not self.path.startswith("/read"): return self.out(404, {"error": "not found"})
@@ -66,7 +81,7 @@ class H(BaseHTTPRequestHandler):
             busy[0] += 1
         t = time.time()
         try:
-            res = parse(ask_model(user_message(q, answers, objs, reply, prev)), len(answers), len(objs))
+            res = P.parse(ask_model(P.user_message(q, answers, objs, reply, prev), answers, objs), answers, objs)
         except Exception:
             return self.out(502, {"error": "model unavailable"})
         finally:
@@ -78,10 +93,11 @@ def warm():
     """Load the model and cache the fixed part of the prompt, so the first visitor does not wait for it."""
     for _ in range(60):
         try:
-            ask_model(user_message("Do you believe in God?", ["Yes.", "No."], [], "ya")); return
+            ask_model(P.user_message("Do you believe in God?", ["Yes.", "No."], [], "ya"), ["Yes.", "No."], []); return
         except Exception:
             time.sleep(10)
 
 if __name__ == "__main__":
+    threading.Thread(target=refresh, daemon=True).start()
     threading.Thread(target=warm, daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0", int(os.environ.get("PORT", "8080"))), H).serve_forever()

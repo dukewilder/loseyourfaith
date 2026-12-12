@@ -692,7 +692,7 @@ Which is it?
 > Without God, there is no right and wrong. => NR1
 > It makes life better, for me and my family. => NB1
 > I will see someone I love again. => GR1
-> People would be worse without it. => NS1
+> People would be worse without it. => NS1 ;; also=society would collapse, the world would be worse, people would be worse, chaos, anarchy, crime would go up, society needs it
 > Better safe than sorry. => OP1 ;; set ox5=1 ;; hide=ox5
 > I love God, with no reward in mind. => NV1
 > Fear was my only reason. => HUB ;; say=My only reason was fear.

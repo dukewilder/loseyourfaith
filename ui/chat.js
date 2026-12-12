@@ -237,11 +237,17 @@ function makeChat(core, match, HIDECAT){
     if (r.twins) return clarify(S, text, r.twins.map(o => ({i: n.opts.indexOf(o), t: label(S, o)})));
     const num = byNumber(S, text, opts); if (num) return take(S, num, text);
     const a = r.local[0], b = r.local[1] || {s: 0}, g = r.global[0];
-    const sure = a && a.s >= SURE && a.s - b.s >= GAP;
-    if (g && g.strong && g.s >= 0.8 && (!sure || (g.alias && a.s < 2.5 && !a.pol && !a.al) || (g.aliasLen >= 2 && g.aliasLen > ((a && a.alLen) || 0) && !(a && (a.jac >= 0.6 || a.pre))))) return object(S, g.o.to, text, bare(g.o.t));
+    /* Long or hedged answers that the matcher only half covers are left to the model (or a question back). */
+    const nw = ct.trim().split(/\s+/).length;
+    const shaky = !!a && !a.exact && !(r.pure && a.pol) && (
+      (a.al && nw >= 5 && (a.alCov || 0) < 0.3 && !(a.jac >= 0.5 || a.pre)) ||
+      (!a.al && !a.pol && a.s < 1.6 && nw >= 4 && !(a.jac >= 0.5 || a.pre)) ||
+      (nw >= 4 && (() => { const m = ct.match(/\b(but|though|although|except|anymore|used to|no longer)\b/i); return !!m && label(S, a.o).toLowerCase().indexOf(m[1].toLowerCase()) < 0; })()));
+    const sure = a && a.s >= SURE && a.s - b.s >= GAP && !shaky;
+    if (g && g.strong && g.s >= 0.8 && (!sure || (g.alias && a.s < 2.5 && !a.pol && !a.al) || (g.aliasLen >= 2 && g.aliasLen > ((a && a.alLen) || 0) && !(a && (a.jac >= 0.6 || a.pre || (a.al && (a.alCov >= (g.aliasCov || 0) || (a.s >= 3.2 && a.s - b.s >= 2 && (g.aliasCov || 0) < 0.8)))))))) return object(S, g.o.to, text, bare(g.o.t));
     if (r.mix && !opts.some(o => /^(yes|no)\b/i.test(label(S, o)))) return clarify(S, text, r.local.slice(0, 4).map(x => ({i: n.opts.indexOf(x.o), t: label(S, x.o)})));
     if (sure) return take(S, a.o, text);
-    if (r.unk && n.sec !== 'start') return skip(S, text, 'I don’t know enough to answer it', 'Asked "{leftq}", I didn’t know enough to answer.');
+    if (r.unk && r.pure && n.sec !== 'start') return skip(S, text, 'I don’t know enough to answer it', 'Asked "{leftq}", I didn’t know enough to answer.');
     if (r.pure && (r.pol === 'yes' || r.pol === 'no') && !g && whQ(asked(S))) return clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)})));
     const other = opts.find(o => o.e && /^(another|something else|some other|somewhere else)/i.test(o.t));
     if (other && (!a || a.s < 0.6) && !g) return take(S, other, text, 'Something else');

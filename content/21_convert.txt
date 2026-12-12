@@ -51,7 +51,7 @@ Could your story of coming to believe have changed the same way, each time you t
 
 == VC7 | why | Both sides
 Before you came to believe, did you read the best case against it as closely as the case that convinced you?
-> No. => V0 ;; say=I read the case that convinced me more closely than the best case against it.
+> No. => V0 ;; say=I read the case that convinced me more closely than the best case against it. ;; also=never read, did not read, never looked, never studied the other side, never read the other side, i did not look into it
 > Yes. => V0
 > It wasn't reading. Something happened to me. => V0
 # closed

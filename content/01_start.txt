@@ -119,7 +119,7 @@ What are you still afraid of?
 > I have felt God. => A0 ;; wall=felt ;; also=felt, feel, holy spirit, presence, experience, experienced, touched me, heard god, heard his voice, spoke to me, sensed, chills, born again, speaks to me, speak to me, talks to me, god speaks, testifies, holy ghost, presence of god, burning in the bosom, burning in my chest, moroni's promise, moroni 10, prayed about it, pray about it, i felt it
 > My holy book says so. => B0 ;; wall=read ;; also=bible, quran, koran, torah, scripture, word of god, gospel, it is written, the book says, god's word, gods word, the word, the bible, the quran, the torah, the bible says, the bible tells me so
 > I was raised to believe. => C0 ;; wall=taught ;; also=grew up, raised, parents, family, childhood, born into, my mom, my dad, my mother, my father, sunday school, brought up, upbringing, my upbringing, how i was raised, raised that way, my parents raised me, born into it, family tradition, tradition, my family
-> People I trust say so. My teachers, my leaders, a prophet. => U00 ;; wall=trust ;; also=pastor, priest, imam, rabbi, elders, mentor, my church, people i trust, my teachers
+> People I trust say so. My teachers, my leaders, a prophet. => U00 ;; wall=trust ;; also=pastor, priest, imam, rabbi, elders, mentor, my church, people i trust, my teachers, my pastor, my priest, my imam, my rabbi, my bishop, my elders, my church leaders, the pope
 > The world needs a maker. => D00 ;; wall=figured ;; also=creation, created, creator, design, designed, designer, fine tuning, fine tuned, first cause, big bang, something from nothing, complexity, complex, dna, laws of physics, accident, by chance, random chance, had a beginning, someone made, come from nothing, out of nothing, from nothing, uncaused, everything has a cause, needs a cause, had a cause, kalam, cosmological, contingency, contingent, necessary being, fine-tuning, teleological, irreducible complexity, intelligent design, code needs a coder, look at nature, nature, the universe had to come from somewhere, had to come from somewhere, something can not come from nothing, can not come from nothing, everything needs a cause, everything has a creator, complexity of life, the world is too complex, too complex, why is there something rather than nothing, the big bang needed a cause, someone made it, somebody made it
 > Prayers get answered. Miracles happen. => E0 ;; wall=happened ;; also=prayer, prayed, answered, miracle, healed, healing, cancer, cured, recovered, a sign, fatima, lourdes, apparition, apparitions, sun danced, miracle of the sun, eucharistic miracle, eucharistic miracles, incorrupt, incorruptible, stigmata, healed my
 > Jesus rose from the dead. => F0 ;; wall=history ;; show=xn ;; also=resurrection, rose, risen, empty tomb, 500, appeared, apostles, disciples, died for, martyrs, tomb was empty, the tomb, tomb, he is risen, he rose
@@ -405,7 +405,7 @@ Apart from the feasts and the family, do you hold that any God is real?
 == HS0 | past | What in history
 What in history?
 > A whole people saw God act. => BG8
-> People died before they would give it up. => F6
+> People died before they would give it up. => F6 ;; also=martyrs, the martyrs, died for it, died for their faith, disciples died, apostles died, martyrdom, they would not die for a lie
 > It spread fast and has lasted. => HS1
 > My people have lasted against all odds. => HS2
 > It was handed down, unbroken, from the start. => HS3

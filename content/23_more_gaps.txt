@@ -1,0 +1,95 @@
+== OJT1 | objection | Two historians
+Josephus wrote about sixty years after Jesus died, and Tacitus about eighty. Did either of them see anything happen to Jesus?
+> No. => OJT2
+> Josephus says he rose. => OJT3 ;; also=josephus says he rose, josephus says he was the christ, testimonium, appeared alive
+> They used records. => OJT2 ;; also=records, roman records, archives, sources
+> I don't know. => OJT2
+# closed
+$ Josephus, Antiquities of the Jews 18.63-64 and 20.200, finished about AD 93 | checked
+$ Tacitus, Annals 15.44, written about AD 116 | checked
+
+== OJT2 | objection | The same writer
+Tacitus also wrote that the emperor Vespasian healed a blind man in Alexandria, and that eyewitnesses still told of it. Does Tacitus writing it show that Vespasian healed him?
+> No. => OJT2B
+> Yes. => BACK ;; say=A Roman historian writing that Vespasian healed a blind man shows that he did.
+$ Tacitus, Histories 4.81 | checked
+
+== OJT2B | objection | What Tacitus shows
+Tacitus calls the Christian faith a deadly superstition and says nothing of Jesus rising. Does his passage show more than that a man called Christus was put to death under Pilate?
+> No. => BACK ;; say=Tacitus shows that a man called Christus was put to death under Pilate, and nothing about him rising.
+> It shows Jesus was real. => BACK ;; say=Tacitus shows that a man called Christus was put to death under Pilate, and nothing about him rising.
+$ Tacitus, Annals 15.44 ("exitiabilis superstitio") | checked
+
+== OJT3 | objection | The line about rising
+Origen, a Christian scholar who read Josephus around AD 248, wrote that Josephus did not believe Jesus was the Christ. Would he have written that if his copy of Josephus said "He was the Christ" and that he appeared alive on the third day?
+> No. => BACK ;; say=I can't rest on the lines in Josephus about Jesus rising, since a Christian who read Josephus said Josephus didn't believe in him.
+> Yes. => BACK ;; say=A Christian scholar who read Josephus calling Jesus the Christ would still write that Josephus didn't believe it.
+> I don't know. => BACK ;; say=I can't say whether Josephus ever wrote that Jesus rose.
+# closed
+$ Origen, Against Celsus 1.47, and Commentary on Matthew 10.17 | checked
+
+== OTL1 | objection | Who wrote it down
+Did Jesus write down any of his own words?
+> No. => OTL2
+> Yes. => OTL1Y
+> I don't know. => OTL2
+> He didn't need to. => OTL2
+# closed
+
+== OTL1Y | objection | Which book
+Which book of the Bible did Jesus write himself?
+> None of them. => OTL2
+> I can't name one. => OTL2
+# closed
+
+== OTL2 | objection | Sixty years
+His plainest claims to be God, like "Before Abraham was, I am," are only in John, the last gospel, written about sixty years after he died. Could the story of what he said have grown in sixty years?
+> Yes. => BACK ;; say=The words that make Jesus a liar, a madman or Lord could be a story that grew, so there is a fourth choice.
+> No. => BACK ;; say=I say the story of what Jesus said could not have grown in the sixty years before John wrote it down.
+> I don't know. => BACK ;; say=I can't say whether the story of what Jesus said grew in the sixty years before John wrote it down.
+# closed
+$ John 8:58 (KJV) | verse
+$ Bart Ehrman, How Jesus Became God (2014): Mark written about AD 70, John about AD 90-95 | checked
+
+== OEV1 | objection | What a theory is
+In science a theory is an explanation that has passed every test so far, like the theory of gravity. Do you doubt that things fall because gravity is called a theory?
+> No. => OEV2
+> Yes. => BACK ;; say=I doubt that things fall, because gravity is called a theory.
+$ National Academy of Sciences, Science, Evolution, and Creationism (2008), on what "theory" means in science | checked
+
+== OEV2 | objection | Just a theory
+Then does calling evolution a theory give you any reason to doubt it?
+> No. => BACK ;; say=Calling evolution "just a theory" gives me no reason to doubt it.
+> Yes. => BACK ;; say=Calling something a theory is a reason to doubt it, though I don't doubt gravity.
+
+== OEV3 | objection | The road
+More than 99 out of every 100 species that ever lived died out, most of them long before people came. Would a God who wanted people have guided life down that road?
+> Yes. His ways are not ours. => BACK ;; say=A God who wanted people guided life down a road where nearly every species died out first, and I can't say why.
+> No. => BACK ;; say=A God who wanted people would not have guided life down a road where nearly every species died out first.
+> I don't know. => BACK ;; say=I can't say why a guiding God would let nearly every species die out before people came.
+# closed
+$ David Raup, Extinction: Bad Genes or Bad Luck? (1991): over 99 percent of species that ever lived are extinct | checked
+
+== OMS1 | objection | Who saw it
+Chinese court astronomers in the 600s wrote down eclipses, comets and odd sights in the sky. Did any of them write down the moon splitting in two?
+> No. => OMS2
+> Yes. => OMS2
+> A king in India saw it. => OMS3 ;; also=king, cheraman, kerala, indian king
+> I don't know. => OMS2
+# closed
+$ Quran 54:1 | verse
+$ Old Book of Tang, treatise on astronomy, records of comets and eclipses in the 600s | checked
+
+== OMS2 | objection | Half the world
+If half the world could see the moon that night and no one outside Islam wrote it down, which is more likely, that it split or that the story grew?
+> The story grew. => BACK ;; say=The story of the moon splitting more likely grew than happened, since no one outside Islam wrote it down.
+> It split. => BACK ;; say=The moon split in two in plain sight of half the world, and no one outside Islam wrote it down.
+> I don't know. => BACK ;; say=I can't say whether the moon split, since no one outside Islam wrote it down.
+# closed
+
+== OMS3 | objection | The king's story
+Was the story of that king written down by anyone who lived when he did?
+> No. => OMS2
+> I don't know. => OMS2
+> Yes. => OMS2
+# closed
