@@ -124,6 +124,7 @@ function boot(){
     return [b, box];
   }
   function msg(e, last, stream){
+    if ((e.k === 'q' && e.hidden) || (e.k === 'a' && e.how === 'carry')) return el('div');
     if (e.k === 'q' || e.k === 'c'){
       const n = core.N[e.id] || core.N[S.cur] || {flags: []}, box = el('div', 'm q' + (e.k === 'c' ? ' c' : '') + (last ? ' now' : ''));
       let k = 0;

@@ -240,6 +240,21 @@ function makeChat(core, match, HIDECAT){
     apply(o1);
     if (o1.to === 'T_XN'){ const o2 = pickIn('T_XN', m[2]) || core.N.T_XN.opts.find(o => o.e); apply(o2); }
   }
+  /* a reply that already answers the follow-up ("fear of hell" to "What is your biggest reason?" then "Which is it?") answers it too */
+  function carry(S, text, from){
+    const n = core.N[S.cur]; if (!n || n.input || n.chips || n.pick || n.sec === 'objection' || n.flags.indexOf('terminal') >= 0) return;
+    const opts = core.opts(S).filter(o => !o.raw); if (opts.some(o => /^(yes|no)\.?$/i.test(String(o.t).trim()))) return;
+    const r = match.rank(text, opts, o => label(S, o), hideObj(S)), a = r.local[0], b = r.local[1] || {s: 0};
+    if (r.pure || match.bag(text).size < 2) return;
+    const pick = a && a.al && (a.alLen || 0) >= 2 && (a.alCov || 0) >= 0.3 && a.s - b.s >= 1 ? a.o : null;
+    if (!pick || pick.e) return;
+    for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'q'){ S.log[i].hidden = true; break; }
+    const was = S.cur;
+    take(S, pick, text);
+    for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ S.log[i].how = 'carry'; break; }
+    /* "back to the question I left" goes to the question the reader saw, not the one answered for them */
+    if (from && S.stack.length && S.stack[S.stack.length - 1] === was) S.stack[S.stack.length - 1] = from;
+  }
   function answer(S, raw){
     const shown = String(raw).replace(/\s+/g, ' ').trim(); if (!shown) return 'empty';
     delete S.objSure;
@@ -247,8 +262,9 @@ function makeChat(core, match, HIDECAT){
     /* a short reply that is only that gets the help message and the same question; a longer story still gets read, with the help message after it */
     if (CRISIS.test(shown) && shown.split(/\s+/).length < 9) return care(S, shown);
     const text = shown.replace(/🙏/g, ' amen ').replace(/👍|✅|💯|✔️|☑️|✝️?|☦️?|☪️?|🕉️?|✡️?|🛐|📿/g, ' yes ').replace(/👎|❌|🚫/g, ' no ').replace(/🤷(\u200d[\u2640\u2642]\ufe0f?)?/g, " I don't know ").replace(/\s+/g, ' ').trim() || shown;
-    const r = answer0(S, text);
+    const before = S.cur, r = answer0(S, text);
     if (text !== shown) for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ if (S.log[i].t === text) S.log[i].t = shown; break; }
+    if (r === 'take' && S.cur !== before && !S.clar && !CRISIS.test(shown)) carry(S, text, before);
     careAfter(S, shown);
     return r;
   }
@@ -277,7 +293,7 @@ function makeChat(core, match, HIDECAT){
     if (n.pick) return inPick(S, n, text);
     const opts = core.opts(S).filter(o => !o.raw);
     /* a long reply that ends on its own verdict ("..., so no, I wasn't taught that") is that plain yes or no */
-    const tailv = ct.split(/\s+/).length >= 6 && ct.match(/(?:[,.;:]\s*|\bso\s+)(yes|yeah|yep|yup|no|nope|nah)(?:[,.!]+\s*|\s+(?=(?:i|it|that|this|we|they|he|she|you)\b)|\s*$)((?:[^\s,.;]+\s*){0,7})[.!]*\s*$/i);
+    const tailv = ct.split(/\s+/).length >= 4 && ct.match(/(?:[,.;:]\s*|\bso\s+)(yes|yeah|yep|yup|no|nope|nah)(?:[,.!]+\s*|\s+(?=(?:i|it|that|this|we|they|he|she|you)\b)|\s*$)((?:[^\s,.;]+\s*){0,7})[.!]*\s*$/i);
     if (tailv && !/\b(but|though|although|except)\b/i.test(tailv[2] || '')){
       const want = /^(no|nope|nah)$/i.test(tailv[1]) ? /^no\.?$/i : /^yes\.?$/i, plain = core.opts(S).find(o => !o.raw && want.test(String(label(S, o)).trim()));
       if (plain) return take(S, plain, text);
@@ -329,7 +345,7 @@ function makeChat(core, match, HIDECAT){
       /* one shared word in a long reply ("I don't want to die" and "rose from the dead") is not a reading */
       (!a.al && !a.exact && nw >= 4 && a.jac < 0.2 && a.s < 3.5 && !a.pre) ||
       /* a reply that says not or never, read by its other words onto an answer that says neither */
-      (!a.exact && !a.pol && match.neg(ct) && !match.neg(label(S, a.o))) ||
+      (!a.exact && !a.pol && !(a.al && (a.alCov || 0) >= 0.5) && match.neg(ct) && !match.neg(label(S, a.o))) ||
       (nw >= 4 && (() => { const m = ct.match(/\b(but|though|although|except|anymore|used to|no longer)\b/i); return !!m && label(S, a.o).toLowerCase().indexOf(m[1].toLowerCase()) < 0; })()));
     const sure = a && a.s >= SURE && a.s - b.s >= GAP && !shaky;
     /* At the reasons question, a reason already talked through gets asked about again, not filed as something new. */
