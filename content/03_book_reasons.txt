@@ -1,6 +1,10 @@
 == B0 | book | Which book
 Which book?
 @seen BEND
+@auto fam=christian | The Bible.
+@auto isl | The Quran.
+@auto jew | The Torah, or the Hebrew Bible.
+@auto hin | The Vedas, the Gita, or another Hindu book.
 > The Bible. => B1
 > The Quran. => BG1 ;; set bk=the Quran
 > The Book of Mormon. => BG1 ;; set bk=the Book of Mormon

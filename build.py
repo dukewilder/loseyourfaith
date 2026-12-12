@@ -170,6 +170,8 @@ def parse_nodes(path, nodes, order, ext):
                 node["pick"] = parts[0]
             elif kind == "seen":
                 node["seen"] = parts[0]
+            elif kind == "auto":
+                node.setdefault("auto", []).append({"if": parts[0], "t": parts[1] if len(parts) > 1 else ""})
             elif kind == "demo":
                 node["demo"] = parts[0]
             elif kind == "link":
@@ -250,6 +252,9 @@ def validate(nodes, meta):
     for n in nodes.values():
         if "terminal" not in n["flags"] and not n["opts"]:
             errors.append(f"{n['id']}: no options and not terminal")
+        for au in n.get("auto", []):
+            if not any(o["t"] == au["t"] for o in n["opts"]):
+                errors.append(f"{n['id']}: @auto names no answer: {au['t']}")
         labels = set()
         for o in n["opts"]:
             if o["to"] not in ids and o["to"] not in PSEUDO:

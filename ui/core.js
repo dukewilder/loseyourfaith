@@ -23,6 +23,12 @@ function makeCore(tree, meta){
     for (let k = 0; k < 4 && N[id] && N[id].seen && S.seen[id]; k++) id = N[id].seen === 'HUB' ? 'H0' : N[id].seen;
     if (id === 'H0' && S.cur !== 'H0' && S.lane && S.said.length > S.lane.start) S.vars.laneback = '1';
     S.cur = id;
+    /* a question whose answer is already known from who the reader said they are ("Which book?" for a Catholic) is answered for them */
+    if (N[id].auto && !S.seen[id]){
+      const hit = N[id].auto.find(a => { const [v, w] = String(a.if).split('='); return w === undefined ? !!S.vars[v] : S.vars[v] === w; });
+      const o = hit && N[id].opts.find(x => x.t === hit.t);
+      if (o){ if (o.set) Object.keys(o.set).forEach(k => { S.vars[k] = o.set[k]; }); return enter(S, o.to === 'HUB' ? 'H0' : o.to); }
+    }
     if (id === 'H0') S.stack = [];
     if (N[id].flags.indexOf('gate') >= 0) S.gate = true;
   }
