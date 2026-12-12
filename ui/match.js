@@ -158,7 +158,7 @@ function makeMatch(tree, meta){
   /* laughter around an answer is not part of it: "obviously lol" is "obviously" */
   const LAUGH = /^\s*((lol+|lmao+|lmfao|rofl|haha+|hehe+|xd)\b[\s,.!]*)+|([\s,.!]*\b(lol+|lmao+|lmfao|rofl|haha+|hehe+|xd))+[\s.!]*$/gi;
   function clean(text){
-    const t0 = String(text), t1 = t0.replace(LAUGH, '').trim(); text = t1 || t0;
+    const t0 = String(text), t1 = t0.replace(LAUGH, '').trim(); text = (t1 || t0).replace(/^\s*no doubt\b|\bno doubt about it\b|\bwithout (a|any) doubt\b|\bno question about it\b/gi, 'certainly');
     const raw = stripTail(text).replace(SWEAR, ''), parts = raw.split(/[.!?;]+/).map(x => x.trim()).filter(Boolean);
     if (parts.length < 2) return raw;
     const keep = parts.filter(p => !FILL.test(toks(p).join(' ')));

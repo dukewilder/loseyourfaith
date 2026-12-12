@@ -2632,7 +2632,7 @@ function makeMatch(tree, meta){
   /* laughter around an answer is not part of it: "obviously lol" is "obviously" */
   const LAUGH = /^\s*((lol+|lmao+|lmfao|rofl|haha+|hehe+|xd)\b[\s,.!]*)+|([\s,.!]*\b(lol+|lmao+|lmfao|rofl|haha+|hehe+|xd))+[\s.!]*$/gi;
   function clean(text){
-    const t0 = String(text), t1 = t0.replace(LAUGH, '').trim(); text = t1 || t0;
+    const t0 = String(text), t1 = t0.replace(LAUGH, '').trim(); text = (t1 || t0).replace(/^\s*no doubt\b|\bno doubt about it\b|\bwithout (a|any) doubt\b|\bno question about it\b/gi, 'certainly');
     const raw = stripTail(text).replace(SWEAR, ''), parts = raw.split(/[.!?;]+/).map(x => x.trim()).filter(Boolean);
     if (parts.length < 2) return raw;
     const keep = parts.filter(p => !FILL.test(toks(p).join(' ')));
@@ -3015,6 +3015,24 @@ function makeChat(core, match, HIDECAT){
     if (n.chips) return inChips(S, n, text);
     if (n.pick) return inPick(S, n, text);
     const opts = core.opts(S).filter(o => !o.raw);
+    /* a long reply that ends on its own verdict ("..., so no, I wasn't taught that") is that plain yes or no */
+    const tailv = ct.split(/\s+/).length >= 6 && ct.match(/(?:[,.;:]\s*|\bso\s+)(yes|yeah|yep|yup|no|nope|nah)(?:[,.!]+\s*|\s+(?=(?:i|it|that|this|we|they|he|she|you)\b)|\s*$)((?:[^\s,.;]+\s*){0,7})[.!]*\s*$/i);
+    if (tailv && !/\b(but|though|although|except)\b/i.test(tailv[2] || '')){
+      const want = /^(no|nope|nah)$/i.test(tailv[1]) ? /^no\.?$/i : /^yes\.?$/i, plain = core.opts(S).find(o => !o.raw && want.test(String(label(S, o)).trim()));
+      if (plain) return take(S, plain, text);
+    }
+    /* "not really, my church always said bring your questions" opens on its answer and explains it: read the opening */
+    const opener = ct.split(/\s+/).length >= 4 && ct.match(/^(yes|yeah|yep|yup|ya|yea|sure|of course|absolutely|definitely|certainly|no|nope|nah|not really|not at all|never|absolutely not|of course not|definitely not)(?:[,.!:;-]+\s*|\s+(?=(?:i|it|they|we|he|she|my|our|you|that|this|there)\b))(.+)$/i);
+    if (opener && !/\b(but|though|although|except|used to|anymore|no longer|sometimes|kind of|sort of)\b/i.test(opener[2])){
+      const no = /^(no|nope|nah|not really|not at all|never|absolutely not|of course not|definitely not)$/i.test(opener[1]);
+      const pol = no ? /^no\b/i : /^yes\b/i, firsts = core.opts(S).filter(o => !o.raw && pol.test(String(label(S, o)).trim()));
+      const plain = firsts.find(o => /^(yes|no)\.?$/i.test(String(label(S, o)).trim()));
+      if (plain){
+        const rb = match.bag(opener[2]); let best = null, bs = 0;
+        firsts.filter(o => o !== plain).forEach(o => { const ex = match.bag(String(label(S, o)).replace(/^\s*(yes|no)\b[,.!]*/i, '')); let h = 0; ex.forEach(w => { if (rb.has(w)) h++; }); if (h > bs){ bs = h; best = o; } });
+        return take(S, bs >= 2 ? best : plain, text);
+      }
+    }
     const lead = ct.match(/^(yes|yeah|yep|yup|ya|yea|of course|absolutely|definitely|no|nope|nah)\b[,.!]*\s+(.+)$/i);
     const IDENTL = new RegExp(IDENT.source.replace('[.!]?$', '\\b'), 'i');
     if (lead && (IDENTL.test(lead[2]) || /^(alhamdulillah|amen|praise (god|the lord|jesus|allah|be)|hallelujah|thank god|thank the lord|god is good|inshallah|insha allah|mashallah|subhanallah|god bless|bless(ed)? be)\b/i.test(lead[2]))){
@@ -3104,7 +3122,11 @@ function makeChat(core, match, HIDECAT){
   function context(S, text){
     const opts = core.opts(S).filter(o => !o.raw);
     let answers, objs = [];
-    const like = o => String((o && (o.also || o.only)) || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 5);
+    /* example wordings for the model: the ones the reply itself uses come first */
+    const said = ' ' + String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
+    const like = o => { const all = [o && o.also, o && o.only].filter(Boolean).join(',').split(',').map(x => x.trim()).filter(Boolean);
+      const hit = all.filter(x => x.length > 2 && said.indexOf(' ' + x.toLowerCase() + ' ') >= 0).sort((a, b) => b.length - a.length);
+      return [...new Set(hit.slice(0, 3).concat(all.slice(0, 5)))].slice(0, 6); };
     if (S.clar) answers = S.clar.c.map(c => ({c, t: bare(c.t), like: c.i != null && core.N[S.cur].opts[c.i] ? like(core.N[S.cur].opts[c.i]) : []}));
     else {
       answers = opts.map(o => ({o, t: bare(label(S, o)), like: like(o)}));
