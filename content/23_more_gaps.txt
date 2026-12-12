@@ -243,3 +243,10 @@ Were the first books on logic wrong?
 > No. => DLT2 ;; say=The first books on logic were written before the Trinity, and they were not wrong.
 > Yes. => HUB ;; say=I say the first books on logic, written before the Trinity, were wrong.
 # closed
+
+== OSG1 | objection | Saying God isn't real
+Has any question here said that God isn't real, or only asked how you know He is?
+> Only asked. => BACK ;; say=No question here has said God isn't real. They have asked how I know He is. ;; also=only asked, they only asked, just asked, they asked, none said it, no question said it, no, none of them
+> They point that way. => OWM1 ;; also=they point that way, they lead there, they're leading, they imply it, implied, it's implied, that's the point of them
+> One said it. => BACK ;; say=I say a question here said God isn't real. ;; also=one said it, one did, a question said it, yes one said it
+# closed

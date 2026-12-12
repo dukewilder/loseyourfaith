@@ -243,7 +243,7 @@ Does {bk} say that it is the truth?
 Are all the other holy books that say the same about themselves true?
 > No. => BG3 ;; say=Other holy books say they are the truth too, and I say they are not all true.
 > Yes. => XB1 ;; say=I say all the other holy books that say they are the truth are true.
-> Other paths reach God. They do not all say theirs is the only one. => XB1 ;; say=My holy book says it is the truth, and I say other paths reach the same God.
+> Other paths reach God. They do not all say theirs is the only one. => XB1 ;; say=My holy book says it is the truth, and I say other paths reach the same God. ;; also=all paths lead to god, all paths, many paths, different paths, other paths, paths to god, the same god, all religions lead to god, every path leads to god, many roads, all roads lead to god, they all lead to god
 > He sent the first one. People changed it. => Q6A74 ;; also=corrupted, the torah and gospel were corrupted, tahrif, they were changed, people changed them, altered
 > Their books say mine is His words. Mine says nothing of theirs. => Q8A3 ;; show=jew ;; say=I say the other books vouch for mine, and mine says nothing of theirs.
 # closed
@@ -696,7 +696,7 @@ Which is it?
 > It gives me comfort and meaning. => NM1
 > Without God, there is no right and wrong. => NR1 ;; only=morality, morals, objective morality, objective morals, moral law, moral compass, ethics
 > It makes life better, for me and my family. => NB1
-> I will see someone I love again. => GR1
+> I will see someone I love again. => GR1 ;; also=she's in heaven, he's in heaven, they're in heaven, in heaven now, is in heaven, see her again, see him again, see them again, see my mom again, see my mother again, see my dad again, see my father again, see my son again, see my daughter again, see my wife again, see my husband again, my mom died, my mother died, my dad died, my father died, my son died, my daughter died, my wife died, my husband died, lost my mom, lost my mother, lost my dad, lost my father, lost my son, lost my daughter, lost my wife, lost my husband, passed away, grief, grieving, reunited, be reunited, see my family again, see my loved ones again, see them in heaven, see her in heaven, see him in heaven
 > People would be worse without it. => NS1 ;; also=society would collapse, the world would be worse, people would be worse, chaos, anarchy, crime would go up, society needs it
 > Better safe than sorry. => OP1 ;; set ox5=1 ;; hide=ox5 ;; also=pascal, pascals wager, pascal's wager, just in case, safe bet, nothing to lose, better safe, what if i'm wrong
 > I love God, with no reward in mind. => NV1

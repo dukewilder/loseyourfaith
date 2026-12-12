@@ -183,6 +183,8 @@ function makeMatch(tree, meta){
       const alHits = o.also ? String(o.also).split(',').filter(a => { if (!a.trim()) return false; const k = ts.indexOf(seq(a)); if (k < 0) return false; if (neg(a)) return true; const before = ts.slice(0, k).trim().split(' ').slice(-2); return !before.some(w => /^(not|never|no|nor|hardly|barely)$/.test(w)); }) : [];
       const al = alHits.length > 0, alLen = alHits.reduce((m, a) => Math.max(m, seq(a).trim().split(' ').length), 0);
       const nwt = Math.max(1, ts.trim().split(' ').length), alCov = Math.min(1, alLen / nwt);
+      const alKept = []; alHits.map(x => seq(x).trim()).sort((x, y) => y.length - x.length).forEach(x => { if (!alKept.some(k => k.indexOf(x) >= 0)) alKept.push(x); });
+      const alSum = Math.min(1, alKept.reduce((m, x) => m + x.split(' ').length, 0) / nwt);
       const lab0 = bag(String(lt).split(/[.!?](\s|$)/)[0]); let inl = lab0.size > 0 && !op; lab0.forEach(w => { if (!tb.has(w)) inl = false; });
       if (!bare && !al && neg(lt) !== tneg && !(op && op === pol)) s -= 0.8;
       if (tv && !bare) s += 3 * Math.max(0, EMB.cos(tv, EMB.embed(lt)) - 0.2);
@@ -193,7 +195,7 @@ function makeMatch(tree, meta){
       if (al) s += 2.5;
       const aex = [o.also, o.only].some(L => L && String(L).split(',').some(a => a.trim() && (seq(a) === ts || seq(a) === tr)));
       let uni = new Set(tb); lb.forEach(w => uni.add(w)); const jac = uni.size ? ov.hits / uni.size : 0;
-      return {o, s, i, exact: same(text, lt) || aex, pol: op, spol: strictPol(lt), al, alLen, alCov, inl, jac, pre};
+      return {o, s, i, exact: same(text, lt) || aex, pol: op, spol: strictPol(lt), al, alLen, alCov, alSum, inl, jac, pre};
     });
     const exact = local.find(x => x.exact);
     const rest = unhedge(text).rest.trim();
@@ -223,9 +225,12 @@ function makeMatch(tree, meta){
         return s >= 0.72 ? {o, s, strong: alias || cov || c >= 0.95, alias, aliasLen, aliasCov, aliasSum} : null;
       }
       return alias || cov ? {o, s: (alias ? 1 : 0) + (cov ? 0.5 : 0)} : null;
-    }).filter(Boolean).sort((a, b) => b.s - a.s);
-    const top = global.length ? global[0].s : 0;
-    const keep = global.filter((x, i) => i < 2 && x.s >= top - 0.15);
+    }).filter(Boolean);
+    /* between objections, a longer phrase from the reply outranks a single shared word ("you think I'm stupid" over "stupid") */
+    const rk = x => x.s + (x.alias ? 0.1 * (Math.min(x.aliasLen || 1, 5) - 1) : 0);
+    global.sort((a, b) => rk(b) - rk(a));
+    const top = global.length ? rk(global[0]) : 0;
+    const keep = global.filter((x, i) => i < 2 && rk(x) >= top - 0.15);
     const unk = pol === 'unk' && !local.some(x => x.pol === 'unk');
     const mix = pol === 'mix';
     return {local, global: keep, exact: exact ? exact.o : null, hit: local.some(x => x.s >= 0.75) || keep.length > 0, unk, mix, twins: twins.length >= 2 ? twins : null, pol, pure};

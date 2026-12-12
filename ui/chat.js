@@ -181,7 +181,12 @@ function makeChat(core, match, HIDECAT){
     const none = n.opts.find(o => o !== done && o.to === done.empty);
     if (none && /^(none|nothing|no(ne)? of (them|these|those)|none fit|none of these fit|neither|i don'?t know|idk|not sure|no idea|dunno)\b/i.test(text.trim())) return take(S, none, text);
     let got = n.chips.items.filter(it => chipHit(it, text));
-    if (!got.length) got = text.split(/,|;|\band\b|\//i).map(x => x.trim().replace(/[.!?]+$/, '')).filter(x => x && x.length <= 40).slice(0, 8);
+    if (!got.length){
+      /* a list of the reader's own words ("creator, judge, love") is kept; a sentence that names none of these words is not a list of words */
+      const parts = text.split(/,|;|\band\b|\//i).map(x => x.trim().replace(/[.!?]+$/, '')).filter(Boolean);
+      if (none && (!parts.length || parts.some(x => x.split(/\s+/).length > 4))) return take(S, none, text);
+      got = parts.filter(x => x.length <= 40).slice(0, 8);
+    }
     S.chips[n.chips.key] = got;
     return take(S, done, text, got.join(', '));
   }
@@ -237,7 +242,7 @@ function makeChat(core, match, HIDECAT){
   const UNDO = /^(undo|go back|back|wait,? go back|take (that|it) back)[.!]?$/i;
   /* a protest about the last reading takes it back, the same as Undo */
   const DIDNT = /^(no,? )?(i (didn'?t|did not|never) (say|mean|write|type) (that|this|it)|that'?s not what i (said|meant|wrote)|that is not what i (said|meant)|not what i (said|meant)|you (misread|misunderstood|got) (me|that|it)( wrong)?|you got it wrong|that'?s not me|those aren'?t my words|that isn'?t what i said|i didn'?t mean that)[.!]*$/i;
-  const HELP = /^(help|help me|how does this work\??|how do i (use|answer) this\??|instructions|what do i do\??|what am i supposed to (do|say|type)\??|who (made|built|wrote|runs) (this|you|this site)\??|who are you\??|what are you\??|what is this( site| thing| place)?\??|what's this\??|(is this|are you)( a| an)? (bot|ai|robot|chatbot|chatgpt|computer|program|machine|real person|human|person)\??|what is the point( of this)?\??|what's the point( of this)?\??)[.!]?$/i;
+  const HELP = /^(help|help me|how does this work\??|how do i (use|answer) this\??|instructions|what do i do\??|what am i supposed to (do|say|type)\??|who (made|built|wrote|runs) (this|you|this site)\??|who are you\??|what are you\??|what is this( site| thing| place)?\??|what's this\??|(is this|are you)( a| an)? (bot|ai|robot|chatbot|chatgpt|computer|program|machine|real person|human|person)\??|what is the point( of this)?\??|what's the point( of this)?\??|(do|will|does this|does it) (you )?(save|store|keep|record|log) (this|that|it|my answers|my data|what i (say|type|write))\??|what happens to (my answers|my data|what i (say|type|write))\??|(is|are) (this|my answers) (private|saved|stored|anonymous|recorded)\??|who (sees|can see|reads|can read) (this|my answers)\??|(can i )?(talk|speak) to a (real )?(person|human)\??|is there a (real )?(person|human)( here| reading this| on the other end)?\??)[.!]?$/i;
   const RESTART = /^(start over|restart|reset|begin again|start again|clear( my answers| everything)?|new game)[.!]?$/i;
   const HUH = /^(i already answered (that|this)|you already asked (that|this)|(can you )?repeat( the question)?\??|say (that|it) again\??|again\??|what was the question\??|what\??|huh\??|what do you mean\??|what does (that|this|it) mean\??|what('?s| is) that( mean)?\??|what are you asking\??|what is (this|the) question( asking)?\??|can you explain( that| this)?\??|explain (that|this|please)[.?]?|i'?m confused[.?]?|confused[.?]?|that makes no sense[.?]?|what are you talking about\??|i don'?t understand( the question)?[.?]?|i don'?t get it[.?]?|what\?+|\?+|explain[.?]?|meaning\??|options\??|what are (the|my) options\??|choices\??|give me (the )?(options|choices)[.?]?)$/i;
   const FILLER = /^(lol+|lmao+|haha+|hah|ha|ok+|okay|k+|cool|nice|wow|hmm+|um+|uh+|interesting|good question|great question|idc|meh|sure whatever|whatever|\.+|!+|[^a-z0-9]+)$/i;
@@ -264,7 +269,7 @@ function makeChat(core, match, HIDECAT){
     const said = ' ' + String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
     const named = o => [o.also, o.only].filter(Boolean).join(',').split(',').map(x => x.trim().toLowerCase()).some(x => (x.split(' ').length >= 2 || x.length >= 8) && said.indexOf(' ' + x + ' ') >= 0);
     /* a named phrase needs less of a lead when no other answer has a phrase of its own in the reply */
-    const pick = a && a.al && (a.s - b.s >= 1 && ((a.alLen || 0) >= 2 && (a.alCov || 0) >= 0.3 || named(a.o)) || a.s - b.s >= 0.5 && !b.al && named(a.o)) ? a.o : null;
+    const pick = a && a.al && (a.s - b.s >= 1 && ((a.alLen || 0) >= 2 && (a.alCov || 0) >= 0.3 || named(a.o)) || a.s - b.s >= 0.5 && !b.al && named(a.o) || a.s - b.s >= 0.3 && named(a.o) && (a.alLen || 0) >= (b.alLen || 0) + 2) ? a.o : null;
     if (!pick || pick.e) return;
     for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'q'){ S.log[i].hidden = true; break; }
     const was = S.cur, h0 = S.hist.length, ln = S.logn;
@@ -314,7 +319,9 @@ function makeChat(core, match, HIDECAT){
     const opts = core.opts(S).filter(o => !o.raw);
     /* a long reply that ends on its own verdict ("..., so no, I wasn't taught that") is that plain yes or no */
     const tailv = ct.split(/\s+/).length >= 4 && ct.match(/(?:[,.;:]\s*|\bso\s+)(yes|yeah|yep|yup|no|nope|nah)(?:[,.!]+\s*|\s+(?=(?:i|it|that|this|we|they|he|she|you)\b)|\s*$)((?:[^\s,.;]+\s*){0,7})[.!]*\s*$/i);
-    if (tailv && !/\b(but|though|although|except)\b/i.test(tailv[2] || '')){
+    /* "Not a creator god, no. I'm Buddhist": words after the no that name one of the fuller answers are not a plain no */
+    const tailNamed = tailv && (tailv[2] || '').trim() && (() => { const r1 = match.rank(tailv[2], core.opts(S).filter(o => !o.raw && !/^(yes|no)\.?$/i.test(String(label(S, o)).trim())), o => label(S, o)); return !!(r1.local[0] && r1.local[0].al); })();
+    if (tailv && !tailNamed && !/\b(but|though|although|except)\b/i.test(tailv[2] || '')){
       const want = /^(no|nope|nah)$/i.test(tailv[1]) ? /^no\.?$/i : /^yes\.?$/i, plain = core.opts(S).find(o => !o.raw && want.test(String(label(S, o)).trim()));
       if (plain) return take(S, plain, text);
     }
@@ -366,7 +373,7 @@ function makeChat(core, match, HIDECAT){
     /* Long or hedged answers that the matcher only half covers are left to the model (or a question back). */
     const nw = ct.trim().split(/\s+/).length;
     const shaky = !!a && !a.exact && !(r.pure && a.pol) && (
-      (a.al && nw >= 5 && (a.alCov || 0) < 0.3 && !(a.jac >= 0.5 || a.pre)) ||
+      (a.al && nw >= 5 && Math.max(a.alCov || 0, (a.alSum || 0) * 0.8) < 0.3 && !(a.jac >= 0.5 || a.pre)) ||
       (!a.al && !(a.pol && r.pol) && a.s < 1.6 && nw >= 4 && !(a.jac >= 0.5 || a.pre)) ||
       /* a single shared word, with other words in the reply that the answer never uses ("I want to die" and "rose from the dead"), is not a reading */
       (!a.al && !a.exact && !(a.pol && r.pol) && !a.pre && a.s < 3.5 && (() => { const rb = match.bag(text), lb = match.bag(label(S, a.o)); let h = 0; rb.forEach(w => { if (lb.has(w)) h++; }); return h === 1 && rb.size >= 2; })()) ||
