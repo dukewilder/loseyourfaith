@@ -244,19 +244,27 @@ function makeChat(core, match, HIDECAT){
     if (o1.to === 'T_XN'){ const o2 = pickIn('T_XN', m[2]) || core.N.T_XN.opts.find(o => o.e); apply(o2); }
   }
   /* a reply that already answers the follow-up ("fear of hell" to "What is your biggest reason?" then "Which is it?") answers it too */
-  function carry(S, text, from){
+  function carry(S, text, from, depth){
     const n = core.N[S.cur]; if (!n || n.input || n.chips || n.pick || n.sec === 'objection' || n.flags.indexOf('terminal') >= 0) return;
     const opts = core.opts(S).filter(o => !o.raw); if (opts.some(o => /^(yes|no)\.?$/i.test(String(o.t).trim()))) return;
     const r = match.rank(text, opts, o => label(S, o), hideObj(S)), a = r.local[0], b = r.local[1] || {s: 0};
     if (r.pure || match.bag(text).size < 2) return;
-    const pick = a && a.al && (a.alLen || 0) >= 2 && (a.alCov || 0) >= 0.3 && a.s - b.s >= 1 ? a.o : null;
+    /* a distinctive phrase from the reply (two words or more, or one long word like "synchronicities") names the follow-up answer */
+    const said = ' ' + String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
+    const named = o => [o.also, o.only].filter(Boolean).join(',').split(',').map(x => x.trim().toLowerCase()).some(x => (x.split(' ').length >= 2 || x.length >= 8) && said.indexOf(' ' + x + ' ') >= 0);
+    const pick = a && a.al && a.s - b.s >= 1 && ((a.alLen || 0) >= 2 && (a.alCov || 0) >= 0.3 || named(a.o)) ? a.o : null;
     if (!pick || pick.e) return;
     for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'q'){ S.log[i].hidden = true; break; }
-    const was = S.cur;
+    const was = S.cur, h0 = S.hist.length, ln = S.logn;
     take(S, pick, text);
+    /* one turn, one Undo: the follow-up answered for the reader is undone with the reply that answered it */
+    while (S.hist.length > h0) S.hist.pop();
+    S.logn = ln;
     for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ S.log[i].how = 'carry'; break; }
     /* "back to the question I left" goes to the question the reader saw, not the one answered for them */
     if (from && S.stack.length && S.stack[S.stack.length - 1] === was) S.stack[S.stack.length - 1] = from;
+    /* a reply can answer one more follow-up ("synchronicities": signs, then "I get signs") */
+    if ((depth || 0) < 1 && S.cur !== was && !S.clar) carry(S, text, from, (depth || 0) + 1);
   }
   function answer(S, raw){
     const shown = String(raw).replace(/\s+/g, ' ').trim(); if (!shown) return 'empty';

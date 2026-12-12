@@ -1,15 +1,15 @@
 == K00 | other | What you hold to
 What do you hold to?
 > Karma and rebirth. => K0 ;; also=reincarnation, rebirth, reborn, past lives, samsara, karma
-> A Buddha or holy one who hears me. => KP1
-> The stars, fate, or signs. => KA1 ;; also=astrology, horoscope, horoscopes, zodiac, tarot, fate, destiny, signs
+> A Buddha or holy one who hears me. => KP1 ;; also=the buddha, buddha, bodhisattva, a saint who hears me, guan yin, kwan yin
+> The stars, fate, or signs. => KA1 ;; also=astrology, horoscope, horoscopes, zodiac, tarot, fate, destiny, signs, synchronicities, synchronicity, things line up, things line up too perfectly, signs from the universe, the universe sends me signs, angel numbers, 11:11, coincidences, too many coincidences, meaningful coincidences
 > I only practice. I hold no beliefs. => KZ1 ;; also=meditate, meditation, i just meditate, mindfulness, yoga, just practice
-> That we live in a simulation. => KS1
+> That we live in a simulation. => KS1 ;; also=simulation, simulation theory, we're in a simulation, the matrix, simulated
 > The Buddha woke up and showed the way. => BU1 ;; show=bud
 > The universe gives back what I put out. => KM1 ;; also=law of attraction, manifest, manifesting, karma vibes, put out good, good vibes, what goes around comes around, attract
-> Energy healing, crystals. => KH1
-> Energy and vibration run through everything. => P8EN1
-> A loving presence, angels, or guides watch over me. => P8AG1
+> Energy healing, crystals. => KH1 ;; also=crystals, reiki, energy healing, healing crystals, chakras, chakra
+> Energy and vibration run through everything. => P8EN1 ;; also=energy, vibrations, vibration, high vibes, frequencies, universal energy, life force, chi, prana
+> A loving presence, angels, or guides watch over me. => P8AG1 ;; also=angels, guardian angel, spirit guides, guides, my ancestors watch over me, someone watching over me, a presence
 > Many gods, spirits of places, or my ancestors. => Q8C7 ;; show=pag
 >? Something else. => KO1
 # hub2
@@ -159,9 +159,9 @@ If a believer in {rfaith} trusts their own holy one the way you trust yours, how
 
 == KA1 | other | Which one
 Which one?
-> My star sign fits me. => KA2
-> I get signs. => KA5
-> Everything happens for a reason. => KA7
+> My star sign fits me. => KA2 ;; also=astrology, horoscope, horoscopes, zodiac, my sign, star sign, birth chart, natal chart, my chart
+> I get signs. => KA5 ;; also=synchronicities, synchronicity, things line up, things line up too perfectly, signs from the universe, angel numbers, 11:11, coincidences, too many coincidences, meaningful coincidences, signs, i see signs, the universe sends me signs
+> Everything happens for a reason. => KA7 ;; also=fate, destiny, meant to be, everything happens for a reason, it was meant to be, it's all planned, it's written
 # closed
 
 == KA2 | other | The wrong page
