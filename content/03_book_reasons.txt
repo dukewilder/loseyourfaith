@@ -11,7 +11,7 @@ Which book?
 > The Torah, or the Hebrew Bible. => BG1 ;; set bk=the Torah ;; also=tanakh, tanach, the tanakh, hebrew bible, old testament, five books of moses, pentateuch
 > The Vedas, the Gita, or another Hindu book. => BG1 ;; set bk=your holy book
 > The Bible, put into my language by my own teachers. => P9JW3 ;; show=jw
->? Another. => BG1 ;; set bk=your book
+>? Another. => BG1 ;; set bk=your book ;; also=guru granth sahib, granth sahib, adi granth, gurbani, the guru granth
 # closed
 
 == B1 | book | How you know
@@ -357,7 +357,7 @@ When you have weighed them and they still disagree, who has the last word?
 == C0 | raised | Born somewhere else
 If you had been born {rplace}, what would you most likely believe today?
 > Their religion. => C1 ;; also=islam, muslim, christian, christianity, hindu, hinduism, judaism, jewish, buddhism, buddhist, theirs, their faith, whatever they believe, my parents religion, the local religion
-> I would still have found mine. => C2 ;; also=still find, still have found, found the truth, find the truth, find my way, god would find me, the truth would find me, god would reveal himself, he would find me, i would still find, i'd still find, jesus would find me, i would find the truth
+> I would still have found mine. => C2 ;; also=still find, still have found, found the truth, find the truth, find my way, god would find me, the truth would find me, god would reveal himself, he would find me, i would still find, i'd still find, jesus would find me, i would find the truth, god would reveal himself to me, he would reveal himself, god would show me, god would lead me
 > Their religion. My prophet said parents turn a child from the true way. => P6FT1 ;; show=isl
 > My religion would call me a righteous gentile, and that is fine. => P8RG1 ;; show=jew
 > I was raised in another faith and left it. => V0 ;; show=pag
@@ -761,7 +761,7 @@ If you stopped believing tonight, would you hurt the person you love most tomorr
 Can faith lead a person to believe something false?
 ~ Can faith lead a person to believe something false?
 > Yes. => X1
-> No. => X3 ;; also=true faith can not, true faith cannot, real faith can not, not true faith, faith in the true god can not, not if it is true faith
+> No. => X3 ;; also=true faith can not, true faith cannot, real faith can not, not true faith, faith in the true god can not, not if it is true faith, not if it's in the true god, not if it's the true god, not faith in the true god, not if it's real faith, not real faith, not with the true god
 > Faith is trust, like trusting a friend. => XT1
 > Faith leaps past reason on purpose. => M5XL1 ;; also=beyond reason, goes beyond reason, past reason, leap of faith, above reason
 >? Faith is a way of life. It makes no claim. => L2 ;; wall=live
