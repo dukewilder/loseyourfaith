@@ -136,3 +136,7 @@ If they say that about theirs too, how do you find out who is right without aski
 > Its prophecies came true. => BP1 ;; show=xn ;; set bg3p=1 ;; hide=bg3p ;; also=prophecy, prophecies, fulfilled prophecy, fulfilled prophecies, prophecies came true, prophecy came true, predicted, foretold, it predicted the future, it foretold, messianic prophecies, isaiah 53, prophecies about jesus
 > Digging has proved it right. => BA1 ;; set bg3a=1 ;; hide=bg3a ;; also=archaeology, archeology, archaeological evidence, archaeologists, confirmed by archaeology, digging, excavations, the places are real, real places, real cities, historical places
 
+++ T_EX
+> Armageddon. Being destroyed at the end. => FH1 ;; show=jw ;; set ox0=1 ;; hide=ox0 ;; also=armageddon, being destroyed, destroyed at armageddon, destruction, the end times, the great tribulation, everlasting destruction, dying at armageddon
+> Outer darkness. => FH1 ;; show=lds ;; set ox0=1 ;; hide=ox0 ;; also=outer darkness, sons of perdition, son of perdition, the telestial kingdom, losing my family in the eternities, not being sealed
+

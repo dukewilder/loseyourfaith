@@ -114,7 +114,7 @@ Why not?
 > I am safe from it. => FH2S
 > No hell lasts forever. God saves everyone. => NH7 ;; say=I say no hell lasts forever, and God saves everyone in the end.
 > I don't know. => BACK ;; say=I am not afraid of another religion's hell, and I don't know why.
-> It is another religion's. => FH3 ;; say=I do not fear their hell because it is not the one I was taught.
+> It is another religion's. => FH3 ;; say=I do not fear their hell because it is not the one I was taught. ;; also=i wasn't raised with it, i was raised with mine, because i was raised with it, raised with it, it's not mine, not my religion, not the one i was taught, i wasn't taught it, not what i grew up with, it's in my head, i grew up with mine, i grew up with it, because of how i was raised, it was drilled into me, it was drilled into my head
 > God sends nobody there. Hell is His love, felt as pain by those who refuse it. => Q9A70 ;; show=apos
 # closed
 

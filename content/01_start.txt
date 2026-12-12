@@ -48,6 +48,10 @@ Which one?
 Which religion did you leave?
 > A Christian one. => T_EX ;; set fam=christian ;; set xn=1 ;; set house=church ;; set leader=pastor ;; set leaders=pastors
 > Islam. => T_EX ;; set fam=muslim ;; set rfaith=Christianity ;; set rpeople=Christians ;; set rplace=in Texas, to Christian parents ;; set rbook=the Bible ;; set house=the mosque ;; set leader=imam ;; set leaders=imams
+> Latter-day Saint (Mormon). => T_EX ;; set lds=1 ;; set fam=mormon ;; set xn=1 ;; set house=church ;; set leader=bishop ;; set leaders=church leaders ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; also=mormon, lds, latter-day, latter day saint, church of jesus christ of latter-day saints, latter day saints, church of jesus christ of latter day saints, mormonism
+> Jehovah's Witness. => T_EX ;; set jw=1 ;; set fam=jw ;; set xn=1 ;; set house=the Kingdom Hall ;; set leader=elder ;; set leaders=elders ;; set clash=Witnesses say Muhammad was no prophet and Muslims say he was God's last one ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; also=jehovah, jehovah's witness, witnesses, jw, kingdom hall, jehovahs witness, jehovahs witnesses, watchtower
+> Judaism. => T_EX ;; set jew=1 ;; set fam=jewish ;; set house=synagogue ;; set leader=rabbi ;; set leaders=rabbis ;; set clash=Jews say the law of Moses stands forever and Muslims say the Quran took its place ;; set rfaith=Hinduism ;; set rpeople=Hindus ;; set rplace=in India, to Hindu parents ;; set rbook=the Vedas ;; also=jew, judaism, orthodox jew, reform judaism, conservative judaism, hasidic, haredi, torah
+> Hinduism. => T_EX ;; set hin=1 ;; set fam=hindu ;; set house=the temple ;; set leader=guru ;; set leaders=gurus ;; set clash=many Hindus bow to images of God and Muslims call that a great sin ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; also=hinduism, vaishnava, vaishnav, shaiva, iskcon, hare krishna, krishna, sanatan, sanatana dharma
 >? Another. => T_EX
 
 == T_CERT | start | How sure
