@@ -3179,7 +3179,11 @@ function makeChat(core, match, HIDECAT){
       if (pick.o && (pick.o.say || pick.o.e) && !/^(yes|no)\b/i.test(String(pick.t))){
         const rb = match.bag(text), lb = match.bag(label(S, pick.o)); let hit = 0; lb.forEach(w => { if (rb.has(w)) hit++; });
         const said = ' ' + String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ') + ' ', al = [pick.o.also, pick.o.only].filter(Boolean).join(',').split(',').map(x => x.trim().toLowerCase()).filter(x => x.length > 2);
-        if (!hit && !al.some(x => said.indexOf(' ' + x + ' ') >= 0)){ const rr = clarify(S, text, [{i: n.opts.indexOf(pick.o), t: label(S, pick.o)}]); S.clar.noread = true; return rr; }
+        if (!hit && !al.some(x => said.indexOf(' ' + x + ' ') >= 0)){
+          /* a catch-all for an unrelated reply: show the answers this question takes, instead of asking about the catch-all */
+          const list = pick.o.e ? core.opts(S).filter(o => !o.raw).map(o => ({i: n.opts.indexOf(o), t: label(S, o)})) : [{i: n.opts.indexOf(pick.o), t: label(S, pick.o)}];
+          const rr = clarify(S, text, list); S.clar.noread = true; return rr;
+        }
       }
       if (pick.o) return take(S, pick.o, text);
       return object(S, pick.to, text, pick.t);
