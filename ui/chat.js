@@ -210,7 +210,7 @@ function makeChat(core, match, HIDECAT){
     return a.o;
   }
   const UNDO = /^(undo|go back|back|wait,? go back|take (that|it) back)[.!]?$/i;
-  const HELP = /^(help|help me|how does this work\??|how do i (use|answer) this\??|instructions|what do i do\??|what am i supposed to (do|say|type)\??)[.!]?$/i;
+  const HELP = /^(help|help me|how does this work\??|how do i (use|answer) this\??|instructions|what do i do\??|what am i supposed to (do|say|type)\??|who (made|built|wrote|runs) (this|you|this site)\??|who are you\??|what are you\??|what is this( site| thing| place)?\??|what's this\??|(is this|are you)( a| an)? (bot|ai|robot|chatbot|chatgpt|computer|program|machine|real person|human|person)\??|what is the point( of this)?\??|what's the point( of this)?\??)[.!]?$/i;
   const RESTART = /^(start over|restart|reset|begin again|start again|clear( my answers| everything)?|new game)[.!]?$/i;
   const HUH = /^(i already answered (that|this)|you already asked (that|this)|(can you )?repeat( the question)?\??|say (that|it) again\??|again\??|what was the question\??|what\??|huh\??|what do you mean\??|i don'?t understand( the question)?[.?]?|i don'?t get it[.?]?|what\?+|\?+|explain[.?]?|meaning\??|options\??|what are (the|my) options\??|choices\??|give me (the )?(options|choices)[.?]?)$/i;
   const FILLER = /^(lol+|lmao+|haha+|hah|ha|ok+|okay|k+|cool|nice|wow|hmm+|um+|uh+|interesting|good question|great question|idc|meh|sure whatever|whatever|\.+|!+|[^a-z0-9]+)$/i;
@@ -218,6 +218,10 @@ function makeChat(core, match, HIDECAT){
   const PASS = /^(skip|pass|next|skip (it|this|this one|that)|i pass|next question|i won'?t answer( that| this)?|no comment|i'?d rather not say|rather not say)[.!]?$/i;
   /* someone saying they want to end their life is not giving an answer: point to help, then the same question again */
   const CRISIS = /\b(kill(ing)? my ?self|kms|end(ing)? my (own )?life|take my (own )?life|end it all|(?<!(don'?t|do not|never|not) )(want(ed)?|wanna|going) to die|wish i (was|were) dead|better off dead|don'?t want to (live|be alive|exist)( anymore)?|no reason to (live|go on)|suicidal|(commit|committing|thinking (about|of)|considering) suicide|hurt(ing)? my ?self|self[- ]?harm(ing)?|cut(ting)? my ?self)\b/i;
+  function careAfter(S, text){
+    if (!CRISIS.test(text)) return;
+    for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ if (!(S.log[i + 1] && S.log[i + 1].k === 'care')) S.log.splice(i + 1, 0, {k: 'care'}); break; }
+  }
   function care(S, text){
     mark(S); core.push(S); S.clar = null;
     S.log.push({k: 'a', t: text, read: null, how: 'care'}); S.log.push({k: 'care'}); logQ(S);
@@ -225,10 +229,12 @@ function makeChat(core, match, HIDECAT){
   }
   function answer(S, raw){
     const shown = String(raw).replace(/\s+/g, ' ').trim(); if (!shown) return 'empty';
-    if (CRISIS.test(shown)) return care(S, shown);
+    /* a short reply that is only that gets the help message and the same question; a longer story still gets read, with the help message after it */
+    if (CRISIS.test(shown) && shown.split(/\s+/).length < 9) return care(S, shown);
     const text = shown.replace(/🙏/g, ' amen ').replace(/👍|✅|💯|✔️|☑️|✝️?|☦️?|☪️?|🕉️?|✡️?|🛐|📿/g, ' yes ').replace(/👎|❌|🚫/g, ' no ').replace(/🤷(\u200d[\u2640\u2642]\ufe0f?)?/g, " I don't know ").replace(/\s+/g, ' ').trim() || shown;
     const r = answer0(S, text);
     if (text !== shown) for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ if (S.log[i].t === text) S.log[i].t = shown; break; }
+    careAfter(S, shown);
     return r;
   }
   function answer0(S, text){
@@ -352,7 +358,8 @@ function makeChat(core, match, HIDECAT){
     if (qs.length > 1 && as.length){ const pq = qs[qs.length - 2], pb = pq.b.filter(b => b.k === 'p'); prev = {q: pb.length ? pb[pb.length - 1].t : '', a: as[as.length - 1].t}; }
     return {q: asked(S), answers, objs, prev};
   }
-  function applyRead(S, text, ctx, res){
+  function applyRead(S, text, ctx, res){ const out = applyRead0(S, text, ctx, res); if (out != null) careAfter(S, text); return out; }
+  function applyRead0(S, text, ctx, res){
     const n = core.N[S.cur], all = ctx.answers.concat(ctx.objs), pick = res.pick ? all[res.pick - 1] : null;
     const relabel = r => { for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ S.log[i].t = text; break; } return r; };
     if (S.clar){

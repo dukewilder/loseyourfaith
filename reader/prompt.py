@@ -12,6 +12,7 @@ How to choose:
 - Some answers show, in brackets after them, a few ways people word that answer. Use them to tell close answers apart, but copy only the answer in square brackets.
 - The objections are complaints about the question or the conversation itself. Choose one only when the reply pushes back on the question instead of answering it.
 - When one listed answer is a plain one like [Yes] and another starts the same way but adds more, choose the longer one only if the reply says that extra part too.
+- When the reply says yes or no outright, as in "so no, I wasn't taught that", that decides between a yes answer and a no answer, whatever else the reply says around it.
 - If two answers fit about equally, put the best one in answer and the other in also.
 - If the reply clearly says something no listed answer covers, answer NONE and write gist: the reply as one plain first-person sentence.
 - If the reply is not an answer at all, such as gibberish or a question back, answer UNSURE.
