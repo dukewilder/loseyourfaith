@@ -231,7 +231,7 @@ How do you know God guides it?
 == BG1 | book | Any holy book
 Does {bk} say that it is the truth?
 @seen BEND
-> Yes. => BG2
+> Yes. => BG2 ;; also=2 timothy 3:16, 2 tim 3 16, 2 tim 3:16, all scripture is god breathed, god breathed, inspired by god, john 17:17, thy word is truth
 > No. => BG3
 
 == BG2 | book | The others say it too
@@ -477,7 +477,7 @@ When you pray for something and get it, what does that show?
 > Someone was healed. => EH1
 > I saw a miracle. => EM0 ;; also=miracles, a miracle, miraculous, it was a miracle
 > I get signs. => AR2
-> My biggest prayer was not answered. => E1 ;; also=never came, wasn't answered, not answered, never answered, unanswered, didn't get it, never got it
+> My biggest prayer was not answered. => E1 ;; also=never came, wasn't answered, not answered, never answered, unanswered, didn't get it, never got it, does not always say yes, sometimes god says no, god says no sometimes, not always answered, god says wait, prayers are not always answered, unanswered prayer
 > I pray most when I'm scared. => PS1
 > Miracles ended long ago. I rely on the Bible. => Q4D7 ;; say=I say miracles ended long ago.
 > Tens of thousands saw the sun move at Fatima. => Q8A27 ;; show=cath
@@ -757,7 +757,7 @@ If you stopped believing tonight, would you hurt the person you love most tomorr
 Can faith lead a person to believe something false?
 ~ Can faith lead a person to believe something false?
 > Yes. => X1
-> No. => X3
+> No. => X3 ;; also=true faith can not, true faith cannot, real faith can not, not true faith, faith in the true god can not, not if it is true faith
 > Faith is trust, like trusting a friend. => XT1
 > Faith leaps past reason on purpose. => M5XL1 ;; also=beyond reason, goes beyond reason, past reason, leap of faith, above reason
 >? Faith is a way of life. It makes no claim. => L2 ;; wall=live

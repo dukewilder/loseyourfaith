@@ -265,11 +265,12 @@ function makeChat(core, match, HIDECAT){
     const base = opp ? r.local.filter(x => x.spol !== opp && x.spol !== 'unk' && !x.o.e) : r.local;
     const pool = opp === 'no' ? base.filter(x => !match.neg(label(S, x.o))) : base;
     if (opp && opts.filter(o => !o.e).length <= 3 && pool.length === 1 && pool.length < r.local.length) return clarify(S, text, [{i: n.opts.indexOf(pool[0].o), t: label(S, pool[0].o)}]);
+    const named = r.local.filter(x => x.al && x.alCov >= 0.25).length >= 2;
     const c = [];
     (opp && base.length ? base : r.local).forEach(x => { if (c.length < 3 && (x.s > 0.3 || c.length < 2)) c.push({i: n.opts.indexOf(x.o), t: label(S, x.o)}); });
     if (g) c.push({obj: g.o.to, t: g.o.t, cat: g.o.cat});
     else { const rh = reasonHit(S, text); if (rh) c.push({obj: rh.to, t: label(S, rh)}); }
-    return clarify(S, text, c);
+    const rr = clarify(S, text, c); if (named && S.clar) S.clar.named = true; return rr;
   }
   function undo(S){
     if (!S.hist.length) return S;
@@ -294,12 +295,13 @@ function makeChat(core, match, HIDECAT){
   function context(S, text){
     const opts = core.opts(S).filter(o => !o.raw);
     let answers, objs = [];
-    if (S.clar) answers = S.clar.c.map(c => ({c, t: bare(c.t)}));
+    const like = o => String((o && (o.also || o.only)) || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 5);
+    if (S.clar) answers = S.clar.c.map(c => ({c, t: bare(c.t), like: c.i != null && core.N[S.cur].opts[c.i] ? like(core.N[S.cur].opts[c.i]) : []}));
     else {
-      answers = opts.map(o => ({o, t: bare(label(S, o))}));
+      answers = opts.map(o => ({o, t: bare(label(S, o)), like: like(o)}));
       const r = match.rank(text, opts, o => label(S, o), hideObj(S));
-      r.global.forEach(g => objs.push({to: g.o.to, t: bare(g.o.t)}));
-      const rh = reasonHit(S, text); if (rh && !objs.some(x => x.to === rh.to)) objs.push({to: rh.to, t: bare(label(S, rh))});
+      r.global.forEach(g => objs.push({to: g.o.to, t: bare(g.o.t), like: like(g.o)}));
+      const rh = reasonHit(S, text); if (rh && !objs.some(x => x.to === rh.to)) objs.push({to: rh.to, t: bare(label(S, rh)), like: like(rh)});
     }
     let prev = null; const qs = S.log.filter(e => e.k === 'q'), as = S.log.filter(e => e.k === 'a');
     if (qs.length > 1 && as.length){ const pq = qs[qs.length - 2], pb = pq.b.filter(b => b.k === 'p'); prev = {q: pb.length ? pb[pb.length - 1].t : '', a: as[as.length - 1].t}; }

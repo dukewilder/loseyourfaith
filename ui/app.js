@@ -47,7 +47,7 @@ function boot(){
   const timed = (url, opt, ms) => { const c = typeof AbortController !== 'undefined' ? new AbortController() : null; const t = setTimeout(() => c && c.abort(), ms); return fetch(url, Object.assign({}, opt, c ? {signal: c.signal} : {})).finally(() => clearTimeout(t)); };
   function checkReader(){
     if (!READER || framed) return;
-    timed(READER + '/health', {mode: 'cors'}, 5000).then(r => r.ok ? r.json() : null).then(j => { if (j && j.ok){ reader.ok = true; } }).catch(() => {});
+    timed(READER + '/health', {mode: 'cors'}, 5000).then(r => r.ok ? r.json() : null).then(j => { if (j && j.ok){ reader.ok = true; reader.v = Number(j.prompt) || 1; } }).catch(() => {});
   }
   function readModel(body){
     return timed(READER + '/read', {method: 'POST', mode: 'cors', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}, 15000)
@@ -59,6 +59,7 @@ function boot(){
     const n = core.N[S.cur], a = [...T.log].reverse().find(e => e.k === 'a');
     return !!(a && (a.read === 'Something else' || n.opts.some(o => o.e && core.fill(S, o.t).replace(/[.!?]+$/, '') === a.read)));
   }
+  function named(T, r){ return r === 'clarify' && !!T.clar && T.clar.named; }
   /* while the model reads: the reply shows at once, with the typing dots under it */
   function thinking(text){
     const old = $('log').querySelectorAll('.m.pend'); old.forEach(x => x.remove());
@@ -87,10 +88,10 @@ function boot(){
       if (!reader.ok || !chat.readable(S)) return finish(S, chat.answer(S, text));
       /* the matcher answers first, on a copy; the model is asked only when the matcher is unsure */
       const trial = JSON.parse(JSON.stringify(S)), r0 = chat.answer(trial, text);
-      if (!unsure(trial, r0)) return finish(trial, r0);
+      if (!unsure(trial, r0) || named(trial, r0)) return finish(trial, r0);
       const ctx = chat.context(S, text);
       thinking(text);
-      readModel({q: ctx.q, answers: ctx.answers.map(x => x.t), objections: ctx.objs.map(x => x.t), reply: text, prev: ctx.prev})
+      readModel({q: ctx.q, answers: ctx.answers.map(x => reader.v >= 3 ? {t: x.t, like: x.like} : x.t), objections: ctx.objs.map(x => reader.v >= 3 ? {t: x.t, like: x.like} : x.t), reply: text, prev: ctx.prev})
         .then(res => { const r = chat.applyRead(S, text, ctx, res); if (r == null) finish(trial, r0, true); else finish(S, r, true); })
         .catch(() => finish(trial, r0, true));
     };

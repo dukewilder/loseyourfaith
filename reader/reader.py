@@ -11,6 +11,7 @@ OLLAMA = os.environ.get("OLLAMA_URL", "http://ollama:11434")
 MODEL = os.environ.get("MODEL", "qwen2.5:7b-instruct")
 ORIGINS = [o.strip() for o in os.environ.get("ALLOW_ORIGINS", "https://loseyourfaith.com,https://www.loseyourfaith.com").split(",") if o.strip()]
 PER_MIN = int(os.environ.get("PER_IP_PER_MIN", "40"))
+ALL_MIN = int(os.environ.get("ALL_PER_MIN", "400"))
 MAX_WAIT = int(os.environ.get("MAX_QUEUE", "6"))
 hits, lock, busy = {}, threading.Lock(), [0]
 
@@ -33,15 +34,16 @@ def ask_model(msg, answers=(), objections=()):
     body = {"model": MODEL, "stream": False, "format": P.schema(answers, objections), "keep_alive": "24h",
             "options": {"temperature": 0, "num_predict": 160, "num_ctx": 4096},
             "messages": [{"role": "system", "content": live["system"]}, {"role": "user", "content": msg}]}
+    if "qwen3" in MODEL or "deepseek-r1" in MODEL: body["think"] = False   # answer at once, no reasoning pass
     req = urllib.request.Request(OLLAMA + "/api/chat", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=25) as r:
         return json.loads(r.read())["message"]["content"]
 
-def allowed(ip):
+def allowed(ip, limit):
     now = time.time()
     with lock:
         q = [t for t in hits.get(ip, []) if now - t < 60]
-        if len(q) >= PER_MIN: hits[ip] = q; return False
+        if len(q) >= limit: hits[ip] = q; return False
         q.append(now); hits[ip] = q
         if len(hits) > 5000: hits.clear()
         return True
@@ -65,13 +67,20 @@ class H(BaseHTTPRequestHandler):
         self.out(404, {"error": "not found"})
     def do_POST(self):
         if not self.path.startswith("/read"): return self.out(404, {"error": "not found"})
-        ip = self.headers.get("CF-Connecting-IP") or self.client_address[0]
-        if not allowed(ip): return self.out(429, {"error": "slow down"})
+        # Behind Tailscale Funnel every visitor arrives from the same address, so the visitor's own address
+        # comes from the forwarding header when there is one; the shared bucket only guards against floods.
+        fwd = (self.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+        ip = self.headers.get("CF-Connecting-IP") or fwd
+        if (ip and not allowed(ip, PER_MIN)) or not allowed("*all*", ALL_MIN): return self.out(429, {"error": "slow down"})
         try:
             n = int(self.headers.get("Content-Length", "0"))
             if n > 12000: return self.out(413, {"error": "too big"})
             d = json.loads(self.rfile.read(n))
-            q, answers, objs, reply = str(d["q"])[:600], [str(a)[:240] for a in d["answers"]][:24], [str(o)[:200] for o in d.get("objections", [])][:6], str(d["reply"])[:400]
+            def item(a, n):
+                if isinstance(a, dict): return {"t": str(a.get("t", ""))[:n], "like": [str(x)[:60] for x in (a.get("like") or [])][:5]}
+                return str(a)[:n]
+            q, reply = str(d["q"])[:600], str(d["reply"])[:400]
+            answers, objs = [item(a, 240) for a in d["answers"]][:24], [item(o, 200) for o in d.get("objections", [])][:6]
             prev = d.get("prev") if isinstance(d.get("prev"), dict) else None
             if not answers or not reply.strip(): return self.out(400, {"error": "bad request"})
         except Exception:

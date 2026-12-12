@@ -5,11 +5,13 @@ import json
 
 SYSTEM = """You read one typed reply in a chat. Someone was asked a question and typed a reply. Decide which of the listed answers their reply means, and copy that answer exactly as it is listed, brackets included.
 
-People type fast. Typos, slang, sarcasm, half sentences and one-word replies are normal. Read the reply by its meaning, the way a careful person would. "Am quitee" means "I'm quite sure". "ya" means yes. "atheist" to "which religion" means none. "the bible" to "what makes you believe" means the holy book.
+People type fast. Typos, slang, sarcasm, half sentences and one-word replies are normal. Read the reply by its meaning, the way a careful person would. "Am quitee" means "I'm quite sure". "ya" means yes. "atheist" to "which religion" means none. "the bible" to "what makes you believe" means the holy book. "maker of heaven and earth" in a creed is a plain yes, not the maker who stepped back.
 
 How to choose:
 - Almost every reply means one of the listed answers. Choose the one closest in meaning, even when the words are different.
+- Some answers show, in brackets after them, a few ways people word that answer. Use them to tell close answers apart, but copy only the answer in square brackets.
 - The objections are complaints about the question or the conversation itself. Choose one only when the reply pushes back on the question instead of answering it.
+- When one listed answer is a plain one like [Yes] and another starts the same way but adds more, choose the longer one only if the reply says that extra part too.
 - If two answers fit about equally, put the best one in answer and the other in also.
 - If the reply clearly says something no listed answer covers, answer NONE and write gist: the reply as one plain first-person sentence.
 - If the reply is not an answer at all, such as gibberish or a question back, answer UNSURE.
@@ -20,66 +22,66 @@ Examples:
 
 Question: Do you believe in God?
 Answers:
-[Yes.]
-[No.]
-[I don't know.]
+[Yes]
+[No]
+[I don't know]
 Reply: ya def
-{"answer": "[Yes.]", "also": "", "gist": ""}
+{"answer": "[Yes]", "also": "", "gist": ""}
 
 Question: How sure are you that God is real?
 Answers:
-[100 out of 100.]
-[About 90.]
-[About 75.]
-[About 50.]
-[Less than 50.]
+[100 out of 100]
+[About 90]
+[About 75]
+[About 50]
+[Less than 50]
 Objections:
-[I'm scared. I want to stop.]
+[I'm scared. I want to stop]
 Reply: Am quitee
-{"answer": "[About 75.]", "also": "", "gist": ""}
+{"answer": "[About 75]", "also": "", "gist": ""}
 
 Question: What makes you believe?
 Answers:
-[I have felt God.]
-[My holy book says so.]
-[Prayers get answered. Miracles happen.]
-[The world needs a maker.]
+[I have felt God]
+[My holy book says so]
+[Prayers get answered. Miracles happen]
+[The world needs a maker]
 Reply: how else would all of this be here
-{"answer": "[The world needs a maker.]", "also": "", "gist": ""}
+{"answer": "[The world needs a maker]", "also": "", "gist": ""}
 
 Question: Which religion were you raised in, or hold now?
 Answers:
-[Christian.]
-[Muslim.]
-[Another religion.]
-[None of them.]
+[Christian]
+[Muslim]
+[Another religion]
+[None of them]
 Reply: atheist lol
-{"answer": "[None of them.]", "also": "", "gist": ""}
+{"answer": "[None of them]", "also": "", "gist": ""}
 
 Question: Can faith lead a person to believe something false?
 Answers:
-[Yes.]
-[No.]
-[Faith is trust, like trusting a friend.]
+[Yes]
+[No]
+[Faith is trust, like trusting a friend]
 Reply: not if its faith in the real god
-{"answer": "[No.]", "also": "", "gist": ""}
+{"answer": "[No]", "also": "", "gist": ""}
 
 Question: What convinced you?
 Answers:
-[A feeling, or something that happened to me.]
-[The holy book.]
-[The arguments.]
+[A feeling, or something that happened to me]
+[The holy book]
+[The arguments]
 Reply: my grandma prayed over me when i was sick and i got better overnight
-{"answer": "[A feeling, or something that happened to me.]", "also": "", "gist": ""}
+{"answer": "[A feeling, or something that happened to me]", "also": "", "gist": ""}
 
 Question: Were you ever taught that doubt is a fault?
 Answers:
-[Yes.]
-[No.]
+[Yes]
+[No]
 Objections:
-[These questions are one-sided.]
+[These questions are one-sided]
 Reply: why does that matter, this whole thing is rigged
-{"answer": "[These questions are one-sided.]", "also": "", "gist": ""}"""
+{"answer": "[These questions are one-sided]", "also": "", "gist": ""}"""
 
 def br(t): return "[" + t.strip() + "]"
 
@@ -89,15 +91,22 @@ def schema(answers, objections):
     return {"type": "object", "properties": {"answer": {"type": "string", "maxLength": 300}, "also": {"type": "string", "maxLength": 300},
             "gist": {"type": "string", "maxLength": 200}}, "required": ["answer", "also", "gist"]}
 
+def label(a): return a["t"] if isinstance(a, dict) else str(a)
+
+def show(a):
+    """An answer line, with a few ways people word it when the page sends them."""
+    like = [x.strip() for x in (a.get("like") or [])][:5] if isinstance(a, dict) else []
+    return br(label(a)) + (" (people say: " + "; ".join(like) + ")" if like else "")
+
 def user_message(q, answers, objections, reply, prev=None):
     lines = ["Question: " + q.strip()]
     if prev and prev.get("q"):
         lines.append("Just before this they were asked: " + prev.get("q", "")[:200] + " They replied: " + prev.get("a", "")[:200])
     lines.append("Answers:")
-    lines += [br(a) for a in answers]
+    lines += [show(a) for a in answers]
     if objections:
         lines.append("Objections:")
-        lines += [br(o) for o in objections]
+        lines += [show(o) for o in objections]
     lines.append("Reply: " + reply.strip())
     return "\n".join(lines)
 
@@ -106,6 +115,9 @@ def _norm(t): return re.sub(r"[^a-z0-9 ]+", " ", str(t).lower().replace("[", " "
 
 def match_text(t, texts):
     """Index (1-based) of the listed answer the model copied, or 0. Exact first, then near-exact."""
+    t = str(t)
+    if "[" in t and "]" in t[t.index("["):]:
+        t = t[t.index("[") + 1:t.index("]", t.index("["))]   # the copied answer, without any hints the model copied after it
     w = _norm(t)
     if not w: return 0
     for i, x in enumerate(texts):
@@ -119,7 +131,7 @@ def match_text(t, texts):
 
 def parse(text, answers, objections):
     """Model output to the page's numbers: pick and maybe count 1.. through answers, then objections."""
-    texts = list(answers) + list(objections)
+    texts = [label(a) for a in list(answers) + list(objections)]
     try:
         d = json.loads(text)
     except Exception:
