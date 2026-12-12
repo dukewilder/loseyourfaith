@@ -135,8 +135,33 @@ If they say that about theirs too, how do you find out who is right without aski
 ++ BG3
 > Its prophecies came true. => BP1 ;; show=xn ;; set bg3p=1 ;; hide=bg3p ;; also=prophecy, prophecies, fulfilled prophecy, fulfilled prophecies, prophecies came true, prophecy came true, predicted, foretold, it predicted the future, it foretold, messianic prophecies, isaiah 53, prophecies about jesus
 > Digging has proved it right. => BA1 ;; set bg3a=1 ;; hide=bg3a ;; also=archaeology, archeology, archaeological evidence, archaeologists, confirmed by archaeology, digging, excavations, the places are real, real places, real cities, historical places
+> It is God's own word, not the Prophet's. => BGQ1 ;; show=isl ;; set bg3q=1 ;; hide=bg3q ;; also=god's word, gods word, word of god, god's own word, the word of allah, allah's word, kalam allah, not muhammad's words, not the prophet's words, not his words, the prophet didn't write it, muhammad didn't write it, muhammad did not write it, he didn't write it, uncreated, the uncreated word, sent down by god, revealed by god, gabriel brought it, jibril brought it, jibreel
 
 ++ T_EX
 > Armageddon. Being destroyed at the end. => FH1 ;; show=jw ;; set ox0=1 ;; hide=ox0 ;; also=armageddon, being destroyed, destroyed at armageddon, destruction, the end times, the great tribulation, everlasting destruction, dying at armageddon
 > Outer darkness. => FH1 ;; show=lds ;; set ox0=1 ;; hide=ox0 ;; also=outer darkness, sons of perdition, son of perdition, the telestial kingdom, losing my family in the eternities, not being sealed
 
+== BGQ1 | book | God's word or his
+How would anyone tell a book God gave a man from a book the man made and said God gave him?
+> Nobody could. => BG3 ;; say=Nobody could tell a book God gave a man from a book the man made and said God gave him. ;; also=no one could, you couldn't, you can't, can't tell, couldn't tell, there is no way, no way to tell
+> His own sayings read nothing like it. => Q6A68 ;; also=hadith, the hadith, his sayings, his own words, his speech, the way he talked, sounds nothing like him, nothing like his words, his words are different, different style
+> No one has matched it. => BG4 ;; set g1=1 ;; also=no one could write it, nobody could write it, the challenge, inimitable, can't be matched, cannot be matched, no one can match it, produce a surah like it, a surah like it
+> My teachers say so. => U0 ;; wall=trust ;; also=scholars, the scholars, imam, my imam, the ulama, my teachers
+# closed
+
+++ BGV1
+> It was handed down teacher to student, and no writer was ever named. => BGV2 ;; also=guru to student, teacher to student, guru shishya, guru to disciple, parampara, passed down, handed down, unbroken, unbroken chain, unbroken line, lineage, the tradition, the tradition never named, no author was ever named, never had an author, no writer was named, no one ever named a writer
+
+== BGV2 | book | The chain
+If the first teachers in that chain were never told who wrote it, would the teachers after them know?
+> No. => BG3 ;; say=If the first teachers in the chain were never told who wrote my book, the teachers after them would not know. ;; also=they wouldn't, they would not, they couldn't, not necessarily
+> Yes. The first teachers heard it themselves. => BGV3 ;; also=they heard it, heard it themselves, the rishis heard it, the seers heard it, the sages heard it, the first ones heard it, the rishis
+> I don't know. => BG3 ;; say=I don't know if the teachers would know that a writer's name was lost before the chain began.
+# closed
+
+== BGV3 | book | Who heard
+How do you know the first ones heard it, other than from the chain that came after them?
+> I don't, other than from the chain. => BEND ;; say=I know the first ones heard my book only from the chain of teachers that came after them. ;; also=i don't, i don't know, only from the chain, from the chain, through the tradition, the tradition says so, i can't
+> The words are too perfect for a person. => BG4 ;; set g1=1 ;; also=too perfect, too perfect for a person, no person could, no human could, too deep, too profound, the sanskrit is perfect, the meter is perfect, the chanting is perfect
+> My teacher has seen it for himself. => U0 ;; wall=trust ;; also=my guru, guru, my guru told me, my guru says, he is realized, realized, self realized, enlightened, my teacher, my swami, swami, he has seen it, he saw it himself
+# closed

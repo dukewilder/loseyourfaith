@@ -254,10 +254,10 @@ Then what shows that your book is true?
 > It has no mistakes. => BG5 ;; set g2=1 ;; hide=g2 ;; also=no errors, no mistakes, no contradictions, perfect, inerrant
 > It knew things before science did. => BG6 ;; set g3=1 ;; hide=g3 ;; also=science, predicted, scientific, modern science, ahead of its time, predicted things science, science found later, before science, scientific facts, science in it, embryology, big bang in the quran
 > I feel it when I read. => AM1 ;; wall=felt ;; set g4=1 ;; hide=g4 ;; also=feel it when i read, when i read it, i feel it
-> It was kept word for word, with no changes. => PRS1 ;; set g17=1 ;; hide=g17 ;; also=preserved perfectly, perfectly preserved, preserved, never changed, unchanged, not one letter changed
-> The Prophet could not read, and still brought it. => ILT1 ;; show=isl ;; set g18=1 ;; hide=g18
+> It was kept word for word, with no changes. => QP1 ;; set g17=1 ;; set g6=1 ;; hide=g17 ;; also=preserved perfectly, perfectly preserved, preserved, never changed, unchanged, not one letter changed
+> The Prophet could not read, and still brought it. => QR1 ;; show=isl ;; set g18=1 ;; set g8=1 ;; hide=g18 ;; also=could not read, couldn't read, illiterate, unlettered, ummi, could not write, couldn't write, he was illiterate, the prophet was illiterate
 > Nothing I can name. => BEND ;; say=I can't name what shows my holy book is from God. ;; also=nothing really, nothing i can name, can't name, cannot name
-> No person wrote it. It was heard. => BGV1 ;; set g14=1 ;; hide=g14 ;; show=hin
+> No person wrote it. It was heard. => BGV1 ;; set g14=1 ;; hide=g14 ;; show=hin ;; also=apaurusheya, apauruseya, apaurushey, no human wrote it, no human wrote them, no human author, not written by humans, not written by any human, not man made, not human made, nobody wrote it, no one wrote it, nobody wrote them, no one wrote them, authorless, it has no author, they have no author, no author, the vedas are eternal, they are eternal, it is eternal, shruti, sruti, heard by the rishis, the rishis heard, revealed to the rishis, the sages heard, seers heard
 > It is the living Guru. => GG1 ;; show=sik
 > Its inner meaning opens to a clean heart, and the Imams carry it. => Q8C5 ;; set g15=1 ;; hide=g15 ;; show=isl
 > A farm boy with little schooling dictated it in weeks. => Q9A40 ;; show=lds ;; set g16=1 ;; hide=g16
@@ -620,11 +620,11 @@ $ Gospel of Peter claims a first-person account under Peter's name | checked
 Why not?
 > Witnesses can lie or be wrong. => F4
 > Their religion is false. => F3B
-> Mine never took it back, even when it cost them their lives. => Q6A29
+> Mine never took it back, even when it cost them their lives. => Q6A29 ;; hide=xn
 > Eleven is too few, and they were family and friends. Mine were thousands. => Q6D52 ;; hide=lds
 > Eleven is too few. Mine were five hundred (1 Corinthians 15:6). => F1P ;; show=xn ;; set f3e=1 ;; hide=f3e
 > Mine had names and signed. Theirs were a crowd. => Q9B18 ;; show=lds
-> Mine kept to what they saw even when it cost them their lives. => Q9B28 ;; show=xn
+> Mine kept to what they saw even when it cost them their lives. => Q9B28 ;; show=xn ;; also=never took it back, never recanted, didn't recant, did not recant, died for it, died for what they saw, martyrs, they were martyred, they died rather than deny it, wouldn't die for a lie, nobody dies for a lie, no one dies for a lie, die for a lie
 > Mine stood by it all their lives, even after they left. => Q2B9 ;; say=I say my witnesses stood by what they saw all their lives, even after they left. ;; show=lds
 
 == F3B | rose | False how

@@ -108,7 +108,7 @@ function makeChat(core, match, HIDECAT){
     else if (yn === 'yes') pick = list[0];
     else if (yn === 'no' && !cl.wide){
       S.clar = null; const opts = core.opts(S).filter(o => !o.raw);
-      const r0 = clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)}))); S.clar.wide = 1; S.clar.text = cl.text; return r0;
+      const r0 = clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)}))); S.clar.wide = 1; S.clar.text = cl.text; S.clar.noread = true; return r0;
     }
     else if (!NEITHER.test(text.trim())){
       const r = match.rank(text, list, x => x.t);
@@ -146,6 +146,8 @@ function makeChat(core, match, HIDECAT){
       if (cl.tries){ const top = match.rank(orig, opts, o => label(S, o), hideObj(S)).local[0]; if (top) return take(S, top.o, text, undefined, orig); }
       const r = clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)}))); S.clar.tries = (cl.tries || 0) + 1; S.clar.text = orig; return r;
     }
+    /* the reader turned down every reading offered: their own words, not a guess for the model to read again */
+    S.objSure = true;
     return object(S, 'OWN2', text, null, orig);
   }
   function inInput(S, n, text){
@@ -211,7 +213,9 @@ function makeChat(core, match, HIDECAT){
     const vals = opts.map(o => { const m = label(S, o).match(/^(?:about )?(less than |under |more than |over )?(\d{1,3})\b/i); if (!m) return null; let v = Number(m[2]); if (/less|under/i.test(m[1] || '')) v -= 15; if (/more|over/i.test(m[1] || '')) v += 15; return {o, v}; }).filter(Boolean);
     if (vals.length < 2) return null;
     let n = typedNumber(text); if (n === null) return null; if (/less than|under|below|lower than/i.test(text)) n -= 15; if (/more than|over|above|at least/i.test(text)) n += 5;
-    let best = null; vals.forEach(x => { if (!best || Math.abs(x.v - n) < Math.abs(best.v - n)) best = x; });
+    /* any number short of 100 admits some doubt, so it never reads as 100 out of 100 */
+    const pool = n < 100 && vals.some(x => x.v < 100) ? vals.filter(x => x.v < 100) : vals;
+    let best = null; pool.forEach(x => { if (!best || Math.abs(x.v - n) < Math.abs(best.v - n)) best = x; });
     return best.o;
   }
   function reasonHit(S, text){

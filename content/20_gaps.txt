@@ -186,12 +186,6 @@ If {rpeople} kept {rbook} word for word for centuries, would that make {rbook} t
 > Yes. => BACK ;; say=Any book kept word for word for centuries is true, {rbook} included.
 # closed
 
-== ILT1 | objection | Could not read
-If Arab poets before Islam made famous poems and passed them on by mouth, did those poems need God to be made?
-> No. => BACK ;; say=Arab poets before Islam made great poems by mouth without God, and I say the Prophet could not have made the Quran without Him.
-> Yes. => BACK ;; say=The poems of the Arab poets before Islam came from God.
-$ Encyclopaedia Britannica, Arabic literature, pre-Islamic poetry and its oral transmission | checked
-
 == IS1 | objection | Made to happen
 If people read a prophecy and worked for fifty years to make it happen, and it happened, did the prophecy see the future?
 > No. => BACK ;; say=A prophecy people worked for fifty years to fulfil didn't see the future.

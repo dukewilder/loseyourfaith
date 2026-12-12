@@ -235,9 +235,9 @@ On slavery, on women, on science, do they teach today what was taught on the fir
 
 ++ BG3
 > A whole nation saw it happen. => BG8 ;; set g5=1 ;; hide=g5 ;; show=jew
-> It has been kept word for word. => QP1 ;; set g6=1 ;; hide=g6
+> It has been kept word for word. => QP1 ;; set g6=1 ;; hide=g6 ;; show=retired
 > It is older than the others. => BG10 ;; set g7=1 ;; hide=g7 ;; also=oldest, older, ancient, the oldest
-> The man who brought it could not read or write. => QR1 ;; set g8=1 ;; hide=g8 ;; show=isl
+> The man who brought it could not read or write. => QR1 ;; set g8=1 ;; hide=g8 ;; show=retired
 > Witnesses saw it given. => F2 ;; set g9=1 ;; hide=g9 ;; show=lds
 > It teaches what is good. => BGM1 ;; set g10=1 ;; hide=g10 ;; also=morals, good morals, teaches good, moral teaching, teaches love, good teachings
 > Anyone who prays about it from the heart gets a yes. => BGP1 ;; set g11=1 ;; hide=g11 ;; show=lds
