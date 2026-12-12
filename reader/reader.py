@@ -63,7 +63,7 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Methods", "POST, GET"); self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.send_header("Access-Control-Max-Age", "86400"); self.end_headers()
     def do_GET(self):
-        if self.path.startswith("/health"): return self.out(200, {"ok": True, "model": MODEL, "prompt": live["version"]})
+        if self.path.startswith("/health"): return self.out(200, {"ok": True, "model": MODEL, "prompt": live["version"], "api": 3})
         self.out(404, {"error": "not found"})
     def do_POST(self):
         if not self.path.startswith("/read"): return self.out(404, {"error": "not found"})
