@@ -229,9 +229,21 @@ function makeChat(core, match, HIDECAT){
     S.log.push({k: 'a', t: text, read: null, how: 'care'}); S.log.push({k: 'care'}); logQ(S);
     return 'care';
   }
+  /* a religion said in passing ("raised catholic") is kept, so later questions name the right book and people, even on paths that never asked */
+  const RAISED = /\b(raised|brought up|grew up|born and raised|born|was|i'?m|i am|used to be)\b(?:\s+\w+){0,3}?\s+(catholic|christian|baptist|methodist|lutheran|presbyterian|pentecostal|evangelical|adventist|orthodox|mormon|lds|jehovah'?s witness|muslim|jewish|hindu|sikh)\b/i;
+  function volunteer(S, text){
+    if ((S.vars.fam && S.vars.fam !== 'other') || S.vars.sik || S.vars.bud || S.vars.bah || /^T_(REL|XN|OTH)$|^TX_|^T0$/.test(S.cur) || !core.N.T_REL) return;
+    const m = String(text).match(RAISED); if (!m) return;
+    const pickIn = (id, w) => { const N0 = core.N[id]; if (!N0) return null; const r = match.rank(w, N0.opts, o => o.t); return r.exact || (r.local[0] && r.local[0].al ? r.local[0].o : null); };
+    const o1 = pickIn('T_REL', m[2]); if (!o1) return;
+    const apply = o => { if (o && o.set) Object.keys(o.set).forEach(k => { if (!/^(certline)$/.test(k)) S.vars[k] = o.set[k]; }); };
+    apply(o1);
+    if (o1.to === 'T_XN'){ const o2 = pickIn('T_XN', m[2]) || core.N.T_XN.opts.find(o => o.e); apply(o2); }
+  }
   function answer(S, raw){
     const shown = String(raw).replace(/\s+/g, ' ').trim(); if (!shown) return 'empty';
     delete S.objSure;
+    volunteer(S, shown);
     /* a short reply that is only that gets the help message and the same question; a longer story still gets read, with the help message after it */
     if (CRISIS.test(shown) && shown.split(/\s+/).length < 9) return care(S, shown);
     const text = shown.replace(/🙏/g, ' amen ').replace(/👍|✅|💯|✔️|☑️|✝️?|☦️?|☪️?|🕉️?|✡️?|🛐|📿/g, ' yes ').replace(/👎|❌|🚫/g, ' no ').replace(/🤷(\u200d[\u2640\u2642]\ufe0f?)?/g, " I don't know ").replace(/\s+/g, ' ').trim() || shown;
@@ -407,7 +419,7 @@ function makeChat(core, match, HIDECAT){
     }
     if (pick){
       /* the model chose an answer that shares nothing with the reply and would be saved as their line: confirm it first */
-      if (pick.o && pick.o.say && !/^(yes|no)\b/i.test(String(pick.t))){
+      if (pick.o && (pick.o.say || pick.o.e) && !/^(yes|no)\b/i.test(String(pick.t))){
         const rb = match.bag(text), lb = match.bag(label(S, pick.o)); let hit = 0; lb.forEach(w => { if (rb.has(w)) hit++; });
         const said = ' ' + String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ') + ' ', al = [pick.o.also, pick.o.only].filter(Boolean).join(',').split(',').map(x => x.trim().toLowerCase()).filter(x => x.length > 2);
         if (!hit && !al.some(x => said.indexOf(' ' + x + ' ') >= 0)){ const rr = clarify(S, text, [{i: n.opts.indexOf(pick.o), t: label(S, pick.o)}]); S.clar.noread = true; return rr; }
