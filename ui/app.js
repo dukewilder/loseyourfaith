@@ -87,7 +87,7 @@ function boot(){
     const go = () => {
       /* the matcher answers first, on a copy; the model is asked only when the matcher is unsure */
       const trial = JSON.parse(JSON.stringify(S)), r0 = chat.answer(trial, text);
-      const guess = unsure(trial, r0) && !named(trial, r0), n = core.N[S.cur] || {};
+      const guess = unsure(trial, r0) && !named(trial, r0) && !(r0 === 'object' && trial.objSure), n = core.N[S.cur] || {};
       /* a guess is never acted on: without a reading from the model, the reader is asked which they meant */
       const fallback = waited => { if (guess && r0 !== 'clarify' && !(r0 === 'object' && trial.objSure) && !n.input && !n.chips && !n.pick) return finish(S, chat.asking(S, text), waited); delete trial.objSure; finish(trial, r0, waited); };
       if (!guess) return finish(trial, r0);
