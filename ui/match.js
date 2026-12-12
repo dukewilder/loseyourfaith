@@ -22,7 +22,7 @@ function makeMatch(tree, meta){
   function toks(s){
     return String(s).replace(/🙏/g, ' amen ').replace(/👍|✅|💯|☑️|✔️/g, ' yes ').replace(/👎|❌|🚫/g, ' no ').replace(/🤷(‍[♂♀]️)?/g, ' i do not know ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[‘’`]/g, "'").replace(/can't|cannot/g, 'can not').replace(/won't/g, 'will not').replace(/\bain't\b/g, 'is not')
       .replace(/'nt\b/g, ' not').replace(/n't\b/g, ' not').replace(/\bi'm\b/g, 'i am').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'ll\b/g, ' will').replace(/'d\b/g, ' would')
-      .replace(/\b(it|that|there|he|she|what|who|where|here|this)'s\b/g, '$1 is').replace(/'s\b/g, '').replace(/([a-z])'([a-z])/g, '$1$2').replace(/\bim\b/g, 'i am').replace(/\bdont\b/g, 'do not').replace(/\bdoesnt\b/g, 'does not').replace(/\bdidnt\b/g, 'did not').replace(/\bisnt\b/g, 'is not').replace(/\bwasnt\b/g, 'was not').replace(/\bcant\b/g, 'can not').replace(/\bwont\b/g, 'will not').replace(/\bwouldnt\b/g, 'would not').replace(/\bcouldnt\b/g, 'could not').replace(/\bu\b/g, 'you').replace(/\bur\b/g, 'your').replace(/\by\b/g, 'yes').replace(/\bn\b/g, 'no')
+      .replace(/\b(it|that|there|he|she|what|who|where|here|this)'s\b/g, '$1 is').replace(/'s\b/g, '').replace(/([a-z])'([a-z])/g, '$1$2').replace(/\bim\b/g, 'i am').replace(/\bdont\b/g, 'do not').replace(/\bdoesnt\b/g, 'does not').replace(/\bdidnt\b/g, 'did not').replace(/\bisnt\b/g, 'is not').replace(/\bwasnt\b/g, 'was not').replace(/\bcant\b/g, 'can not').replace(/\bwont\b/g, 'will not').replace(/\bshouldnt\b/g, 'should not').replace(/\bhasnt\b/g, 'has not').replace(/\bhavent\b/g, 'have not').replace(/\bhadnt\b/g, 'had not').replace(/\barent\b/g, 'are not').replace(/\bwerent\b/g, 'were not').replace(/\byoure\b/g, 'you are').replace(/\btheyre\b/g, 'they are').replace(/\bthats\b/g, 'that is').replace(/\bwhats\b/g, 'what is').replace(/\bive\b/g, 'i have').replace(/\bhes\b/g, 'he is').replace(/\bshes\b/g, 'she is').replace(/\bwouldnt\b/g, 'would not').replace(/\bcouldnt\b/g, 'could not').replace(/\bu\b/g, 'you').replace(/\bur\b/g, 'your').replace(/\by\b/g, 'yes').replace(/\bn\b/g, 'no')
       .replace(/[^a-z0-9 ]+/g, ' ').replace(/\b(what|why|how|who|where|when) the (hell|heck|fuck|frick)\b/g, '$1').replace(/\bthe (hell|heck|fuck) with\b/g, ' ').replace(/\bhell (no|nah|nope|yes|yeah|yea)\b/g, '$1').replace(/\bholy (spirit|ghost)\b/g, 'holyspirit').split(/\s+/).filter(Boolean);
   }
   function stem(w){
@@ -136,11 +136,13 @@ function makeMatch(tree, meta){
   const fixCache = new Map();
   const ELONG = [[/^y+e+s+$/, 'yes'], [/^y+e+a+h+$/, 'yeah'], [/^y+e+p+$/, 'yep'], [/^y+u+p+$/, 'yup'], [/^n+o{2,}$/, 'no'], [/^n+o+p+e+$/, 'nope'], [/^n+a+h+$/, 'nah'], [/^o+k{2,}$/, 'ok'], [/^s+u+r+e{2,}$/, 'sure'], [/^a+m+e+n{2,}$/, 'amen'], [/^(yes){2,}$/, 'yes'], [/^(no){2,}$/, 'no']];
   const LEX = new Set();
+  const CONTR = new Set('didnt doesnt dont isnt wasnt cant wont shouldnt wouldnt couldnt hasnt havent hadnt arent werent aint youre theyre thats whats ive youve weve theyve hes shes ill youll itll id youd theyd lets mustnt neednt'.split(' '));
   function correct(text){ text = String(text).replace(SWEAR, '').replace(/[A-Za-z]+/g, w => { const lw = w.toLowerCase(); for (const [re, to] of ELONG) if (re.test(lw)) return to; return w; });
     if (!EMB || !EMB.has) return text;
     return String(text).replace(/[A-Za-z]{4,}/g, w => {
       const lw = w.toLowerCase();
-      if (EMB.has(lw) || STOP.has(lw) || LEX.has(lw) || DOM.has(lw)) return w;
+      /* contractions typed without the apostrophe are spelled out later, not corrected into other words */
+      if (EMB.has(lw) || STOP.has(lw) || LEX.has(lw) || DOM.has(lw) || CONTR.has(lw)) return w;
       if (fixCache.has(lw)) return fixCache.get(lw);
       let best = null; const lim = lw.length >= 9 ? 2 : 1;
       [lw[0], lw[1]].forEach(c => (VOC[c] || []).forEach(v => { if (Math.abs(v.length - lw.length) > lim) return; const k = dl(lw, v); if (k <= lim && (!best || k < best.k)) best = {v, k}; }));

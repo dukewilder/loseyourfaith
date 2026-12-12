@@ -6,7 +6,7 @@ Which book?
 @auto jew | The Torah, or the Hebrew Bible.
 @auto hin | The Vedas, the Gita, or another Hindu book.
 @auto sik | The Guru Granth Sahib.
-> The Bible. => B1
+> The Bible. => B1 ;; also=the new testament, new testament, the old testament, old testament, the gospels, gospels, scripture, the scriptures, kjv, niv, esv, the word, god's word, the word of god
 > The Quran. => BG1 ;; set bk=the Quran
 > The Book of Mormon. => BG1 ;; set bk=the Book of Mormon
 > The Torah, or the Hebrew Bible. => BG1 ;; set bk=the Torah ;; also=tanakh, tanach, the tanakh, hebrew bible, old testament, five books of moses, pentateuch
@@ -252,9 +252,9 @@ Are all the other holy books that say the same about themselves true?
 Then what shows that your book is true?
 ~ What else shows that it is true? || What else shows your book is true? || Is there anything else that shows it is true?
 > Nobody could write a book like it. => BG4 ;; set g1=1 ;; hide=g1 ;; also=nobody could write, no one could write, couldn't be written, could not write, literary challenge, the challenge, no one has met the challenge, no one has met it, nobody has met it, produce a surah like it, a surah like it, inimitable, inimitability, i'jaz, ijaz, the miracle of the quran, linguistic miracle, eloquence, its eloquence, the arabic, unmatched, can't be matched, cannot be matched, no one can match it
-> It has no mistakes. => BG5 ;; set g2=1 ;; hide=g2 ;; also=no errors, no mistakes, no contradictions, perfect, inerrant
+> It has no mistakes. => BG5 ;; set g2=1 ;; hide=g2 ;; also=no errors, no mistakes, no contradictions, perfect, inerrant, never been proven wrong, it's never been proven wrong, never proven wrong, never been wrong, it's never wrong, never wrong
 > It knew things before science did. => BG6 ;; set g3=1 ;; hide=g3 ;; also=science, predicted, scientific, modern science, ahead of its time, predicted things science, science found later, before science, scientific facts, science in it, embryology, big bang in the quran
-> I feel it when I read. => AM1 ;; wall=felt ;; set g4=1 ;; hide=g4 ;; also=feel it when i read, when i read it, i feel it
+> I feel it when I read. => AM1 ;; wall=felt ;; set g4=1 ;; hide=g4 ;; also=feel it when i read, when i read it, i feel it, the holy spirit confirms it, the spirit confirms it, the holy spirit tells me, the spirit tells me, the holy spirit confirms it to me, the spirit witnesses, inner witness, witness of the spirit
 > It was kept word for word, with no changes. => QP1 ;; set g17=1 ;; set g6=1 ;; hide=g17 ;; also=preserved perfectly, perfectly preserved, preserved, never changed, unchanged, not one letter changed
 > The Prophet could not read, and still brought it. => QR1 ;; show=isl ;; set g18=1 ;; set g8=1 ;; hide=g18 ;; also=could not read, couldn't read, illiterate, unlettered, ummi, could not write, couldn't write, he was illiterate, the prophet was illiterate
 > Nothing I can name. => BEND ;; say=I can't name what shows my holy book is from God. ;; also=nothing really, nothing i can name, can't name, cannot name

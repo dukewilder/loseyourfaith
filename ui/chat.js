@@ -467,6 +467,7 @@ function makeChat(core, match, HIDECAT){
     const rr = clarify(S, text, c.length ? c : opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)}))); S.clar.noread = true; return rr;
   }
   function applyRead(S, text, ctx, res){ return applyRead0(S, text, ctx, res); }
+  const process_short = true;
   function applyRead0(S, text, ctx, res){
     const n = core.N[S.cur], all = ctx.answers.concat(ctx.objs), pick = res.pick ? all[res.pick - 1] : null;
     const relabel = r => { for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ S.log[i].t = text; break; } return r; };
@@ -482,7 +483,7 @@ function makeChat(core, match, HIDECAT){
     if (pick){
       /* the model chose an answer that shares nothing with the reply and would be saved as their line: confirm it first */
       /* a longer reply that shares nothing with the answer the model chose is checked too: it may be about something else */
-      const offTopic = pick.o && !pick.o.say && !pick.o.e && match.bag(text).size >= 4 && !match.polarity(text);
+      const offTopic = pick.o && !pick.o.say && !pick.o.e && match.bag(text).size >= (process_short ? 2 : 4) && !match.polarity(text);
       if (pick.o && (pick.o.say || pick.o.e || offTopic) && !/^(yes|no)\.?$/i.test(String(pick.t).trim()) && match.bag(text).size >= 2){
         const rb = match.bag(text), lb = match.bag(String(label(S, pick.o)).replace(/^\s*(yes|no)\b[,.!]*/i, '')); let hit = 0; lb.forEach(w => { if (rb.has(w)) hit++; });
         const said = ' ' + String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ') + ' ', al = [pick.o.also, pick.o.only].filter(Boolean).join(',').split(',').map(x => x.trim().toLowerCase()).filter(x => x.length > 2);
