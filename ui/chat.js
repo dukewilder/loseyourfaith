@@ -448,12 +448,12 @@ function makeChat(core, match, HIDECAT){
     const like = o => { const all = [o && o.also, o && o.only].filter(Boolean).join(',').split(',').map(x => x.trim()).filter(Boolean);
       const hit = all.filter(x => x.length > 2 && said.indexOf(' ' + x.toLowerCase() + ' ') >= 0).sort((a, b) => b.length - a.length);
       return [...new Set(hit.slice(0, 3).concat(near.has(o) ? all.slice(0, 3) : []))].slice(0, 5); };
-    if (S.clar) answers = S.clar.c.map(c => ({c, t: bare(c.t), like: c.i != null && core.N[S.cur].opts[c.i] ? like(core.N[S.cur].opts[c.i]) : []}));
+    if (S.clar) answers = S.clar.c.map(c => ({c, t: bare(c.t), f: c.t, like: c.i != null && core.N[S.cur].opts[c.i] ? like(core.N[S.cur].opts[c.i]) : []}));
     else {
-      answers = opts.map(o => ({o, t: bare(label(S, o)), like: like(o)}));
+      answers = opts.map(o => ({o, t: bare(label(S, o)), f: label(S, o), like: like(o)}));
       const r = match.rank(text, opts, o => label(S, o), hideObj(S));
-      r.global.forEach(g => objs.push({to: g.o.to, t: bare(g.o.t), like: like(g.o)}));
-      const rh = reasonHit(S, text); if (rh && !objs.some(x => x.to === rh.to)) objs.push({to: rh.to, t: bare(label(S, rh)), like: like(rh)});
+      r.global.forEach(g => objs.push({to: g.o.to, t: bare(g.o.t), f: g.o.t, like: like(g.o)}));
+      const rh = reasonHit(S, text); if (rh && !objs.some(x => x.to === rh.to)) objs.push({to: rh.to, t: bare(label(S, rh)), f: label(S, rh), like: like(rh)});
     }
     let prev = null; const qs = S.log.filter(e => e.k === 'q'), as = S.log.filter(e => e.k === 'a');
     if (qs.length > 1 && as.length){ const pq = qs[qs.length - 2], pb = pq.b.filter(b => b.k === 'p'); prev = {q: pb.length ? pb[pb.length - 1].t : '', a: as[as.length - 1].t}; }
@@ -512,6 +512,39 @@ function makeChat(core, match, HIDECAT){
     if (res.gist && n.sec !== 'start' && core.N.OWN2) return object(S, 'OWN2', text, null, res.gist);
     return null;
   }
-  return {answer, undo, fix, logQ, heal, object, lastQ, asked, readable, context, applyRead, asking};
+  /* ---------- the trained questioner's own questions ----------
+     When no listed answer fits, the model asks its own question on the reader's words. The reader's words are saved as their line,
+     the reply to that question goes back to the model, and after a few turns (or when the model says so) the main question returns. */
+  const OWN_MAX = 3, AGAIN = 'Could you say that another way?';
+  function lineOf(q){ let l = String(q).replace(/\s+/g, ' ').trim().replace(/[,;:\s]+$/, ''); if (!l) return ''; l = l.charAt(0).toUpperCase() + l.slice(1); return /[.!?]$/.test(l) ? l : l + '.'; }
+  function improv(S, text, ask, quote){
+    const own = S.own, mainQ = own ? own.main : asked(S);
+    mark(S); core.push(S); S.clar = null;
+    S.log.push({k: 'a', t: text, read: null, how: 'own'});
+    if (ask === AGAIN){ S.log.push({k: 'q', id: S.cur, own: true, b: [{k: 'p', t: ask}]}); return 'improv'; }
+    /* a reply to the model's own question is kept with that question; a first reply is kept in the reader's own words */
+    const line = own ? (lineOf(text) ? own.q + ' ' + lineOf(text) : '') : lineOf(quote), from = S.said.length;
+    if (line && S.said.indexOf(line) < 0 && line.split(' ').length >= 2) S.said.push(line);
+    kept(S, from);
+    const earlier = (own ? own.earlier : []).concat(['Q: ' + (own ? own.q : mainQ), 'A: ' + text]).slice(-8);
+    S.own = {q: ask, main: mainQ, id: own ? own.id : S.cur, n: (own ? own.n : 0) + 1, earlier};
+    S.log.push({k: 'q', id: S.cur, own: true, b: [{k: 'p', t: ask}]});
+    return 'improv';
+  }
+  function ownBack(S, text){
+    mark(S); core.push(S); S.clar = null;
+    if (text != null){
+      S.log.push({k: 'a', t: text, read: null, how: 'own'});
+      /* the last answer to the model's own question is kept with that question, so the line reads on its own ("Would the calm have been the answer? I don't know.") */
+      const a = lineOf(text), from = S.said.length;
+      if (S.own && a && match.bag(text).size >= 1 && !/^\W*$/.test(text)){ const l = S.own.q + ' ' + a; if (S.said.indexOf(l) < 0) S.said.push(l); kept(S, from); }
+    }
+    if (S.own && core.N[S.own.id]) S.cur = S.own.id;
+    S.own = null; logQ(S); return 'improv';
+  }
+  const ownFull = S => !!(S.own && S.own.n >= OWN_MAX);
+  /* help, start over and undo still work while the model is asking its own questions */
+  function ownSpecial(S, text){ const ct = match.clean(text); if (HELP.test(ct)) return 'help'; if (RESTART.test(ct)) return 'restart'; if (UNDO.test(ct) || DIDNT.test(ct)) return 'undo'; return null; }
+  return {answer, undo, fix, logQ, heal, object, lastQ, asked, readable, context, applyRead, asking, improv, ownBack, ownFull, ownSpecial};
 }
 if (typeof module !== 'undefined') module.exports = makeChat;

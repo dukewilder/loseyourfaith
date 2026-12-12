@@ -49,6 +49,10 @@ function boot(){
     if (!READER || framed) return;
     timed(READER + '/health', {mode: 'cors'}, 5000).then(r => r.ok ? r.json() : null).then(j => { if (j && j.ok){ reader.ok = true; reader.v = Number(j.api) || 1; } }).catch(() => {});
   }
+  function turnModel(body){
+    return timed(READER + '/turn', {method: 'POST', mode: 'cors', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}, 20000)
+      .then(r => { if (!r.ok) throw 0; return r.json(); });
+  }
   function readModel(body){
     return timed(READER + '/read', {method: 'POST', mode: 'cors', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}, 15000)
       .then(r => { if (!r.ok) throw 0; return r.json(); });
@@ -89,6 +93,18 @@ function boot(){
       save(); render(true, waited);
     };
     const go = () => {
+      /* the reply to one of the model's own questions goes back to the model */
+      if (S.own){
+        const sp = chat.ownSpecial(S, text);
+        if (sp === 'undo'){ S = chat.undo(S); save(); render(false); return; }
+        if (sp === 'help'){ sheetHow(); return; }
+        if (sp === 'restart'){ askClear(); return; }
+        if (!reader.ok || reader.v < 4 || chat.ownFull(S)) return finish(S, chat.ownBack(S, text), false);
+        thinking(text);
+        return turnModel({own: {q: S.own.q, main: S.own.main, earlier: S.own.earlier}, reply: text})
+          .then(res => finish(S, res.ask ? chat.improv(S, text, res.ask, res.quote) : chat.ownBack(S, text), true))
+          .catch(() => finish(S, chat.ownBack(S, text), true));
+      }
       /* the matcher answers first, on a copy; the model is asked only when the matcher is unsure */
       const trial = JSON.parse(JSON.stringify(S)), r0 = chat.answer(trial, text);
       const guess = unsure(trial, r0) && !named(trial, r0) && !((r0 === 'object' || r0 === 'own') && trial.objSure), n = core.N[S.cur] || {};
@@ -98,6 +114,14 @@ function boot(){
       if (!reader.ok || !chat.readable(S)) return fallback(false);
       const ctx = chat.context(S, text);
       thinking(text);
+      if (reader.v >= 4) return turnModel({q: ctx.q, answers: ctx.answers.map(x => x.f || x.t), objections: ctx.objs.map(x => x.f || x.t), reply: text})
+        .then(res => {
+          if (res.ask) return finish(S, chat.improv(S, text, res.ask, res.quote), true);
+          const m = /^(o?)(\d+)$/.exec(String(res.go || '')); if (!m) return fallback(true);
+          const pick = m[1] ? ctx.answers.length + Number(m[2]) : Number(m[2]);
+          const r = chat.applyRead(S, text, ctx, {pick, maybe: [], gist: ''}); if (r == null) fallback(true); else finish(S, r, true);
+        })
+        .catch(() => fallback(true));
       readModel({q: ctx.q, answers: ctx.answers.map(x => reader.v >= 3 ? {t: x.t, like: x.like} : x.t), objections: ctx.objs.map(x => reader.v >= 3 ? {t: x.t, like: x.like} : x.t), reply: text, prev: ctx.prev})
         .then(res => { const r = chat.applyRead(S, text, ctx, res); if (r == null) fallback(true); else finish(S, r, true); })
         .catch(() => fallback(true));
