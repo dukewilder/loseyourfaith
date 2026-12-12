@@ -132,3 +132,7 @@ If they say that about theirs too, how do you find out who is right without aski
 > I asked, and mine held up. => BACK ;; say=I say I asked, and mine held up.
 # closed
 
+++ BG3
+> Its prophecies came true. => BP1 ;; show=xn ;; set bg3p=1 ;; hide=bg3p ;; also=prophecy, prophecies, fulfilled prophecy, fulfilled prophecies, prophecies came true, prophecy came true, predicted, foretold, it predicted the future, it foretold, messianic prophecies, isaiah 53, prophecies about jesus
+> Digging has proved it right. => BA1 ;; set bg3a=1 ;; hide=bg3a ;; also=archaeology, archeology, archaeological evidence, archaeologists, confirmed by archaeology, digging, excavations, the places are real, real places, real cities, historical places
+

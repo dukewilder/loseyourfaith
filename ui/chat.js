@@ -157,7 +157,9 @@ function makeChat(core, match, HIDECAT){
     const a = r.local[0], b = r.local[1] || {s: 0}, g = r.global.filter(x => x.o.to !== S.cur)[0];
     if (a && a.s >= 1.6 && a.s - b.s >= GAP) return take(S, a.o, text);
     if (g && g.s >= 1.0 && g.o.cat === 'About these questions' && !(a && a.s >= SURE)) return object(S, g.o.to, text, bare(g.o.t));
-    S.inputs[n.input.key] = text.slice(0, 400);
+    /* the box already starts the sentence ("It still holds because"): don't repeat its last word ("because it is true") */
+    const ph = String(n.input.ph || '').trim().split(/\s+/).pop() || '', lead = new RegExp('^\\s*' + ph.replace(/[^a-z]/gi, '') + '\\b[,:]?\\s+', 'i');
+    S.inputs[n.input.key] = (ph && /^[a-z]+$/i.test(ph) && ph.length > 2 ? text.replace(lead, '') : text).slice(0, 400);
     return take(S, need, text, null);
   }
   function chipHit(item, text){
@@ -442,13 +444,16 @@ function makeChat(core, match, HIDECAT){
       if (pick.o && (pick.o.say || pick.o.e) && !/^(yes|no)\.?$/i.test(String(pick.t).trim()) && match.bag(text).size >= 2){
         const rb = match.bag(text), lb = match.bag(String(label(S, pick.o)).replace(/^\s*(yes|no)\b[,.!]*/i, '')); let hit = 0; lb.forEach(w => { if (rb.has(w)) hit++; });
         const said = ' ' + String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ') + ' ', al = [pick.o.also, pick.o.only].filter(Boolean).join(',').split(',').map(x => x.trim().toLowerCase()).filter(x => x.length > 2);
-        if (!hit && !al.some(x => said.indexOf(' ' + x + ' ') >= 0)){
+        /* "For another reason" with a reason in the reply is the reply's own meaning, and so is an answer whose next question the reply already answers */
+        const gateway = /\b(another|other|different)\b[^.]*\breasons?\b/i.test(String(pick.t)) && rb.size >= 3;
+        const ahead = (() => { const N2 = core.N[pick.o.to]; if (!N2 || N2.input || N2.chips) return false; const S2 = JSON.parse(JSON.stringify(S)); S2.cur = pick.o.to; const r2 = match.rank(text, core.opts(S2).filter(o => !o.raw), o => label(S2, o)); const t2 = r2.local[0]; return !!(r2.exact || (t2 && t2.al && (t2.alCov || 0) >= 0.25)); })();
+        if (!hit && !gateway && !ahead && !al.some(x => said.indexOf(' ' + x + ' ') >= 0)){
           /* a catch-all for an unrelated reply: show the answers this question takes, instead of asking about the catch-all */
           const list = pick.o.e ? core.opts(S).filter(o => !o.raw).map(o => ({i: n.opts.indexOf(o), t: label(S, o)})) : [{i: n.opts.indexOf(pick.o), t: label(S, pick.o)}];
           const rr = clarify(S, text, list); S.clar.noread = true; return rr;
         }
       }
-      if (pick.o) return take(S, pick.o, text);
+      if (pick.o){ const before = S.cur, rr = take(S, pick.o, text); if (rr === 'take' && S.cur !== before && !S.clar) carry(S, text, before); return rr; }
       return object(S, pick.to, text, pick.t);
     }
     const mb = (res.maybe || []).map(m => all[m - 1]).filter(Boolean);
