@@ -117,7 +117,7 @@ function makeMatch(tree, meta){
     }
     return d[a.length][b.length];
   }
-  function fuzzy(tb, lb){ let s = 0; tb.forEach(w => { if (lb.has(w) || w.length < 4) return; let best = null; lb.forEach(u => { if (u.length < 4) return; const k = dl(w, u); if (k <= (Math.min(w.length, u.length) >= 7 ? 2 : 1) && (!best || k < best.k)) best = {u, k}; }); if (best) s += idf(best.u) * 0.85; }); return s; }
+  function fuzzy(tb, lb){ let s = 0; tb.forEach(w => { if (lb.has(w) || w.length < 4 || (EMB && EMB.has && EMB.has(w))) return; let best = null; lb.forEach(u => { if (u.length < 4) return; const k = dl(w, u); if (k <= (Math.min(w.length, u.length) >= 7 ? 2 : 1) && (!best || k < best.k)) best = {u, k}; }); if (best) s += idf(best.u) * 0.85; }); return s; }
   const seq = x => ' ' + toks(x).map(stem).join(' ') + ' ';
   const same = (a, b) => toks(a).join(' ') === toks(b).join(' ');
   const G = meta.objections.map(o => ({o, L: bag(o.t), A: String(o.also || '').split(',').map(x => x.trim()).filter(Boolean).map(seq)}));
@@ -194,6 +194,12 @@ function makeMatch(tree, meta){
     let twins = rest ? local.filter(x => toks(String(label(x.o)).split(/[.!?](\s|$)/)[0]).join(' ') === rest).map(x => x.o) : [];
     /* the answer is the opening words of two or more answers ("No God", "Eleven is too few"): ask which */
     if (twins.length < 2 && rest && rest.split(' ').length >= 2 && !exact){ const pf = local.filter(x => x.pre && !x.al); if (pf.length >= 2 && !local.some(x => x.al && !x.pre)) twins = pf.map(x => x.o); }
+    /* look-alikes: a longer answer stays in play only if the reply says something of its extra part ("yes, I'm a Muslim" is not "Yes. A maker who started it all") */
+    if (twins.length >= 2 && !exact){
+      const rb = bag(text), extra = o => { const L = String(label(o)), k = L.search(/[.!?](\s|$)/); return k >= 0 ? L.slice(k + 1) : ''; };
+      const said = twins.filter(o => { const ex = bag(extra(o)); if (!ex.size) return true; let hit = false; ex.forEach(w => { if (rb.has(w)) hit = true; }); return hit; });
+      if (said.length === 1 && !bag(extra(said[0])).size) twins = [];
+    }
     local.sort((a, b) => (b.s - a.s) || (a.i - b.i));
     const global = G.map(g => {
       const o = g.o;

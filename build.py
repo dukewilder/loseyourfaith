@@ -87,6 +87,8 @@ def parse_opt(line, where):
             opt["also"] = s[5:].strip()
         elif s.startswith("only="):
             opt["only"] = s[5:].strip()
+        elif s == "again":
+            opt["again"] = 1
         else:
             errors.append(f"{where}: unknown option meta '{s}'")
     return opt
@@ -252,7 +254,11 @@ def validate(nodes, meta):
         for o in n["opts"]:
             if o["to"] not in ids and o["to"] not in PSEUDO:
                 errors.append(f"{n['id']}: target missing: {o['to']}")
-            if o["t"] in labels:
+            # the same answer may appear twice when exactly one copy can show at a time (show=X on one, hide=X on the other)
+            key = o["t"] + ("|show=" + o["show"] if o.get("show") else "") + ("|hide=" + o["hide"] if o.get("hide") else "")
+            twins = [x for x in n["opts"] if x is not o and x["t"] == o["t"]]
+            paired = len(twins) == 1 and ((o.get("show") and twins[0].get("hide") == o.get("show")) or (o.get("hide") and twins[0].get("show") == o.get("hide")))
+            if o["t"] in labels and not paired:
                 errors.append(f"{n['id']}: duplicate option label '{o['t']}'")
             labels.add(o["t"])
         if n.get("input"):

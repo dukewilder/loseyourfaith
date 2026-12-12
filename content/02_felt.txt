@@ -1,20 +1,20 @@
 == A0 | felt | What happened
 What did you feel or experience?
-> God's presence. Peace. Being held. => A1 ;; also=presence, felt his presence, peace, felt peace, held, comfort, warmth, surrounded, worship, felt him, his love, felt loved, joy, love, calm, a sense of peace, his presence, felt god
-> A voice, or a clear message. => AV1 ;; also=voice, spoke to me, heard him, still small voice, a message, told me, heard god, he said, he spoke to me, god spoke to me, god told me, he told me, i heard god, i heard his voice, i heard him, heard his voice
-> My life changed. => AC1 ;; also=changed my life, life changed, got saved, saved me, transformed, new person, turned my life around, born again, set me free
-> My body shook or burned, or I spoke in unknown words. => AB1 ;; also=shaking, shook, trembling, crying, wept, slain in the spirit, fell down, body shook, burned
-> A dream or a vision. => AD1 ;; also=dream, vision, dreamed, dreamt
-> I almost died and saw the other side. => AN1 ;; also=near death, almost died, died, operating table, flatlined, saw heaven, saw the light, other side, nde, near death experience, i died, died and came back, clinically dead, the other side
-> I talk to God every day, and He answers. => AR1 ;; also=talk to god, talk to him, pray every day, conversation, he answers me, answers me
+> God's presence. Peace. Being held. => A1 ;; also=presence, felt his presence, peace, felt peace, held, comfort, warmth, surrounded, worship, felt him, his love, felt loved, joy, love, calm, a sense of peace, his presence, felt god, peace like i've never felt, a calm came over me, a calm, a peace, felt forgiven, i felt forgiven, forgiveness, i was forgiven, i felt loved, unconditional love
+> A voice, or a clear message. => AV1 ;; also=voice, spoke to me, heard him, still small voice, a message, told me, heard god, he said, he spoke to me, god spoke to me, god told me, he told me, i heard god, i heard his voice, i heard him, heard his voice, i heard him speak to me, a voice in my head
+> My life changed. => AC1 ;; also=changed my life, life changed, got saved, saved me, transformed, new person, turned my life around, born again, set me free, i quit drinking, i got sober, my life turned around, i got clean, he changed my life
+> My body shook or burned, or I spoke in unknown words. => AB1 ;; also=shaking, shook, trembling, crying, wept, slain in the spirit, fell down, body shook, burned, i was slain in the spirit, i fell down
+> A dream or a vision. => AD1 ;; also=dream, vision, dreamed, dreamt, i had a dream about jesus, a dream, a vision, i dreamed
+> I almost died and saw the other side. => AN1 ;; also=near death, almost died, died, operating table, flatlined, saw heaven, saw the light, other side, nde, near death experience, i died, died and came back, clinically dead, the other side, i flatlined, i died and came back
+> I talk to God every day, and He answers. => AR1 ;; also=talk to god, talk to him, pray every day, conversation, he answers me, answers me, i pray daily and he answers, he answers me every day
 > I speak in tongues. => TG1 ;; show=xn ;; also=tongues, speaking in tongues, prayer language
 > I saw Jesus, wide awake. => VJ1 ;; show=xn ;; also=saw jesus, jesus appeared, standing in my room, appeared to me
 > The Holy Spirit tells me it is true. => SH1 ;; show=xn ;; also=holy spirit, confirms it, testifies, spirit tells me, the spirit
 > I see signs, or feel angels near me. => AR2 ;; say=I feel signs or angels near me. ;; also=signs, angels, angel, synchronicity, sign from god
-> A warm burning in my chest after I prayed. => Q4D1 ;; say=I felt a burning in my chest when I prayed about the book. ;; also=burning, bosom, burning in my chest, warm feeling, warmth in my chest, burning in my bosom, warm feeling in my chest, warm burning, burning of the bosom
+> A warm burning in my chest after I prayed. => Q4D1 ;; say=I felt a burning in my chest when I prayed about the book. ;; also=burning, bosom, burning in my chest, warm feeling, warmth in my chest, burning in my bosom, warm feeling in my chest, warm burning, burning of the bosom, burning in the bosom, a burning in my chest, i prayed about the book of mormon
 > Not a feeling. My heart was cleaned until it knew Him. => Q8B12 ;; also=heart was cleaned, purified, pure heart, purification, cleansed, cleansing
 > I made an offering or did a rite, and felt a god take it. => Q8B17 ;; also=offering, ritual, rite, puja, sacrifice, offering to
-> I receive Christ in the bread and wine. => P9SC1 ;; show=apos ;; ret=AEND ;; also=communion, eucharist, the mass, bread and wine, sacrament, holy communion
+> I receive Christ in the bread and wine. => P9SC1 ;; show=apos ;; ret=AEND ;; also=communion, eucharist, the mass, bread and wine, sacrament, holy communion, the eucharist, the sacrament
 >? Something else. => AM1
 
 == A1 | felt | Where it happened
@@ -86,9 +86,9 @@ Are people with no God lying when they say a night sky fills them with wonder?
 [[m:felt]]
 ~ Is what the other believer feels from God?
 @seen AEND
-> Yes. The same God reaches him. => AS1
-> No. It's emotion, or how he was raised. => AX ;; say=Another believer's feeling of God is emotion or how he was raised. ;; also=emotion, emotional, upbringing, raised that way, conditioning, psychological, his culture, just a feeling
-> No. He is being fooled. => AX ;; say=I say a believer in another religion who feels God is being fooled. ;; also=deceived, fooled, tricked, lied to, misled, the devil, satan, deluded
+> Yes. The same God reaches him. => AS1 ;; also=we worship the same god, same god
+> No. It's emotion, or how he was raised. => AX ;; say=Another believer's feeling of God is emotion or how he was raised. ;; also=emotion, emotional, upbringing, raised that way, conditioning, psychological, his culture, just a feeling, it's cultural, it's psychological, just emotion, it's just emotion
+> No. He is being fooled. => AX ;; say=I say a believer in another religion who feels God is being fooled. ;; also=deceived, fooled, tricked, lied to, misled, the devil, satan, deluded, deceived by satan, he's been deceived, demonic
 > I don't know. => AU1
 > Yes. A god reaches him, even if it is one I don't know. => P8PG2 ;; show=pag
 # closed
@@ -252,7 +252,7 @@ If you can't tell whether his feeling is from God, how can you tell about yours?
 Is that feeling still a good reason to believe?
 @seen HUB
 > No. => HUB ;; say=My feeling is not a good reason to believe.
-> Yes. => AE2
+> Yes. => AE2 ;; also=it is for me
 > I'm not sure. => HUB ;; say=I'm not sure my feeling is a good reason to believe.
 # closed
 

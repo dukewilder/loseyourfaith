@@ -14,6 +14,7 @@ function makeCore(tree, meta){
       if (hub && o.wall && S.walls[o.wall]) return false;
       if (o.show && !S.vars[o.show]) return false;
       if (o.hide && S.vars[o.hide]) return false;
+      if (o.again && !S.seen[n.id]) return false;
       return true;
     }));
   }

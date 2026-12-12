@@ -93,3 +93,15 @@ Was the story of that king written down by anyone who lived when he did?
 > I don't know. => OMS2 ;; say=I can't say whether anyone who lived when that king did wrote down his story.
 > Yes. => OMS2
 # closed
+
+++ AX
+> Nothing else. => AEND ;; again ;; only=no, nope, nah, nothing, nothing else, that's it, that's all, thats it, thats all, none, no more, not really, no other, nothing more, can't think of any, i can't think of any, can't think of anything else, i can't think of anything else
+
+++ B1
+> Nothing else. => BEND ;; again ;; only=no, nope, nah, nothing, nothing else, that's it, that's all, thats it, thats all, none, no more, not really, no other, nothing more, can't think of any, i can't think of any, can't think of anything else, i can't think of anything else
+
+++ BG3
+> Nothing else. => BEND ;; again ;; only=no, nope, nah, nothing, nothing else, that's it, that's all, thats it, thats all, none, no more, not really, no other, nothing more, can't think of any, i can't think of any, can't think of anything else, i can't think of anything else
+
+++ K0
+> Nothing else. => KEND ;; again ;; only=no, nope, nah, nothing, nothing else, that's it, that's all, thats it, thats all, none, no more, not really, no other, nothing more, can't think of any, i can't think of any, can't think of anything else, i can't think of anything else

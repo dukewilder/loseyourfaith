@@ -25,18 +25,18 @@ How do you know how sure they are?
 
 == VC3 | why | What being sure shows
 Then does being sure of the way you came to believe show which of you is right?
-> No. => VC4 ;; say=People who come to {rfaith} as adults are as sure of the way as I am, and being sure of the way doesn't show which of us is right.
-> Yes. => VC4 ;; say=Being sure of how I came to believe shows I am right, and people who came to {rfaith} that way are sure of theirs.
+> No. => VC4 ;; say=People who come to {rfaith} as adults are as sure of the way as I am, and being sure of the way doesn't show which of us is right. ;; also=it doesn't prove it, not on its own, doesn't prove anything
+> Yes. => VC4 ;; say=Being sure of how I came to believe shows I am right, and people who came to {rfaith} that way are sure of theirs. ;; also=for me it does, i'm sure and they're wrong
 
 == VC4 | why | Told many times
 Have you told the story of how you came to believe many times since?
-> Yes. => VC5
+> Yes. => VC5 ;; also=many times, i give my testimony, all the time, lots of times
 > No. => VC7
 
 == VC5 | why | A memory that changed
 Have you ever been sure of a memory, then found out it happened differently?
-> Yes. => VC6
-> No. => VC5S
+> Yes. => VC6 ;; also=everyone has, everybody has, all the time, plenty of times
+> No. => VC5S ;; also=can't think of one, not that i know of, not that i remember, i don't think so
 
 == VC5S | why | Sure and wrong
 If students who were sure how they heard the Challenger news later told it mostly wrong, could your memory do the same?

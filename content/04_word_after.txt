@@ -50,9 +50,9 @@ Who told you the story?
 
 == W1 | word | Where the words came from
 Where did you learn what the words you chose mean?
-> From people and things I have seen. => W2 ;; say=I learned the words I chose for God from people and things I have seen.
-> From my holy book. => W1B
-> From God. => W1C
+> From people and things I have seen. => W2 ;; say=I learned the words I chose for God from people and things I have seen. ;; also=sunday school, my parents, my family, church, school, my pastor, the dictionary, growing up, my teachers
+> From my holy book. => W1B ;; also=the bible, scripture, the quran, the torah
+> From God. => W1C ;; also=god revealed it to me, god taught me, the holy spirit taught me, revelation, god showed me
 > From this world, and every word for God points past it. => P6SY1
 > From before I was born. My soul met God then. => Q6A43
 >? I don't know. => W2
@@ -84,13 +84,13 @@ How would a small child who never saw a king know what one was?
 
 == W2 | word | Like a person
 Is God like a person, only greater?
-> Yes. => W2B
-> No. Far more than a person. => W3
-> God is no person at all. => W2P
+> Yes. => W2B ;; also=a perfect person, a perfect being, a father, like a father, our father, a heavenly father, he's our father, a loving father
+> No. Far more than a person. => W3 ;; also=infinitely more, far more, much more than a person, way more
+> God is no person at all. => W2P ;; also=a force, he's a force, an energy, it's a force
 > A person only by a word I stretch. => W3 ;; say=I say God is a person only by stretching a word I learned from people.
 > God is the awareness I am right now. => P6AW1
-> No. People are like Him, not He like people. => Q6C22
-> God is three persons and one God. => Q8C18 ;; show=xn
+> No. People are like Him, not He like people. => Q6C22 ;; also=we're made in his image, made in his image, imago dei, in his image
+> God is three persons and one God. => Q8C18 ;; show=xn ;; also=the trinity, trinity, three in one, triune, father son and holy spirit, three persons
 # closed
 
 == W2B | word | A big person
@@ -175,18 +175,18 @@ Who taught you that word?
 == W4 | word | Where
 Where is God?
 ~ Where is God?
-> Everywhere. => W4B ;; set w4b=1 ;; hide=w4b
-> In heaven. => W4C ;; set w4c=1 ;; hide=w4c
-> In my heart. => W4H ;; set w4h=1 ;; hide=w4h
-> Outside space and time. => W5 ;; set w45=1 ;; hide=w45
-> A spirit, in no place. => WS1 ;; set w4s=1 ;; hide=w4s
-> God is everything. => W4D ;; set w4d=1 ;; hide=w4d
-> God is love. => W4F ;; set w4f=1 ;; hide=w4f
-> I can't say. He is beyond understanding. => W6B
-> In his own world, where he lives. => Q4D14
+> Everywhere. => W4B ;; set w4b=1 ;; hide=w4b ;; also=omnipresent, all around us, all around, everywhere at once, in all places, he is everywhere
+> In heaven. => W4C ;; set w4c=1 ;; hide=w4c ;; also=up there, up above, in the sky, the heavens, on his throne
+> In my heart. => W4H ;; set w4h=1 ;; hide=w4h ;; also=inside me, within me, in me, in our hearts, inside us, in my soul
+> Outside space and time. => W5 ;; set w45=1 ;; hide=w45 ;; also=beyond time and space, outside the universe, beyond space and time, outside of time
+> A spirit, in no place. => WS1 ;; set w4s=1 ;; hide=w4s ;; also=he's a spirit, not in a place, nowhere in particular
+> God is everything. => W4D ;; set w4d=1 ;; hide=w4d ;; also=god is all that is, all that is, god is the universe, everything is god
+> God is love. => W4F ;; set w4f=1 ;; hide=w4f ;; also=where there is love there is god, wherever there is love
+> I can't say. He is beyond understanding. => W6B ;; also=beyond our understanding, beyond comprehension, unknowable, a mystery, we can't know
+> In his own world, where he lives. => Q4D14 ;; also=kolob, near kolob, on another planet, his own planet
 > In the places that are theirs. A river, a hill, a hearth. => P8PG1 ;; show=pag
-> In the temple image, once the rite brings Him in. => P9SC1 ;; show=hin ;; ret=WG
->? I never asked myself. => W4N ;; set w4n=1 ;; hide=w4n
+> In the temple image, once the rite brings Him in. => P9SC1 ;; show=hin ;; ret=WG ;; also=murti, in the murti, the deity in the temple
+>? I never asked myself. => W4N ;; set w4n=1 ;; hide=w4n ;; also=never thought about it, never asked, never considered it
 
 == W4A | word | Somewhere
 Where is He?
@@ -509,7 +509,7 @@ When you say "God exists," what are you saying exists?
 > The reason there is anything at all. => W7 ;; set m4=1 ;; hide=m4
 > Pure awareness. => W9 ;; set m5=1 ;; hide=m5 ;; also=consciousness, awareness, pure consciousness, the mind behind everything
 > A mind that made the world and stepped back. => WD1 ;; set m6=1 ;; hide=m6
-> The power for good in the world. => WP1 ;; set m7=1 ;; hide=m7
+> The power for good in the world. => WP1 ;; set m7=1 ;; hide=m7 ;; only=love, god is love, pure love, the love in the world
 > All that there is. The universe. => W4D ;; set m8=1 ;; hide=m8
 > Nothing by that name. I mean how I live. => W6F1 ;; set m9=1 ;; hide=m9
 > I don't say God exists. God is being itself, not a being. => P6GB1 ;; hide=m11
@@ -823,12 +823,12 @@ A man who got hungry and tired was outside space and time?
 
 == WG | word | Taken out
 If everything you mean by God were taken out, and people still prayed, felt peace, and kept holy books, what would be missing?
-> Nothing anyone could point to. => M5WG2 ;; say=If everything I mean by God were taken out, nothing anyone could point to would be missing.
-> God would be missing. => WT0
-> Something I can point to. => WT1
+> Nothing anyone could point to. => M5WG2 ;; say=If everything I mean by God were taken out, nothing anyone could point to would be missing. ;; also=nothing you could see, you couldn't tell the difference
+> God would be missing. => WT0 ;; also=god himself, the holy spirit ;; only=the truth
+> Something I can point to. => WT1 ;; also=miracles would stop, answered prayers
 > I can't say. => WR ;; say=I can't say what would be missing if everything I mean by God were taken out.
-> Not every true thing can be pointed to. Two and two make four. => P6PC1
-> Nothing would be left. No world and no people. => W4B3
+> Not every true thing can be pointed to. Two and two make four. => P6PC1 ;; also=love is real and you can't point to it, some things you can't measure, can't measure
+> Nothing would be left. No world and no people. => W4B3 ;; also=there wouldn't be anything at all, the universe wouldn't exist, god holds everything in existence
 > The book and the church would not be here. Nothing would have happened to write about. => Q9C22
 # closed
 
@@ -839,12 +839,12 @@ How could anyone tell that He was missing?
 
 == WT1 | word | What you would point to
 What would you point to?
-> My feelings, my holy book, my prayers. => WT2
-> Things that happened. A healing, a sign, a miracle. => WT6
-> The world itself. Something had to make it. => WT3
-> Nothing. I just know. => WT5
-> Reason, the way I know two and two make four. => P6PC1
-> He rose from the dead. => Q8B23
+> My feelings, my holy book, my prayers. => WT2 ;; also=the bible, the quran, my bible, scripture, my prayers, my feelings
+> Things that happened. A healing, a sign, a miracle. => WT6 ;; also=miracles, a miracle, my healing, healings, answered prayers
+> The world itself. Something had to make it. => WT3 ;; also=creation, the creation, nature, look at the trees, the universe, the universe needs a cause, first cause, design, intelligent design, the world, look around, the stars, dna, complexity, everything around us
+> Nothing. I just know. => WT5 ;; also=i just know it, i just know, i know it, i know in my heart, i simply know
+> Reason, the way I know two and two make four. => P6PC1 ;; also=logic, reason, reasoning, the laws of logic, rational arguments, arguments
+> He rose from the dead. => Q8B23 ;; also=the resurrection, resurrection, he rose, easter
 >? Something else. => WT8
 # closed
 
@@ -953,12 +953,12 @@ Which answer?
 
 == WR4 | after | Could they give it
 Could a believer in {rfaith} give the same kind of answer for {rfaith}, with his own names in it?
-> Yes. => WQ1 ;; say=The answer I picked as my reason to believe my religion over {rfaith} could be given just as well by a believer in {rfaith}.
+> Yes. => WQ1 ;; say=The answer I picked as my reason to believe my religion over {rfaith} could be given just as well by a believer in {rfaith}. ;; also=i suppose, yeah but they'd be wrong, yes but they'd be wrong, they could but they'd be wrong
 > No. => WR5
 
 == WR5 | after | What stops them
 What stops them from giving it?
-> Their religion is false. => WQ1 ;; say=I say what stops them from giving my answer is that their religion is false.
+> Their religion is false. => WQ1 ;; say=I say what stops them from giving my answer is that their religion is false. ;; also=they're wrong, it's false, they are wrong, false religion
 > I can't say. => WQ1 ;; say=I say believers in other religions could not give my answer, and I can't say why.
 > Their book has nothing like it. => Q6A85
 > Their religion says only its own God is real. => Q8A44
@@ -1043,7 +1043,7 @@ Which are you more sure of, that the sun comes up tomorrow, or that what you bel
 
 == ZS1B | after | Just as sure
 Does being sure make it true, when the {rpeople} are just as sure of theirs?
-> No. => Q9B21
+> No. => Q9B21 ;; also=being sure doesn't make it true, no but i'm still right, it's about the evidence
 > Yes. => ZS1C
 
 == ZS1C | after | Both sure
@@ -1082,8 +1082,8 @@ What moved you?
 
 == Z3 | after | Out loud
 Have you ever said "I don't believe this" out loud?
-> Yes. => Z3B
-> No. => Z3C
+> Yes. => Z3B ;; also=once, after my dad died, a few times, once or twice
+> No. => Z3C ;; also=only in my head, never out loud, just in my head
 
 == Z3B | after | What happened
 What happened when you said it?
@@ -1112,8 +1112,8 @@ What would you want to keep, whatever you end up believing?
 
 == Z7 | after | Other people
 Do you want to talk with people who have had these doubts?
-> Yes. => Z7B
-> No. => END ;; set alone=1
+> Yes. => Z7B ;; also=i'd like that
+> No. => END ;; set alone=1 ;; also=not right now, not now, maybe later
 
 == Z7B | after | This device
 Is this phone or computer yours alone?

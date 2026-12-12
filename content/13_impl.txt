@@ -251,9 +251,11 @@ Is a people on the other side of that fight, proud of their own history, then al
 
 == Q4D10 | other | Same for the opposite
 If it worked just as well for someone with the opposite belief, what would that show?
-> That it proves nothing. => KW00 ;; say=If my reason worked just as well for someone with the opposite belief, I say it would prove nothing.
+> That it proves nothing. => KW00 ;; hide=hubk ;; say=If my reason worked just as well for someone with the opposite belief, I say it would prove nothing.
+> That it proves nothing. => HUB ;; show=hubk ;; say=If my reason worked just as well for someone with the opposite belief, I say it would prove nothing.
 > That both beliefs are true. => Q8C41 ;; say=I say two opposite beliefs can both be true because each works for the person who holds it.
-> I don't know. => KW00 ;; say=I don't know what it shows if my reason worked as well for the opposite belief.
+> I don't know. => KW00 ;; hide=hubk ;; say=I don't know what it shows if my reason worked as well for the opposite belief.
+> I don't know. => HUB ;; show=hubk ;; say=I don't know what it shows if my reason worked as well for the opposite belief.
 # closed
 
 == Q4D11 | why | Their God
@@ -1033,8 +1035,8 @@ What makes it a different kind, that someone outside your faith could check?
 == Q6C12 | start | What doubt took
 What doubt has ever made you give up one thing you hold about God?
 > None has. => Q6C13 ;; say=I say doubt is part of my faith, and no doubt has ever made me give up anything I hold about God.
-> I gave up a God who acts like a person. => Q6C14
-> Doubt took things around God. It never touched the center. => Q9C1
+> I gave up a God who acts like a person. => Q6C14 ;; also=old man in the sky, an old man in the sky, man in the sky, god as a person
+> Doubt took things around God. It never touched the center. => Q9C1 ;; also=literal hell, a literal hell, literal genesis, young earth, i stopped taking genesis literally
 # closed
 
 == Q6C13 | start | What doubt is for

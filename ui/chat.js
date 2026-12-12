@@ -87,7 +87,12 @@ function makeChat(core, match, HIDECAT){
     const list = cl.c.map(x => x.obj ? {t: x.t, obj: x.obj, cat: x.cat} : (x.raw ? {t: x.t, raw: true, i: -1} : Object.assign({}, n.opts[x.i], {t: x.t, i: x.i})));
     let pick = null; const k = ordinal(text, list.length);
     const yn = list.length === 1 ? match.polarity(text) : '';
-    if (k >= 0) pick = list[k];
+    /* a reply that is one reading's own words, or its opening sentence, is that reading ("Neither. I came to send it" is not a refusal of the list) */
+    const nr = x => String(x).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(), fs = x => nr(String(x).split(/[.!?](?:\s|$)/)[0]);
+    const ex = list.filter(x => nr(x.t) === nr(text)), fx = list.filter(x => fs(x.t) === nr(text));
+    if (ex.length === 1) pick = ex[0];
+    else if (fx.length === 1) pick = fx[0];
+    else if (k >= 0) pick = list[k];
     else if (yn === 'yes') pick = list[0];
     else if (yn === 'no' && !cl.wide){
       S.clar = null; const opts = core.opts(S).filter(o => !o.raw);
@@ -104,6 +109,13 @@ function makeChat(core, match, HIDECAT){
       if (pick.raw){ const ro = core.opts(S).find(o => o.raw && o.t === pick.t); if (ro) return take(S, ro, text, bare(ro.t), orig); }
       const real = n.opts[pick.i];
       if (real) return take(S, real, text, undefined, orig);
+    }
+    /* "yes", "ok" or "lol" to a list of readings says nothing new: the same readings again, not a guess and not "your own words" */
+    const said = match.clean(text);
+    if (/^(yes|yeah|yep|yup|ya|yea|sure|ok|okay|k|no|nope|nah|maybe|perhaps|idk|i don'?t know|dunno|not sure|whatever)[.!?]*$/i.test(text.trim()) || FILLER.test(said) || HUH.test(said)){
+      const wide = !cl.wide && /^(no|nope|nah|neither|none)[.!?]*$/i.test(text.trim()) && cl.c.length < core.opts(S).filter(o => !o.raw).length;
+      const r = clarify(S, text, wide ? core.opts(S).filter(o => !o.raw).map(o => ({i: n.opts.indexOf(o), t: label(S, o)})) : cl.c);
+      S.clar.tries = (cl.tries || 0) + 1; S.clar.text = orig; S.clar.wide = wide ? 1 : cl.wide; S.clar.noread = true; return r;
     }
     S.clar = null;
     /* None of the offered readings fit: read the reply as a fresh answer to the question itself. */
@@ -129,7 +141,8 @@ function makeChat(core, match, HIDECAT){
     const alts = core.opts(S).filter(o => o !== need && !o.raw);
     const r = match.rank(text, alts, o => label(S, o), hideObj(S));
     if (r.exact) return take(S, r.exact, text);
-    const a = r.local[0], b = r.local[1] || {s: 0}, g = r.global[0];
+    /* an objection already being answered here is not raised again over its own question */
+    const a = r.local[0], b = r.local[1] || {s: 0}, g = r.global.filter(x => x.o.to !== S.cur)[0];
     if (a && a.s >= 1.6 && a.s - b.s >= GAP) return take(S, a.o, text);
     if (g && g.s >= 1.0 && g.o.cat === 'About these questions' && !(a && a.s >= SURE)) return object(S, g.o.to, text, bare(g.o.t));
     S.inputs[n.input.key] = text.slice(0, 400);
@@ -166,13 +179,18 @@ function makeChat(core, match, HIDECAT){
     if (S.said.indexOf(line) < 0){ S.said.push(line); S.log.push({k: 'kept', t: line}); }
     return 'end';
   }
-  const NUMW = {zero: 0, none: 0, ten: 10, twenty: 20, thirty: 30, forty: 40, fifty: 50, half: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100, five: 5, fifteen: 15, twentyfive: 25, 'fifty fifty': 50};
+  const NUMW = {zero: 0, none: 0, one: 1, two: 2, three: 3, four: 4, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twenty: 20, thirty: 30, forty: 40, fifty: 50, half: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100, five: 5, fifteen: 15, twentyfive: 25, 'fifty fifty': 50};
   function typedNumber(text){
     const t = text.toLowerCase().replace(/-/g, ' ');
+    const ten = t.match(/(\d{1,2}(?:\.\d+)?)\s*(?:\/|out of|of)\s*10\b(?!0)/);
+    if (ten) return Math.min(100, Math.round(Number(ten[1]) * 10));
     const m = t.match(/(\d{1,3})(\.\d+)?\s*(%|percent|out of (100|a hundred)|\/ ?100)?/);
-    if (m) return Math.min(100, Number(m[1]));
+    if (m){ const v = Number(m[1] + (m[2] || '')); if (!m[3] && v <= 10 && !/%|percent/.test(t)) return Math.min(100, Math.round(v * 10)); return Math.min(100, Math.round(v)); }
+    const wt = t.match(/\b(one|two|three|four|five|six|seven|eight|nine|ten) (?:out )?of ten\b/);
+    if (wt) return NUMW[wt[1]] * 10;
     if (/fifty ?fifty|50 ?\/ ?50|coin ?flip/.test(t)) return 50;
     let v = 0, hit = false; t.split(/\s+/).forEach(w => { if (w in NUMW){ v += NUMW[w]; hit = true; } });
+    if (hit && v > 0 && v <= 10 && !/%|percent|hundred/.test(t)) v *= 10;
     return hit ? Math.min(100, v) : null;
   }
   function byNumber(S, text, opts){
@@ -200,7 +218,7 @@ function makeChat(core, match, HIDECAT){
   const PASS = /^(skip|pass|next|skip (it|this|this one|that)|i pass|next question|i won'?t answer( that| this)?|no comment|i'?d rather not say|rather not say)[.!]?$/i;
   function answer(S, raw){
     const shown = String(raw).replace(/\s+/g, ' ').trim(); if (!shown) return 'empty';
-    const text = shown.replace(/🙏/g, ' amen ').replace(/👍|✅|💯|✔️|☑️/g, ' yes ').replace(/👎|❌|🚫/g, ' no ').replace(/🤷(\u200d[\u2640\u2642]\ufe0f?)?/g, " I don't know ").replace(/\s+/g, ' ').trim() || shown;
+    const text = shown.replace(/🙏/g, ' amen ').replace(/👍|✅|💯|✔️|☑️|✝️?|☦️?|☪️?|🕉️?|✡️?|🛐|📿/g, ' yes ').replace(/👎|❌|🚫/g, ' no ').replace(/🤷(\u200d[\u2640\u2642]\ufe0f?)?/g, " I don't know ").replace(/\s+/g, ' ').trim() || shown;
     const r = answer0(S, text);
     if (text !== shown) for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ if (S.log[i].t === text) S.log[i].t = shown; break; }
     return r;
@@ -208,7 +226,10 @@ function makeChat(core, match, HIDECAT){
   function answer0(S, text){
     const n = core.N[S.cur], ct = match.clean(text);
     const nrm = x => String(x).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
-    const exactOpt = core.opts(S).find(o => !o.raw && nrm(label(S, o)) === nrm(text));
+    let exactOpt = core.opts(S).find(o => !o.raw && nrm(label(S, o)) === nrm(text));
+    /* the opening sentence of exactly one answer ("Neither" for "Neither. I came to send it to someone who believes.") */
+    const plainYN = core.opts(S).some(o => /^(yes|no)\.?$/i.test(String(o.t).trim())) && /^(yes|no)$/.test(match.polarity(text) || '');
+    if (!exactOpt && nrm(text) && !plainYN){ const f1 = core.opts(S).filter(o => !o.raw && nrm(String(label(S, o)).split(/[.!?](?:\s|$)/)[0]) === nrm(text)); const aliased = core.opts(S).some(o => o !== f1[0] && [o.also, o.only].some(L => L && String(L).split(',').some(x => nrm(x) === nrm(text)))); if (f1.length === 1 && !aliased && nrm(label(S, f1[0])) !== nrm(text)) exactOpt = f1[0]; }
     if (exactOpt && !n.input && !n.chips && !S.clar) return take(S, exactOpt, text);
     if (HELP.test(ct)) return 'help';
     if (RESTART.test(ct)) return 'restart';
@@ -222,6 +243,12 @@ function makeChat(core, match, HIDECAT){
     if (n.chips) return inChips(S, n, text);
     if (n.pick) return inPick(S, n, text);
     const opts = core.opts(S).filter(o => !o.raw);
+    const lead = ct.match(/^(yes|yeah|yep|yup|ya|yea|of course|absolutely|definitely|no|nope|nah)\b[,.!]*\s+(.+)$/i);
+    const IDENTL = new RegExp(IDENT.source.replace('[.!]?$', '\\b'), 'i');
+    if (lead && (IDENTL.test(lead[2]) || /^(alhamdulillah|amen|praise (god|the lord|jesus|allah|be)|hallelujah|thank god|thank the lord|god is good|inshallah|insha allah|mashallah|subhanallah|god bless|bless(ed)? be)\b/i.test(lead[2]))){
+      const want = /^(no|nope|nah)$/i.test(lead[1]) ? /^no\.?$/i : /^yes\.?$/i, plain = core.opts(S).find(o => !o.raw && want.test(String(label(S, o)).trim()));
+      if (plain && !(/^(no|nope|nah)$/i.test(lead[1]) && !/atheist|agnostic|none|nothing|no religion|not religious/i.test(lead[2]) && IDENTL.test(lead[2]))) return take(S, plain, text);
+    }
     const ident = IDENT.test(ct) && !/^T_(REL|XN|OTH)$|^TX_REL$/.test(S.cur);
     const gib = !match.known(ct) || !/[a-z0-9]/i.test(ct);
     /* "I'm an atheist" is an identity, and still a plain answer when an answer's own words say it */
@@ -230,18 +257,24 @@ function makeChat(core, match, HIDECAT){
       if (r0.exact) return take(S, r0.exact, text);
       if (a0 && a0.al && a0.s >= 2.5 && a0.s - b0.s >= 1.5) return take(S, a0.o, text);
     }
-    if (HUH.test(ct) || FILLER.test(ct) || ident || gib) return clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)})));
+    if (HUH.test(ct) || FILLER.test(ct) || ident || gib){
+      const rr = clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)})));
+      /* nothing in "lol", "huh?" or "..." for a reader to read: ask, without the model */
+      if (S.clar && (HUH.test(ct) || FILLER.test(ct) || !/[a-z0-9]/i.test(ct))) S.clar.noread = true;
+      return rr;
+    }
     if (PASS.test(ct) && n.sec !== 'start') return skip(S, text, 'I won’t answer this one', 'Asked "{leftq}", I passed.');
     const r = match.rank(text, opts, o => label(S, o), hideObj(S));
     if (r.exact) return take(S, r.exact, text);
     if (r.twins) return clarify(S, text, r.twins.map(o => ({i: n.opts.indexOf(o), t: label(S, o)})));
     const num = byNumber(S, text, opts); if (num) return take(S, num, text);
-    const a = r.local[0], b = r.local[1] || {s: 0}, g = r.global[0];
+    /* an objection already being answered here is not raised again over its own question */
+    const a = r.local[0], b = r.local[1] || {s: 0}, g = r.global.filter(x => x.o.to !== S.cur)[0];
     /* Long or hedged answers that the matcher only half covers are left to the model (or a question back). */
     const nw = ct.trim().split(/\s+/).length;
     const shaky = !!a && !a.exact && !(r.pure && a.pol) && (
       (a.al && nw >= 5 && (a.alCov || 0) < 0.3 && !(a.jac >= 0.5 || a.pre)) ||
-      (!a.al && !a.pol && a.s < 1.6 && nw >= 4 && !(a.jac >= 0.5 || a.pre)) ||
+      (!a.al && !(a.pol && r.pol) && a.s < 1.6 && nw >= 4 && !(a.jac >= 0.5 || a.pre)) ||
       (nw >= 4 && (() => { const m = ct.match(/\b(but|though|although|except|anymore|used to|no longer)\b/i); return !!m && label(S, a.o).toLowerCase().indexOf(m[1].toLowerCase()) < 0; })()));
     const sure = a && a.s >= SURE && a.s - b.s >= GAP && !shaky;
     /* At the reasons question, a reason already talked through gets asked about again, not filed as something new. */

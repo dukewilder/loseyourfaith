@@ -59,7 +59,7 @@ function boot(){
     const n = core.N[S.cur], a = [...T.log].reverse().find(e => e.k === 'a');
     return !!(a && (a.read === 'Something else' || n.opts.some(o => o.e && core.fill(S, o.t).replace(/[.!?]+$/, '') === a.read)));
   }
-  function named(T, r){ return r === 'clarify' && !!T.clar && T.clar.named; }
+  function named(T, r){ return r === 'clarify' && !!T.clar && (T.clar.named || T.clar.noread); }
   /* while the model reads: the reply shows at once, with the typing dots under it */
   function thinking(text){
     const old = $('log').querySelectorAll('.m.pend'); old.forEach(x => x.remove());

@@ -1,5 +1,5 @@
 ++ A0
-> I was healed, or saw someone healed. => EH1 ;; also=healed, healing, cured, cancer, recovered
+> I was healed, or saw someone healed. => EH1 ;; also=healed, healing, cured, cancer, recovered, my cancer went away, i was healed, a healing
 > I felt one with everything. => AO1 ;; also=one with everything, oneness, one with the universe, nondual, unity, connected to everything, ego death, at one with everything
 > Nothing special. I just sense that something is there. => AS8 ;; also=sense something, something there, just sense, something out there, just a sense
 
@@ -17,8 +17,8 @@ When people in every religion say a prayer over and over and feel peace, does th
 >? It proves nothing. It just makes me believe. => AEND ;; say=Wonder makes me believe, and I say it proves nothing.
 
 ++ AM1
-> Partly. He feels God, but he understands Him wrongly. => AS7
-> Deep down he knows the true God and runs from Him. => AS11 ;; show=xn
+> Partly. He feels God, but he understands Him wrongly. => AS7 ;; also=sincere but misguided, he's sincere but misguided, reaching for god, wrong picture of god
+> Deep down he knows the true God and runs from Him. => AS11 ;; show=xn ;; also=suppressing the truth, romans 1, he knows deep down
 
 == AS7 | felt | Who understands
 How do you know you are the one who understands Him rightly?

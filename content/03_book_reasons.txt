@@ -239,7 +239,7 @@ Are all the other holy books that say the same about themselves true?
 > No. => BG3 ;; say=Other holy books say they are the truth too, and I say they are not all true.
 > Yes. => XB1 ;; say=I say all the other holy books that say they are the truth are true.
 > Other paths reach God. They do not all say theirs is the only one. => XB1 ;; say=My holy book says it is the truth, and I say other paths reach the same God.
-> He sent the first one. People changed it. => Q6A74
+> He sent the first one. People changed it. => Q6A74 ;; also=corrupted, the torah and gospel were corrupted, tahrif, they were changed, people changed them, altered
 > Their books say mine is His words. Mine says nothing of theirs. => Q8A3 ;; show=jew ;; say=I say the other books vouch for mine, and mine says nothing of theirs.
 # closed
 
@@ -321,8 +321,8 @@ Whatever your reason is, could a believer in {rfaith} give it for {rbook}?
 Is your holy book still a good reason to believe?
 @seen HUB
 > No. => HUB ;; say=My holy book is not a good reason to believe.
-> Yes. => BE9
-> I'm not sure. => HUB ;; say=I'm not sure my holy book is a good reason to believe.
+> Yes. => BE9 ;; also=it's god's word, god's word, it's the word of god
+> I'm not sure. => HUB ;; say=I'm not sure my holy book is a good reason to believe. ;; also=less sure now, i need to think about it, need to think, i'm less sure, not as sure
 # closed
 
 == BE9 | book | What makes it good
@@ -354,7 +354,7 @@ When you have weighed them and they still disagree, who has the last word?
 If you had been born {rplace}, what would you most likely believe today?
 > Their religion. => C1 ;; also=islam, muslim, christian, christianity, hindu, hinduism, judaism, jewish, buddhism, buddhist, theirs, their faith, whatever they believe, my parents religion, the local religion
 > I would still have found mine. => C2 ;; also=still find, still have found, found the truth, find the truth, find my way, god would find me, the truth would find me, god would reveal himself, he would find me, i would still find, i'd still find, jesus would find me, i would find the truth
-> Their religion. My prophet said parents turn a child from the true way. => P6FT1 ;; show=isl ;; also=islam, muslim, christian, christianity, hindu, hinduism, judaism, jewish, buddhism, buddhist, theirs, their faith, whatever they believe, my parents religion, the local religion
+> Their religion. My prophet said parents turn a child from the true way. => P6FT1 ;; show=isl
 > My religion would call me a righteous gentile, and that is fine. => P8RG1 ;; show=jew
 > I was raised in another faith and left it. => V0 ;; show=pag
 > My deeds in earlier lives put me here, and theirs put them there. => Q9A10 ;; show=hin ;; say=I say my deeds in earlier lives put me in my family, and theirs put them in theirs.
@@ -363,7 +363,7 @@ $ Sahih Muslim 2658 | verse
 
 == C1 | raised | Just as sure
 If you held their religion, would you be as sure of it as you are of yours now?
-> Yes. => C3 ;; say=Born somewhere else, I would be just as sure of a different religion.
+> Yes. => C3 ;; say=Born somewhere else, I would be just as sure of a different religion. ;; also=if i was raised in it, probably, i think so, likely
 > No. => C1B
 >? I'm not that sure of mine. => C3 ;; say=I am not that sure of my own religion.
 
@@ -405,15 +405,15 @@ Are most people in that country less honest than you?
 == C3 | raised | What birth tells you
 Does the place you were born tell you which religion is true?
 ~ Does the place you were born tell you which religion is true?
-> No. => C5
+> No. => C5 ;; also=truth doesn't depend on geography, it influences what you believe but not what's true, influences but doesn't decide, it's why most people believe what they do
 > Yes. => C4
-> Each land meets the gods of its own land. => P8PG2 ;; show=pag
+> Each land meets the gods of its own land. => P8PG2 ;; show=pag ;; also=every culture has its own gods, each culture has its own gods, every nation has its own gods, each people has its own gods, every land has its gods, different gods for different places, god reveals himself differently to each people
 # closed
 
 == C5 | raised | Besides birth
 Then besides where you were born, what tells you yours is the true one?
-> Nothing yet. => HUB ;; say=Apart from where I was born, I have nothing yet that tells me my religion is the true one.
-> Other reasons. => S0 ;; say=I gave how I was raised as a reason to believe, and I say something other than how I was raised tells me my religion is true.
+> Nothing yet. => HUB ;; say=Apart from where I was born, I have nothing yet that tells me my religion is the true one. ;; also=nothing honestly, nothing really
+> Other reasons. => S0 ;; say=I gave how I was raised as a reason to believe, and I say something other than how I was raised tells me my religion is true. ;; also=the evidence, evidence, the resurrection, lots of things, many things, my experience, history, the bible
 
 == C4 | raised | True for them
 Then is {rfaith} true for the people born there?
@@ -577,11 +577,11 @@ Do the miracles people say they saw in {rfaith} make {rfaith} true?
 
 == F0 | rose | How you know
 How do you know Jesus rose from the dead?
-> The Bible says so. => F1
-> People saw him. => F1B
-> I feel that he lives. => AM1 ;; wall=felt
-> He rose as a spirit. God took his body away. => P9JW1 ;; show=jw
-> The Shroud of Turin shows it. => SHR1 ;; show=cath ;; set shr=1 ;; hide=shr
+> The Bible says so. => F1 ;; also=the gospels, gospels, scripture, the scriptures, the new testament, the word says so, god's word
+> People saw him. => F1B ;; also=eyewitnesses, eye witnesses, witnesses, 500 witnesses, over 500, five hundred, the apostles saw him, the disciples saw him, he appeared to them, appeared to many
+> I feel that he lives. => AM1 ;; wall=felt ;; also=he lives in my heart, i know he lives, he walks with me, i know he is alive, he is alive in me, i feel him
+> He rose as a spirit. God took his body away. => P9JW1 ;; show=jw ;; also=rose spiritually, he rose spiritually, spiritual resurrection, as a spirit, in spirit, his spirit rose, spiritually raised
+> The Shroud of Turin shows it. => SHR1 ;; show=cath ;; set shr=1 ;; hide=shr ;; also=shroud, the shroud
 # closed
 $ Wikipedia, Empty tomb | checked
 

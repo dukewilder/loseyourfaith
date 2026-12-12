@@ -308,29 +308,32 @@ Who else could repeat your check and get the same answer?
 [[said]]
 
 Is that still a good reason to hold what you hold?
-> No. => KW00 ;; say=My reason for what I hold is not a good one.
+> No. => KW00 ;; hide=hubk ;; say=My reason for what I hold is not a good one.
+> No. => HUB ;; show=hubk ;; say=My reason for what I hold is not a good one.
 > Yes. => KE2
-> I'm not sure. => KW00 ;; say=I'm not sure my reason for what I hold is a good one.
+> I'm not sure. => KW00 ;; hide=hubk ;; say=I'm not sure my reason for what I hold is a good one.
+> I'm not sure. => HUB ;; show=hubk ;; say=I'm not sure my reason for what I hold is a good one.
 # closed
 
 == KE2 | other | What makes it good
 After those answers, what makes it a good reason to hold what you hold?
-> I can't say. I still hold to it. => KW00 ;; say=I can't say why my reason is good, and I still count it.
-> Let me answer again. => K00
-> It works in my life. => Q4D10 ;; say=I say it is a good reason because it works in my life.
+> I can't say. I still hold to it. => KW00 ;; hide=hubk ;; say=I can't say why my reason is good, and I still count it. ;; also=i don't know but i still believe, i still believe, i still hold to it, i just believe, still believe
+> I can't say. I still hold to it. => HUB ;; show=hubk ;; say=I can't say why my reason is good, and I still count it. ;; also=i don't know but i still believe, i still believe, i still hold to it, i just believe, still believe
+> Let me answer again. => K00 ;; also=let me try again, can i redo that, let me redo, try again
+> It works in my life. => Q4D10 ;; say=I say it is a good reason because it works in my life. ;; also=it works for me, it works, it makes me a better person, it helps me, it changed my life, it gives me peace
 # closed
 
 == KW00 | word | After death
 Does what you hold say that something of you lives on after death?
-> Yes. => KW0
-> No. => KT1
+> Yes. => KW0 ;; also=heaven, eternal life, reincarnation, we're reborn, rebirth, the afterlife
+> No. => KT1 ;; also=only in memory, in memory only, only in people's memories
 
 == KW0 | word | What lives on
 What is it that lives on?
-> The soul. => KW1
-> Nothing. There is no self. => KW2
-> A stream of awareness. => KW3
-> My body, raised again. => KT1 ;; say=I hold that my body will be raised again after I die.
+> The soul. => KW1 ;; only=spirit, my spirit, the spirit, my soul, soul, the real me, atman ;; also=my soul goes to heaven, the soul goes to heaven, my spirit goes
+> Nothing. There is no self. => KW2 ;; also=anatta, no self, anatman
+> A stream of awareness. => KW3 ;; also=consciousness, my consciousness, awareness, the mind, my mind, energy, my energy
+> My body, raised again. => KT1 ;; say=I hold that my body will be raised again after I die. ;; also=the resurrected body, resurrected body, we get new bodies, new bodies, glorified body, the resurrection of the body, bodily resurrection
 >? I don't know. => KT1 ;; say=I hold that something lives on, and I don't know what.
 
 == KW1 | word | A soul
@@ -380,7 +383,7 @@ Has anyone ever seen awareness with no brain under it?
 == KT1 | word | If it were false
 If what you hold were false, what would be missing that you can see now?
 > Nothing. => WR ;; say=Nothing I can see would be missing if what I hold were false.
-> I can name something. => KT2 ;; also=the peace, peace i feel, my peace, joy, hope, my family, my community, meaning
+> I can name something. => KT2 ;; also=the peace, peace i feel, my peace, joy, hope, my family, my community, meaning, the miracles in my life, the church, my family's faith, my faith
 
 == KT2 | word | Name it
 What is it?

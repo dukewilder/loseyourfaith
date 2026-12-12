@@ -58,13 +58,13 @@ Could a person say every line you saved while knowing their god was only made up
 == M5ZH2 | after | What yours have
 Then what do your lines have that theirs would not?
 > Nothing. => END ;; say=My lines have nothing that the same lines about a made up god would not have.
-> They are about the real God. => END ;; say=My lines and the lines of someone with a made up god are the same, and I say mine are about the real God.
+> They are about the real God. => END ;; say=My lines and the lines of someone with a made up god are the same, and I say mine are about the real God. ;; also=mine are true, they're true, the real god, mine is true
 > I can't say. => END ;; say=I can't say what my lines have that the same lines about a made up god would lack.
 # closed
 
 == M5ZH3 | after | Which line
 Which of your lines could they not say?
-> I can't point to one. => END ;; say=I say someone with a made up god could not say my lines, and I can't point to one.
+> I can't point to one. => END ;; say=I say someone with a made up god could not say my lines, and I can't point to one. ;; also=none really, can't point to one
 > The ones about God answering me. => M5ZH4
 > The ones about things anyone can check in history. => Q9C33
 # closed

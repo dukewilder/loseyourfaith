@@ -65,7 +65,7 @@ Then why do people who think hard about it all their lives come out on both side
 
 == P6PC1 | word | Two and two
 Can anyone check that two and two make four by counting stones, and get the same answer you get?
-> Yes. => P6PC2
+> Yes. => P6PC2 ;; also=anyone can, everyone can, obviously
 > No. => WR ;; say=Nobody can check that two and two make four by counting stones.
 
 == P6PC2 | word | The same way

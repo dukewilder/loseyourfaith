@@ -1,13 +1,13 @@
 == T0 | start | Start
 Do you believe in God?
-> Yes. => T_REL ;; also=jesus, lord, savior, saviour, christ, allah, christian, muslim, jewish, catholic, believer, i believe, of course, with all my heart, with all my soul, wholeheartedly, more than anything, he is real, god is real, he exists, god exists, i believe in god, i believe in him, i am a believer, i know god is real, i know he is real, i know god exists, praise god, praise the lord, hallelujah, jesus is lord, i love god, i love jesus, of course i do, i sure do, yes i do, i really do, i definitely do, there is no god but allah, no god but allah, no god but god, la ilaha illallah, la ilaha illa allah, shahada, the shahada, i bear witness that there is no god ;; only=i believe, amen, 100, 100 percent, believer, i do, always, always have, totally, completely, wholeheartedly
-> I believe in something. I can't say what. => T_CERT ;; set certq=there is something ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong ;; set taughtby=the people closest to you ;; also=higher power, something greater, spiritual, spirituality, something out there, not religious, spiritual but not religious
-> I keep my religion's ways. I don't know if it's true. => T_REL ;; set whyq=What is your biggest reason for keeping it ;; also=practice, observe, cultural, culturally, traditions, for my family
+> Yes. => T_REL ;; also=jesus, lord, savior, saviour, christ, allah, christian, muslim, jewish, catholic, believer, i believe, of course, with all my heart, with all my soul, wholeheartedly, more than anything, he is real, god is real, he exists, god exists, i believe in god, i believe in him, i am a believer, i know god is real, i know he is real, i know god exists, praise god, praise the lord, hallelujah, jesus is lord, i love god, i love jesus, of course i do, i sure do, yes i do, i really do, i definitely do, there is no god but allah, no god but allah, no god but god, la ilaha illallah, la ilaha illa allah, shahada, the shahada, i bear witness that there is no god, god the father almighty, father almighty, maker of heaven and earth, creator of heaven and earth, i believe in one god, we believe in one god, i believe in god but not religion, god but not religion, i believe in god but not organized religion, does a bear shit in the woods, is the pope catholic, hare krishna, jai shri krishna, jai shri ram, om namah shivaya, waheguru, satnam waheguru, waheguru ji, creo que si, creo que sí, claro que si, claro que sí, por supuesto, com certeza, bien sur, bien sûr, natürlich, inshallah, mashallah, subhanallah, bismillah, baruch hashem, praise be, glory to god, glory be to god, god is great, allah is great, jesus saves, he is risen ;; only=i believe, amen, 100, 100 percent, believer, i do, always, always have, totally, completely, wholeheartedly, ofc, ofcourse, obv, obvi
+> I believe in something. I can't say what. => T_CERT ;; set certq=there is something ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong ;; set taughtby=the people closest to you ;; also=higher power, something greater, spiritual, spirituality, something out there, not religious, spiritual but not religious, spiritual not religious, sbnr, i'm spiritual
+> I keep my religion's ways. I don't know if it's true. => T_REL ;; set whyq=What is your biggest reason for keeping it ;; also=practice, observe, cultural, culturally, traditions, for my family, jewish but don't really believe, culturally jewish, cultural jew, culturally catholic, cultural catholic, cultural christian, culturally muslim, i go through the motions, i practice but don't believe, i go to church but don't believe
 > No God. I hold to karma, rebirth, fate, or the stars. => K00 ;; set certline=after starting out with no God and holding to something else ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong ;; set taughtby=the people closest to you ;; also=karma, rebirth, reincarnation, fate, astrology, stars, buddhist, buddhism, the stars, destiny, horoscope, horoscopes, past lives
 > I used to. I stopped, and the fear stayed. => TX_REL ;; set certline=after starting out not believing and still afraid ;; set whyq=What was your biggest reason for believing ;; also=used to, deconverted, left the church, lost my faith, still afraid, still scared, the fear, not anymore, no longer, i stopped, i left, i quit, i walked away, ex christian, ex muslim, ex mormon, former christian, former muslim, recovering, i did once, once did, i did before, i did as a kid, as a kid, as a child, growing up i did, i once did, not since, back then, i was raised to but stopped, i left the faith
-> I don't know. => T_NON ;; set certline=after starting out not knowing ;; set whyq=What reason for believing do you hear most ;; also=agnostic, unsure, not sure, no idea, undecided, questioning
+> I don't know. => T_NON ;; set certline=after starting out not knowing ;; set whyq=What reason for believing do you hear most ;; also=agnostic, unsure, not sure, no idea, undecided, questioning, depends on the day, some days yes some days no, it changes day to day, on and off, it comes and goes, back and forth, i go back and forth, some days, on good days
 > No. => T_NON ;; set certline=after starting out not believing ;; set whyq=What reason for believing do you hear most ;; also=atheist, don't believe, do not believe, i am an atheist, there is no god, there is not a god, god is not real, god does not exist, god does not exist, i do not believe in god, i do not believe in any god, i do not believe in gods, no god exists, god is fake, god is made up, god is a myth, god is a fairy tale, not a believer, non believer, nonbeliever, unbeliever, i do not believe, i do not, nope i do not
-> Yes. A maker who started it all and does not act. => H0 ;; set certline=after starting out believing in a maker who does not act ;; set whyq=What is your biggest reason for believing ;; say=I believe in a maker who started the world and does not act. ;; also=deist, deism, watchmaker, clockmaker, doesn't intervene, does not intervene, started it, i believe in god, i believe in him, believer, i am a believer, god is real, he is real, i know god is real, i know he is real, i know god exists, god exists, praise god, praise the lord, hallelujah, jesus is lord, i love god, i love jesus, with all my heart, of course i do, i sure do, yes i do, i really do, i definitely do, i am a deist, creator who does not intervene, made the world and left, made it and left, started it all and left, hands off, watchmaker god, absentee god, god made the world and left it alone, set it in motion, there is no god but allah, no god but allah, no god but god, la ilaha illallah, la ilaha illa allah, shahada, the shahada, i bear witness that there is no god ;; only=i believe, amen, 100, 100 percent, believer, i do, always, always have, totally, completely, wholeheartedly
+> Yes. A maker who started it all and does not act. => H0 ;; set certline=after starting out believing in a maker who does not act ;; set whyq=What is your biggest reason for believing ;; say=I believe in a maker who started the world and does not act. ;; also=deist, deism, watchmaker, clockmaker, doesn't intervene, does not intervene, started it, i am a deist, creator who does not intervene, made the world and left, made it and left, started it all and left, hands off, watchmaker god, absentee god, god made the world and left it alone, set it in motion, a creator but not a personal god, not a personal god, impersonal god, a god who doesn't intervene, a watchmaker, the watchmaker, a clockmaker
 > No God. A source or energy runs everything. => K00 ;; set certline=after starting out with no God and holding to a source of energy ;; say=I say there is no God, and I say a source runs everything. ;; set nr=1 ;; set rbel=someone with a different belief ;; set feeldet=what happens when you die, or what is right and wrong ;; set feeldet2=what happens when I die, or what is right and wrong ;; set taughtby=the people closest to you ;; also=source, pantheist, pantheism, everything is god, the universe is god, consciousness, the source, universal energy, a universal energy, life force, energy runs everything
 > I keep the commandments and believe, whatever my doubts. => T_REL ;; say=I keep the commandments and believe, whatever my doubts. ;; also=commandments, observant, orthodox, mitzvot, halakha
 > It depends what you mean by God. => TDEF ;; also=depends, define god, what do you mean, which god, what is god
@@ -52,11 +52,11 @@ Which religion did you leave?
 
 == T_CERT | start | How sure
 How sure are you that {certq}?
-> 100 out of 100. => TW1 ;; set certline=after starting at 100 out of 100 ;; also=completely sure, totally sure, absolutely sure, 100 percent, no doubt at all, i am sure, as sure as, sure as, it is a fact, a fact, god is real, he is real, god exists, he exists, it is true, fully sure, completely certain, absolutely certain, totally certain, 100 out of 100, a hundred percent, one hundred percent, 110 percent, 1000 percent, a thousand percent, a million percent, fully convinced, totally convinced, completely convinced, without a doubt, without any doubt, beyond a shadow of a doubt, bet my life, stake my life, i know he is real, i know god is real, i know it is true, i know for a fact, know for certain, 10 out of 10, ten out of ten, 100 100, 10 10, as sure as i am of anything, more sure than anything, sure as i can be, sure as can be ;; only=certain, i am certain, fact, never been more sure, never been surer, never more sure, more sure than ever, surer than ever, positive, i am positive, totally positive, absolutely positive, completely positive, very positive, sure, i am sure, so sure, super sure, dead sure, very very sure, extremely sure, extremely, absolutely, definitely, certainly, totally, completely, fully, entirely, 100, 100 percent, all the way, all in, yes, yes i am, i am, i know, i know it, i know so, for sure, for certain, convinced, no doubt, no doubts, zero doubt, i have no doubt, with all my heart, with my whole heart, all my heart, my whole heart, 1000, max, maximum, the most, completely sure
+> 100 out of 100. => TW1 ;; set certline=after starting at 100 out of 100 ;; also=completely sure, totally sure, absolutely sure, 100 percent, no doubt at all, i am sure, as sure as, sure as, it is a fact, a fact, god is real, he is real, god exists, he exists, it is true, fully sure, completely certain, absolutely certain, totally certain, 100 out of 100, a hundred percent, one hundred percent, 110 percent, 1000 percent, a thousand percent, a million percent, fully convinced, totally convinced, completely convinced, without a doubt, without any doubt, beyond a shadow of a doubt, bet my life, stake my life, i know he is real, i know god is real, i know it is true, i know for a fact, know for certain, 10 out of 10, ten out of ten, 100 100, 10 10, as sure as i am of anything, more sure than anything, sure as i can be, sure as can be ;; only=certain, i am certain, fact, never been more sure, never been surer, never more sure, more sure than ever, surer than ever, positive, i am positive, totally positive, absolutely positive, completely positive, very positive, sure, i am sure, so sure, super sure, dead sure, very very sure, extremely sure, extremely, absolutely, definitely, certainly, totally, completely, fully, entirely, 100, 100 percent, all the way, all in, yes, yes i am, i am, i know, i know it, i know so, for sure, for certain, convinced, no doubt, no doubts, zero doubt, i have no doubt, with all my heart, with my whole heart, all my heart, my whole heart, 1000, max, maximum, the most, completely sure, 10, ten, 10 10, 10 out of 10, ten out of ten, a 10, a ten, solid 10
 > About 90. => TW1 ;; set certline=after starting at about 90 out of 100 ;; also=very sure, really sure, almost certain, nearly certain, pretty much certain, almost positive, nearly positive, pretty much positive, very confident, highly confident, really confident, almost completely, almost totally, almost 100, nearly 100, 9 out of 10, nine out of ten, 9 10, mostly certain ;; only=very, really, highly, ninety, 90, 95, 99, almost, nearly, very much, high, quite high, very high, almost sure, nearly sure, confident
 > About 75. => TW1 ;; set certline=after starting at about 75 out of 100 ;; also=pretty sure, fairly sure, mostly sure, quite sure, reasonably sure, pretty confident, fairly confident, reasonably confident, somewhat confident, more sure than not, three quarters, 3 4, 7 out of 10, 8 out of 10, seven out of ten, eight out of ten, 7 10, 8 10 ;; only=pretty, fairly, mostly, quite, reasonably, decently, seventy, 70, 75, 80, eighty, likely, probably, i think so, i believe so, good, pretty good, fairly high, high ish
-> About 50. => TW1 ;; set certline=after starting at about 50 out of 100 ;; also=fifty fifty, 50 50, half sure, on the fence, either way, coin flip, half and half, toss up, could go either way, in the middle, somewhere in the middle, 5 out of 10, five out of ten, 5 10, torn ;; only=half, fifty, 50, 60, 40, sixty, middle, medium, moderate, moderately, so so, kind of, kinda, sort of, sorta, somewhat, maybe, eh, meh, average, okay
-> Less than 50. => TW1 ;; set certline=after starting at less than 50 out of 100 ;; also=not very sure, doubtful, not that sure, a little, slightly, barely, not very confident, not too sure, not so sure, not really sure, not much, very little, hardly at all, less than half, under half, under 50, below 50, not very, low ;; only=low, very low, not very, not really, not much, little, slightly, barely, hardly, doubtful, 10, 20, 25, 30, ten, twenty, thirty, a bit, a little bit, not that much, not a lot
+> About 50. => TW1 ;; set certline=after starting at about 50 out of 100 ;; also=fifty fifty, 50 50, half sure, on the fence, either way, coin flip, half and half, toss up, could go either way, in the middle, somewhere in the middle, 5 out of 10, five out of ten, 5 10, torn, struggling, i'm struggling, honestly i'm struggling, having doubts, i have doubts, doubting, i'm doubting, wavering ;; only=half, fifty, 50, 60, 40, sixty, middle, medium, moderate, moderately, so so, kind of, kinda, sort of, sorta, somewhat, maybe, eh, meh, average, okay
+> Less than 50. => TW1 ;; set certline=after starting at less than 50 out of 100 ;; also=not very sure, doubtful, not that sure, a little, slightly, barely, not very confident, not too sure, not so sure, not really sure, not much, very little, hardly at all, less than half, under half, under 50, below 50, not very, low, struggling, i'm struggling, honestly i'm struggling, having doubts, i have doubts, doubting, i'm doubting, wavering ;; only=low, very low, not very, not really, not much, little, slightly, barely, hardly, doubtful, 20, 25, 30, twenty, thirty, a bit, a little bit, not that much, not a lot
 > I can't doubt it. It isn't a number. => TW1 ;; set certline=after saying you could not doubt it ;; say=I say I can't doubt that God is real. ;; also=can't doubt, cannot doubt, beyond doubt, not a number, isn't a number, faith isn't a number
 >? I won't put a number on it. => TW1 ;; set certline=after starting out refusing to put a number on it ;; also=won't put a number, won't give a number, no number, refuse to say, rather not say
 % The number comes back at the end, next to the reader's own answers.
@@ -66,7 +66,7 @@ Were you ever taught that doubt is a fault, or that hard questions are a test of
 > Yes. => TW2 ;; also=all the time, many times, constantly, often, a lot, growing up, my whole life, my entire life, always, every sunday, they told me, they said that, it was preached, preached it, taught it, they taught that
 > Something like that. => TW2 ;; also=sort of, kind of, kinda, sorta, something like that, more or less, in a way, somewhat
 > No. => H0 ;; also=not that i remember, not that i recall, i do not think so, never was, never taught that, never heard that, i was not, they never said that, questions are fine, questions were fine, questions are ok, questions were ok, we could ask anything, they were open, open to questions, encouraged questions, questions were welcome
-> No. I teach that doubt is part of faith. => Q6C12 ;; also=not that i remember, not that i recall, i do not think so, never was, never taught that, never heard that, i was not, they never said that, questions are fine, questions were fine, questions are ok, questions were ok, we could ask anything, they were open, open to questions, encouraged questions, questions were welcome
+> No. I teach that doubt is part of faith. => Q6C12
 > Doubting on purpose is a sin. Hard questions are not. => Q8B38
 # closed
 
@@ -110,7 +110,7 @@ What are you still afraid of?
 > The law, or being hurt, where I live. => OS6 ;; set ox3=1 ;; hide=ox3
 > Small things. Coffee, swearing, skipping church. => FLN1
 > Being cut off from my family forever. => FAM1
->? Nothing else. I want to look at the reasons I had. => H0
+>? Nothing else. I want to look at the reasons I had. => H0 ;; only=no, nope, nah, nothing, that's it, that's all, thats it, none, no more, not really, nothing more
 
 == H0 | why | Why do you believe
 {whyq}?
@@ -124,16 +124,17 @@ What are you still afraid of?
 > Prayers get answered. Miracles happen. => E0 ;; wall=happened ;; also=prayer, prayed, answered, miracle, healed, healing, cancer, cured, recovered, a sign, fatima, lourdes, apparition, apparitions, sun danced, miracle of the sun, eucharistic miracle, eucharistic miracles, incorrupt, incorruptible, stigmata, healed my
 > Jesus rose from the dead. => F0 ;; wall=history ;; show=xn ;; also=resurrection, rose, risen, empty tomb, 500, appeared, apostles, disciples, died for, martyrs, tomb was empty, the tomb, tomb, he is risen, he rose
 > History proves it. => HS0 ;; wall=past ;; also=history, historical, historians, evidence, the jews survived
-> It is good for me. Comfort, meaning, right and wrong. => N0 ;; wall=need ;; also=meaning, purpose, comfort, hope, peace, happy, morality, moral, right and wrong, good and evil, values, without god, nihilism, makes me better, changed my life, it makes me a better person, makes me a better person, gives me meaning, moral law, it helps me, it works for me, peace of mind
+> It is good for me. Comfort, meaning, right and wrong. => N0 ;; wall=need ;; also=comfort, peace, happy, morality, moral, right and wrong, good and evil, values, without god, nihilism, makes me better, changed my life, it makes me a better person, makes me a better person, gives me meaning, moral law, it helps me, it works for me, peace of mind, it gives my life meaning, it gives me purpose, it gives me hope ;; only=meaning, purpose, hope
 > It is how I live. I don't claim to know. => L0 ;; wall=live ;; also=way of life, how i live, practice, tradition, culture, habit, just habit, out of habit, routine, it is my way of life, it is how i live
 > I just have faith. => X0 ;; wall=nothing ;; also=faith, just believe, i just do, no reason, don't need reasons, i just believe, just faith, i believe it, i have faith
-> All of my reasons together. => XC0 ;; show=walked
-> I have no reasons left. => W0 ;; show=walked ;; say=I have no reasons left.
+> I don't know why I believe. => X0 ;; hide=walked ;; say=I don't know why I believe. ;; only=i don't know, idk, i dunno, dunno, not sure, i'm not sure, no idea, i have no idea, good question, never thought about it, i never thought about it, i don't know why, i don't really know, honestly i don't know, i can't say, hard to say ;; also=i don't know why i believe, don't know why i believe, never really thought about why
+> All of my reasons together. => XC0 ;; show=walked ;; also=all of the above, too many to list, all of them, everything together ;; only=everything
+> I have no reasons left. => W0 ;; show=walked ;; say=I have no reasons left. ;; only=i don't know, idk, i dunno, dunno, not sure, i'm not sure, no idea, nothing else, nothing, none, no, nope, that's it, that's all, can't think of any, i can't think of any, no more, no other reason, no others
 > Those are all my reasons. I stand by them. => HR1 ;; show=walked
-> Signs, energy, the universe. => K00 ;; set sg=1 ;; hide=sg ;; also=energy, signs, vibes, manifest, manifestation, synchronicity
-> Karma and rebirth, under God. => K0 ;; show=hin ;; set kh=1 ;; hide=kh
-> I came to it as an adult. Looking into it convinced me. => VC1 ;; set cv=1 ;; hide=cv ;; also=convert, converted, as an adult, was an atheist, looked into it, studied, researched, investigated, the evidence convinced me, i studied it, i researched it, i looked into it, i investigated, i came to it as an adult, apologetics, i read the arguments, i examined the evidence, i converted
-> God is beyond words. No answer here can hold Him. => GBW1 ;; ret=HUB ;; set bw=1 ;; hide=bw ;; also=beyond words, ineffable, indescribable, can't describe, mystery, ground of being, being itself, the absolute, pure act, beyond being
+> Signs, energy, the universe. => K00 ;; set sg=1 ;; set hubk=1 ;; hide=sg ;; also=energy, signs, vibes, manifest, manifestation, synchronicity, synchronicities, the universe sends signs
+> Karma and rebirth, under God. => K0 ;; show=hin ;; set kh=1 ;; set hubk=1 ;; hide=kh ;; also=karma, rebirth, reincarnation
+> I came to it as an adult. Looking into it convinced me. => VC1 ;; set cv=1 ;; hide=cv ;; also=convert, converted, as an adult, was an atheist, looked into it, studied, researched, investigated, the evidence convinced me, i studied it, i researched it, i looked into it, i investigated, i came to it as an adult, apologetics, i read the arguments, i examined the evidence, i converted, i converted after reading the evidence, converted as an adult
+> God is beyond words. No answer here can hold Him. => GBW1 ;; ret=HUB ;; set bw=1 ;; hide=bw ;; also=beyond words, ineffable, indescribable, can't describe, mystery, ground of being, being itself, the absolute, pure act, beyond being, you can't put god in a box, can't put god in a box, god is beyond reason, beyond reason
 >? Something else. => S0 ;; set s0=1 ;; hide=s0
 # hub, hints
 % Eleven kinds of reason. Each one, once answered, drops off the list.
@@ -143,8 +144,8 @@ If every one of those reasons were taken away, would you still believe?
 @seen WG
 > Yes. => M5HR2 ;; say=I would still believe with every one of my reasons taken away.
 > No. => W0 ;; say=I would not still believe if every one of my reasons were taken away.
-> The covenant my fathers made binds me. => Q8B25 ;; show=jew
->? I don't claim to believe. I keep the ways. => W0 ;; say=I keep my religion's ways, and I do not claim to believe.
+> The covenant my fathers made binds me. => Q8B25 ;; show=jew ;; also=the covenant still binds me, the covenant, the covenant binds me, i'm still bound
+>? I don't claim to believe. I keep the ways. => W0 ;; say=I keep my religion's ways, and I do not claim to believe. ;; also=it's about practice not belief, practice not belief, i keep the ways
 % A reason that could be removed with no change is no reason. Asked only of a reader who stands by the whole list.
 
 == U00 | trust | Who told you
@@ -178,19 +179,19 @@ Would "{reason}" work just as well for a believer in {rfaith}, about {rfaith}?
 Does what you wrote show their religion is true?
 > No. => HUB ;; say=My reason works just as well for a religion I say isn't true.
 > Yes. => XB1
-> Partly. => XB1
+> Partly. => XB1 ;; also=in a way, some of it, kind of, sort of, a little, partially, somewhat
 # closed
 
 == S3 | why | What stops them
 What makes it work for you and not for him?
-> Something I felt. => A0 ;; wall=felt
-> Something in my holy book. => B0 ;; wall=read
-> How I was raised. => C0 ;; wall=taught
-> A prayer was answered, or a miracle. => E0 ;; wall=happened
-> Their God could not make reasoning work. Mine does. => Q4D11
+> Something I felt. => A0 ;; wall=felt ;; also=my experience with god, my experience, a feeling, i felt it
+> Something in my holy book. => B0 ;; wall=read ;; also=the bible, scripture, my holy book, the quran, the torah
+> How I was raised. => C0 ;; wall=taught ;; also=the way i grew up, how i grew up, my upbringing, upbringing, i was raised in it
+> A prayer was answered, or a miracle. => E0 ;; wall=happened ;; also=answered prayers, answered prayer, miracles, a miracle
+> Their God could not make reasoning work. Mine does. => Q4D11 ;; also=logic only makes sense with god, logic, laws of logic, presuppositions, the transcendental argument, presuppositionalism, reasoning
 > Jews, Christians, and Muslims all agree God spoke to Moses. => P8TW1 ;; show=jew
-> An event in my people's history. => HS0
-> In the Liturgy the bread and wine become Christ. => P9SC1 ;; show=apos ;; ret=HUB
+> An event in my people's history. => HS0 ;; also=the exodus, exodus, sinai, mount sinai, the red sea, passover, the revelation at sinai
+> In the Liturgy the bread and wine become Christ. => P9SC1 ;; show=apos ;; ret=HUB ;; also=the eucharist, eucharist, communion, the mass, holy communion, transubstantiation
 >? I can't say. => HUB ;; say=I can't say why my reason wouldn't work for another religion.
 
 == XB1 | why | Can both be right
@@ -295,14 +296,14 @@ How do you know God gave your people their rules, and gave no other people their
 
 == XC0 | why | All together
 When the {rpeople} add up their own best reasons, does that make {rfaith} true?
-> No. => XC1
+> No. => XC1 ;; also=not necessarily
 > Yes. => XB1
 
 == XC1 | why | Why yours
 Then why do yours add up?
 > Mine are better reasons. => XC2
 > I don't know. => HUB ;; say=I say my reasons add up and theirs do not, and I don't know why.
-> Each one adds a little. Together they make it likely. => XC3
+> Each one adds a little. Together they make it likely. => XC3 ;; also=cumulative case, it's a cumulative case, cumulative, together they point to god, together they add up
 # closed
 
 == XC2 | why | Which is better
@@ -374,8 +375,8 @@ If the people who taught you the prayers meant every word, were they right to?
 
 == L2 | live | With no God
 Would you live the same way if every sentence about God were taken out of your life?
-> Yes. => L6 ;; say=I would live the same way with every sentence about God taken out of my life.
-> No. => L2B
+> Yes. => L6 ;; say=I would live the same way with every sentence about God taken out of my life. ;; also=pretty much, i'd still be a good person, mostly, more or less, i'd live the same
+> No. => L2B ;; also=i'd be lost, i'd go wild, i'd be different
 > I can't say. => HUB ;; say=I can't say if I would live the same way without God in it.
 > That can't be. With no God there would be nothing at all. => Q6A81
 # closed

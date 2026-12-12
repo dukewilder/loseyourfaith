@@ -456,8 +456,8 @@ When someone does not accept the referee, how do you show him which referee is t
 
 == Q8B38 | start | Looking hard
 Can a person look hard at the case against his faith and still be free to end up doubting?
-> Yes. => Q8B39
-> No. => H0 ;; say=I say a person who looks hard at the case against his faith is not free to end up doubting.
+> Yes. => Q8B39 ;; also=god gave us free will, free will
+> No. => H0 ;; say=I say a person who looks hard at the case against his faith is not free to end up doubting. ;; also=not if he's truly saved, not if he's saved, a real christian wouldn't, true believers don't
 
 == Q8B39 | start | Doubt after looking
 Then if he ends up doubting after looking hard, has he sinned?
@@ -842,9 +842,12 @@ How do you know what he sees, when he says he sees his own God?
 
 == Q8C41 | other | Both at once
 If one belief says the dead hear us and the opposite belief says nobody hears us, can both be true at once?
-> Yes. => KW00 ;; say=I say the dead can hear us and not hear us at once.
-> No. => KW00 ;; say=I said two opposite beliefs are both true, and I say the dead either hear us or do not.
-> I don't know. => KW00 ;; say=I said two opposite beliefs are both true, and I don't know how.
+> Yes. => KW00 ;; hide=hubk ;; say=I say the dead can hear us and not hear us at once.
+> Yes. => HUB ;; show=hubk ;; say=I say the dead can hear us and not hear us at once.
+> No. => KW00 ;; hide=hubk ;; say=I said two opposite beliefs are both true, and I say the dead either hear us or do not.
+> No. => HUB ;; show=hubk ;; say=I said two opposite beliefs are both true, and I say the dead either hear us or do not.
+> I don't know. => KW00 ;; hide=hubk ;; say=I said two opposite beliefs are both true, and I don't know how.
+> I don't know. => HUB ;; show=hubk ;; say=I said two opposite beliefs are both true, and I don't know how.
 # closed
 
 == Q8C42 | after | Happened or wanted
