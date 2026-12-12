@@ -3,7 +3,10 @@ function makeChat(core, match, HIDECAT){
   const SURE = 1.0, GAP = 0.9;
   const label = (S, o) => core.fill(S, o.t);
   const bare = t => String(t).replace(/[.!?]+$/, '');
-  const hideObj = S => o => !!(HIDECAT[o.cat] && !S.vars[HIDECAT[o.cat]]);
+  /* objections that only make sense for some readers: "This is the devil talking" is not a Satanist's objection,
+     and nothing but who the reader is gets read at the which-religion questions */
+  const NAMING = new Set(['T_REL', 'T_OTH', 'T_XN', 'TX_REL']);
+  const hideObj = S => o => !!(HIDECAT[o.cat] && !S.vars[HIDECAT[o.cat]]) || (S.vars.sat && /devil|satan|demon/i.test(String(o.t))) || (NAMING.has(S.cur) && o.cat !== 'About these questions');
   function logQ(S){
     const n = core.N[S.cur];
     const e = {k: 'q', id: S.cur, b: core.expand(S, n)};

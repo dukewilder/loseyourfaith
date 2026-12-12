@@ -170,7 +170,7 @@ How do you know the first ones heard it, other than from the chain that came aft
 > The Guru Granth Sahib. => BG1 ;; set bk=the Guru Granth Sahib ;; also=guru granth sahib, granth sahib, the granth, adi granth, gurbani, the guru granth, sggs, guru granth
 
 ++ H0
-> The Church teaches it, as the apostles handed it down. => U0 ;; wall=trust ;; show=apos ;; say=I say the people who told me were the Church Christ founded. ;; also=the church, the church teaches, the church says, the church teaches it, holy tradition, sacred tradition, the tradition of the church, the church fathers, the fathers, the holy fathers, apostolic succession, the apostles handed it down, handed down from the apostles, the magisterium, the councils, the creed, the orthodox church, the catholic church, the one true church, the church christ founded, the holy church
+> The Church teaches it, as the apostles handed it down. => U00 ;; wall=trust ;; show=apos ;; set chr=1 ;; say=I say the people who told me were the Church Christ founded. ;; also=the church, the church teaches, the church says, the church teaches it, holy tradition, sacred tradition, the tradition of the church, the church fathers, the fathers, the holy fathers, apostolic succession, the apostles handed it down, handed down from the apostles, the magisterium, the councils, the creed, the orthodox church, the catholic church, the one true church, the church christ founded, the holy church
 
 == ANL1 | objection | An analogy
 In an analogy, both things compared are known. What do you know of God's side, apart from the word itself?
@@ -256,3 +256,6 @@ Do you want to keep going, or see what you have said so far?
 > Keep going. => W0 ;; also=keep going, go on, continue, yes, yeah, yep, next, more, sure, ok, okay, lets go, let's go, carry on, go ahead, keep asking, ask me more, more questions, i want to keep going, i'll keep going, sure why not, why not, go for it, let's do it, lets do it, keep it going, i'm good, im good, i'm fine, keep them coming, bring it
 > Show me what I have said. => WR ;; also=show me, show me what i said, see what i said, see what i have said, what i have said, what i said, my lines, see my lines, show my lines, my answers, see my answers, show me my answers, stop, stop here, end, end it, done, i'm done, finish, finished, enough, that's enough, i'm tired, tired, too long, this is long, wrap it up, no, nope, see, show
 # closed
+
+++ T_OTH
+> Satanism, Luciferianism, or the left-hand path. => T_CERT ;; set sat=1 ;; set house=a temple ;; set leaders=priests ;; set rfaith=Christianity ;; set rpeople=Christians ;; set rplace=in Texas, to Christian parents ;; set rbook=the Bible ;; set clash=theistic Satanists say Satan is the one to follow and Christians say he is the enemy of God ;; also=satanism, satanist, theistic satanism, theistic satanist, satan is real, i worship satan, i worship him, luciferian, luciferianism, lucifer, temple of satan, church of satan, left hand path, demonolatry, the devil, satan
