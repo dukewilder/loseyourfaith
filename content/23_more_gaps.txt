@@ -250,3 +250,9 @@ Has any question here said that God isn't real, or only asked how you know He is
 > They point that way. => OWM1 ;; also=they point that way, they lead there, they're leading, they imply it, implied, it's implied, that's the point of them
 > One said it. => BACK ;; say=I say a question here said God isn't real. ;; also=one said it, one did, a question said it, yes one said it
 # closed
+
+== ZC0 | word | So far
+Do you want to keep going, or see what you have said so far?
+> Keep going. => W0 ;; also=keep going, go on, continue, yes, yeah, yep, next, more, sure, ok, okay, lets go, let's go, carry on, go ahead, keep asking, ask me more, more questions, i want to keep going, i'll keep going, sure why not, why not, go for it, let's do it, lets do it, keep it going, i'm good, im good, i'm fine, keep them coming, bring it
+> Show me what I have said. => WR ;; also=show me, show me what i said, see what i said, see what i have said, what i have said, what i said, my lines, see my lines, show my lines, my answers, see my answers, show me my answers, stop, stop here, end, end it, done, i'm done, finish, finished, enough, that's enough, i'm tired, tired, too long, this is long, wrap it up, no, nope, see, show
+# closed

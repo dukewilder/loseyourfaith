@@ -241,7 +241,7 @@ def shortest(nodes, start, goal, extra=()):
 
 def validate(nodes, meta):
     ids = set(nodes)
-    roots = [START] + [o["to"] for o in meta["objections"]] + [x for x in ("LDONE",) if x in nodes]
+    roots = [START] + [o["to"] for o in meta["objections"]] + [x for x in ("LDONE", "ZC0") if x in nodes]
     seen_obj = set()
     for o in meta["objections"]:
         if o["to"] not in ids:
