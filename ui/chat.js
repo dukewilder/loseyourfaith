@@ -300,7 +300,10 @@ function makeChat(core, match, HIDECAT){
     }
     /* "not really, my church always said bring your questions" opens on its answer and explains it: read the opening */
     const opener = ct.split(/\s+/).length >= 4 && ct.match(/^(yes|yeah|yep|yup|ya|yea|sure|of course|absolutely|definitely|certainly|no|nope|nah|not really|not at all|never|absolutely not|of course not|definitely not)(?:[,.!:;-]+\s*|\s+(?=(?:i|it|they|we|he|she|my|our|you|that|this|there)\b))(.+)$/i);
-    if (opener && !/\b(but|though|although|except|used to|anymore|no longer|sometimes|kind of|sort of)\b/i.test(opener[2])){
+    const better = opener && (() => { const r1 = match.rank(text, core.opts(S).filter(o => !o.raw), o => label(S, o), hideObj(S)), x1 = r1.local.find(x => x.al && !/^(yes|no)\b/i.test(String(label(S, x.o)).trim()) && x.s >= 2.5); if (x1) S.better = x1.o; return !!x1; })();
+    if (better && S.better){ const o = S.better; delete S.better; return take(S, o, text); }
+    delete S.better;
+    if (opener && !better && !/\b(but|though|although|except|used to|anymore|no longer|sometimes|kind of|sort of)\b/i.test(opener[2])){
       const no = /^(no|nope|nah|not really|not at all|never|absolutely not|of course not|definitely not)$/i.test(opener[1]);
       const pol = no ? /^no\b/i : /^yes\b/i, firsts = core.opts(S).filter(o => !o.raw && pol.test(String(label(S, o)).trim()));
       const plain = firsts.find(o => /^(yes|no)\.?$/i.test(String(label(S, o)).trim()));
