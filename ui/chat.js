@@ -84,7 +84,8 @@ function makeChat(core, match, HIDECAT){
   }
   function skip(S, text, read, say){ take(S, {t: read, to: 'SKIP', say: say}, text, read); return 'skip'; }
   function clarify(S, text, cands){
-    if (cands.length > 6) cands = cands.slice(0, 6);
+    /* a long list keeps its last answer, which is usually the way out ("Another religion", "Something else") */
+    if (cands.length > 8) cands = cands.slice(0, 7).concat(cands.slice(-1));
     mark(S); core.push(S);
     S.log.push({k: 'a', t: text, read: null, how: 'clar'});
     S.clar = {text: text, c: cands};
@@ -137,7 +138,7 @@ function makeChat(core, match, HIDECAT){
     /* None of the offered readings fit: read the reply as a fresh answer to the question itself. */
     if (!cl.fresh && !NEITHER.test(text) && text.toLowerCase() !== String(orig).toLowerCase()){
       const keep = S.log.length;
-      const r = answer0(S, text);
+      S.fromClar = 1; const r = answer0(S, text); delete S.fromClar;
       for (let i = S.log.length - 1; i >= keep; i--) if (S.log[i].k === 'a'){ if (S.log[i].t === text) S.log[i].t = typed; break; }
       if (r !== 'clarify') return r;
       const same = S.clar && S.clar.c.length === cl.c.length && S.clar.c.every((x, j) => x.t === cl.c[j].t);
@@ -262,7 +263,8 @@ function makeChat(core, match, HIDECAT){
     /* a distinctive phrase from the reply (two words or more, or one long word like "synchronicities") names the follow-up answer */
     const said = ' ' + String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
     const named = o => [o.also, o.only].filter(Boolean).join(',').split(',').map(x => x.trim().toLowerCase()).some(x => (x.split(' ').length >= 2 || x.length >= 8) && said.indexOf(' ' + x + ' ') >= 0);
-    const pick = a && a.al && a.s - b.s >= 1 && ((a.alLen || 0) >= 2 && (a.alCov || 0) >= 0.3 || named(a.o)) ? a.o : null;
+    /* a named phrase needs less of a lead when no other answer has a phrase of its own in the reply */
+    const pick = a && a.al && (a.s - b.s >= 1 && ((a.alLen || 0) >= 2 && (a.alCov || 0) >= 0.3 || named(a.o)) || a.s - b.s >= 0.5 && !b.al && named(a.o)) ? a.o : null;
     if (!pick || pick.e) return;
     for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'q'){ S.log[i].hidden = true; break; }
     const was = S.cur, h0 = S.hist.length, ln = S.logn;
@@ -376,18 +378,21 @@ function makeChat(core, match, HIDECAT){
     const sure = a && a.s >= SURE && a.s - b.s >= GAP && !shaky;
     /* At the reasons question, a reason already talked through gets asked about again, not filed as something new. */
     if (S.cur === 'H0' && !sure && !r.exact){
-      const hidden = n.opts.filter(o => o.wall && S.walls[o.wall] && (!o.show || S.vars[o.show]));
+      /* once, not over and over: a reason already asked about again is not asked about a third time */
+      const hidden = n.opts.filter(o => o.wall && S.walls[o.wall] && !S.vars['held_' + o.wall] && (!o.show || S.vars[o.show]));
       const h = hidden.length ? match.rank(text, hidden, o => label(S, o)).local[0] : null;
       if (h && (h.exact || (h.al && h.s >= 2.5) || h.s >= 3) && (!a || h.s - a.s >= 1)){
         const what = label(S, h.o).split(/[.!?] /)[0].replace(/[.!?]+$/, '');
+        S.vars['held_' + h.o.wall] = '1';
         return take(S, {t: 'That reason still holds for me.', to: 'LHD1', set: {lanewhat: what}}, text, 'That reason still holds for me');
       }
     }
-    if (g && g.strong && g.s >= 0.8 && (!sure || (g.alias && a.s < 2.5 && !a.pol && !a.al) || (g.aliasLen >= 2 && g.aliasLen > ((a && a.alLen) || 0) && !(a && (a.jac >= 0.6 || a.pre || (a.pol && /^\s*(yes|yeah|yep|yup|no|nope|nah)\s*([,.!;:]|$)/i.test(ct) && (g.aliasCov || 0) < 0.6) || (a.al && (a.alCov >= (g.aliasCov || 0) || (a.s >= 3.2 && a.s - b.s >= 2 && (g.aliasCov || 0) < 0.8)))))))) { S.objSure = !!(g.alias && (g.aliasLen || 0) >= 2 && (g.aliasCov || 0) >= 0.4); return object(S, g.o.to, text, bare(g.o.t)); }
+    if (g && g.strong && g.s >= 0.8 && (!sure || (g.alias && a.s < 2.5 && !a.pol && !a.al) || (g.aliasLen >= 2 && g.aliasLen > ((a && a.alLen) || 0) && !(a && (a.jac >= 0.6 || a.pre || (a.pol && /^\s*(yes|yeah|yep|yup|no|nope|nah)\s*([,.!;:]|$)/i.test(ct) && (g.aliasCov || 0) < 0.6) || (a.al && (a.alCov >= (g.aliasCov || 0) || (a.s >= 3.2 && a.s - b.s >= 2 && (g.aliasCov || 0) < 0.8)))))))) { S.objSure = !!(g.alias && (g.aliasLen || 0) >= 2 && ((g.aliasCov || 0) >= 0.4 || (g.aliasSum || 0) >= 0.45 || S.fromClar)); delete S.fromClar; return object(S, g.o.to, text, bare(g.o.t)); }
     if (r.mix && !opts.some(o => /^(yes|no)\b/i.test(label(S, o)))) return clarify(S, text, r.local.slice(0, 4).map(x => ({i: n.opts.indexOf(x.o), t: label(S, x.o)})));
     if (sure) return take(S, a.o, text);
     if (r.unk && r.pure && n.sec !== 'start') return skip(S, text, 'I don’t know enough to answer it', 'Asked "{leftq}", I didn’t know enough to answer.');
-    if (r.pure && (r.pol === 'yes' || r.pol === 'no') && !g && whQ(asked(S))) return clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)})));
+    /* a bare yes or no to a question that isn't yes-or-no says nothing to read: show the answers, without asking the model to guess */
+    if (r.pure && (r.pol === 'yes' || r.pol === 'no') && !g && whQ(asked(S))){ const rr = clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)}))); S.clar.noread = true; return rr; }
     const other = opts.find(o => o.e && /^(another|something else|some other|somewhere else)/i.test(o.t));
     if (other && (!a || a.s < 0.6) && !g) return take(S, other, text, 'Something else');
     /* A bare yes or no never gets the opposite answer offered back as a reading of it. */
@@ -447,7 +452,9 @@ function makeChat(core, match, HIDECAT){
   function asking(S, text){
     const n = core.N[S.cur], opts = core.opts(S).filter(o => !o.raw);
     const r = match.rank(text, opts, o => label(S, o), hideObj(S));
-    const c = r.local.slice(0, 3).filter((x, j) => j < 2 || x.s > 0.3).map(x => ({i: n.opts.indexOf(x.o), t: label(S, x.o)}));
+    /* with nothing in the reply to go on, every answer is offered, not the first two */
+    const weak = !r.local[0] || r.local[0].s < 0.5;
+    const c = (weak ? r.local.slice().sort((x, y) => x.i - y.i) : r.local.slice(0, 3).filter((x, j) => j < 2 || x.s > 0.3)).map(x => ({i: n.opts.indexOf(x.o), t: label(S, x.o)}));
     const here = new Set(core.opts(S).map(o => o.to)), g = r.global.filter(x => x.o.to !== S.cur && !here.has(x.o.to))[0]; if (g && g.s >= 0.8) c.push({obj: g.o.to, t: g.o.t, cat: g.o.cat});
     const rr = clarify(S, text, c.length ? c : opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)}))); S.clar.noread = true; return rr;
   }
@@ -456,6 +463,11 @@ function makeChat(core, match, HIDECAT){
     const n = core.N[S.cur], all = ctx.answers.concat(ctx.objs), pick = res.pick ? all[res.pick - 1] : null;
     const relabel = r => { for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ S.log[i].t = text; break; } return r; };
     if (S.clar){
+      /* a new reply that shares nothing with the reading the model chose from the list, and would be saved as the reader's line, is not that reading */
+      if (pick && pick.c && !pick.c.obj && match.bag(text).size >= 4){
+        const o = n.opts[pick.c.i], lb = match.bag(String(pick.c.t)); let hit = 0; match.bag(text).forEach(w => { if (lb.has(w)) hit++; });
+        if (o && o.say && !hit) return null;
+      }
       if (pick && pick.c) return relabel(inClar(S, pick.c.t));
       return null;
     }

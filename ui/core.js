@@ -25,7 +25,8 @@ function makeCore(tree, meta){
     for (let k = 0; k < 4 && N[id] && N[id].seen && S.seen[id]; k++) id = N[id].seen === 'HUB' ? 'H0' : N[id].seen;
     if (id === 'H0' && S.cur !== 'H0' && S.lane && S.said.length > S.lane.start) S.vars.laneback = '1';
     /* once the reader has said those are all their reasons, the reasons question doesn't come back */
-    if (id === 'H0' && S.vars.rdone && N.W0) id = S.seen.W0 ? (N.WR ? 'WR' : id) : 'W0';
+    /* and a question set aside near the end moves on to the next part of the end, never back to a part already passed */
+    if (id === 'H0' && S.vars.rdone && N.W0) id = ['W0', 'WR', 'Z0', 'ZS1', 'ZS2', 'M5ZH1', 'END'].filter(x => N[x]).find(x => !S.seen[x]) || 'END';
     S.cur = id;
     /* a question whose answer is already known from who the reader said they are ("Which book?" for a Catholic) is answered for them */
     if (N[id].auto && !S.seen[id]){

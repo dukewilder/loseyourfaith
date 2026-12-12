@@ -171,3 +171,75 @@ How do you know the first ones heard it, other than from the chain that came aft
 
 ++ H0
 > The Church teaches it, as the apostles handed it down. => U0 ;; wall=trust ;; show=apos ;; say=I say the people who told me were the Church Christ founded. ;; also=the church, the church teaches, the church says, the church teaches it, holy tradition, sacred tradition, the tradition of the church, the church fathers, the fathers, the holy fathers, apostolic succession, the apostles handed it down, handed down from the apostles, the magisterium, the councils, the creed, the orthodox church, the catholic church, the one true church, the church christ founded, the holy church
+
+== ANL1 | objection | An analogy
+In an analogy, both things compared are known. What do you know of God's side, apart from the word itself?
+> Nothing apart from the word. => BACK ;; say=I call my words about God analogies, and I know nothing of God's side apart from the words. ;; also=nothing, nothing apart from the word, only the word, just the word, i don't, i can't
+> What He has made. => ANL2 ;; also=what he made, what he has made, his creation, creation, his effects, effects, from his effects, the world, through creation
+> What He has told us. => ANL3 ;; also=what he told us, revelation, scripture, what he revealed, he revealed it, the bible, the church
+> What He is not. => ANL7 ;; also=what he is not, via negativa, negative theology, apophatic, by negation, what god is not
+# closed
+
+== ANL2 | objection | From what He made
+If you know God only from what He made, what is the likeness, said without talking about the things He made?
+> I can't say it. => BACK ;; say=I know God from what He made, and I can't say the likeness without talking about the things He made. ;; also=i can't, can't say, i can't say it, i don't know, no idea
+> That He is their cause. => ANL4 ;; also=cause, their cause, he caused them, he is the cause, first cause, he made them, creator
+# closed
+
+== ANL4 | objection | A cause
+What does "cause" mean, when it is not a push, a pull, or something that comes first?
+> I don't know. => BACK ;; say=I call God the cause of things, and I don't know what cause means when it is not a push, a pull, or coming first. ;; also=i don't know, no idea, not sure, can't say
+> What gives being. => ANL5 ;; also=gives being, gives existence, what gives being, keeps things in being, sustains, holds in being, what makes things exist, holds things in existence, holds in existence, keeps things in existence, keeps in existence, keeps things existing, existence itself, what holds things up, conserves, conservation, esse
+# closed
+
+== ANL5 | objection | Giving being
+Where have you seen anything give being, so that you know what those words mean?
+> Nowhere. => BACK ;; say=I say God gives being, and I have never seen anything give being. ;; also=nowhere, never, i haven't, nothing, no where, nowhere directly, not directly, i reason to it, by reason, i infer it, inferred, we infer it, i can't see it
+> Parents give being to children. => ANL6 ;; also=parents, parents do, a mother, a father, children, having kids, birth
+# closed
+
+== ANL6 | objection | Parents
+Do parents give being, or do they put together what was already there?
+> They put together what was there. => BACK ;; say=Parents put together what was already there, and I have never seen anything give being. ;; also=put together, they arrange, rearrange, arrange, what was already there, matter, food, cells
+> They give being. => BACK ;; say=I say parents give being to their children, the way God gives being to the world.
+# closed
+
+== ANL3 | objection | What He told us
+When He tells you about Himself, which words does He use, if not ours?
+> Ours. => BACK ;; say=God told us about Himself in our words, and our words come from this world. ;; also=ours, our words, human words, human language, the words we have
+> Words I can't put into ours. => BACK ;; say=I say God told us about Himself in words I can't put into ours. ;; also=can't put into ours, words beyond ours, his own words, beyond words
+# closed
+
+== ANL7 | objection | What He is not
+If you know only what He is not, what does the word say that He is?
+> Nothing. => BACK ;; say=I know God only by what He is not, and my words say nothing of what He is. ;; also=nothing, nothing at all, it doesn't
+> That He is. => BACK ;; say=I know God only by what He is not, and my words say only that He is. ;; also=that he is, that he exists, only that he is, just that he is
+# closed
+
+++ DL3
+> Only a God who is three and one can ground logic. => DLT1 ;; show=trin ;; also=trinity, the trinity, triune, triune god, one and the many, the one and the many, three and one, unitarian, only the trinity, only the triune god, he can't account for it, allah can't account
+
+== DLT1 | maker | Logic before the Trinity
+Did logic work for the Greeks who wrote the first books on it, centuries before anyone spoke of the Trinity?
+> Yes. => DLT2
+> No. => DLT3
+# closed
+$ Encyclopaedia Britannica, Aristotle, the Organon and the Prior Analytics, 4th century BCE | checked
+
+== DLT2 | maker | What they used
+Then what did they use that the Trinity gave them?
+> Nothing. => HUB ;; say=The Greeks used logic centuries before the Trinity, and I can't say what the Trinity gave them. ;; also=nothing, i don't know, can't say, nothing i can name
+> They borrowed from God without knowing it. => DLT4 ;; also=borrowed, borrowing, borrowed capital, without knowing it, they borrowed, borrowing from god, from god, common grace, image of god, made in his image
+# closed
+
+== DLT4 | maker | Borrowed from his
+Could a Muslim say the same of you, that you borrow from his God without knowing it?
+> Yes. => HUB ;; say=A Muslim can say I borrow from his God without knowing it, the way I say others borrow from mine.
+> No. => XB2
+# closed
+
+== DLT3 | maker | The first books
+Were the first books on logic wrong?
+> No. => DLT2 ;; say=The first books on logic were written before the Trinity, and they were not wrong.
+> Yes. => HUB ;; say=I say the first books on logic, written before the Trinity, were wrong.
+# closed

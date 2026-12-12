@@ -567,7 +567,7 @@ Then does it show that yours was?
 
 == D00 | maker | What about the world
 What about the world tells you there is a God?
-> It had to come from somewhere. => D0 ;; also=come from somewhere, came from somewhere, first cause, cause, big bang, had a beginning, everything has a cause, from nothing, kalam, something from nothing
+> It had to come from somewhere. => D0 ;; also=come from somewhere, came from somewhere, first cause, cause, big bang, had a beginning, everything has a cause, from nothing, kalam, something from nothing, unmoved mover, prime mover, first mover, uncaused cause, the five ways, five ways, aquinas, thomas aquinas, cosmological argument, the cosmological argument, pure act, act and potency, motion needs a mover, efficient cause
 > It is too ordered, or too complex, to be chance. => D6 ;; also=complex, complexity, ordered, order, design, designed, random, chance, dna, the eye, irreducible, too perfect
 > It is set up just right for life. => D7 ;; also=fine tuned, fine-tuned, fine tuning, constants, just right, goldilocks, perfect for life, set up for life
 > Right and wrong need a God. => DM1 ;; also=morality, moral, objective morality, right and wrong, moral law, ethics, good and evil, morals
@@ -575,7 +575,7 @@ What about the world tells you there is a God?
 > It just makes sense to me. => DJ1
 > A maker started it and stepped back. => DD1 ;; also=deism, deist, started it, let it run, stepped back, watchmaker, wound it up
 > Everything I know shows up in awareness. Awareness comes first. => P6AW7 ;; also=consciousness, awareness, mind first, idealism, conscious, fundamental, mind is fundamental
-> Nothing in the world has to be here. Something must. => D8D ;; also=contingent, contingency, necessary being, necessary, has to exist, must exist, something rather than nothing, leibniz
+> Nothing in the world has to be here. Something must. => D8D ;; also=contingent, contingency, necessary being, necessary, has to exist, must exist, something rather than nothing, leibniz, argument from contingency, contingent beings, the third way, sufficient reason, principle of sufficient reason, psr
 >? Something else. => S0
 
 ++ D1
@@ -848,6 +848,7 @@ What does reason show you about God that it does not show a believer in {rfaith}
 What stops him?
 > His God is false. => XB2
 > I don't know. => HUB ;; say=I say reason needs my God and not another, and I don't know why.
+# closed
 
 == DJ1 | maker | Makes sense
 If it makes sense to the {rpeople} that their God did it, does making sense to someone show that it is so?

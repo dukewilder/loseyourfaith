@@ -23,7 +23,7 @@ function makeMatch(tree, meta){
     return String(s).replace(/🙏/g, ' amen ').replace(/👍|✅|💯|☑️|✔️/g, ' yes ').replace(/👎|❌|🚫/g, ' no ').replace(/🤷(‍[♂♀]️)?/g, ' i do not know ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[‘’`]/g, "'").replace(/can't|cannot/g, 'can not').replace(/won't/g, 'will not').replace(/\bain't\b/g, 'is not')
       .replace(/'nt\b/g, ' not').replace(/n't\b/g, ' not').replace(/\bi'm\b/g, 'i am').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'ll\b/g, ' will').replace(/'d\b/g, ' would')
       .replace(/\b(it|that|there|he|she|what|who|where|here|this)'s\b/g, '$1 is').replace(/'s\b/g, '').replace(/([a-z])'([a-z])/g, '$1$2').replace(/\bim\b/g, 'i am').replace(/\bdont\b/g, 'do not').replace(/\bdoesnt\b/g, 'does not').replace(/\bdidnt\b/g, 'did not').replace(/\bisnt\b/g, 'is not').replace(/\bwasnt\b/g, 'was not').replace(/\bcant\b/g, 'can not').replace(/\bwont\b/g, 'will not').replace(/\bwouldnt\b/g, 'would not').replace(/\bcouldnt\b/g, 'could not').replace(/\bu\b/g, 'you').replace(/\bur\b/g, 'your').replace(/\by\b/g, 'yes').replace(/\bn\b/g, 'no')
-      .replace(/[^a-z0-9 ]+/g, ' ').replace(/\bholy (spirit|ghost)\b/g, 'holyspirit').split(/\s+/).filter(Boolean);
+      .replace(/[^a-z0-9 ]+/g, ' ').replace(/\b(what|why|how|who|where|when) the (hell|heck|fuck|frick)\b/g, '$1').replace(/\bthe (hell|heck|fuck) with\b/g, ' ').replace(/\bhell (no|nah|nope|yes|yeah|yea)\b/g, '$1').replace(/\bholy (spirit|ghost)\b/g, 'holyspirit').split(/\s+/).filter(Boolean);
   }
   function stem(w){
     if (IRR[w]) return IRR[w];
@@ -212,12 +212,15 @@ function makeMatch(tree, meta){
       if (o.to === 'OWN1' || o.to === 'OR1' || (hidden && hidden(o))) return null;
       const hitA = g.A.filter(a => ts.indexOf(a) >= 0), alias = hitA.length > 0, aliasLen = hitA.reduce((m, a) => Math.max(m, a.trim().split(' ').length), 0);
       const aliasCov = Math.min(1, aliasLen / Math.max(1, ts.trim().split(' ').length));
+      /* how much of the reply the objection's phrases cover together: "it's an analogy, analogical predication, not univocal" */
+      const kept = []; hitA.slice().sort((x, y) => y.length - x.length).forEach(a => { if (!kept.some(k => k.indexOf(a) >= 0)) kept.push(a); });
+      const aliasSum = Math.min(1, kept.reduce((m, a) => m + a.trim().split(' ').length, 0) / Math.max(1, ts.trim().split(' ').length));
       const ov = overlap(tb, g.L), cov = ov.hits >= 2 && ov.s / (wsum(g.L) || 1) >= 0.55;
       if (tv){
         const c = EMB.cos(tv, EMB.embed(o.t));
         let s = c + (cov ? 0.2 : 0);
         if (alias) s = Math.max(s + 0.35, 0.85 + Math.max(0, c) / 2);
-        return s >= 0.72 ? {o, s, strong: alias || cov || c >= 0.95, alias, aliasLen, aliasCov} : null;
+        return s >= 0.72 ? {o, s, strong: alias || cov || c >= 0.95, alias, aliasLen, aliasCov, aliasSum} : null;
       }
       return alias || cov ? {o, s: (alias ? 1 : 0) + (cov ? 0.5 : 0)} : null;
     }).filter(Boolean).sort((a, b) => b.s - a.s);
