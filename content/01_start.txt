@@ -16,7 +16,7 @@ Do you believe in God?
 
 == T_REL | start | Religion
 Which religion were you raised in, or hold now?
-> Christian. => T_XN ;; also=catholic, protestant, baptist, orthodox christian, evangelical, methodist, lutheran, presbyterian, pentecostal, anglican, episcopal, episcopalian, mormon, latter-day, lds, jehovah, adventist, nondenominational, non-denominational, born again, church of christ, assemblies of god, reformed, calvinist, coptic, christianity, jesus, greek orthodox, russian orthodox, eastern orthodox, armenian apostolic, ethiopian orthodox, non denom, non denominational, assembly of god, apostolic, charismatic, roman catholic, follower of jesus, i follow jesus, jesus follower, bible believing, church of god, nazarene, wesleyan, congregational, quaker, amish, mennonite, seventh day adventist, christ
+> Christian. => T_XN ;; also=catholic, protestant, baptist, orthodox christian, evangelical, methodist, lutheran, presbyterian, pentecostal, anglican, episcopal, episcopalian, mormon, latter-day, lds, jehovah, adventist, nondenominational, non-denominational, born again, church of christ, assemblies of god, reformed, calvinist, coptic, christianity, jesus, greek orthodox, russian orthodox, eastern orthodox, armenian apostolic, ethiopian orthodox, non denom, non denominational, assembly of god, apostolic, charismatic, roman catholic, follower of jesus, i follow jesus, jesus follower, bible believing, church of god, nazarene, wesleyan, congregational, quaker, amish, mennonite, seventh day adventist, christ, christian but not religious, catholic school, christian school, raised in church
 > Muslim. => T_CERT ;; set isl=1 ;; set fam=muslim ;; set rfaith=Christianity ;; set rpeople=Christians ;; set rplace=in Texas, to Christian parents ;; set rbook=the Bible ;; set house=the mosque ;; set leader=imam ;; set leaders=imams ;; set abr=the Quran says Ibrahim was told in a dream to sacrifice his son (37:102) ;; also=islam, sunni, shia, shiite, sufi, ahmadi, muslims, quran, allah, moslem, muslem, islamic, ismaili, koran
 > Jewish. => T_CERT ;; set jew=1 ;; set fam=jewish ;; set house=synagogue ;; set leader=rabbi ;; set leaders=rabbis ;; set clash=Jews say the law of Moses stands forever and Muslims say the Quran took its place ;; set rfaith=Hinduism ;; set rpeople=Hindus ;; set rplace=in India, to Hindu parents ;; set rbook=the Vedas ;; also=jew, judaism, orthodox jew, reform judaism, conservative judaism, hasidic, haredi, torah
 > Hindu. => T_CERT ;; set hin=1 ;; set fam=hindu ;; set house=the temple ;; set leader=guru ;; set leaders=gurus ;; set clash=many Hindus bow to images of God and Muslims call that a great sin ;; set rfaith=Islam ;; set rpeople=Muslims ;; set rplace=in Pakistan, to Muslim parents ;; set rbook=the Quran ;; also=hinduism, vaishnava, vaishnav, shaiva, iskcon, hare krishna, krishna, sanatan, sanatana dharma
@@ -72,7 +72,7 @@ Were you ever taught that doubt is a fault, or that hard questions are a test of
 
 == TW2 | start | Who else has that rule
 Does a rule against doubt like that keep people in true religions only, or in false ones too?
-> In false ones too. => H0 ;; say=My religion has a rule against doubt, and that rule keeps people in false religions too. ;; also=both, all religions, any religion, all of them, every religion, false ones too, false too, all faiths, any faith, every faith, both kinds, true and false, false ones as well, it works for any religion, works for any religion, any group, cults too, every group, in all of them, in both, it would work anywhere
+> In false ones too. => H0 ;; say=My religion has a rule against doubt, and that rule keeps people in false religions too. ;; also=both, all religions, any religion, all of them, every religion, false ones too, false too, all faiths, any faith, every faith, both kinds, true and false, false ones as well, it works for any religion, works for any religion, any group, cults too, every group, in all of them, in both, it would work anywhere, cults, cults do that too, scientology does it, jehovah's witnesses do it, mormons do it
 > Only in true ones. => TW3 ;; also=only true ones, true ones only, only the true one, only the true religion, just the true one, only mine, only in mine, just mine, only true, only in true, only the true faith
 
 == TW3 | start | How the rule knows
@@ -120,12 +120,12 @@ What are you still afraid of?
 > My holy book says so. => B0 ;; wall=read ;; also=bible, quran, koran, torah, scripture, word of god, gospel, it is written, the book says, god's word, gods word, the word, the bible, the quran, the torah, the bible says, the bible tells me so
 > I was raised to believe. => C0 ;; wall=taught ;; also=grew up, raised, parents, family, childhood, born into, my mom, my dad, my mother, my father, sunday school, brought up, upbringing, my upbringing, how i was raised, raised that way, my parents raised me, born into it, family tradition, tradition, my family
 > People I trust say so. My teachers, my leaders, a prophet. => U00 ;; wall=trust ;; also=pastor, priest, imam, rabbi, elders, mentor, my church, people i trust, my teachers, my pastor, my priest, my imam, my rabbi, my bishop, my elders, my church leaders, the pope
-> The world needs a maker. => D00 ;; wall=figured ;; also=creation, created, creator, design, designed, designer, fine tuning, fine tuned, first cause, big bang, something from nothing, complexity, complex, dna, laws of physics, accident, by chance, random chance, had a beginning, someone made, come from nothing, out of nothing, from nothing, uncaused, everything has a cause, needs a cause, had a cause, kalam, cosmological, contingency, contingent, necessary being, fine-tuning, teleological, irreducible complexity, intelligent design, code needs a coder, look at nature, nature, the universe had to come from somewhere, had to come from somewhere, something can not come from nothing, can not come from nothing, everything needs a cause, everything has a creator, complexity of life, the world is too complex, too complex, why is there something rather than nothing, the big bang needed a cause, someone made it, somebody made it
+> The world needs a maker. => D00 ;; wall=figured ;; also=creation, created, creator, design, designed, designer, fine tuning, fine tuned, first cause, big bang, something from nothing, complexity, complex, dna, laws of physics, accident, by chance, random chance, had a beginning, someone made, come from nothing, out of nothing, from nothing, uncaused, everything has a cause, needs a cause, had a cause, kalam, cosmological, contingency, contingent, necessary being, fine-tuning, teleological, irreducible complexity, intelligent design, code needs a coder, look at nature, nature, the universe had to come from somewhere, had to come from somewhere, something can not come from nothing, can not come from nothing, everything needs a cause, everything has a creator, complexity of life, the world is too complex, too complex, why is there something rather than nothing, the big bang needed a cause, someone made it, somebody made it, how else did the universe, how did the universe get here, where did the universe come from, universe get here, how else would, who made it all, something made it
 > Prayers get answered. Miracles happen. => E0 ;; wall=happened ;; also=prayer, prayed, answered, miracle, healed, healing, cancer, cured, recovered, a sign, fatima, lourdes, apparition, apparitions, sun danced, miracle of the sun, eucharistic miracle, eucharistic miracles, incorrupt, incorruptible, stigmata, healed my
 > Jesus rose from the dead. => F0 ;; wall=history ;; show=xn ;; also=resurrection, rose, risen, empty tomb, 500, appeared, apostles, disciples, died for, martyrs, tomb was empty, the tomb, tomb, he is risen, he rose
 > History proves it. => HS0 ;; wall=past ;; also=history, historical, historians, evidence, the jews survived
 > It is good for me. Comfort, meaning, right and wrong. => N0 ;; wall=need ;; also=meaning, purpose, comfort, hope, peace, happy, morality, moral, right and wrong, good and evil, values, without god, nihilism, makes me better, changed my life, it makes me a better person, makes me a better person, gives me meaning, moral law, it helps me, it works for me, peace of mind
-> It is how I live. I don't claim to know. => L0 ;; wall=live ;; also=way of life, how i live, practice, tradition, culture
+> It is how I live. I don't claim to know. => L0 ;; wall=live ;; also=way of life, how i live, practice, tradition, culture, habit, just habit, out of habit, routine, it is my way of life, it is how i live
 > I just have faith. => X0 ;; wall=nothing ;; also=faith, just believe, i just do, no reason, don't need reasons, i just believe, just faith, i believe it, i have faith
 > All of my reasons together. => XC0 ;; show=walked
 > I have no reasons left. => W0 ;; show=walked ;; say=I have no reasons left.
@@ -149,11 +149,11 @@ If every one of those reasons were taken away, would you still believe?
 
 == U00 | trust | Who told you
 Who told you?
-> The leaders of my religion. => U0
+> The leaders of my religion. => U0 ;; also=my pastor, my priest, my imam, my rabbi, the pope, the bishops, church leaders, the elders
 > A prophet or founder God spoke to. => P0
 > A teacher or guru I follow. => U0
 > My parents. => Q2B5
-> The Church Christ founded. => U0 ;; show=xn ;; say=I say the people who told me were the Church Christ founded.
+> The Church Christ founded. => U0 ;; show=xn ;; say=I say the people who told me were the Church Christ founded. ;; also=the church, the catholic church, the orthodox church, the magisterium, the pope
 # closed
 
 == S0 | why | Another reason
@@ -171,7 +171,7 @@ In one sentence, what is your reason?
 Would "{reason}" work just as well for a believer in {rfaith}, about {rfaith}?
 > Yes. => S2
 > No. => S3
-> Yes, and he would be right. It is about God, not my religion. => P6RV1
+> Yes, and he would be right. It is about God, not my religion. => P6RV1 ;; also=he would be right, he'd be right, same god, it is the same god, both right
 # closed
 
 == S2 | why | Is theirs true
@@ -198,7 +198,7 @@ When {clash}, can both be right?
 ~ And when {clash}, can both be right?
 > No. One is wrong. => XB2
 > Yes. Both are right. => XB4 ;; set xb4=1 ;; hide=xb4
-> They are two views of the same God. => M5XBU1
+> They are two views of the same God. => M5XBU1 ;; also=same god, worship the same god, same god different names, the same god
 > Both hold some truth. Mine holds more. => XB9
 > That is a detail. It doesn't matter to God. => XBD
 > All paths lead to the same God. => GT1 ;; show=hin
@@ -327,7 +327,7 @@ Do you hold that it is true, or do you keep it for other reasons?
 > God is a name for what is highest in us. => GA1
 > The stories aren't meant to be taken as fact. => LS1
 > I go now and then, and skip most of the rules. => RS1
-> I lead others in it, and I stopped believing. => PU1
+> I lead others in it, and I stopped believing. => PU1 ;; also=pastor and i do not believe, i am a pastor, i preach but, i lead worship but, clergy who stopped believing
 > God is being itself, not a being. => P6GB1 ;; say=I say God is being itself, not a being.
 >? I don't know. => L1
 
@@ -404,11 +404,11 @@ Apart from the feasts and the family, do you hold that any God is real?
 
 == HS0 | past | What in history
 What in history?
-> A whole people saw God act. => BG8
+> A whole people saw God act. => BG8 ;; also=exodus, the exodus, red sea, parting of the sea, sinai, mount sinai, the plagues
 > People died before they would give it up. => F6 ;; also=martyrs, the martyrs, died for it, died for their faith, disciples died, apostles died, martyrdom, they would not die for a lie
 > It spread fast and has lasted. => HS1
-> My people have lasted against all odds. => HS2
-> It was handed down, unbroken, from the start. => HS3
+> My people have lasted against all odds. => HS2 ;; also=jews survived, survived everything, still here, against all odds, survived persecution, persecution, outlasted
+> It was handed down, unbroken, from the start. => HS3 ;; also=apostolic succession, succession, unbroken line, handed down, passed down, tradition from the apostles
 > My people stood up against rulers who oppressed them. => Q4D8
 > Tens of thousands saw the sun move at Fatima. => Q8A27 ;; show=cath
 > Israel came back in 1948, as the prophets said. => IS1 ;; show=xn ;; set is48=1 ;; hide=is48

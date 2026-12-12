@@ -121,7 +121,7 @@ What makes your feeling the one to trust, and not the feeling of a believer in a
 > It was too real to be my own mind. => DRM1 ;; set drm=1 ;; hide=drm ;; set ax1=1 ;; hide=ax1
 > Mine matches my holy book. => AX2 ;; set ax2=1 ;; hide=ax2
 > Mine changed my life. => AX3 ;; set ax3=1 ;; hide=ax3
-> God would not let me be fooled. => AX4 ;; set ax4=1 ;; hide=ax4
+> God would not let me be fooled. => AX4 ;; set ax4=1 ;; hide=ax4 ;; also=holy spirit does not lie, the spirit does not lie, god would not deceive, god does not lie, would not lie to me
 > I just know. => AX5 ;; set ax5=1 ;; hide=ax5
 > Nothing. I can't tell them apart. => AEND ;; say=I can't tell my feeling of God from a false one.
 > I trust it the way I trust my eyes. => P6SE1 ;; ret=AEND

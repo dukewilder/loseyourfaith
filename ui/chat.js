@@ -200,7 +200,7 @@ function makeChat(core, match, HIDECAT){
   const PASS = /^(skip|pass|next|skip (it|this|this one|that)|i pass|next question|i won'?t answer( that| this)?|no comment|i'?d rather not say|rather not say)[.!]?$/i;
   function answer(S, raw){
     const shown = String(raw).replace(/\s+/g, ' ').trim(); if (!shown) return 'empty';
-    const text = shown.replace(/👍|✅|💯|✔️|☑️/g, ' yes ').replace(/👎|❌|🚫/g, ' no ').replace(/🤷(\u200d[\u2640\u2642]\ufe0f?)?/g, " I don't know ").replace(/\s+/g, ' ').trim() || shown;
+    const text = shown.replace(/🙏/g, ' amen ').replace(/👍|✅|💯|✔️|☑️/g, ' yes ').replace(/👎|❌|🚫/g, ' no ').replace(/🤷(\u200d[\u2640\u2642]\ufe0f?)?/g, " I don't know ").replace(/\s+/g, ' ').trim() || shown;
     const r = answer0(S, text);
     if (text !== shown) for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ if (S.log[i].t === text) S.log[i].t = shown; break; }
     return r;
@@ -244,7 +244,16 @@ function makeChat(core, match, HIDECAT){
       (!a.al && !a.pol && a.s < 1.6 && nw >= 4 && !(a.jac >= 0.5 || a.pre)) ||
       (nw >= 4 && (() => { const m = ct.match(/\b(but|though|although|except|anymore|used to|no longer)\b/i); return !!m && label(S, a.o).toLowerCase().indexOf(m[1].toLowerCase()) < 0; })()));
     const sure = a && a.s >= SURE && a.s - b.s >= GAP && !shaky;
-    if (g && g.strong && g.s >= 0.8 && (!sure || (g.alias && a.s < 2.5 && !a.pol && !a.al) || (g.aliasLen >= 2 && g.aliasLen > ((a && a.alLen) || 0) && !(a && (a.jac >= 0.6 || a.pre || (a.al && (a.alCov >= (g.aliasCov || 0) || (a.s >= 3.2 && a.s - b.s >= 2 && (g.aliasCov || 0) < 0.8)))))))) return object(S, g.o.to, text, bare(g.o.t));
+    /* At the reasons question, a reason already talked through gets asked about again, not filed as something new. */
+    if (S.cur === 'H0' && !sure && !r.exact){
+      const hidden = n.opts.filter(o => o.wall && S.walls[o.wall] && (!o.show || S.vars[o.show]));
+      const h = hidden.length ? match.rank(text, hidden, o => label(S, o)).local[0] : null;
+      if (h && (h.exact || (h.al && h.s >= 2.5) || h.s >= 3) && (!a || h.s - a.s >= 1)){
+        const what = label(S, h.o).split(/[.!?] /)[0].replace(/[.!?]+$/, '');
+        return take(S, {t: 'That reason still holds for me.', to: 'LHD1', set: {lanewhat: what}}, text, 'That reason still holds for me');
+      }
+    }
+    if (g && g.strong && g.s >= 0.8 && (!sure || (g.alias && a.s < 2.5 && !a.pol && !a.al) || (g.aliasLen >= 2 && g.aliasLen > ((a && a.alLen) || 0) && !(a && (a.jac >= 0.6 || a.pre || (a.pol && /^\s*(yes|yeah|yep|yup|no|nope|nah)\s*([,.!;:]|$)/i.test(ct) && (g.aliasCov || 0) < 0.6) || (a.al && (a.alCov >= (g.aliasCov || 0) || (a.s >= 3.2 && a.s - b.s >= 2 && (g.aliasCov || 0) < 0.8)))))))) return object(S, g.o.to, text, bare(g.o.t));
     if (r.mix && !opts.some(o => /^(yes|no)\b/i.test(label(S, o)))) return clarify(S, text, r.local.slice(0, 4).map(x => ({i: n.opts.indexOf(x.o), t: label(S, x.o)})));
     if (sure) return take(S, a.o, text);
     if (r.unk && r.pure && n.sec !== 'start') return skip(S, text, 'I don’t know enough to answer it', 'Asked "{leftq}", I didn’t know enough to answer.');

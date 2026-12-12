@@ -1,12 +1,12 @@
 == K00 | other | What you hold to
 What do you hold to?
-> Karma and rebirth. => K0
+> Karma and rebirth. => K0 ;; also=reincarnation, rebirth, reborn, past lives, samsara, karma
 > A Buddha or holy one who hears me. => KP1
-> The stars, fate, or signs. => KA1
-> I only practice. I hold no beliefs. => KZ1
+> The stars, fate, or signs. => KA1 ;; also=astrology, horoscope, horoscopes, zodiac, tarot, fate, destiny, signs
+> I only practice. I hold no beliefs. => KZ1 ;; also=meditate, meditation, i just meditate, mindfulness, yoga, just practice
 > That we live in a simulation. => KS1
 > The Buddha woke up and showed the way. => BU1 ;; show=bud
-> The universe gives back what I put out. => KM1
+> The universe gives back what I put out. => KM1 ;; also=law of attraction, manifest, manifesting, karma vibes, put out good, good vibes, what goes around comes around, attract
 > Energy healing, crystals. => KH1
 > Energy and vibration run through everything. => P8EN1
 > A loving presence, angels, or guides watch over me. => P8AG1
@@ -380,7 +380,7 @@ Has anyone ever seen awareness with no brain under it?
 == KT1 | word | If it were false
 If what you hold were false, what would be missing that you can see now?
 > Nothing. => WR ;; say=Nothing I can see would be missing if what I hold were false.
-> I can name something. => KT2
+> I can name something. => KT2 ;; also=the peace, peace i feel, my peace, joy, hope, my family, my community, meaning
 
 == KT2 | word | Name it
 What is it?

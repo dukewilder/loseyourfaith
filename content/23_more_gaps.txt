@@ -38,8 +38,8 @@ Did Jesus write down any of his own words?
 
 == OTL1Y | objection | Which book
 Which book of the Bible did Jesus write himself?
-> None of them. => OTL2
-> I can't name one. => OTL2
+> None of them. => OTL2 ;; say=Jesus wrote none of the books of the Bible himself.
+> I can't name one. => OTL2 ;; say=I can't name a book of the Bible that Jesus wrote himself.
 # closed
 
 == OTL2 | objection | Sixty years
@@ -81,7 +81,7 @@ $ Quran 54:1 | verse
 $ Old Book of Tang, treatise on astronomy, records of comets and eclipses in the 600s | checked
 
 == OMS2 | objection | Half the world
-If half the world could see the moon that night and no one outside Islam wrote it down, which is more likely, that it split or that the story grew?
+Half the world could see the moon that night, and no one outside Islam wrote it down. Did the moon split, or did the story grow?
 > The story grew. => BACK ;; say=The story of the moon splitting more likely grew than happened, since no one outside Islam wrote it down.
 > It split. => BACK ;; say=The moon split in two in plain sight of half the world, and no one outside Islam wrote it down.
 > I don't know. => BACK ;; say=I can't say whether the moon split, since no one outside Islam wrote it down.
@@ -89,7 +89,7 @@ If half the world could see the moon that night and no one outside Islam wrote i
 
 == OMS3 | objection | The king's story
 Was the story of that king written down by anyone who lived when he did?
-> No. => OMS2
-> I don't know. => OMS2
+> No. => OMS2 ;; say=No one who lived when that king did wrote down his story of seeing the moon split.
+> I don't know. => OMS2 ;; say=I can't say whether anyone who lived when that king did wrote down his story.
 > Yes. => OMS2
 # closed

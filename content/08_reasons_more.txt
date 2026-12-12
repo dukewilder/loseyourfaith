@@ -352,7 +352,7 @@ If people wrote it, how do you tell which parts are God's words?
 # closed
 
 ++ C0
-> I wasn't raised in it. I chose it later. => V0
+> I wasn't raised in it. I chose it later. => V0 ;; also=chose it as an adult, i chose it, converted, as an adult, i was not raised in it, came to it later, found it later
 > God put me in my family for a reason. => C0G
 
 == C0G | raised | For a reason
@@ -376,9 +376,9 @@ Then why does it matter what anyone believes now?
 
 == V0 | raised | A convert
 What convinced you?
-> A feeling, or something that happened to me. => A0 ;; wall=felt
+> A feeling, or something that happened to me. => A0 ;; wall=felt ;; also=dream, a dream, vision, a vision, an experience, it happened to me, i felt it
 > The holy book. => B0 ;; wall=read
-> The arguments. => D00 ;; wall=figured
+> The arguments. => D00 ;; wall=figured ;; also=apologetics, arguments, the arguments, reasoning, logic, philosophy, debates, lee strobel, c s lewis, william lane craig
 > The evidence that Jesus rose. => F0 ;; wall=history ;; show=xn
 > A prayer that was answered, or a miracle. => E0 ;; wall=happened
 > The people. They were kind, and their lives were good. => V1
@@ -407,9 +407,9 @@ What would have stopped you?
 
 == U0 | trust | People who know more
 How do they know it's true?
-> God showed it to them. => U1
+> God showed it to them. => U1 ;; also=revealed, god revealed, revelation, god told them, god spoke to them
 > They studied for years. => U2
-> It has been taught for a very long time. => U3
+> It has been taught for a very long time. => U3 ;; also=tradition, traditions, centuries, for centuries, thousands of years, long tradition
 > They can't be wrong. God protects them. => BHC1
 > They were taught it by those before them. => UW1
 > It is true at one level and not at the highest. => P6LV1

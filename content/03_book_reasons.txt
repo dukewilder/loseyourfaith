@@ -4,7 +4,7 @@ Which book?
 > The Bible. => B1
 > The Quran. => BG1 ;; set bk=the Quran
 > The Book of Mormon. => BG1 ;; set bk=the Book of Mormon
-> The Torah, or the Hebrew Bible. => BG1 ;; set bk=the Torah
+> The Torah, or the Hebrew Bible. => BG1 ;; set bk=the Torah ;; also=tanakh, tanach, the tanakh, hebrew bible, old testament, five books of moses, pentateuch
 > The Vedas, the Gita, or another Hindu book. => BG1 ;; set bk=your holy book
 > The Bible, put into my language by my own teachers. => P9JW3 ;; show=jw
 >? Another. => BG1 ;; set bk=your book
@@ -248,9 +248,9 @@ Then what shows that your book is true?
 ~ What else shows that it is true? || What else shows your book is true? || Is there anything else that shows it is true?
 > Nobody could write a book like it. => BG4 ;; set g1=1 ;; hide=g1 ;; also=nobody could write, no one could write, couldn't be written, could not write
 > It has no mistakes. => BG5 ;; set g2=1 ;; hide=g2 ;; also=no errors, no mistakes, no contradictions, perfect, inerrant
-> It knew things before science did. => BG6 ;; set g3=1 ;; hide=g3 ;; also=science, predicted, scientific, modern science, ahead of its time
+> It knew things before science did. => BG6 ;; set g3=1 ;; hide=g3 ;; also=science, predicted, scientific, modern science, ahead of its time, predicted things science, science found later, before science, scientific facts, science in it, embryology, big bang in the quran
 > I feel it when I read. => AM1 ;; wall=felt ;; set g4=1 ;; hide=g4 ;; also=feel it when i read, when i read it, i feel it
-> It was kept word for word, with no changes. => PRS1 ;; set g17=1 ;; hide=g17
+> It was kept word for word, with no changes. => PRS1 ;; set g17=1 ;; hide=g17 ;; also=preserved perfectly, perfectly preserved, preserved, never changed, unchanged, not one letter changed
 > The Prophet could not read, and still brought it. => ILT1 ;; show=isl ;; set g18=1 ;; hide=g18
 > Nothing I can name. => BEND ;; say=I can't name what shows my holy book is from God. ;; also=nothing really, nothing i can name, can't name, cannot name
 > No person wrote it. It was heard. => BGV1 ;; set g14=1 ;; hide=g14 ;; show=hin
@@ -353,7 +353,7 @@ When you have weighed them and they still disagree, who has the last word?
 == C0 | raised | Born somewhere else
 If you had been born {rplace}, what would you most likely believe today?
 > Their religion. => C1 ;; also=islam, muslim, christian, christianity, hindu, hinduism, judaism, jewish, buddhism, buddhist, theirs, their faith, whatever they believe, my parents religion, the local religion
-> I would still have found mine. => C2 ;; also=still find, still have found, found the truth, find the truth, find my way, god would find me, the truth would find me
+> I would still have found mine. => C2 ;; also=still find, still have found, found the truth, find the truth, find my way, god would find me, the truth would find me, god would reveal himself, he would find me, i would still find, i'd still find, jesus would find me, i would find the truth
 > Their religion. My prophet said parents turn a child from the true way. => P6FT1 ;; show=isl ;; also=islam, muslim, christian, christianity, hindu, hinduism, judaism, jewish, buddhism, buddhist, theirs, their faith, whatever they believe, my parents religion, the local religion
 > My religion would call me a righteous gentile, and that is fine. => P8RG1 ;; show=jew
 > I was raised in another faith and left it. => V0 ;; show=pag
@@ -693,7 +693,7 @@ Which is it?
 > It makes life better, for me and my family. => NB1
 > I will see someone I love again. => GR1
 > People would be worse without it. => NS1 ;; also=society would collapse, the world would be worse, people would be worse, chaos, anarchy, crime would go up, society needs it
-> Better safe than sorry. => OP1 ;; set ox5=1 ;; hide=ox5
+> Better safe than sorry. => OP1 ;; set ox5=1 ;; hide=ox5 ;; also=pascal, pascals wager, pascal's wager, just in case, safe bet, nothing to lose
 > I love God, with no reward in mind. => NV1
 > Fear was my only reason. => HUB ;; say=My only reason was fear.
 > I hope to be free of rebirth. => NK1
@@ -759,7 +759,7 @@ Can faith lead a person to believe something false?
 > Yes. => X1
 > No. => X3
 > Faith is trust, like trusting a friend. => XT1
-> Faith leaps past reason on purpose. => M5XL1
+> Faith leaps past reason on purpose. => M5XL1 ;; also=beyond reason, goes beyond reason, past reason, leap of faith, above reason
 >? Faith is a way of life. It makes no claim. => L2 ;; wall=live
 
 == X1 | faith | And you
