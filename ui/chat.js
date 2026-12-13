@@ -6,7 +6,28 @@ function makeChat(core, match, HIDECAT){
   /* objections that only make sense for some readers: "This is the devil talking" is not a Satanist's objection,
      and nothing but who the reader is gets read at the which-religion questions */
   const NAMING = new Set(['T_REL', 'T_OTH', 'T_XN', 'TX_REL']);
-  const hideObj = S => o => !!(HIDECAT[o.cat] && !S.vars[HIDECAT[o.cat]]) || (S.vars.sat && /devil|satan|demon/i.test(String(o.t))) || (NAMING.has(S.cur) && o.cat !== 'About these questions');
+  /* the questions an objection leads into, as far as its own closed run of questions goes */
+  const reach = {};
+  const inside = (S, id) => {
+    if (!reach[id]){
+      const got = new Set([id]), q = [id];
+      while (q.length){ const n = core.N[q.shift()]; if (n) (n.opts || []).forEach(o => { const t = o.to; if (t && core.N[t] && core.N[t].sec === 'objection' && !got.has(t)){ got.add(t); q.push(t); } }); }
+      reach[id] = got;
+    }
+    return reach[id].has(S.cur);
+  };
+  /* an objection already talked through, or being talked through now, is not raised again: its questions would only start over.
+     One built to be raised twice has a second question for the second time, and gets it once. Objections about these questions
+     themselves ("This is stupid", "I'm scared") stay open, except from inside their own questions. */
+  const spent = (S, o) => {
+    if (!o.to || !core.N[o.to]) return false;
+    if (o.to === S.cur) return true;
+    if (o.cat === 'About these questions') return !!(S.seen[o.to] && inside(S, o.to));
+    let id = o.to; for (let k = 0; k < 4 && core.N[id] && core.N[id].seen && S.seen[id]; k++) id = core.N[id].seen === 'HUB' ? 'H0' : core.N[id].seen;
+    return id === S.cur || !!S.seen[id];
+  };
+  const hideBase = S => o => !!(HIDECAT[o.cat] && !S.vars[HIDECAT[o.cat]]) || (S.vars.sat && /devil|satan|demon/i.test(String(o.t))) || (NAMING.has(S.cur) && o.cat !== 'About these questions');
+  const hideObj = S => o => hideBase(S)(o) || spent(S, o);
   function logQ(S){
     const n = core.N[S.cur];
     const e = {k: 'q', id: S.cur, b: core.expand(S, n)};
@@ -254,6 +275,8 @@ function makeChat(core, match, HIDECAT){
     /* a reason whose questions the reader is already in is not offered as a way out to itself */
     const to = core.N[a.o.to], here = core.N[S.cur];
     if (a.o.to === S.cur || (to && here && to.sec === here.sec)) return null;
+    /* nor is a reason already talked through: its questions would only start over */
+    if (S.seen[a.o.to] || (S.walls && S.walls[a.o.wall])) return null;
     return a.o;
   }
   const UNDO = /^(undo|go back|back|wait,? go back|take (that|it) back)[.!]?$/i;
@@ -418,6 +441,11 @@ function makeChat(core, match, HIDECAT){
     }
     if (g && g.strong && g.s >= 0.8 && (!sure || (g.alias && a.s < 2.5 && !a.pol && !a.al) || (g.aliasLen >= 2 && g.aliasLen > ((a && a.alLen) || 0) && !(a && (a.jac >= 0.6 || a.pre || (a.pol && /^\s*(yes|yeah|yep|yup|no|nope|nah)\s*([,.!;:]|$)/i.test(ct) && (g.aliasCov || 0) < 0.6) || (a.al && (a.alCov >= (g.aliasCov || 0) || (a.s >= 3.2 && a.s - b.s >= 2 && (g.aliasCov || 0) < 0.8)))))))) { /* a reply that plainly raises an objection, and answers the question itself weakly or not at all, is that objection: no need for the model */
  S.objSure = !!(g.alias && ((g.aliasLen || 0) >= 2 && ((g.aliasCov || 0) >= 0.4 || (g.aliasSum || 0) >= 0.45 || S.fromClar) || g.s >= 1.05 && (!a || a.s < 2.0))); delete S.fromClar; return object(S, g.o.to, text, bare(g.o.t)); }
+    /* a reply that raises an objection already talked through is neither filed as "something else" nor read onto a weak answer: the likeliest answers are shown */
+    if (!sure && !r.exact && !g){
+      const sp = match.rank(text, [], o => label(S, o), o => hideBase(S)(o) || !spent(S, o)).global[0];
+      if (sp && sp.strong && sp.s >= 0.8){ const c = r.local.slice(0, 3).map(x => ({i: n.opts.indexOf(x.o), t: label(S, x.o)})); if (c.length) return clarify(S, text, c); }
+    }
     if (r.mix && !opts.some(o => /^(yes|no)\b/i.test(label(S, o)))) return clarify(S, text, r.local.slice(0, 4).map(x => ({i: n.opts.indexOf(x.o), t: label(S, x.o)})));
     if (sure) return take(S, a.o, text);
     if (r.unk && r.pure && n.sec !== 'start') return skip(S, text, 'I don’t know enough to answer it', 'Asked "{leftq}", I didn’t know enough to answer.');
