@@ -526,7 +526,14 @@ function makeChat(core, match, HIDECAT){
     const own = S.own, mainQ = own ? own.main : asked(S);
     mark(S); core.push(S); S.clar = null;
     S.log.push({k: 'a', t: text, read: null, how: 'own'});
-    if (ask === AGAIN){ S.log.push({k: 'q', id: S.cur, own: true, b: [{k: 'p', t: ask}]}); return 'improv'; }
+    if (ask === AGAIN){
+      /* a sentence that says something, but not to this question, gets the question again; only a reply that can't be read is asked to say it another way */
+      const real = String(text).trim().split(/\s+/).filter(w => /[a-z]{2}/i.test(w)).length >= 3;
+      if (real && own) S.log.push({k: 'q', id: S.cur, own: true, b: [{k: 'p', t: 'Back to the question.'}, {k: 'p', t: own.q}]});
+      else if (real){ logQ(S); const e = S.log[S.log.length - 1]; e.b = [{k: 'p', t: 'Back to the question.'}].concat(e.b); }
+      else S.log.push({k: 'q', id: S.cur, own: true, b: [{k: 'p', t: ask}]});
+      return 'improv';
+    }
     /* a first reply is kept in the reader's own words; the replies inside the talk that follows are not, and its last exchange is kept when it ends */
     /* a short reply is kept whole; a long one by the claim the model quoted from it, when that claim is a few words at least */
     const nw = x => String(x || '').trim().split(/\s+/).filter(Boolean).length;

@@ -126,7 +126,8 @@ function boot(){
         .then(res => {
           if (res.ask){ const k = chat.askRoute(S, trial, r0, text);
             if (k === 'obj'){ delete trial.objSure; return finish(trial, r0, true); }
-            if (k === 'list') return fallback(true);
+            /* answered from the list: a written detour already walked is not walked again; the reader is asked which they meant */
+            if (k === 'list') return (r0 === 'object' && S.seen[trial.cur]) ? finish(S, chat.asking(S, text), true) : fallback(true);
             return finish(S, chat.improv(S, text, res.ask, res.quote), true); }
           const m = /^(o?)(\d+)$/.exec(String(res.go || '')); if (!m) return fallback(true);
           const pick = m[1] ? ctx.answers.length + Number(m[2]) : Number(m[2]);
