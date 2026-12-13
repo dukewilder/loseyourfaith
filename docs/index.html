@@ -2969,7 +2969,7 @@ function makeChat(core, match, HIDECAT){
       if (!same){ S.clar.fresh = 1; S.clar.tries = cl.tries; return r; }
       S.log.splice(keep); S.hist.pop(); S.clar = null;
     }
-    if (n.sec === 'start' || !core.N.OWN2){
+    if (n.sec === 'start' || n.opts.some(o => NAV.test(String(o.t))) || !core.N.OWN2){
       const opts = core.opts(S).filter(o => !o.raw), other = opts.find(o => o.e);
       if (other) return take(S, other, text, undefined, orig);
       if (cl.tries){ const top = match.rank(orig, opts, o => label(S, o), hideObj(S)).local[0]; if (top) return take(S, top.o, text, undefined, orig); }
@@ -3072,6 +3072,9 @@ function makeChat(core, match, HIDECAT){
     const a = r.local[0], b = r.local[1] || {s: 0};
     if (!a || a.s < 2.0 || a.s - b.s < 0.4) return null;
     if (S.lane && bare(label(S, a.o)).indexOf(S.lane.what) === 0) return null;
+    /* a reason whose questions the reader is already in is not offered as a way out to itself */
+    const to = core.N[a.o.to], here = core.N[S.cur];
+    if (a.o.to === S.cur || (to && here && to.sec === here.sec)) return null;
     return a.o;
   }
   const UNDO = /^(undo|go back|back|wait,? go back|take (that|it) back)[.!]?$/i;
