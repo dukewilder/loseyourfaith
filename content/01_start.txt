@@ -329,7 +329,7 @@ Does piling reasons up the same way make {rfaith} likely for the {rpeople}?
 Do you hold that it is true, or do you keep it for other reasons?
 > I hold that it's true. => L7 ;; also=believe it is true, believe it's true, i believe it, really true, i hold it true
 > I keep it for family, for my people, or from habit. => L1
-> It doesn't have to be true. It is a way to live. => L2 ;; say=I keep my faith as a way to live, and it does not have to be true. ;; also=it's a way of life, a way of life, way of life, it's how i live, a way to live
+> It doesn't have to be true. It is a way to live. => L2 ;; say=I keep my faith as a way to live, and it does not have to be true. ;; also=it's a way of life, a way of life, way of life, a way to live
 > God is a name for what is highest in us. => GA1
 > The stories aren't meant to be taken as fact. => LS1
 > I go now and then, and skip most of the rules. => RS1 ;; also=cafeteria catholic, cafeteria christian, pick and choose, christmas and easter, chreaster, i skip most of the rules, i go sometimes, not very devout, i barely go

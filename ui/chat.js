@@ -266,6 +266,11 @@ function makeChat(core, match, HIDECAT){
   function carry(S, text, from, depth){
     const n = core.N[S.cur]; if (!n || n.input || n.chips || n.pick || n.sec === 'objection' || n.flags.indexOf('terminal') >= 0) return;
     const opts = core.opts(S).filter(o => !o.raw); if (opts.some(o => /^(yes|no)\.?$/i.test(String(o.t).trim()))) return;
+    /* the answer the reply was just read as says nothing about the follow-up that splits it: "It is how I live. I don't claim to know." answers
+       "Do you hold that it is true?" only with what the reader wrote around it */
+    let last = null; for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].k === 'a'){ last = S.log[i]; break; }
+    if (last && last.read && !depth){ const ct = ' ' + match.clean(text) + ' ', cl = match.clean(last.read);
+      if (cl.split(' ').length >= 3 && ct.indexOf(' ' + cl + ' ') >= 0){ text = ct.replace(' ' + cl + ' ', ' ').trim(); if (match.bag(text).size < 2) return; } }
     const r = match.rank(text, opts, o => label(S, o), hideObj(S)), a = r.local[0], b = r.local[1] || {s: 0};
     if (r.pure || match.bag(text).size < 2) return;
     /* a distinctive phrase from the reply (two words or more, or one long word like "synchronicities") names the follow-up answer */
@@ -522,10 +527,13 @@ function makeChat(core, match, HIDECAT){
     mark(S); core.push(S); S.clar = null;
     S.log.push({k: 'a', t: text, read: null, how: 'own'});
     if (ask === AGAIN){ S.log.push({k: 'q', id: S.cur, own: true, b: [{k: 'p', t: ask}]}); return 'improv'; }
-    /* a reply to the model's own question is kept with that question; a first reply is kept in the reader's own words */
-    const line = own ? (lineOf(text) ? own.q + ' ' + lineOf(text) : '') : lineOf(quote), from = S.said.length;
+    /* a first reply is kept in the reader's own words; the replies inside the talk that follows are not, and its last exchange is kept when it ends */
+    /* a short reply is kept whole; a long one by the claim the model quoted from it, when that claim is a few words at least */
+    const nw = x => String(x || '').trim().split(/\s+/).filter(Boolean).length;
+    const line = own ? '' : lineOf(nw(text) <= 22 || nw(quote) < 4 ? text : quote), from = S.said.length;
     if (line && S.said.indexOf(line) < 0 && line.split(' ').length >= 2) S.said.push(line);
     kept(S, from);
+    if (!own){ S.ownN = S.ownN || {}; S.ownN[S.cur] = (S.ownN[S.cur] || 0) + 1; S.ownSeen = (S.ownSeen || []).concat([normReply(text)]).slice(-30); }
     const earlier = (own ? own.earlier : []).concat(['Q: ' + (own ? own.q : mainQ), 'A: ' + text]).slice(-8);
     S.own = {q: ask, main: mainQ, id: own ? own.id : S.cur, n: (own ? own.n : 0) + 1, earlier};
     S.log.push({k: 'q', id: S.cur, own: true, b: [{k: 'p', t: ask}]});
@@ -533,16 +541,53 @@ function makeChat(core, match, HIDECAT){
   }
   function ownBack(S, text){
     mark(S); core.push(S); S.clar = null;
+    const own = S.own;
     if (text != null){
       S.log.push({k: 'a', t: text, read: null, how: 'own'});
       /* the last answer to the model's own question is kept with that question, so the line reads on its own ("Would the calm have been the answer? I don't know.") */
       const a = lineOf(text), from = S.said.length;
-      if (S.own && a && match.bag(text).size >= 1 && !/^\W*$/.test(text)){ const l = S.own.q + ' ' + a; if (S.said.indexOf(l) < 0) S.said.push(l); kept(S, from); }
+      if (own && a && (match.bag(text).size >= 1 || /^(yes|no|unk|mix)$/.test(match.polarity(text) || '')) && !/^\W*$/.test(text)){ const l = own.q + ' ' + a; if (S.said.indexOf(l) < 0) S.said.push(l); kept(S, from); }
     }
-    if (S.own && core.N[S.own.id]) S.cur = S.own.id;
-    S.own = null; logQ(S); return 'improv';
+    if (own && core.N[own.id]) S.cur = own.id;
+    S.own = null;
+    const n = core.N[S.cur];
+    if (own && n && !n.input && !n.chips && !n.pick && n.flags.indexOf('terminal') < 0){
+      const h0 = S.hist.length;
+      /* inside a detour the reader raised, the talk returns to the question they left, as the written detours do */
+      if (S.stack.length) core.choose(S, {t: '', to: 'BACK'});
+      /* among the reasons, the reader answered in words of their own and the talk followed them: that reason is set aside and the next one asked;
+         the opening questions and the closing ones are asked again, since what comes after needs their answers */
+      else if (n.sec !== 'start' && n.sec !== 'word' && n.sec !== 'after'){
+        const q = String(own.main || asked(S)); S.vars.leftq = q.length > 140 ? q.slice(0, 130).replace(/\s+\S*$/, '') + '…' : q;
+        core.choose(S, {t: '', to: 'SKIP'});
+      }
+      while (S.hist.length > h0) S.hist.pop();
+    }
+    logQ(S);
+    /* the same question again reads as a return, not a repeat */
+    const e = S.log[S.log.length - 1];
+    if (own && e && e.k === 'q' && e.id === own.id && e.b){ const bridges = ['Back to the question.', 'Back to where we were.', 'To come back to it.']; e.b = [{k: 'p', t: bridges[(S.said.length + S.log.length) % bridges.length]}].concat(e.b); }
+    return 'improv';
   }
   const ownFull = S => !!(S.own && S.own.n >= OWN_MAX);
+  /* where a question the model made up on the spot goes: a claim the tree already answers with a written path (an objection the matcher
+     names in so many words) goes down that path; the opening questions (belief, religion, how sure) are answered from their own list;
+     anything else becomes a short talk of the model's own */
+  /* questions asked for a number or a choice of how sure: a reason given there is answered from the list */
+  const LIST = new Set(['Z0', 'ZS1']);
+  const NAV = /^(keep going|show me what i have said|the way a believer would|clear them)/i;
+  const normReply = t => String(t || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  function askRoute(S, T, r0, text){
+    /* a written detour the reader has not been down yet; one already walked would only lead back here */
+    if (r0 === 'object' && T && T.objSure && !S.seen[T.cur] && T.cur !== S.cur) return 'obj';
+    const n = core.N[S.cur]; if (n && (n.sec === 'start' || LIST.has(S.cur))) return 'list';
+    /* a question that only steers the talk (keep going, or see the lines) is answered from its list */
+    if (n && n.opts.some(o => NAV.test(String(o.t)))) return 'list';
+    /* a question that has had two talks of its own already is answered from its list, and so is a claim the talk already followed */
+    if (n && n.flags.indexOf('hub') < 0 && ((S.ownN || {})[S.cur] || 0) >= 2) return 'list';
+    if (text != null && (S.ownSeen || []).indexOf(normReply(text)) >= 0) return 'list';
+    return 'own';
+  }
   /* help, start over and undo still work while the model is asking its own questions */
   function ownSpecial(S, text){ const ct = match.clean(text); if (HELP.test(ct)) return 'help'; if (RESTART.test(ct)) return 'restart'; if (UNDO.test(ct) || DIDNT.test(ct)) return 'undo'; return null; }
   /* replies the matcher reads alone even when the trained model reads everything else: an answer typed word for word,
@@ -554,8 +599,9 @@ function makeChat(core, match, HIDECAT){
     if (/^\d{1,3}( out of 100| percent)?$/.test(t)) return true;
     if (core.opts(S).some(o => !o.raw && nrm(label(S, o)) === t)) return true;
     if (t.split(' ').length <= 2 && /^(yes|yeah|yep|yup|ya|yes yes|no|nope|nah|no no|yes sir|no sir|of course|definitely|absolutely|not really|i dont know|idk|dunno)$/.test(t)) return true;
+    if (t.split(' ').length <= 6 && match.bare && match.bare(text)) return true;
     return false;
   }
-  return {answer, undo, fix, logQ, heal, object, lastQ, asked, readable, context, applyRead, asking, improv, ownBack, ownFull, ownSpecial, plainReply};
+  return {answer, undo, fix, logQ, heal, object, lastQ, asked, readable, context, applyRead, asking, improv, ownBack, ownFull, ownSpecial, plainReply, askRoute};
 }
 if (typeof module !== 'undefined') module.exports = makeChat;

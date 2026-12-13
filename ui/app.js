@@ -118,7 +118,10 @@ function boot(){
       thinking(text);
       if (reader.v >= 4) return turnModel({q: ctx.q, answers: ctx.answers.map(x => x.f || x.t), objections: ctx.objs.map(x => x.f || x.t), reply: text})
         .then(res => {
-          if (res.ask) return finish(S, chat.improv(S, text, res.ask, res.quote), true);
+          if (res.ask){ const k = chat.askRoute(S, trial, r0, text);
+            if (k === 'obj'){ delete trial.objSure; return finish(trial, r0, true); }
+            if (k === 'list') return fallback(true);
+            return finish(S, chat.improv(S, text, res.ask, res.quote), true); }
           const m = /^(o?)(\d+)$/.exec(String(res.go || '')); if (!m) return fallback(true);
           const pick = m[1] ? ctx.answers.length + Number(m[2]) : Number(m[2]);
           const r = chat.applyRead(S, text, ctx, {pick, maybe: [], gist: ''}); if (r == null) fallback(true); else finish(S, r, true);

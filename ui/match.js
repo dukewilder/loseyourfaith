@@ -243,7 +243,10 @@ function makeMatch(tree, meta){
   CHATW.forEach(w => LEX.add(w));
   const WHOLE = [YESS, NOS, DK].map(re => new RegExp(re.source.replace(/\) $/, ') $')));
   function known(t){ if (polarity(t)) return true; if (!EMB || !EMB.has) return true; const w = String(t).toLowerCase().match(/[a-z]{2,}/g) || []; return w.length === 0 || w.some(x => EMB.has(x) || STOP.has(x) || CHATW.has(x) || DOM.has(x)); }
-  return {rank, polarity, bag, use, close, known, neg, clean: t => clean(correct(t))};
+  /* The whole reply is one bare yes, no, don't-know or maybe phrase, with nothing else in it. */
+  function bare(s){ const raw = ' ' + toks(stripTail(String(s))).join(' ') + ' '; if (raw.trim() === '') return true;
+    for (const re of [YESS, NOS, DK, MIX]){ const m = raw.match(re); if (m && m[0].trim() === raw.trim()) return true; } return false; }
+  return {rank, polarity, bag, use, close, known, neg, bare, clean: t => clean(correct(t))};
 }
 if (typeof module !== 'undefined') module.exports = makeMatch;
 
