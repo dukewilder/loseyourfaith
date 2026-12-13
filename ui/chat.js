@@ -541,6 +541,7 @@ function makeChat(core, match, HIDECAT){
     mark(S); core.push(S); S.clar = null;
     S.log.push({k: 'a', t: text, read: null, how: 'own'});
     if (ask === AGAIN){
+      if (!own){ S.againN = S.againN || {}; S.againN[S.cur] = (S.againN[S.cur] || 0) + 1; }
       /* a sentence that says something, but not to this question, gets the question again; only a reply that can't be read is asked to say it another way */
       const real = String(text).trim().split(/\s+/).filter(w => /[a-z]{2}/i.test(w)).length >= 3;
       if (real && own) S.log.push({k: 'q', id: S.cur, own: true, b: [{k: 'p', t: 'Back to the question.'}, {k: 'p', t: own.q}]});
@@ -609,6 +610,8 @@ function makeChat(core, match, HIDECAT){
     return r;
   }
   const ownFull = S => !!(S.own && S.own.n >= OWN_MAX);
+  /* the second miss of the same question: the reader is shown the likeliest answers, so they are not asked the same thing a third time */
+  const againTwice = (S, ask) => ask === AGAIN && !S.own && ((S.againN || {})[S.cur] || 0) >= 1;
   /* where a question the model made up on the spot goes: a claim the tree already answers with a written path (an objection the matcher
      names in so many words) goes down that path; the opening questions (belief, religion, how sure) are answered from their own list;
      anything else becomes a short talk of the model's own */
@@ -641,6 +644,6 @@ function makeChat(core, match, HIDECAT){
     if (t.split(' ').length <= 6 && match.bare && match.bare(text)) return true;
     return false;
   }
-  return {answer, undo, fix, logQ, heal, object, lastQ, asked, readable, context, applyRead, asking, improv, ownBack, ownFull, ownSpecial, plainReply, askRoute, ownResolve};
+  return {answer, undo, fix, logQ, heal, object, lastQ, asked, readable, context, applyRead, asking, improv, ownBack, ownFull, ownSpecial, plainReply, askRoute, ownResolve, againTwice};
 }
 if (typeof module !== 'undefined') module.exports = makeChat;

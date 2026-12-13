@@ -124,6 +124,7 @@ function boot(){
       thinking(text);
       if (reader.v >= 4) return turnModel({q: ctx.q, answers: ctx.answers.map(x => x.f || x.t), objections: ctx.objs.map(x => x.f || x.t), reply: text})
         .then(res => {
+          if (res.ask && chat.againTwice(S, res.ask)) return finish(S, chat.asking(S, text), true);
           if (res.ask){ const k = chat.askRoute(S, trial, r0, text);
             if (k === 'obj'){ delete trial.objSure; return finish(trial, r0, true); }
             /* answered from the list: a written detour already walked is not walked again; the reader is asked which they meant */
