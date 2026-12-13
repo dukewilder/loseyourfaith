@@ -154,7 +154,11 @@ function makeChat(core, match, HIDECAT){
       if (cl.tries){ const top = match.rank(orig, opts, o => label(S, o), hideObj(S)).local[0]; if (top) return take(S, top.o, text, undefined, orig); }
       const r = clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)}))); S.clar.tries = (cl.tries || 0) + 1; S.clar.text = orig; return r;
     }
-    /* the reader turned down every reading offered: their own words, not a guess for the model to read again */
+    /* the reader turned down every reading offered: their own words, not a guess for the model to read again.
+       A reply too thin to quote back ("yep", "bro what") is not quoted: the question is asked again, for an answer in their own words */
+    const thin = String(orig || '').trim().split(/\s+/).filter(w => /[a-z]{2}/i.test(w)).length < 3 || match.bare(orig) || match.bag(orig).size < 1;
+    if (thin){ mark(S); core.push(S); S.log.push({k: 'a', t: text, read: null, how: 'own'}); logQ(S);
+      const e = S.log[S.log.length - 1]; e.b = [{k: 'p', t: 'Put it in your own words.'}].concat(e.b); return 'improv'; }
     S.objSure = true;
     return object(S, 'OWN2', text, null, orig);
   }
@@ -163,6 +167,13 @@ function makeChat(core, match, HIDECAT){
     const alts = core.opts(S).filter(o => o !== need && !o.raw);
     const r = match.rank(text, alts, o => label(S, o), hideObj(S));
     if (r.exact) return take(S, r.exact, text);
+    /* a bare yes, or a maybe, says nothing to quote back; a bare no is taken as "nothing" where the question has that answer */
+    const pol = match.bare(text) ? match.polarity(text) : null, nothing = alts.find(o => /^(nothing|no)\b/i.test(label(S, o)));
+    if (pol === 'no' && nothing) return take(S, nothing, text);
+    if (pol === 'yes' || pol === 'mix' || pol === 'no'){
+      mark(S); core.push(S); S.log.push({k: 'a', t: text, read: null, how: 'own'}); logQ(S);
+      const e = S.log[S.log.length - 1]; e.b = [{k: 'p', t: 'Put it in your own words.'}].concat(e.b); return 'improv';
+    }
     /* an objection already being answered here is not raised again over its own question */
     /* an objection that leads where one of this question's own answers leads is that answer, read in place */
     const here = new Set(core.opts(S).map(o => o.to));
