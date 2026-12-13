@@ -101,8 +101,14 @@ function boot(){
         if (sp === 'restart'){ askClear(); return; }
         if (!reader.ok || reader.v < 4 || chat.ownFull(S)) return finish(S, chat.ownBack(S, text), false);
         thinking(text);
-        return turnModel({own: {q: S.own.q, main: S.own.main, earlier: S.own.earlier}, reply: text})
-          .then(res => finish(S, res.ask ? chat.improv(S, text, res.ask, res.quote) : chat.ownBack(S, text), true))
+        return turnModel({own: {q: S.own.q, main: S.own.main, earlier: S.own.earlier, answers: reader.v >= 5 ? S.own.answers : undefined}, reply: text})
+          .then(res => {
+            if (res.ask) return finish(S, chat.improv(S, text, res.ask, res.quote), true);
+            /* the talk came to one of the main question's answers */
+            const k = reader.v >= 5 && /^\d+$/.test(String(res.go || '')) ? Number(res.go) : 0;
+            const r = k ? chat.ownResolve(S, text, k) : null;
+            return finish(S, r != null ? r : chat.ownBack(S, text), true);
+          })
           .catch(() => finish(S, chat.ownBack(S, text), true));
       }
       /* the matcher answers first, on a copy; the model is asked only when the matcher is unsure */

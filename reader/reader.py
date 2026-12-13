@@ -7,7 +7,7 @@ import json, os, time, threading, urllib.request
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 import prompt as P
 import prompt4
-API = int(os.environ.get("API", "3"))          # 4: the trained questioner (lyf); 3: the plain reading prompt
+API = int(os.environ.get("API", "3"))          # 5: the trained questioner, its own talks able to land on a main answer; 4: lyf v1/v2; 3: the plain reading prompt
 ALWAYS = os.environ.get("ALWAYS", "1") == "1"  # with API 4, the page sends every reply that says something
 
 OLLAMA = os.environ.get("OLLAMA_URL", "http://ollama:11434")
@@ -125,11 +125,12 @@ class H(BaseHTTPRequestHandler):
             txt = lambda a, k: str(a.get("t", "") if isinstance(a, dict) else a)[:k]
             own = d.get("own") if isinstance(d.get("own"), dict) else None
             if own:
-                msg = prompt4.own_message(str(own["q"])[:300], str(own["main"])[:600], [str(x)[:200] for x in own.get("earlier", [])][:8], reply); na = no = 0
+                mains = [txt(a, 240) for a in own.get("answers", [])][:24] if API >= 5 and isinstance(own.get("answers"), list) else []
+                msg = prompt4.own_message(str(own["q"])[:300], str(own["main"])[:600], [str(x)[:200] for x in own.get("earlier", [])][:8], reply, mains); na = no = 0; nm = len(mains)
             else:
                 answers, objs = [txt(a, 240) for a in d["answers"]][:24], [txt(o, 200) for o in d.get("objections", [])][:6]
                 if not answers: return self.out(400, {"error": "bad request"})
-                msg = prompt4.tree_message(str(d["q"])[:600], answers, objs, reply); na, no = len(answers), len(objs)
+                msg = prompt4.tree_message(str(d["q"])[:600], answers, objs, reply); na, no = len(answers), len(objs); nm = 0
             if not reply.strip(): return self.out(400, {"error": "bad request"})
         except Exception:
             return self.out(400, {"error": "bad request"})
@@ -137,7 +138,7 @@ class H(BaseHTTPRequestHandler):
             if busy[0] >= MAX_WAIT: return self.out(503, {"error": "busy"})
             busy[0] += 1
         t = time.time()
-        try: res = prompt4.check(ask_turn(msg), reply, na, no, bool(own))
+        try: res = prompt4.check(ask_turn(msg), reply, na, no, bool(own), nm)
         except Exception: return self.out(502, {"error": "model unavailable"})
         finally:
             with lock: busy[0] -= 1

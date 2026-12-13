@@ -535,7 +535,9 @@ function makeChat(core, match, HIDECAT){
     kept(S, from);
     if (!own){ S.ownN = S.ownN || {}; S.ownN[S.cur] = (S.ownN[S.cur] || 0) + 1; S.ownSeen = (S.ownSeen || []).concat([normReply(text)]).slice(-30); }
     const earlier = (own ? own.earlier : []).concat(['Q: ' + (own ? own.q : mainQ), 'A: ' + text]).slice(-8);
-    S.own = {q: ask, main: mainQ, id: own ? own.id : S.cur, n: (own ? own.n : 0) + 1, earlier};
+    /* the main question's answers go with the talk, so a reply that comes to one of them can be taken as that answer */
+    const answers = own ? own.answers : context(S, text).answers.map(x => x.f || x.t);
+    S.own = {q: ask, main: mainQ, id: own ? own.id : S.cur, n: (own ? own.n : 0) + 1, earlier, answers};
     S.log.push({k: 'q', id: S.cur, own: true, b: [{k: 'p', t: ask}]});
     return 'improv';
   }
@@ -568,6 +570,22 @@ function makeChat(core, match, HIDECAT){
     const e = S.log[S.log.length - 1];
     if (own && e && e.k === 'q' && e.id === own.id && e.b){ const bridges = ['Back to the question.', 'Back to where we were.', 'To come back to it.']; e.b = [{k: 'p', t: bridges[(S.said.length + S.log.length) % bridges.length]}].concat(e.b); }
     return 'improv';
+  }
+  /* the talk came to one of the main question's answers: it is taken as the answer, and the questions go on from there */
+  function ownResolve(S, text, k){
+    const own = S.own; if (!own || !core.N[own.id]) return null;
+    /* the main question's answers as the page has them now must be the ones the model was shown */
+    const was = S.cur, clar = S.clar; S.cur = own.id; S.own = null; S.clar = null;
+    const ctx = context(S, text), labels = ctx.answers.map(x => x.f || x.t);
+    S.own = own; S.cur = was; S.clar = clar;
+    if (!ctx.answers[k - 1] || labels.join('|') !== (own.answers || []).join('|')) return null;
+    /* one Undo goes back to the model's question, with the talk still open */
+    mark(S); const ln = S.logn, n0 = S.log.length; core.push(S); const h0 = S.hist.length;
+    S.cur = own.id; S.own = null; S.clar = null;
+    const r = applyRead(S, text, ctx, {pick: k, maybe: [], gist: ''});
+    while (S.hist.length > h0) S.hist.pop(); S.logn = ln;
+    if (r == null){ S.hist.pop(); S.log.length = n0; S.own = own; S.cur = was; S.clar = clar; return null; }
+    return r;
   }
   const ownFull = S => !!(S.own && S.own.n >= OWN_MAX);
   /* where a question the model made up on the spot goes: a claim the tree already answers with a written path (an objection the matcher
@@ -602,6 +620,6 @@ function makeChat(core, match, HIDECAT){
     if (t.split(' ').length <= 6 && match.bare && match.bare(text)) return true;
     return false;
   }
-  return {answer, undo, fix, logQ, heal, object, lastQ, asked, readable, context, applyRead, asking, improv, ownBack, ownFull, ownSpecial, plainReply, askRoute};
+  return {answer, undo, fix, logQ, heal, object, lastQ, asked, readable, context, applyRead, asking, improv, ownBack, ownFull, ownSpecial, plainReply, askRoute, ownResolve};
 }
 if (typeof module !== 'undefined') module.exports = makeChat;
