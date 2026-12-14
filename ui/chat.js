@@ -5,7 +5,8 @@ function makeChat(core, match, HIDECAT){
   const bare = t => String(t).replace(/[.!?]+$/, '');
   /* objections that only make sense for some readers: "This is the devil talking" is not a Satanist's objection,
      and nothing but who the reader is gets read at the which-religion questions */
-  const NAMING = new Set(['T_REL', 'T_OTH', 'T_XN', 'TX_REL']);
+  /* the opening question and the naming ones are answered from their own lists: a reason given there waits for the reasons question */
+  const NAMING = new Set(['T0', 'T_REL', 'T_OTH', 'T_XN', 'TX_REL']);
   /* the questions an objection leads into, as far as its own closed run of questions goes */
   const reach = {};
   const inside = (S, id) => {
@@ -105,6 +106,12 @@ function makeChat(core, match, HIDECAT){
     const ans = [...S.log].reverse().find(x => x.k === 'a'); if (ans) ans.read = (ans.read ? ans.read + ', ' : '') + bare(label(S, o));
     kept(S, n0); logQ(S); if (!sameBag(text, label(S, o))) chainStart(S, text, depth + 1);
   }
+  const shortClaim = t => {
+    const s = String(t || '').trim(); if (s.split(/\s+/).length <= 25) return s;
+    const sents = s.split(/(?<=[.!?])\s+/).map(x => x.trim()).filter(Boolean);
+    const pick = sents.find(x => x.split(/\s+/).length >= 4) || sents[0] || s, pw = pick.split(/\s+/);
+    return pw.length <= 25 ? pick.replace(/[.!?]+$/, '') : pw.slice(0, 22).join(' ').replace(/[,;:]+$/, '') + '…';
+  };
   function object(S, to, text, read, fill){
     const n0 = S.said.length;
     /* an answer of the reader's own that was already tested is not tested again: the question is asked again */
@@ -116,7 +123,8 @@ function makeChat(core, match, HIDECAT){
       }
       S.ownDone = (S.ownDone || []).concat([k]).slice(-20);
     }
-    if (to === 'OWN2') S.inputs.ownans = (fill || text).slice(0, 400);
+    /* a long answer is quoted back by its first full sentence, so the question that tests it stays short */
+    if (to === 'OWN2') S.inputs.ownans = shortClaim(fill || text).slice(0, 400);
     leftQ(S); mark(S); core.object(S, to); S.clar = null;
     S.log.push({k: 'a', t: text, read: read, how: to === 'OWN2' ? 'own' : 'object', src: fill || text}); kept(S, n0); logQ(S);
     return to === 'OWN2' ? 'own' : 'object';
@@ -297,7 +305,7 @@ function makeChat(core, match, HIDECAT){
     return best.o;
   }
   function reasonHit(S, text){
-    const H = core.N.H0; if (!H || S.cur === 'H0') return null;
+    const H = core.N.H0; if (!H || S.cur === 'H0' || NAMING.has(S.cur)) return null;
     const pool = H.opts.filter(o => o.wall && (!o.show || S.vars[o.show]) && !(o.hide && S.vars[o.hide]));
     const r = match.rank(text, pool, o => label(S, o));
     const a = r.local[0], b = r.local[1] || {s: 0};

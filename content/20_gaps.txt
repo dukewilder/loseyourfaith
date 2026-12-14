@@ -316,9 +316,9 @@ What would you say in its place?
 > Nothing. I would keep it. => BACK ;; say=I said every question pushed me, and I would keep the answer I chose.
 # closed
 
-== WIT1 | objection | Praying for you
-If a believer in {rfaith} told you he would pray for you, would his prayer show that {rfaith} is true?
-> No. => SKIP ;; say=A believer praying for someone doesn't show that his religion is true, mine included.
-> Yes. => SKIP ;; say=I say a believer praying for someone shows that his religion is true.
-> I don't know. => SKIP ;; say=I offered a prayer as an answer, and I don't know whether a prayer shows a religion is true.
+== WIT1 | objection | What believers tell others
+If a believer in {rfaith} said the same to you about his religion, would that show that {rfaith} is true?
+> No. => SKIP ;; say=When a believer prays for someone or tells them to turn to his God, that doesn't show his religion is true, mine included.
+> Yes. => SKIP ;; say=I say that when a believer prays for someone or tells them to turn to his God, that shows his religion is true.
+> I don't know. => SKIP ;; say=I answered with what believers tell others, and I don't know whether telling it shows a religion is true.
 # closed
