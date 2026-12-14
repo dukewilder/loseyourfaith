@@ -566,6 +566,9 @@ function makeChat(core, match, HIDECAT){
   function lineOf(q){ let l = String(q).replace(/\s+/g, ' ').trim().replace(/[,;:\s]+$/, ''); if (!l) return ''; l = l.charAt(0).toUpperCase() + l.slice(1); return /[.!?]$/.test(l) ? l : l + '.'; }
   function improv(S, text, ask, quote){
     const own = S.own, mainQ = own ? own.main : asked(S);
+    /* a question back that only says the question just asked over again is that question again, not a new talk */
+    const words = t => String(t || '').toLowerCase().replace(/^\s*(then|so|and|but|now|okay|ok)\b,?\s*/, '').replace(/[^a-z0-9' ]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+    if (ask !== AGAIN){ const A = new Set(words(ask)), B = new Set(words(own ? own.q : mainQ)); let h = 0; A.forEach(w => { if (B.has(w)) h++; }); if (A.size && B.size && h / Math.max(A.size, B.size) >= 0.85) ask = AGAIN; }
     mark(S); core.push(S); S.clar = null;
     S.log.push({k: 'a', t: text, read: null, how: 'own'});
     if (ask === AGAIN){
@@ -605,11 +608,14 @@ function makeChat(core, match, HIDECAT){
     const n = core.N[S.cur];
     if (own && n && !n.input && !n.chips && !n.pick && n.flags.indexOf('terminal') < 0){
       const h0 = S.hist.length;
+      const late = n.sec === 'start' || n.sec === 'word' || n.sec === 'after';
+      /* a detour that has run on into the questions about the word itself, or the closing ones, is over: nothing is left to return to */
+      if (late && S.stack.length) S.stack = [];
       /* inside a detour the reader raised, the talk returns to the question they left, as the written detours do */
       if (S.stack.length) core.choose(S, {t: '', to: 'BACK'});
       /* among the reasons, the reader answered in words of their own and the talk followed them: that reason is set aside and the next one asked;
          the opening questions and the closing ones are asked again, since what comes after needs their answers */
-      else if (n.sec !== 'start' && n.sec !== 'word' && n.sec !== 'after'){
+      else if (!late){
         const q = String(own.main || asked(S)); S.vars.leftq = q.length > 140 ? q.slice(0, 130).replace(/\s+\S*$/, '') + '…' : q;
         core.choose(S, {t: '', to: 'SKIP'});
       }
