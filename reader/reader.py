@@ -12,6 +12,7 @@ ALWAYS = os.environ.get("ALWAYS", "1") == "1"  # with API 4, the page sends ever
 
 OLLAMA = os.environ.get("OLLAMA_URL", "http://ollama:11434")
 MODEL = os.environ.get("MODEL", "qwen2.5:7b-instruct")
+TRIAL = os.environ.get("TRIAL_MODEL", "").strip()   # a candidate model, used only for requests that carry X-LYF-Trial: 1
 ORIGINS = [o.strip() for o in os.environ.get("ALLOW_ORIGINS", "https://loseyourfaith.com,https://www.loseyourfaith.com").split(",") if o.strip()]
 PER_MIN = int(os.environ.get("PER_IP_PER_MIN", "40"))
 ALL_MIN = int(os.environ.get("ALL_PER_MIN", "400"))
@@ -33,13 +34,14 @@ def refresh():
             pass
         time.sleep(600)
 
-def ask_turn(msg):
-    body = {"model": MODEL, "stream": False, "format": prompt4.SCHEMA, "keep_alive": "24h",
+def ask_turn(msg, model=None):
+    model = model or MODEL
+    body = {"model": model, "stream": False, "format": prompt4.SCHEMA, "keep_alive": "24h" if model == MODEL else "5m",
             "options": {"temperature": 0, "num_predict": 90, "num_ctx": 2048},
             "messages": [{"role": "system", "content": prompt4.SYSTEM}, {"role": "user", "content": msg}]}
-    if "qwen3" in MODEL or "lyf" in MODEL: body["think"] = False
+    if "qwen3" in model or "lyf" in model: body["think"] = False
     req = urllib.request.Request(OLLAMA + "/api/chat", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=40) as r:
+    with urllib.request.urlopen(req, timeout=90 if model != MODEL else 40) as r:
         return json.loads(r.read())["message"]["content"]
 
 def ask_model(msg, answers=(), objections=()):
@@ -75,7 +77,7 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Methods", "POST, GET"); self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.send_header("Access-Control-Max-Age", "86400"); self.end_headers()
     def do_GET(self):
-        if self.path.startswith("/health"): return self.out(200, {"ok": True, "model": MODEL, "prompt": "turn" if API >= 4 else live["version"], "api": API, "always": API >= 4 and ALWAYS})
+        if self.path.startswith("/health"): return self.out(200, {"ok": True, "model": MODEL, "trial": TRIAL or None, "prompt": "turn" if API >= 4 else live["version"], "api": API, "always": API >= 4 and ALWAYS})
         self.out(404, {"error": "not found"})
     def do_POST(self):
         if API >= 4:
@@ -138,7 +140,8 @@ class H(BaseHTTPRequestHandler):
             if busy[0] >= MAX_WAIT: return self.out(503, {"error": "busy"})
             busy[0] += 1
         t = time.time()
-        try: res = prompt4.check(ask_turn(msg), reply, na, no, bool(own), nm)
+        trial = TRIAL if (TRIAL and self.headers.get("X-LYF-Trial") == "1") else None
+        try: res = prompt4.check(ask_turn(msg, trial), reply, na, no, bool(own), nm)
         except Exception: return self.out(502, {"error": "model unavailable"})
         finally:
             with lock: busy[0] -= 1
