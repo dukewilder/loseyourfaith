@@ -2844,7 +2844,8 @@ function makeChat(core, match, HIDECAT){
   const spent = (S, o) => {
     if (!o.to || !core.N[o.to]) return false;
     if (o.to === S.cur) return true;
-    if (OPEN.has(o.to)) return !!(S.seen[o.to] && inside(S, o.to));
+    /* stopping, skipping and answering in one's own words are never used up; calling questions stupid, or asking why they are asked, is answered twice */
+    if (OPEN.has(o.to)) return !!(S.seen[o.to] && (inside(S, o.to) || (/^(DUM1|WHY1)$/.test(o.to) && S.seen[o.to] >= 2)));
     let id = o.to; for (let k = 0; k < 4 && core.N[id] && core.N[id].seen && S.seen[id]; k++) id = core.N[id].seen === 'HUB' ? 'H0' : core.N[id].seen;
     return id === S.cur || !!S.seen[id];
   };
