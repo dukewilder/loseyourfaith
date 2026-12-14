@@ -17,12 +17,13 @@ function makeChat(core, match, HIDECAT){
     return reach[id].has(S.cur);
   };
   /* an objection already talked through, or being talked through now, is not raised again: its questions would only start over.
-     One built to be raised twice has a second question for the second time, and gets it once. Objections about these questions
-     themselves ("This is stupid", "I'm scared") stay open, except from inside their own questions. */
+     One built to be raised twice has a second question for the second time, and gets it once. A reader can always want to stop,
+     skip, answer in their own words, or call a question stupid or ask why it is asked: those stay open, except from inside their own questions. */
+  const OPEN = new Set(['OWN1', 'OS1', 'SKP1', 'DUM1', 'WHY1']);
   const spent = (S, o) => {
     if (!o.to || !core.N[o.to]) return false;
     if (o.to === S.cur) return true;
-    if (o.cat === 'About these questions') return !!(S.seen[o.to] && inside(S, o.to));
+    if (OPEN.has(o.to)) return !!(S.seen[o.to] && inside(S, o.to));
     let id = o.to; for (let k = 0; k < 4 && core.N[id] && core.N[id].seen && S.seen[id]; k++) id = core.N[id].seen === 'HUB' ? 'H0' : core.N[id].seen;
     return id === S.cur || !!S.seen[id];
   };
@@ -117,6 +118,8 @@ function makeChat(core, match, HIDECAT){
     S.log.push({k: 'c', t: 'Do you mean ' + (ts.length > 1 ? ts.slice(0, -1).join(', ') + ' or ' + ts[ts.length - 1] : ts[0]) + '?', o: cands.map(c => bare(c.t))});
     return 'clarify';
   }
+  /* a reply that only points at an answer by its place: "1", "option 3", "b", "the last one" */
+  const OPTREF = /^(?:(?:option|number|answer|choice|#)\s*)?(?:\d{1,2}|[a-h])\s*[).]?$|^(?:the\s+)?(?:first|second|third|fourth|fifth|last|1st|2nd|3rd|4th|5th)(?:\s+(?:one|option|answer))?$/i;
   const ORD = {'1': 0, one: 0, first: 0, 'the first': 0, '2': 1, two: 1, second: 1, 'the second': 1, '3': 2, three: 2, third: 2, 'the third': 2, '4': 3, four: 3, fourth: 3, 'the fourth': 3, '5': 4, five: 4, fifth: 4, last: -1, 'the last': -1};
   function ordinal(text, len){ const t = text.toLowerCase().replace(/[.!?"']/g, '').replace(/ one$/, '').trim(); if (!(t in ORD)) return -2; const i = ORD[t]; return i < 0 ? len - 1 : (i < len ? i : -2); }
   const NEITHER = /^(neither|none|none of (them|those|these)|not (any|one) of (them|those|these)|something else|other|another one|nope,? neither|no,? neither)\b/i;
@@ -370,6 +373,9 @@ function makeChat(core, match, HIDECAT){
     if (n.chips) return inChips(S, n, text);
     if (n.pick) return inPick(S, n, text);
     const opts = core.opts(S).filter(o => !o.raw);
+    /* the answers aren't on the screen, so a place among them points at nothing: they are shown now, where a number does pick one.
+       A number on a question whose answers are numbers ("90") is that number. */
+    if (OPTREF.test(String(text).trim()) && !byNumber(S, text, opts)){ const rr = clarify(S, text, opts.map(o => ({i: n.opts.indexOf(o), t: label(S, o)}))); S.clar.noread = true; return rr; }
     /* a long reply that ends on its own verdict ("..., so no, I wasn't taught that") is that plain yes or no */
     const tailv = ct.split(/\s+/).length >= 4 && ct.match(/(?:[,.;:]\s*|\bso\s+)(yes|yeah|yep|yup|no|nope|nah)(?:[,.!]+\s*|\s+(?=(?:i|it|that|this|we|they|he|she|you)\b)|\s*$)((?:[^\s,.;]+\s*){0,7})[.!]*\s*$/i);
     /* "Not a creator god, no. I'm Buddhist": words after the no that name one of the fuller answers are not a plain no */
@@ -686,6 +692,7 @@ function makeChat(core, match, HIDECAT){
     if (!t) return true;
     if (ownSpecial(S, text)) return true;
     if (/^\d{1,3}( out of 100| percent)?$/.test(t)) return true;
+    if (OPTREF.test(String(text).trim())) return true;
     if (core.opts(S).some(o => !o.raw && nrm(label(S, o)) === t)) return true;
     if (t.split(' ').length <= 2 && /^(yes|yeah|yep|yup|ya|yes yes|no|nope|nah|no no|yes sir|no sir|of course|definitely|absolutely|not really|i dont know|idk|dunno)$/.test(t)) return true;
     if (t.split(' ').length <= 6 && match.bare && match.bare(text)) return true;
