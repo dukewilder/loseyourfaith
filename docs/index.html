@@ -2924,6 +2924,15 @@ function makeChat(core, match, HIDECAT){
   }
   function object(S, to, text, read, fill){
     const n0 = S.said.length;
+    /* an answer of the reader's own that was already tested is not tested again: the question is asked again */
+    if (to === 'OWN2'){
+      const k = normReply(fill || text);
+      if (k && (S.ownDone || []).indexOf(k) >= 0){
+        mark(S); core.push(S); S.clar = null; S.log.push({k: 'a', t: text, read: null, how: 'own'}); logQ(S);
+        const e = S.log[S.log.length - 1]; e.b = [{k: 'p', t: 'Back to the question.'}].concat(e.b); return 'improv';
+      }
+      S.ownDone = (S.ownDone || []).concat([k]).slice(-20);
+    }
     if (to === 'OWN2') S.inputs.ownans = (fill || text).slice(0, 400);
     leftQ(S); mark(S); core.object(S, to); S.clar = null;
     S.log.push({k: 'a', t: text, read: read, how: to === 'OWN2' ? 'own' : 'object', src: fill || text}); kept(S, n0); logQ(S);
