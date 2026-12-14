@@ -195,6 +195,14 @@ function makeChat(core, match, HIDECAT){
       mark(S); core.push(S); S.log.push({k: 'a', t: text, read: null, how: 'own'}); logQ(S);
       const e = S.log[S.log.length - 1]; e.b = [{k: 'p', t: 'Put it in your own words.'}].concat(e.b); return 'improv';
     }
+    /* a line the reader already said at an earlier question, said again here, answers that question and not this one:
+       this one is asked again, once. The answer just before it doesn't count, since this question may be asking for it in a sentence. */
+    const nr = normReply(text), before = S.log.filter(e => e.k === 'a').slice(0, -1);
+    if (nr.split(' ').length >= 3 && !(S.againN && S.againN[S.cur]) && before.some(e => normReply(e.t) === nr)){
+      S.againN = S.againN || {}; S.againN[S.cur] = 1;
+      mark(S); core.push(S); S.log.push({k: 'a', t: text, read: null, how: 'own'}); logQ(S);
+      const e = S.log[S.log.length - 1]; e.b = [{k: 'p', t: 'Back to the question.'}].concat(e.b); return 'improv';
+    }
     /* an objection already being answered here is not raised again over its own question */
     /* an objection that leads where one of this question's own answers leads is that answer, read in place */
     const here = new Set(core.opts(S).map(o => o.to));
@@ -568,7 +576,10 @@ function makeChat(core, match, HIDECAT){
     const own = S.own, mainQ = own ? own.main : asked(S);
     /* a question back that only says the question just asked over again is that question again, not a new talk */
     const words = t => String(t || '').toLowerCase().replace(/^\s*(then|so|and|but|now|okay|ok)\b,?\s*/, '').replace(/[^a-z0-9' ]+/g, ' ').trim().split(/\s+/).filter(Boolean);
-    if (ask !== AGAIN){ const A = new Set(words(ask)), B = new Set(words(own ? own.q : mainQ)); let h = 0; A.forEach(w => { if (B.has(w)) h++; }); if (A.size && B.size && h / Math.max(A.size, B.size) >= 0.85) ask = AGAIN; }
+    const FILL = new Set(['that', 'this', 'it', 'then', 'so', 'really', 'actually', 'now', 'just']);
+    if (ask !== AGAIN){ const A = new Set(words(ask)), B = new Set(words(own ? own.q : mainQ)); let h = 0; A.forEach(w => { if (B.has(w)) h++; });
+      const diff = [...A].filter(w => !B.has(w)).concat([...B].filter(w => !A.has(w))).filter(w => !FILL.has(w));
+      if (A.size && B.size && (h / Math.max(A.size, B.size) >= 0.85 || (!diff.length && Math.min(A.size, B.size) >= 3))) ask = AGAIN; }
     mark(S); core.push(S); S.clar = null;
     S.log.push({k: 'a', t: text, read: null, how: 'own'});
     if (ask === AGAIN){
