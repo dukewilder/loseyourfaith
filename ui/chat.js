@@ -543,8 +543,10 @@ function makeChat(core, match, HIDECAT){
       /* a longer reply that shares nothing with the answer the model chose is checked too: it may be about something else */
       const offTopic = pick.o && !pick.o.say && !pick.o.e && match.bag(text).size >= (process_short ? 2 : 4) && !match.polarity(text);
       if (pick.o && (pick.o.say || pick.o.e || offTopic) && !/^(yes|no)\.?$/i.test(String(pick.t).trim()) && match.bag(text).size >= 2){
-        const rb = match.bag(text), lb = match.bag(String(label(S, pick.o)).replace(/^\s*(yes|no)\b[,.!]*/i, '')); let hit = 0; lb.forEach(w => { if (rb.has(w)) hit++; });
-        const said = ' ' + String(text).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ') + ' ', al = [pick.o.also, pick.o.only].filter(Boolean).join(',').split(',').map(x => x.trim().toLowerCase()).filter(x => x.length > 2);
+        /* typos are read through ("i was riased to bleieve" shares its words with "I was raised to believe") */
+        const fixed = match.clean ? match.clean(text) : text;
+        const rb = new Set([...match.bag(text), ...match.bag(fixed)]), lb = match.bag(String(label(S, pick.o)).replace(/^\s*(yes|no)\b[,.!]*/i, '')); let hit = 0; lb.forEach(w => { if (rb.has(w)) hit++; });
+        const said = ' ' + String(text + ' | ' + fixed).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ') + ' ', al = [pick.o.also, pick.o.only].filter(Boolean).join(',').split(',').map(x => x.trim().toLowerCase()).filter(x => x.length > 2);
         /* "For another reason" with a reason in the reply is the reply's own meaning, and so is an answer whose next question the reply already answers */
         const gateway = /\b(another|other|different)\b[^.]*\breasons?\b/i.test(String(pick.t)) && rb.size >= 3;
         const ahead = (() => { const N2 = core.N[pick.o.to]; if (!N2 || N2.input || N2.chips) return false; const S2 = JSON.parse(JSON.stringify(S)); S2.cur = pick.o.to; const r2 = match.rank(text, core.opts(S2).filter(o => !o.raw), o => label(S2, o)); const t2 = r2.local[0]; return !!(r2.exact || (t2 && t2.al && (t2.alCov || 0) >= 0.25)); })();
