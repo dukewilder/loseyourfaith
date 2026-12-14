@@ -602,7 +602,9 @@ function makeChat(core, match, HIDECAT){
       const real = String(text).trim().split(/\s+/).filter(w => /[a-z]{2}/i.test(w)).length >= 3;
       if (real && own) S.log.push({k: 'q', id: S.cur, own: true, b: [{k: 'p', t: 'Back to the question.'}, {k: 'p', t: own.q}]});
       else if (real){ logQ(S); const e = S.log[S.log.length - 1]; e.b = [{k: 'p', t: 'Back to the question.'}].concat(e.b); }
-      else S.log.push({k: 'q', id: S.cur, own: true, b: [{k: 'p', t: ask}]});
+      else if (own) S.log.push({k: 'q', id: S.cur, own: true, b: [{k: 'p', t: ask}]});
+      /* the question stays on the screen under the request, so the next reply is read against it, not against the request */
+      else { logQ(S); const e = S.log[S.log.length - 1]; e.b = [{k: 'p', t: ask}].concat(e.b); }
       return 'improv';
     }
     /* a first reply is kept in the reader's own words; the replies inside the talk that follows are not, and its last exchange is kept when it ends */
