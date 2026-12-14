@@ -5,6 +5,7 @@ _here = os.path.dirname(__file__)
 SYSTEM = open(os.path.join(_here, "system5.txt" if int(os.environ.get("API", "3")) >= 5 and os.path.exists(os.path.join(_here, "system5.txt")) else "system4.txt")).read().strip()
 SCHEMA = {"type": "object", "properties": {"go": {"type": "string"}, "ask": {"type": "string"}, "quote": {"type": "string"}}}
 AGAIN = "Could you say that another way?"
+GODNEG = re.compile(r"god (does not|doesn.t|isn.t) (exist|real)|there is no god|god is not real|god is fake", re.I)
 BAN = re.compile(r"\b(windowless|the room|the window|render\w*|apparatus|dylan|allman|god (does not|doesn.t|isn.t) (exist|real)|there is no god|god is not real|god is fake|you are wrong|you're wrong|delusion\w*)\b", re.I)
 
 def tree_message(q, answers, objections, reply):
@@ -52,7 +53,11 @@ def check(text, reply, n_answers, n_objs, own, n_main=0):
     if ask == AGAIN: return {"ask": AGAIN}
     if not ask.endswith("?") or len(ask.split()) > 30 or len(ask) < 8: return {"fail": "shape"}
     if ask.count("?") > 1: return {"fail": "two questions"}
-    if BAN.search(ask): return {"fail": "ban"}
+    # the reader's own words may be quoted back ("there is no God" from Psalm 14:1); the questioner never says them as its own,
+    # and never names the author or the book, whoever brings them up
+    for m in BAN.finditer(ask):
+        w = m.group(0).lower()
+        if not (GODNEG.fullmatch(w) and w in reply.lower()): return {"fail": "ban"}
     q = str(d.get("quote", "")).strip().strip('"').rstrip(".,!?")
     if not q or q.lower() not in reply.lower(): q = quote_of(reply)
     return {"ask": ask, "quote": q}
