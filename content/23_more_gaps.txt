@@ -112,6 +112,8 @@ Every question here uses the word God the way you use it. When you say God, what
 > A maker who started everything. => BACK ;; say=When I say God, I mean a maker who started everything.
 > Something beyond words. => BACK ;; say=When I say God, I mean something beyond words.
 > I'm not sure what I mean. => BACK ;; say=I'm not sure what I mean when I say God.
+> The universe itself, or nature. => W4D ;; set w4d=1 ;; hide=w4d ;; also=god is the universe, the universe itself, the cosmos, nature itself, god is nature, nature is god, god is everything, everything is god, all that is, spinoza, spinoza's god, pantheism, pantheist
+> The universe itself, or nature. => BACK ;; show=w4d ;; say=When I say God, I mean the universe itself.
 > I want to look at the word itself. => W0
 # closed
 

@@ -25,6 +25,8 @@ function makeChat(core, match, HIDECAT){
     if (o.to === S.cur) return true;
     /* stopping, skipping and answering in one's own words are never used up; calling questions stupid, or asking why they are asked, is answered twice */
     if (OPEN.has(o.to)) return !!(S.seen[o.to] && (inside(S, o.to) || (/^(DUM1|WHY1)$/.test(o.to) && S.seen[o.to] >= 2)));
+    /* nor is one the reader is still in the middle of further back, which the talk returns to anyway: raising it would only go round */
+    if ((S.stack || []).some(s => s === o.to || (core.N[s] && core.N[s].sec === 'objection' && (inside({cur: o.to}, s), reach[s].has(o.to))))) return true;
     let id = o.to; for (let k = 0; k < 4 && core.N[id] && core.N[id].seen && S.seen[id]; k++) id = core.N[id].seen === 'HUB' ? 'H0' : core.N[id].seen;
     return id === S.cur || !!S.seen[id];
   };
@@ -32,6 +34,8 @@ function makeChat(core, match, HIDECAT){
   const hideObj = S => o => hideBase(S)(o) || spent(S, o);
   function logQ(S){
     const n = core.N[S.cur];
+    /* an answer of the reader's own that reaches the test by any road (typed at a question that asks for one, or sent there from a list) counts as tested */
+    if (S.cur === 'OWN2' && S.inputs && S.inputs.ownans){ const k = String(S.inputs.ownans).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); if (k && (S.ownDone || []).indexOf(k) < 0) S.ownDone = (S.ownDone || []).concat([k]).slice(-20); }
     const e = {k: 'q', id: S.cur, b: core.expand(S, n)};
     if (n.chips) e.chips = n.chips.items.slice();
     if (n.pick) e.pick = core.opts(S).filter(o => o.raw).map(o => o.t);
@@ -610,10 +614,13 @@ function makeChat(core, match, HIDECAT){
     if (ask !== AGAIN){ const A = new Set(words(ask)), B = new Set(words(own ? own.q : mainQ)); let h = 0; A.forEach(w => { if (B.has(w)) h++; });
       const diff = [...A].filter(w => !B.has(w)).concat([...B].filter(w => !A.has(w))).filter(w => !FILL.has(w));
       if (A.size && B.size && (h / Math.max(A.size, B.size) >= 0.85 || (!diff.length && Math.min(A.size, B.size) >= 3))) ask = AGAIN; }
+    /* inside a talk, a question already asked again once is not asked a third time: the talk ends, and the reader is taken back */
+    if (ask === AGAIN && own && own.again) return ownBack(S, text);
     mark(S); core.push(S); S.clar = null;
     S.log.push({k: 'a', t: text, read: null, how: 'own'});
     if (ask === AGAIN){
       if (!own){ S.againN = S.againN || {}; S.againN[S.cur] = (S.againN[S.cur] || 0) + 1; }
+      else own.again = (own.again || 0) + 1;
       /* a sentence that says something, but not to this question, gets the question again; only a reply that can't be read is asked to say it another way */
       const real = String(text).trim().split(/\s+/).filter(w => /[a-z]{2}/i.test(w)).length >= 3;
       if (real && own) S.log.push({k: 'q', id: S.cur, own: true, b: [{k: 'p', t: 'Back to the question.'}, {k: 'p', t: own.q}]});
