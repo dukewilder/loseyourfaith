@@ -588,6 +588,12 @@ function makeChat(core, match, HIDECAT){
   function lineOf(q){ let l = String(q).replace(/\s+/g, ' ').trim().replace(/[,;:\s]+$/, ''); if (!l) return ''; l = l.charAt(0).toUpperCase() + l.slice(1); return /[.!?]$/.test(l) ? l : l + '.'; }
   function improv(S, text, ask, quote){
     const own = S.own, mainQ = own ? own.main : asked(S);
+    /* only a question is ever asked: anything said before it ("Hello.", "I'm not questioning God; ...") is dropped */
+    if (ask !== AGAIN){
+      const segs = String(ask).trim().split(/(?<=[.;!])\s+(?=[A-Z"'])/);
+      const abbr = /\b(st|mr|mrs|ms|dr|mt|jr|sr|vs|no|gen|rev|matt|rom|ps|prov|isa|gal|eph|heb|jn|lk|mk|ch|vv?|e\.g|i\.e)\.$/i;
+      if (segs.length > 1 && /\?\s*$/.test(segs[segs.length - 1]) && segs.slice(0, -1).every(x => x.split(/\s+/).length >= 2 && !/\?/.test(x) && !abbr.test(x))) ask = segs[segs.length - 1].trim();
+    }
     /* a question back that only says the question just asked over again is that question again, not a new talk */
     const words = t => String(t || '').toLowerCase().replace(/^\s*(then|so|and|but|now|okay|ok)\b,?\s*/, '').replace(/[^a-z0-9' ]+/g, ' ').trim().split(/\s+/).filter(Boolean);
     const FILL = new Set(['that', 'this', 'it', 'then', 'so', 'really', 'actually', 'now', 'just']);
