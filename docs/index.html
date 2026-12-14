@@ -3048,6 +3048,12 @@ function makeChat(core, match, HIDECAT){
     const none = n.opts.find(o => o !== done && o.to === done.empty);
     if (none && /^(none|nothing|no(ne)? of (them|these|those)|none fit|none of these fit|neither|i don'?t know|idk|not sure|no idea|dunno)\b/i.test(text.trim())) return take(S, none, text);
     let got = n.chips.items.filter(it => chipHit(it, text));
+    /* a sentence about something else ("I keep praying and nothing happens") is no list of words: the question is asked again, once */
+    if (!got.length && /\b(i|i'm|im|me|my|we|you|he|she|they)\b/i.test(text) && text.trim().split(/\s+/).length >= 4 && !(S.againN && S.againN[S.cur])){
+      S.againN = S.againN || {}; S.againN[S.cur] = 1;
+      mark(S); core.push(S); S.log.push({k: 'a', t: text, read: null, how: 'own'}); logQ(S);
+      const e = S.log[S.log.length - 1]; e.b = [{k: 'p', t: 'Back to the question.'}].concat(e.b); return 'improv';
+    }
     if (!got.length){
       /* a list of the reader's own words ("creator, judge, love") is kept; a sentence that names none of these words is not a list of words */
       const parts = text.split(/,|;|\band\b|\//i).map(x => x.trim().replace(/[.!?]+$/, '')).filter(Boolean);
